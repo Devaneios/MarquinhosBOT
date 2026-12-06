@@ -27,3 +27,17 @@
 **Cutover receipt**: the verified source tag, cutoff date, and preservation digest written after the standalone cutover transaction succeeds. API startup requires the receipt before catalog writes, draft settlement, or maintenance.
 
 **Streak carryover**: the saved current/best streak and last solved date at cutover. New global sessions extend the old streak through consecutive dates; a genuine gap expires its current run while retaining its best value.
+
+## Wordle achievement presentation
+
+**Unlock banner**: a temporary notice shown to the player while using the game when an achievement is unlocked. It is distinct from a public message to a community.
+
+**Automatic announcement**: a community message published in response to a game event without requiring the player to request that publication. It is distinct from a requested profile lookup or a manually confirmed share.
+
+**Personal achievement album**: a player's collection of achievement emblems, grouped by family and showing obtained and locked entries. It is distinct from a community album or a selection of showcased achievements.
+
+**Achievement emblem**: the artwork representing an achievement. It is distinct from the drawing found on a player's board.
+
+**Drawing model**: an accepted shape used to explain how a drawing achievement can be earned. It is an example, not a record of a player's game.
+
+**Your drawing**: the saved record of the figure found on the player's board, with its game date and highlighted cells. An obtained achievement can lack this record without losing its obtained status.

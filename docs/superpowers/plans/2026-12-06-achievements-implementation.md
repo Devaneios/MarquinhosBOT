@@ -1,0 +1,66 @@
+# Achievements — implementation plan
+
+**Goal:** Executar o escopo validado de acabamento da Activity e de anúncios de
+vitória, preservando os componentes reais e fazendo commits por entrega.
+
+**Architecture:** Extrair o detalhe e as estatísticas atuais para componentes
+reutilizados no tabuleiro e na coleção. Manter o banner existente e acrescentar
+interação/pausa. Persistir atribuição e entrega dos anúncios antes de integrar
+o cartão ilustrado ao bot, sem inferir origem pelo horário do desbloqueio.
+
+**Tech Stack:** React, TypeScript, Bun, PostgreSQL/Drizzle e renderizadores
+existentes do bot. Sem novas dependências.
+
+**Spec:** [Design validado](../specs/2026-12-06-achievements-acabamento-design.md).
+
+## Global constraints
+
+- Mockups são ilustrativos; não copiar suas diferenças para o produto.
+- Preservar arte, efeitos e animações atuais do banner.
+- Comandos de consulta, vitrine, catálogo e ativação em produção ficam fora.
+- Alterar contratos e guias junto de qualquer mudança HTTP/realtime.
+- Não migrar nem publicar em produção; migrations aditivas serão verificadas
+  em bancos descartáveis de teste.
+
+## Review focus
+
+- Foco do detalhe, preservação do rascunho e abertura após revelação.
+- Filtros não revelam secretas nem alteram denominadores da coleção.
+- Pausa preserva o tempo restante e não perde avisos da fila.
+- Atribuição exclui feitos antigos reconciliados e inclui os obtidos antes da vitória.
+- Reenvio/edição preservam uma única mensagem, anexos e resultado existentes.
+
+## Etapas e checkpoints
+
+- [ ] 0. Commitar o escopo, glossário e plano; estabelecer baseline dos testes.
+- [ ] 1. Extrair detalhe/estatísticas reais; implementar álbum, filtros, modelos
+  e membros. Verificar testes da coleção e tipos da Activity; commit.
+- [ ] 2. Integrar detalhe e estatísticas ao tabuleiro; acrescentar ação, limites
+  e pausa ao banner existente. Verificar testes de estado/integração e tipos;
+  commit preservando o CSS visual existente.
+- [ ] 3. Atribuição persistente por partida e entrega/edição recuperável de
+  anúncios. Migrations, contratos, API e testes em PostgreSQL isolado; commit.
+- [ ] 4. Cartão de colagem com arte local; bot envia resultado e conquistas na
+  mesma mensagem e edita entregas atrasadas. Testes de imagem e entrega; commit.
+- [ ] 5. Revisão de escopo e padrões, inspeção desktop/celular, testes dos
+  pacotes afetados, tipos, lint, build da documentação e registro final; commit.
+
+## Responsabilidades
+
+- Coleção: `WordleAchievementsScreen`, `WordleAchievementDetail`,
+  `WordlePatternDisplay`, `WordleStatsPanel`, `WordleStatsScreen`, testes e locale.
+- Tabuleiro/banners: `WordleBoard`, componentes compartilhados de banners,
+  testes e mudanças mínimas de layout/CSS necessárias à integração.
+- Backend: contratos, schema/migrations, atribuição, entrega e testes da API.
+- Bot: renderização da colagem, envio/edição e adaptação dos chamadores.
+
+Interface de integração da Activity: `WordleAchievementDetail({ achievementId,
+achievements, onClose })`; `WordleStatsPanel({ stats })`;
+`WordleStatsScreen({ stats, onBack })`. `stats` aceita null durante carregamento.
+O componente de detalhe congela banners enquanto estiver montado e contém
+foco; quem o abre suspende a entrada do tabuleiro.
+
+## Registro de execução
+
+Branch: `codex/achievements-finish`. Apenas documentos desta conversa estavam
+pendentes ao iniciar; alterações de produto serão verificadas por etapa.
