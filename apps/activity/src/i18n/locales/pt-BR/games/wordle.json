@@ -180,5 +180,27 @@
     "rare": "Rara",
     "epic": "Épica",
     "legendary": "Lendária"
-  }
+  },
+  "statsLoading": "Carregando estatísticas…",
+  "albumFamily": "Família",
+  "albumRarity": "Raridade",
+  "albumSearch": "Buscar por nome",
+  "albumAllFamilies": "Todas as famílias",
+  "albumState": "Estado das conquistas",
+  "albumClearFilters": "Limpar filtros",
+  "albumResults_one": "{{count}} conquista encontrada",
+  "albumResults_other": "{{count}} conquistas encontradas",
+  "backToCollection": "Voltar à coleção",
+  "collectionMembers": "Membros da coleção",
+  "collectionTarget": "Alvo: {{target}} entre {{total}} disponíveis.",
+  "patternModelsTitle": "Como desenhar",
+  "patternOwnTitle": "Seu desenho",
+  "patternVersion": "Versão do modelo",
+  "patternVersionNumber": "Versão {{number}}",
+  "patternModelColor": "Cor do modelo",
+  "patternDimensions": "{{width}} colunas × {{height}} linhas",
+  "patternOrientations": "Orientações permitidas: {{rotations}}",
+  "patternEvidenceUnavailable": "O desenho desta conquista não está disponível",
+  "viewAchievementCta": "Ver conquista",
+  "statsAriaLabel": "Abrir estatísticas"
 }

@@ -6,6 +6,7 @@ import type {
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, mock } from 'bun:test';
 import { WordleAchievementsScreen } from './WordleAchievementsScreen';
+import { WordleStatsPanel } from './WordleStatsPanel';
 
 const sampleStats: WordlePlayerStats = {
   played: 20,
@@ -97,7 +98,7 @@ describe('WordleAchievementsScreen', () => {
     expect(progress.getAttribute('aria-valuemax')).toBe('9');
   });
 
-  it('shows both drawing colors and highlights a saved yellow discovery', () => {
+  it('selects one model color without changing saved yellow evidence', () => {
     const achievement: WordleAchievementStatus = {
       ...sampleAchievements[0]!,
       id: 'wordle_v2_tetromino_t',
@@ -139,8 +140,19 @@ describe('WordleAchievementsScreen', () => {
       within(dialog).getByRole('img', { name: /modelo.*verde/i }),
     ).toBeTruthy();
     expect(
+      within(dialog).queryByRole('img', { name: /modelo.*amarelo/i }),
+    ).toBeNull();
+    fireEvent.change(within(dialog).getByLabelText('Cor do modelo'), {
+      target: { value: 'present' },
+    });
+    expect(
       within(dialog).getByRole('img', { name: /modelo.*amarelo/i }),
     ).toBeTruthy();
+    expect(
+      within(dialog)
+        .getAllByRole('heading')
+        .map((heading) => heading.textContent),
+    ).toEqual(['Peça T', 'Seu desenho', 'Como desenhar']);
     const evidence = within(dialog).getByRole('img', {
       name: /sua descoberta.*amarelo/i,
     });
@@ -197,7 +209,7 @@ describe('WordleAchievementsScreen', () => {
     );
     const dialog = screen.getByRole('dialog');
     const previews = within(dialog).getAllByRole('img', { name: /modelo/i });
-    expect(previews).toHaveLength(2);
+    expect(previews).toHaveLength(1);
     expect(
       previews.every((preview) =>
         preview.getAttribute('style')?.includes('repeat(6, 1.25rem'),
@@ -265,11 +277,13 @@ describe('WordleAchievementsScreen', () => {
       'Formas',
       'Gestos',
     ]);
-    const gestures = screen.getByText('Gestos').closest('section')!;
+    const gestures = screen
+      .getByRole('heading', { name: 'Gestos' })
+      .closest('section')!;
     expect(within(gestures).getByText('Chifres do metal')).toBeTruthy();
   });
 
-  it('renders stats header, distribution bars, families, progress bars, holders %, and secret masking', () => {
+  it('keeps statistics out of the album and shows only badge names and states', () => {
     const { container } = render(
       <WordleAchievementsScreen
         achievements={sampleAchievements}
@@ -277,57 +291,62 @@ describe('WordleAchievementsScreen', () => {
         onBack={() => {}}
       />,
     );
-
+    expect(container.querySelector('[data-stat]')).toBeNull();
     expect(screen.getByText('1 de 4 desbloqueadas')).toBeTruthy();
+    expect(screen.getByText('Conquista secreta')).toBeTruthy();
+    expect(screen.queryByText('7 / 10')).toBeNull();
+    expect(screen.queryByText('35.5% do servidor')).toBeNull();
+  });
+
+  it('combines name, family and rarity filters without changing total progress', () => {
+    render(
+      <WordleAchievementsScreen
+        achievements={sampleAchievements}
+        onBack={() => {}}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText('Família'), {
+      target: { value: 'wins' },
+    });
+    fireEvent.change(screen.getByLabelText('Raridade'), {
+      target: { value: 'rare' },
+    });
+    fireEvent.change(screen.getByLabelText('Buscar por nome'), {
+      target: { value: 'dez' },
+    });
+    expect(screen.getByText('Dez palavras')).toBeTruthy();
+    expect(screen.queryByText('Primeira palavra')).toBeNull();
+    expect(screen.getByText('1 de 4 desbloqueadas')).toBeTruthy();
+    expect(screen.getByText('1/2')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar filtros' }));
+    expect(screen.getByText('Primeira palavra')).toBeTruthy();
+  });
+
+  it('does not match the concealed name of a locked secret', () => {
+    render(
+      <WordleAchievementsScreen
+        achievements={[{ ...sampleAchievements[3]!, name: 'Segredo vazado' }]}
+        onBack={() => {}}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText('Buscar por nome'), {
+      target: { value: 'vazado' },
+    });
+    expect(screen.queryByText('Conquista secreta')).toBeNull();
+    expect(screen.getByText(/nenhuma conquista encontrada/i)).toBeTruthy();
+  });
+
+  it('shows real statistics separately and does not substitute zeros for missing data', () => {
+    const { container, rerender } = render(<WordleStatsPanel stats={null} />);
+    expect(container.querySelector('[data-stat]')).toBeNull();
+    expect(screen.getByRole('status')).toBeTruthy();
+    rerender(<WordleStatsPanel stats={sampleStats} />);
     expect(
       within(container.querySelector('[data-stat="played"]')!).getByText('20'),
     ).toBeTruthy();
     expect(
-      within(container.querySelector('[data-stat="wins"]')!).getByText('17'),
-    ).toBeTruthy();
-    expect(
-      within(container.querySelector('[data-stat="winRate"]')!).getByText(
-        '85%',
-      ),
-    ).toBeTruthy();
-    expect(
-      within(container.querySelector('[data-stat="currentStreak"]')!).getByText(
-        '4',
-      ),
-    ).toBeTruthy();
-    expect(
-      within(container.querySelector('[data-stat="bestStreak"]')!).getByText(
-        '9',
-      ),
-    ).toBeTruthy();
-    expect(
       container.querySelectorAll('[data-distribution-bucket]'),
     ).toHaveLength(8);
-    expect(
-      container.querySelector('[data-distribution-bucket="0"]'),
-    ).toBeTruthy();
-
-    expect(container.querySelector('section[data-family="wins"]')).toBeTruthy();
-    expect(
-      container.querySelector('section[data-family="streak"]'),
-    ).toBeTruthy();
-    expect(
-      container.querySelector('section[data-family="timing"]'),
-    ).toBeTruthy();
-
-    expect(screen.getByText('Primeira palavra')).toBeTruthy();
-    expect(screen.getByText('Dez palavras')).toBeTruthy();
-    expect(screen.getByText('7 / 10')).toBeTruthy();
-    expect(screen.getByText('88% do servidor')).toBeTruthy();
-    expect(screen.getByText('35.5% do servidor')).toBeTruthy();
-
-    expect(screen.getByText('Conquista secreta')).toBeTruthy();
-    expect(
-      screen.getByText(
-        /continue jogando o terminhos para descobrir como desbloquear/i,
-      ),
-    ).toBeTruthy();
-    expect(screen.getByText('Secreta')).toBeTruthy();
   });
 
   it('filters achievements by todas, desbloqueadas, and bloqueadas', () => {
