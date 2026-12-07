@@ -3,7 +3,7 @@ import {
   clientMessageSchema,
   serverMessageSchema,
 } from './activity/games/wordle';
-import { wordleGuessResultSchema } from './http/routes/wordle';
+import { wordleGuessResultSchema } from './http/routes/wordle/schemas';
 import {
   wordleAchievementStatusSchema,
   wordleAchievementsOverviewSchema,

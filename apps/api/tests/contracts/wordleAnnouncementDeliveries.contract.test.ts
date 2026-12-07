@@ -1,5 +1,5 @@
 import { callContract } from '@marquinhos/api-client/bot';
-import * as contracts from '@marquinhos/contracts/http/routes/wordle';
+import * as contracts from '@marquinhos/contracts/http/routes/wordle/deliveries';
 import {
   wordleCommunityDailyPresence,
   wordleGlobalDays,

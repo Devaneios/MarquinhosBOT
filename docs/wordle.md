@@ -23,7 +23,7 @@ the release procedure and preservation gates, see
 | Candidate, validation and reviewed word lists                                    | [`words/`](../apps/api/src/modules/wordle/words)                                                                                                                                                                              |
 | Source inventory, explicit cutover and migration-only reconciliation             | [`migration/`](../apps/api/src/modules/wordle/migration)                                                                                                                                                                      |
 | Game-day policy and startup gate                                                 | [`wordle-date.ts`](../apps/api/src/modules/wordle/wordle-date.ts), [`wordle-readiness.ts`](../apps/api/src/modules/wordle/wordle-readiness.ts)                                                                                |
-| Request and Activity message schemas                                             | [`HTTP contracts`](../packages/contracts/src/http/routes/wordle.ts), [`Activity messages`](../packages/contracts/src/activity/games/wordle.ts)                                                                                |
+| Request and Activity message schemas                                             | [`HTTP contracts`](../packages/contracts/src/http/routes/wordle/), [`Activity messages`](../packages/contracts/src/activity/games/wordle.ts)                                                                                  |
 | Pure feedback, stats, achievement and streak rules                               | [`packages/domain/src/games/wordle/`](../packages/domain/src/games/wordle)                                                                                                                                                    |
 
 Runtime services must not import cutover implementations. Migration scripts
@@ -181,7 +181,7 @@ not rewritten. Non-winning unlocks remain visible in the Activity.
 The bot-authenticated delivery contracts are `GET
 /api/wordle/announcement-deliveries/:guildId` and `POST
 /api/wordle/announcement-deliveries/{claim,complete,release}`. The declarations
-in `packages/contracts/src/http/routes/wordle.ts` own payloads and validation.
+in `packages/contracts/src/http/routes/wordle/` own payloads and validation.
 Claims return an exclusive 120-second lease and a revision-fenced snapshot.
 The delivery retains its original channel, stable nonce and acknowledged
 message ID. Late achievements edit that message, preserving the result and

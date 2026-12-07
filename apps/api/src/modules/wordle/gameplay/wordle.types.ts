@@ -4,7 +4,7 @@ import type {
   wordleDayGuessesSchema,
   wordleGuessResultSchema,
   wordleSessionSchema,
-} from '@marquinhos/contracts/http/routes/wordle';
+} from '@marquinhos/contracts/http/routes/wordle/schemas';
 import type { GuessRow } from '@marquinhos/contracts/wordle';
 import type { z } from 'zod';
 

@@ -1,3 +1,9 @@
+import * as wordleAdmin from '@marquinhos/contracts/http/routes/wordle/admin';
+import * as wordleCommunity from '@marquinhos/contracts/http/routes/wordle/community';
+import * as wordleDeliveries from '@marquinhos/contracts/http/routes/wordle/deliveries';
+import * as wordleGameplay from '@marquinhos/contracts/http/routes/wordle/gameplay';
+import * as wordleNotifications from '@marquinhos/contracts/http/routes/wordle/notifications';
+import * as wordleProgression from '@marquinhos/contracts/http/routes/wordle/progression';
 import { db } from '@marquinhos/database/client';
 import {
   achievements,
@@ -17,7 +23,14 @@ import { createTestAppConfig } from '../helpers/testAppConfig';
 import { createWordleTestWordBankService } from '../helpers/wordleServices';
 
 const { callContract } = await import('@marquinhos/api-client/bot');
-const wordle = await import('@marquinhos/contracts/http/routes/wordle');
+const wordle = {
+  ...wordleProgression,
+  ...wordleCommunity,
+  ...wordleNotifications,
+  ...wordleGameplay,
+  ...wordleAdmin,
+  ...wordleDeliveries,
+};
 
 const guildId = `contract-${randomUUID()}`;
 

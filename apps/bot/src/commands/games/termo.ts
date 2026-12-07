@@ -1,6 +1,6 @@
 import { HttpError } from '@marquinhos/api-client/bot';
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
-import type { WordleGuessResult } from '@marquinhos/contracts/http/routes/wordle';
+import type { WordleGuessResult } from '@marquinhos/contracts/http/routes/wordle/schemas';
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
 import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';

@@ -1,5 +1,5 @@
 import { callContract } from '@marquinhos/api-client/bot';
-import { getAchievements } from '@marquinhos/contracts/http/routes/wordle';
+import { getAchievements } from '@marquinhos/contracts/http/routes/wordle/progression';
 import { db } from '@marquinhos/database/client';
 import {
   userAchievements,

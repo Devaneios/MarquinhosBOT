@@ -93,7 +93,7 @@ async function readContracts() {
     string,
     { symbol: string; contract: EndpointContract }
   >();
-  const files = Array.from(new Glob('*.ts').scanSync(contractsRoot)).sort();
+  const files = Array.from(new Glob('**/*.ts').scanSync(contractsRoot)).sort();
   for (const file of files) {
     const exports: Record<string, unknown> = await import(
       resolve(contractsRoot, file)
@@ -102,7 +102,10 @@ async function readContracts() {
       if (!isEndpointContract(contract)) continue;
       const key = routeKey(contract.method, contract.path);
       if (contracts.has(key)) throw new Error(`Duplicate contract ${key}`);
-      contracts.set(key, { symbol: `${file.slice(0, -3)}_${name}`, contract });
+      const operationPrefix = file.startsWith('wordle/')
+        ? 'wordle'
+        : file.slice(0, file.indexOf('.'));
+      contracts.set(key, { symbol: `${operationPrefix}_${name}`, contract });
     }
   }
   return contracts;

@@ -1,6 +1,6 @@
 import { apiBase } from '@/platform/api/apiBase';
 import { fetchContract } from '@marquinhos/api-client/browser';
-import * as wordle from '@marquinhos/contracts/http/routes/wordle';
+import * as wordle from '@marquinhos/contracts/http/routes/wordle/progression';
 import type { z } from 'zod';
 
 export type WordleRewardsState = z.output<

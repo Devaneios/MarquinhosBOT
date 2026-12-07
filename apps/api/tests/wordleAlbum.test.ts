@@ -1,4 +1,4 @@
-import { getAlbum } from '@marquinhos/contracts/http/routes/wordle';
+import { getAlbum } from '@marquinhos/contracts/http/routes/wordle/progression';
 import {
   wordleAlbumMilestones,
   wordleCommunityDailyPresence,

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { wordleGuessResultSchema } from '../../http/routes/wordle';
+import { wordleGuessResultSchema } from '../../http/routes/wordle/schemas';
 import {
   guessRowSchema,
   wordleAchievementsOverviewSchema,

@@ -1,4 +1,4 @@
-import type { wordleReviewWordResultSchema } from '@marquinhos/contracts/http/routes/wordle';
+import type { wordleReviewWordResultSchema } from '@marquinhos/contracts/http/routes/wordle/schemas';
 import type { Db } from '@marquinhos/database/client';
 import { wordleUsedWords, wordlistReview } from '@marquinhos/database/schema';
 import { Inject, Injectable } from '@nestjs/common';

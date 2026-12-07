@@ -1,5 +1,10 @@
 import type { ContractResponseInput } from '@marquinhos/contracts/http/contract';
-import * as contract from '@marquinhos/contracts/http/routes/wordle';
+import * as contractAdmin from '@marquinhos/contracts/http/routes/wordle/admin';
+import * as contractCommunity from '@marquinhos/contracts/http/routes/wordle/community';
+import * as contractDeliveries from '@marquinhos/contracts/http/routes/wordle/deliveries';
+import * as contractGameplay from '@marquinhos/contracts/http/routes/wordle/gameplay';
+import * as contractNotifications from '@marquinhos/contracts/http/routes/wordle/notifications';
+import * as contractProgression from '@marquinhos/contracts/http/routes/wordle/progression';
 import {
   BadRequestException,
   ConflictException,
@@ -16,10 +21,20 @@ import {
 import { OnRouteError } from 'common/decorators/on-route-error.decorator';
 import { WordlePlayerOverviewService } from 'modules/wordle/progression/wordle-player-overview.service';
 import { WordleShowcaseService } from 'modules/wordle/progression/wordle-showcase.service';
+
 import {
   GlobalWordleCannotForce,
   WordleService,
 } from 'modules/wordle/wordle.service';
+
+const contract = {
+  ...contractProgression,
+  ...contractCommunity,
+  ...contractNotifications,
+  ...contractGameplay,
+  ...contractAdmin,
+  ...contractDeliveries,
+};
 
 @Controller('wordle')
 @BotAuth()

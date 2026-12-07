@@ -68,7 +68,7 @@ not rewritten. Non-winning unlocks remain visible in the Activity.
 The bot-authenticated delivery contracts are `GET
 /api/wordle/announcement-deliveries/:guildId` and `POST
 /api/wordle/announcement-deliveries/{claim,complete,release}`. The declarations
-in `packages/contracts/src/http/routes/wordle.ts` own payloads and validation.
+in `packages/contracts/src/http/routes/wordle/` own payloads and validation.
 Claims return an exclusive 120-second lease and a revision-fenced snapshot.
 The delivery retains its original channel, stable nonce and acknowledged
 message ID. Late achievements edit that message, preserving the result and

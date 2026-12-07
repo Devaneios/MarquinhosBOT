@@ -1,4 +1,4 @@
-import { getGallery } from '@marquinhos/contracts/http/routes/wordle';
+import { getGallery } from '@marquinhos/contracts/http/routes/wordle/community';
 import {
   wordleCommunityDailyPresence,
   wordleGlobalOccurrences,

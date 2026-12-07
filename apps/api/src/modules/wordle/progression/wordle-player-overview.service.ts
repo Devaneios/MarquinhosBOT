@@ -1,5 +1,5 @@
 import type { ContractResponseInput } from '@marquinhos/contracts/http/contract';
-import * as contract from '@marquinhos/contracts/http/routes/wordle';
+import * as contract from '@marquinhos/contracts/http/routes/wordle/progression';
 import { Inject, Injectable } from '@nestjs/common';
 import { visibleWordleEvidence } from 'modules/wordle/progression/wordle-evidence-visibility';
 import { WordleRewardsService } from 'modules/wordle/progression/wordle-rewards.service';

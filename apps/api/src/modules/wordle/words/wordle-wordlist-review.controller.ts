@@ -1,5 +1,5 @@
 import type { ContractResponseInput } from '@marquinhos/contracts/http/contract';
-import * as contract from '@marquinhos/contracts/http/routes/wordle';
+import * as contract from '@marquinhos/contracts/http/routes/wordle/admin';
 import { Controller, Get, HttpCode, Post } from '@nestjs/common';
 import { BotAuth } from 'common/decorators/auth.decorators';
 import {

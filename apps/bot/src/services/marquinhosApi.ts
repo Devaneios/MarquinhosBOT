@@ -11,17 +11,34 @@ import * as aiChat from '@marquinhos/contracts/http/routes/aiChat';
 import * as emojiReaction from '@marquinhos/contracts/http/routes/emojiReaction';
 import * as gamification from '@marquinhos/contracts/http/routes/gamification';
 import { health } from '@marquinhos/contracts/http/routes/health';
+import * as wordleAdmin from '@marquinhos/contracts/http/routes/wordle/admin';
+import * as wordleCommunity from '@marquinhos/contracts/http/routes/wordle/community';
+import * as wordleDeliveries from '@marquinhos/contracts/http/routes/wordle/deliveries';
+import * as wordleGameplay from '@marquinhos/contracts/http/routes/wordle/gameplay';
+import * as wordleNotifications from '@marquinhos/contracts/http/routes/wordle/notifications';
+import * as wordleProgression from '@marquinhos/contracts/http/routes/wordle/progression';
 import type {
   DailyLeaderboardEntry,
   RankedLeaderboardEntry,
   WordleLeaderboardPeriod,
-} from '@marquinhos/contracts/http/routes/wordle';
-import * as wordle from '@marquinhos/contracts/http/routes/wordle';
+} from '@marquinhos/contracts/http/routes/wordle/schemas';
+import * as wordleSchemas from '@marquinhos/contracts/http/routes/wordle/schemas';
 import type { WordleDraftWrite } from '@marquinhos/contracts/wordle';
+
 import { reportError } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+
+const wordle = {
+  ...wordleSchemas,
+  ...wordleProgression,
+  ...wordleCommunity,
+  ...wordleNotifications,
+  ...wordleGameplay,
+  ...wordleAdmin,
+  ...wordleDeliveries,
+};
 
 function extractErrorMessage(data: unknown, fallback: string): unknown {
   if (

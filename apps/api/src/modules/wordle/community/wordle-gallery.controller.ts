@@ -1,5 +1,5 @@
 import type { ContractResponseInput } from '@marquinhos/contracts/http/contract';
-import * as contract from '@marquinhos/contracts/http/routes/wordle';
+import * as contract from '@marquinhos/contracts/http/routes/wordle/community';
 import { BadRequestException, Controller, Get, Param } from '@nestjs/common';
 import {
   ActivityGuildMember,

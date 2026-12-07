@@ -25,12 +25,12 @@ were inspected by responsibility and callers before selecting candidates.
 
 ## Pilot findings
 
-| Runtime / module | Decision | Reason and verification |
-| --- | --- | --- |
-| Activity hub `GameCard` | Keep cohesive | The card has one view responsibility and composes preview, translated copy, and play link through small child interfaces. Splitting local markup/types would add navigation. |
-| Activity achievement banners | Existing complex UI pilot | Queue, pause lifecycle, timers, animation, types, constants, and substantial styles already have separate owners. Preserve this as a worked example, not a template. |
-| API deep research `Frontier` | Extract | Query sanitization/deduplication/depth policy and queue ordering form a pure domain operation with a stable seam; it can be maintained and tested independently of model/network orchestration. |
-| API `MatchRoom` | Keep lifecycle owner | Auth, Colyseus callbacks, membership, host/queue transitions, and game switching share ordering and per-room state. No smaller independent interface was established in this pass. |
+| Runtime / module             | Decision                  | Reason and verification                                                                                                                                                                         |
+| ---------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Activity hub `GameCard`      | Keep cohesive             | The card has one view responsibility and composes preview, translated copy, and play link through small child interfaces. Splitting local markup/types would add navigation.                    |
+| Activity achievement banners | Existing complex UI pilot | Queue, pause lifecycle, timers, animation, types, constants, and substantial styles already have separate owners. Preserve this as a worked example, not a template.                            |
+| API deep research `Frontier` | Extract                   | Query sanitization/deduplication/depth policy and queue ordering form a pure domain operation with a stable seam; it can be maintained and tested independently of model/network orchestration. |
+| API `MatchRoom`              | Keep lifecycle owner      | Auth, Colyseus callbacks, membership, host/queue transitions, and game switching share ordering and per-room state. No smaller independent interface was established in this pass.              |
 
 ## Repository inventory and disposition
 
@@ -103,16 +103,20 @@ were inspected by responsibility and callers before selecting candidates.
    full test suite (352 pass, 10 optional WebSocket skips), typecheck, and build
    passed. Lint reports the same three existing synchronous-effect warnings in
    achievement queue/hold and Wordle board files.
-3. **API feature ownership:** move Wordle review routes to a dedicated controller.
-   Verify route parity, guard/DI registration, route manifest, relevant tests,
-   docs generation, typecheck/lint/build.
-4. **Package contract ownership:** if the route contract split remains beneficial
-   after tracing imports and docs tooling, split it into cohesive feature owners
-   and update every caller. Otherwise record the evidence and retain the file.
-5. **Remaining inventory:** evaluate all other modules by feature/package owner;
-   implement further extractions only where they provide concrete benefit.
-   Record explicit keep-together decisions for high-size or high-risk candidates.
-6. **Completion audit:** reconcile every inventory area, inspect the final diff,
+3. **Wordle HTTP contract ownership — complete in this commit:** split the
+   1,840-line contract source into schemas, shared documentation metadata, and
+   progression, community, notification, gameplay, admin, and delivery modules.
+   Updated every runtime/test caller and the current feature guide. The OpenAPI
+   scanner now finds nested modules while preserving existing operation IDs.
+   Contract and API typechecks/lint passed; full API tests (1,820), Contracts
+   tests (20), Bot tests (273), Activity tests (352 + 10 optional skips), and
+   docs generation/link checks passed. Generated OpenAPI retains the prior
+   `wordle_<contract>` operation IDs. Existing docs warnings are listed above.
+4. **Remaining inventory:** evaluate the other API integration/game modules,
+   Bot startup/commands/UI, and database/domain packages. Implement further
+   extractions only when an independent responsibility gains a clear owner;
+   record explicit keep-together decisions for high-size or high-risk modules.
+5. **Completion audit:** reconcile every inventory area, inspect the final diff,
    run scoped and repository-level checks that the changes require, and report
    any area not migrated or evidence that could not be gathered. Do not claim
    broad conformance from a subset of checks.
@@ -121,10 +125,11 @@ were inspected by responsibility and callers before selecting candidates.
 
 - [x] Clean branch and approved specification confirmed (`81f5fdb6`).
 - [x] Counted source implementation files by runtime/package and inspected the
-  largest implementation candidates.
+      largest implementation candidates.
 - [x] Read-only audits completed for Activity, API, Bot, and packages.
 - [x] Cross-runtime pilot decisions recorded above.
 - [x] First API/Bot pilot wave and per-area checks.
 - [x] Activity state-owner assessment and justified cards extraction.
-- [ ] Remaining package contract and module inventory decisions.
+- [x] Split Wordle HTTP contract ownership and update all consumers.
+- [ ] Remaining API/Bot/package module inventory decisions.
 - [ ] Repository-wide completion audit and final commit(s).
