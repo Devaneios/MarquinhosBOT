@@ -127,7 +127,7 @@ export function WordleAchievementsScreen({
             <WordleShowcaseEditor achievements={achievements} {...showcase} />
           )}
           {rewards && <WordleRewardsEditor {...rewards} />}
-          <MenuPanel className="max-w-2xl p-5 sm:p-6">
+          <MenuPanel className="w-full p-5 sm:p-6">
             {achievements.length === 0 ? (
               <p className="py-6 text-center text-sm text-marquinhos-text-dim">
                 {t('wordle:achievementsEmpty')}
@@ -245,7 +245,7 @@ export function WordleAchievementsScreen({
                           })}
                         </span>
                       </div>
-                      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                         {items.map((achievement) => {
                           const unlocked = achievement.unlockedAt !== null;
                           const masked = achievement.hidden && !unlocked;
@@ -272,7 +272,7 @@ export function WordleAchievementsScreen({
                                     className={`h-16 w-16 ${!unlocked ? 'grayscale' : ''}`}
                                   />
                                 </span>
-                                <span className="font-pixel text-xs leading-5 text-marquinhos-text">
+                                <span className="min-w-0 max-w-full wrap-anywhere font-pixel text-xs leading-5 text-marquinhos-text">
                                   {masked
                                     ? t('wordle:secretAchievementTitle')
                                     : achievement.name}

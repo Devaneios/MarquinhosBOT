@@ -20,6 +20,7 @@ interface Fragment {
   cutout: string;
 }
 
+/** Preserves particle positions and cutouts while paused; stop releases its RAF and clip path. */
 export function animateBannerPixels(
   banner: HTMLElement,
   trail: HTMLCanvasElement,
@@ -53,7 +54,8 @@ export function animateBannerPixels(
   trail.style.top = `-${padding}px`;
   context.setTransform(ratio, 0, 0, ratio, padding * ratio, padding * ratio);
 
-  const start = performance.now();
+  let start = performance.now();
+  let pausedAt: number | null = null;
   const fragments: Fragment[] = [];
   for (let y = 0; y < height; y += pixelSize) {
     for (let x = 0; x < width; x += pixelSize) {
@@ -170,8 +172,20 @@ export function animateBannerPixels(
   }
 
   frame = window.requestAnimationFrame(draw);
-  return () => {
-    window.cancelAnimationFrame(frame);
-    banner.style.removeProperty('clip-path');
+  return {
+    setPaused(paused: boolean) {
+      if (paused && pausedAt === null) {
+        pausedAt = performance.now();
+        window.cancelAnimationFrame(frame);
+      } else if (!paused && pausedAt !== null) {
+        start += performance.now() - pausedAt;
+        pausedAt = null;
+        frame = window.requestAnimationFrame(draw);
+      }
+    },
+    stop() {
+      window.cancelAnimationFrame(frame);
+      banner.style.removeProperty('clip-path');
+    },
   };
 }

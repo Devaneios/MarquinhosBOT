@@ -7,7 +7,10 @@ import {
   ErrorScreen,
   GameHeader,
 } from '@/games/shared/shell';
-import { useAchievementBanners } from '@/shared/achievements/AchievementBanners';
+import {
+  useAchievementBanners,
+  useAchievementBannersPaused,
+} from '@/shared/achievements/AchievementBanners';
 import { transitionTo, useNavigateHome } from '@/shared/motion/transitions';
 import type { WordleUserConfig } from '@marquinhos/contracts/wordle';
 import {
@@ -43,10 +46,13 @@ import { useWordleBoard } from '../state/useWordleBoard';
 import { AchievementIcon } from './AchievementIcon';
 import { CurrentRow } from './CurrentRow';
 import { GuessRow } from './GuessRow';
+import { WordleAchievementDetail } from './WordleAchievementDetail';
 import { WordleAchievementsScreen } from './WordleAchievementsScreen';
 import { WordleAlbumScreen } from './WordleAlbumScreen';
 import { WordleConnectingAnimation } from './WordleConnectingAnimation';
 import { WordleSettingsScreen } from './WordleSettingsScreen';
+import { WordleStatsPanel } from './WordleStatsPanel';
+import { WordleStatsScreen } from './WordleStatsScreen';
 
 const ENABLE_SHOWCASE_REWARDS_AND_ALBUM = false;
 const ACHIEVEMENT_BANNER_TEST_CASES = [
@@ -122,8 +128,15 @@ export function WordleBoard({
     [accessToken],
   );
   const [subScreen, setSubScreen] = useState<
-    'playing' | 'settings' | 'achievements' | 'album'
+    'playing' | 'settings' | 'achievements' | 'album' | 'stats'
   >('playing');
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const [pendingDetailId, setPendingDetailId] = useState<string | null>(null);
+  const [collectionDetailOpen, setCollectionDetailOpen] = useState(false);
+  const achievementButton = useRef<HTMLButtonElement>(null);
+  const restoreBoardFocus = useRef(false);
+  useAchievementBannersPaused(detailId !== null || collectionDetailOpen);
+  const requestDetail = useCallback((id: string) => setPendingDetailId(id), []);
   const {
     achievementsEnabled,
     achievements,
@@ -153,7 +166,7 @@ export function WordleBoard({
     unlockedAchievements,
     wordLength,
   } = useWordleBoard(session, {
-    enabled: subScreen === 'playing',
+    enabled: subScreen === 'playing' && detailId === null,
     enableSpaceKey: config.enableSpaceKey,
     enableArrowKeys: config.enableArrowKeys,
   });
@@ -161,6 +174,26 @@ export function WordleBoard({
   const [entered, setEntered] = useState(false);
   const publishAchievements = useAchievementBanners();
   const publishedAchievements = useRef(new WeakSet<object>());
+
+  useEffect(() => {
+    if (pendingDetailId === null || revealingRow !== null) return;
+    suspendInput();
+    setDetailId(pendingDetailId);
+    setPendingDetailId(null);
+    setSubScreen('playing');
+  }, [pendingDetailId, revealingRow, suspendInput]);
+
+  useEffect(() => {
+    if (detailId === null && restoreBoardFocus.current) {
+      restoreBoardFocus.current = false;
+      achievementButton.current?.focus();
+    }
+  }, [detailId]);
+
+  function closeDetail() {
+    restoreBoardFocus.current = true;
+    setDetailId(null);
+  }
 
   useEffect(() => {
     if (screen !== 'playing' || entered) return;
@@ -185,6 +218,10 @@ export function WordleBoard({
         reward: t('wordle:achievementRewardXp', { xp: achievement.rewardXp }),
         rarity: achievement.rarity,
         dismissLabel: t('wordle:dismissAchievementToast'),
+        action: {
+          label: t('wordle:viewAchievementCta'),
+          onClick: () => requestDetail(achievement.id),
+        },
         icon: <AchievementIcon icon={achievement.icon} className="h-8 w-8" />,
       })),
     );
@@ -193,6 +230,7 @@ export function WordleBoard({
     achievementsEnabled,
     config.enableSounds,
     publishAchievements,
+    requestDetail,
     t,
     unlockedAchievements,
   ]);
@@ -224,6 +262,15 @@ export function WordleBoard({
     );
   }
 
+  if (screen === 'stats') {
+    return (
+      <WordleStatsScreen
+        stats={stats}
+        onBack={() => transitionTo('nav-back', () => setSubScreen('playing'))}
+      />
+    );
+  }
+
   if (screen === 'settings') {
     return (
       <WordleSettingsScreen
@@ -238,7 +285,7 @@ export function WordleBoard({
     return (
       <WordleAchievementsScreen
         achievements={achievements}
-        stats={stats}
+        onDetailOpenChange={setCollectionDetailOpen}
         showcase={
           canEditProfile
             ? { load: loadShowcase, save: saveShowcase }
@@ -274,11 +321,12 @@ export function WordleBoard({
     );
   }
 
+  const showPostWinStats = solved && revealingRow === null;
   const keyboard = (
     <Keyboard
       rows={keyboardRows}
       pressedKeys={pressedKeys}
-      disabled={solved || wordLength === null}
+      disabled={solved || wordLength === null || detailId !== null}
       onKey={(key) => {
         if (key === 'Enter') {
           submitGuess();
@@ -311,6 +359,18 @@ export function WordleBoard({
         onBack={navigateHome}
         right={
           <>
+            <button
+              type="button"
+              className={`${backChipClass} px-3`}
+              aria-label={t('wordle:statsAriaLabel')}
+              title={t('wordle:statsAriaLabel')}
+              onClick={() => {
+                suspendInput();
+                transitionTo('nav-forward', () => setSubScreen('stats'));
+              }}
+            >
+              ▥
+            </button>
             {import.meta.env.DEV && (
               <button
                 type="button"
@@ -353,6 +413,7 @@ export function WordleBoard({
               <button
                 type="button"
                 className={`${backChipClass} px-3`}
+                ref={achievementButton}
                 aria-label={t('wordle:achievementsAriaLabel')}
                 title={t('wordle:achievementsAriaLabel')}
                 onClick={openAchievements}
@@ -396,9 +457,13 @@ export function WordleBoard({
         </div>
       )}
 
-      <main className="flex min-h-0 flex-1 items-stretch justify-center overflow-hidden p-2 sm:items-center sm:overflow-y-auto sm:p-6">
+      <main
+        className={`flex min-h-0 flex-1 items-stretch justify-center p-2 sm:p-6 ${showPostWinStats ? 'overflow-y-auto sm:items-start' : 'overflow-hidden sm:items-center sm:overflow-y-auto'}`}
+      >
         <ViewTransition name="game-panel">
-          <div className="notch-8 flex w-full flex-1 flex-col gap-3 border border-marquinhos-border bg-[#1c1b1c] px-2 py-3 shadow-[0_20px_40px_rgba(0,0,0,0.35)] sm:w-fit sm:min-w-135 sm:flex-none sm:gap-4 sm:px-6 sm:py-6">
+          <div
+            className={`notch-8 flex w-full flex-col gap-3 ${showPostWinStats ? 'h-fit shrink-0 pb-20' : 'flex-1'} border border-marquinhos-border bg-[#1c1b1c] px-2 py-3 shadow-[0_20px_40px_rgba(0,0,0,0.35)] sm:w-fit sm:min-w-135 sm:flex-none sm:gap-4 sm:px-6 sm:py-6`}
+          >
             {solved && revealingRow === null && (
               <div className="notch-6 animate-termo-toast-in flex flex-wrap items-center justify-between gap-3 border border-marquinhos-border bg-black/25 px-4 py-3">
                 <div className="text-sm font-semibold text-marquinhos-text">
@@ -458,7 +523,9 @@ export function WordleBoard({
                     wordLength={wordLength}
                     orderOffset={guesses.length * wordLength}
                     shake={shake}
-                    disabled={solved || wordLength === null}
+                    disabled={
+                      solved || wordLength === null || detailId !== null
+                    }
                     registerInput={registerInput}
                     onFocusCell={setActiveIndex}
                     onKeyDownCell={onKeyDownCell}
@@ -477,7 +544,11 @@ export function WordleBoard({
               )}
             </div>
 
-            <div className="hidden sm:contents">{keyboard}</div>
+            {showPostWinStats ? (
+              <WordleStatsPanel stats={stats} />
+            ) : (
+              <div className="hidden sm:contents">{keyboard}</div>
+            )}
 
             {(connectionState === 'disconnected' ||
               connectionState === 'error') && (
@@ -489,7 +560,14 @@ export function WordleBoard({
         </ViewTransition>
       </main>
 
-      <div className="pb-16 sm:hidden">{keyboard}</div>
+      {!showPostWinStats && <div className="pb-16 sm:hidden">{keyboard}</div>}
+      {detailId !== null && (
+        <WordleAchievementDetail
+          achievementId={detailId}
+          achievements={achievements}
+          onClose={closeDetail}
+        />
+      )}
     </div>
   );
 }

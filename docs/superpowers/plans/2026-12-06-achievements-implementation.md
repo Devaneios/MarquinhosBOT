@@ -32,18 +32,18 @@ existentes do bot. Sem novas dependências.
 
 ## Etapas e checkpoints
 
-- [ ] 0. Commitar o escopo, glossário e plano; estabelecer baseline dos testes.
-- [ ] 1. Extrair detalhe/estatísticas reais; implementar álbum, filtros, modelos
-  e membros. Verificar testes da coleção e tipos da Activity; commit.
-- [ ] 2. Integrar detalhe e estatísticas ao tabuleiro; acrescentar ação, limites
-  e pausa ao banner existente. Verificar testes de estado/integração e tipos;
-  commit preservando o CSS visual existente.
+- [x] 0. Commitar o escopo, glossário e plano; estabelecer baseline dos testes.
+- [x] 1. Extrair detalhe/estatísticas reais; implementar álbum, filtros, modelos
+      e membros. Verificar testes da coleção e tipos da Activity; commit.
+- [x] 2. Integrar detalhe e estatísticas ao tabuleiro; acrescentar ação, limites
+      e pausa ao banner existente. Verificar testes de estado/integração e tipos;
+      commit preservando o CSS visual existente.
 - [ ] 3. Atribuição persistente por partida e entrega/edição recuperável de
-  anúncios. Migrations, contratos, API e testes em PostgreSQL isolado; commit.
+      anúncios. Migrations, contratos, API e testes em PostgreSQL isolado; commit.
 - [ ] 4. Cartão de colagem com arte local; bot envia resultado e conquistas na
-  mesma mensagem e edita entregas atrasadas. Testes de imagem e entrega; commit.
+      mesma mensagem e edita entregas atrasadas. Testes de imagem e entrega; commit.
 - [ ] 5. Revisão de escopo e padrões, inspeção desktop/celular, testes dos
-  pacotes afetados, tipos, lint, build da documentação e registro final; commit.
+      pacotes afetados, tipos, lint, build da documentação e registro final; commit.
 
 ## Responsabilidades
 
@@ -64,3 +64,13 @@ foco; quem o abre suspende a entrada do tabuleiro.
 
 Branch: `codex/achievements-finish`. Apenas documentos desta conversa estavam
 pendentes ao iniciar; alterações de produto serão verificadas por etapa.
+
+- Escopo e baseline: `38ec4d90`.
+- Álbum/detalhes/estatísticas: `1b96aabc`.
+- Tabuleiro e banners: 348 testes da Activity passaram, 10 integrações opcionais
+  sem banco foram puladas; as mesmas 10 integrações passaram separadamente com
+  PostgreSQL descartável. Tipos aprovados. Inspeção em 390 px e 1280 px confirmou
+  detalhe sobre o board, estatísticas pós-vitória, foco de retorno e banner real.
+  A pausa preserva relógios e playheads CSS/canvas; resize não reinicia a saída.
+- Ajuste visual final: álbum ocupa a largura disponível e nomes longos quebram
+  dentro do cartão no celular.

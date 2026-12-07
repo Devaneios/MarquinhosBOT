@@ -3,7 +3,7 @@ import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
 import { AchievementBanners } from '@/shared/achievements/AchievementBanners';
 import type { WordleUserConfig } from '@marquinhos/contracts/wordle';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, jest, mock } from 'bun:test';
+import { afterEach, describe, expect, it, jest, mock, spyOn } from 'bun:test';
 import { MemoryRouter } from 'react-router-dom';
 
 let deliverMessage: (message: ActivityMessage) => void = () => {
@@ -355,10 +355,12 @@ describe('WordleBoard screen transitions', () => {
   });
 
   it('shows an unlock toast on guess_result and opens the achievements collection screen', async () => {
-    const originalMatchMedia = window.matchMedia;
-    window.matchMedia = (() => ({
-      matches: true,
-    })) as unknown as typeof window.matchMedia;
+    const originalMatchMedia = window.matchMedia.bind(window);
+    const media = spyOn(window, 'matchMedia').mockImplementation((query) => {
+      const result = originalMatchMedia(query);
+      Object.defineProperty(result, 'matches', { value: true });
+      return result;
+    });
     try {
       const { WordleBoard } = await import(
         `./WordleBoard.tsx?${Math.random()}`
@@ -457,16 +459,22 @@ describe('WordleBoard screen transitions', () => {
       expect(screen.getByRole('heading', { name: /conquistas/i })).toBeTruthy();
       expect(screen.getByText('1 de 1 desbloqueadas')).toBeTruthy();
       expect(screen.getByText(/conquista desbloqueada/i)).toBeTruthy();
-      expect(screen.getByText('Desbloqueada')).toBeTruthy();
+      expect(
+        screen.getByRole('button', { name: /Primeira palavra.*Desbloqueada/i }),
+      ).toBeTruthy();
       fireEvent.click(
         screen.getByRole('button', { name: /fechar conquista desbloqueada/i }),
       );
-      expect(screen.queryByRole('status')).toBeNull();
+      expect(
+        document
+          .querySelector('.achievement-banner-row')
+          ?.getAttribute('data-leaving'),
+      ).toBe('true');
 
       fireEvent.click(screen.getByRole('button', { name: /voltar/i }));
       expect(screen.queryByRole('heading', { name: /conquistas/i })).toBeNull();
     } finally {
-      window.matchMedia = originalMatchMedia;
+      media.mockRestore();
     }
   });
 
@@ -604,5 +612,139 @@ describe('WordleBoard screen transitions', () => {
     expect(screen.queryByRole('status')).toBeNull();
     act(() => jest.advanceTimersByTime(1100));
     expect(screen.queryByText('Na mosca')).toBeNull();
+  });
+});
+
+const recordedStats = {
+  played: 12,
+  wins: 9,
+  winRate: 75,
+  currentStreak: 3,
+  bestStreak: 5,
+  distribution: [0, 1, 2, 3, 2, 1, 0, 0],
+};
+function awardDuringGuess(solved: boolean) {
+  const feedback = solved
+    ? ['correct', 'correct', 'correct', 'correct', 'correct']
+    : ['present', 'present', 'present', 'present', 'present'];
+  act(() =>
+    deliverMessage({
+      type: 'guess_result',
+      payload: {
+        guess: 'termo',
+        feedback,
+        guesses: [{ guess: 'termo', feedback }],
+        solved,
+        attempts: 1,
+        wordLength: 5,
+        achievementUpdate: {
+          overview: {
+            stats: recordedStats,
+            achievements: [
+              {
+                id: 'wordle_first_win',
+                family: 'wins',
+                name: 'Primeira palavra',
+                description: 'Acerte sua primeira palavra.',
+                icon: '🟩',
+                rarity: 'common',
+                rewardXp: 25,
+                hidden: false,
+                unlockedAt: '2026-10-29T12:00:00.000Z',
+                progress: null,
+                holdersPercent: 10,
+              },
+            ],
+          },
+          unlockedIds: ['wordle_first_win'],
+        },
+      },
+    }),
+  );
+}
+
+describe('WordleBoard achievement detail and stats integration', () => {
+  it('retains a banner click through reveal, blocks board typing in the detail, and restores a valid board control', async () => {
+    jest.useFakeTimers();
+    const { WordleBoard } = await import(`./WordleBoard.tsx?${Math.random()}`);
+    const tree = renderBoard(WordleBoard);
+    initializeBoard();
+    awardDuringGuess(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Ver conquista' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    // The clicked banner can finish exiting before the pending detail opens.
+    fireEvent.click(
+      screen.getByRole('button', { name: /fechar conquista desbloqueada/i }),
+    );
+    act(() => jest.advanceTimersByTime(2000));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect(
+      screen
+        .getAllByRole('textbox')
+        .every((input) => input.hasAttribute('disabled')),
+    ).toBe(true);
+    fireEvent.keyDown(document.activeElement!, { key: 'a' });
+    fireEvent.keyDown(document.activeElement!, { key: 'Enter' });
+    expect(
+      screen
+        .getAllByRole('textbox')
+        .every((input) => input.getAttribute('value') === ''),
+    ).toBe(true);
+    act(() => jest.advanceTimersByTime(30000));
+    fireEvent.keyDown(window, { key: 'Escape' });
+    act(() => jest.advanceTimersByTime(32));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(
+      document.activeElement ===
+        screen.getByRole('button', { name: 'Abrir conquistas do Terminhos' }),
+    ).toBe(true);
+    fireEvent.keyDown(screen.getAllByRole('textbox')[0]!, { key: 'a' });
+    expect(screen.getAllByRole('textbox')[0]?.getAttribute('value')).toBe('A');
+    tree.unmount();
+  });
+
+  it('opens separate stats and returns without losing the draft', async () => {
+    const { WordleBoard } = await import(`./WordleBoard.tsx?${Math.random()}`);
+    renderBoard(WordleBoard);
+    initializeBoard();
+    fireEvent.keyDown(screen.getAllByRole('textbox')[0]!, { key: 'a' });
+    fireEvent.click(
+      screen.getByRole('button', { name: /abrir estatísticas/i }),
+    );
+    expect(screen.getByRole('heading', { name: 'Estatísticas' })).toBeTruthy();
+    expect(screen.getByText(/carregando estatísticas/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /voltar/i }));
+    expect(screen.getAllByRole('textbox')[0]?.getAttribute('value')).toBe('A');
+  });
+
+  it('replaces both keyboard instances with full statistics only after the winning reveal', async () => {
+    jest.useFakeTimers();
+    const { WordleBoard } = await import(`./WordleBoard.tsx?${Math.random()}`);
+    const tree = renderBoard(WordleBoard);
+    initializeBoard();
+    expect(
+      tree.container.querySelectorAll('.hg-button').length,
+    ).toBeGreaterThan(0);
+    awardDuringGuess(true);
+    expect(
+      tree.container.querySelectorAll('.hg-button').length,
+    ).toBeGreaterThan(0);
+    expect(tree.container.querySelector('[data-stat="played"]')).toBeNull();
+    act(() => jest.advanceTimersByTime(2000));
+    expect(tree.container.querySelectorAll('.hg-button')).toHaveLength(0);
+    expect(
+      tree.container.querySelector('[data-stat="played"]')?.textContent,
+    ).toContain('12');
+    expect(
+      tree.container.querySelector('[data-stat="wins"]')?.textContent,
+    ).toContain('9');
+    expect(
+      tree.container.querySelectorAll('[data-distribution-bucket]'),
+    ).toHaveLength(8);
+    expect(tree.container.querySelector('main')?.className).toContain(
+      'overflow-y-auto',
+    );
+    expect(tree.container.querySelectorAll('.termo-tile')).toHaveLength(5);
+    tree.unmount();
   });
 });

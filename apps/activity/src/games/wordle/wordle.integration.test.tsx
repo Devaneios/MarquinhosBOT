@@ -106,9 +106,11 @@ async function playGame({
       }),
     ]);
     endpoint = ready.url;
-    window.matchMedia = (() => ({
-      matches: true,
-    })) as unknown as typeof window.matchMedia;
+    window.matchMedia = (query) => {
+      const media = originalMatchMedia.call(window, query);
+      Object.defineProperty(media, 'matches', { value: true });
+      return media;
+    };
     const { WordleBoard } = await import('./components/WordleBoard');
     const mountBoard = () =>
       render(
