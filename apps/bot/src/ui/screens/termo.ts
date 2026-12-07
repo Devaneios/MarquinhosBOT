@@ -2,7 +2,6 @@ import type { GuessRow } from '@marquinhos/contracts/wordle';
 import sharp from 'sharp';
 import {
   buildCrosswordLayout,
-  denseRanks,
   termoAchievementDetailCard,
   termoAchievementsCard,
   termoCrosswordCard,
@@ -79,7 +78,6 @@ export async function buildWordHiddenPreviewImage(
   });
 }
 
-export { denseRanks };
 export type { DailyEntry, LeaderboardPeriod, RankedEntry };
 
 export async function buildTermoLeaderboardImage(

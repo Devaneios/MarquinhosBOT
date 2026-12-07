@@ -24,7 +24,6 @@ export { keyboardKey } from './keyboard-key';
 export { TERMO_KB_ROWS } from './keyboard-layout';
 export { termoKeyboardPanel } from './keyboard-panel';
 export {
-  denseRanks,
   termoLeaderboardCard,
   type DailyEntry,
   type LeaderboardPeriod,

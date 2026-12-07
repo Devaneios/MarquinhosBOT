@@ -47,12 +47,14 @@ import {
   WORDLE_TODAY,
 } from 'modules/wordle/wordle.tokens';
 import { WordBankService } from 'modules/wordle/words/word-bank.service';
+import { WordleWordlistReviewController } from 'modules/wordle/words/wordle-wordlist-review.controller';
 import { WordleWordlistReviewService } from 'modules/wordle/words/wordle-wordlist-review.service';
 
 @Module({
   imports: [DatabaseModule, DiscordModule, GamificationModule],
   controllers: [
     WordleController,
+    WordleWordlistReviewController,
     WordleAlbumController,
     WordleBingoController,
     WordleChallengesController,

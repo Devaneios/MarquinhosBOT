@@ -20,7 +20,6 @@ import {
   GlobalWordleCannotForce,
   WordleService,
 } from 'modules/wordle/wordle.service';
-import { WordleWordlistReviewService } from 'modules/wordle/words/wordle-wordlist-review.service';
 
 @Controller('wordle')
 @BotAuth()
@@ -29,7 +28,6 @@ export class WordleController {
     private readonly service: WordleService,
     private readonly showcase: WordleShowcaseService,
     private readonly overview: WordlePlayerOverviewService,
-    private readonly wordlistReview: WordleWordlistReviewService,
   ) {}
 
   @Post('presence')
@@ -390,48 +388,5 @@ export class WordleController {
   ): Promise<ContractResponseInput<typeof contract.getStreak>> {
     const { userId, guildId } = input.params;
     return { data: await this.service.getStreak(userId, guildId) };
-  }
-
-  @Get('wordlist-pool-stats')
-  @OnRouteError({
-    event: 'wordle.controller.get_wordlist_pool_stats_failed',
-    message: 'Erro interno.',
-  })
-  async getWordlistPoolStats(): Promise<
-    ContractResponseInput<typeof contract.getWordlistPoolStats>
-  > {
-    return { data: await this.wordlistReview.getWordlistPoolStats() };
-  }
-
-  @Get('review/next')
-  @OnRouteError({
-    event: 'wordle.controller.get_next_review_word_failed',
-    message: 'Erro interno.',
-  })
-  async getNextReviewWord(): Promise<
-    ContractResponseInput<typeof contract.getNextReviewWord>
-  > {
-    return { data: await this.wordlistReview.getNextReviewWord() };
-  }
-
-  @Post('review/decision')
-  @HttpCode(200)
-  @OnRouteError({
-    event: 'wordle.controller.submit_review_decision_failed',
-    message: 'Erro interno.',
-  })
-  async submitReviewDecision(
-    @ContractInput(
-      contract.submitReviewDecision,
-      'word e decision ("keep" ou "remove") são obrigatórios.',
-    )
-    input: ContractInputValue<typeof contract.submitReviewDecision>,
-  ): Promise<ContractResponseInput<typeof contract.submitReviewDecision>> {
-    return {
-      data: await this.wordlistReview.submitReviewDecision(
-        input.body.word,
-        input.body.decision,
-      ),
-    };
   }
 }

@@ -69,18 +69,6 @@ const FIRE_SVG_DATA_URL = `data:image/svg+xml;base64,${readFileSync(
   resourcePath('images', 'Fogo.svg'),
 ).toString('base64')}`;
 
-export function denseRanks(keys: string[]): number[] {
-  const ranks: number[] = [];
-  keys.forEach((key, i) => {
-    if (i === 0) {
-      ranks.push(1);
-    } else {
-      ranks.push(key === keys[i - 1] ? ranks[i - 1] : ranks[i - 1] + 1);
-    }
-  });
-  return ranks;
-}
-
 function hexToRgba(hex: string, alpha: number): string {
   const cleanHex = hex.replace('#', '');
   const r = parseInt(cleanHex.slice(0, 2), 16);

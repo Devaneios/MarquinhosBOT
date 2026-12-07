@@ -11,10 +11,10 @@ import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import {
   buildTermoLeaderboardImage,
   buildWordHiddenPreviewImage,
-  denseRanks,
   type DailyEntry,
   type RankedEntry,
 } from '@marquinhos/ui/screens/termo';
+import { denseRanks } from '@marquinhos/utils/denseRanks';
 import {
   asTextChannel,
   baseEmbed,

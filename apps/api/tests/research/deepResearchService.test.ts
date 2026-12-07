@@ -2,11 +2,13 @@ import { describe, expect, it, mock } from 'bun:test';
 import type { ResponsesClient } from 'modules/ai-chat/llm/responses.client';
 import {
   DeepResearchService,
-  MAX_FRONTIER_DEPTH,
   MIN_RELEVANT_SOURCES,
+} from 'modules/ai-chat/research/deep-research.service';
+import {
+  MAX_FRONTIER_DEPTH,
   relaxQuery,
   sanitizeQuery,
-} from 'modules/ai-chat/research/deep-research.service';
+} from 'modules/ai-chat/research/query-frontier';
 import {
   FetchPageError,
   type FetchedPage,

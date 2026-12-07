@@ -40,9 +40,13 @@ were inspected by responsibility and callers before selecting candidates.
   continue enforcing allowed dependency direction with `src/architecture.test.ts`.
 - Keep game entry points and small feature views cohesive. Existing Wordle state,
   audio, API, and component folders already describe meaningful owners.
-- Prioritize a bounded Pong session/controller extraction and the cards table
-  protocol-to-view state if baseline inspection confirms that each new interface
-  reduces the board's responsibilities without duplicating session/netcode owners.
+- Keep `PongBoard` as its current session/canvas lifecycle owner: it already
+  delegates netcode, input attachment, and rendering scene ownership, while one
+  session-scoped effect coordinates ordering-sensitive cleanup. Another hook
+  would add a wide interface without a separate caller or resource owner.
+- Continue assessing the cards table protocol/view state. It is a candidate for
+  a focused owner if extraction can reduce the table's message/state surface and
+  make the selected-card broadcast invariant directly testable.
 - Assess every top-level feature/game group; do not move game internals across
   the enforced layer or game entry-point seams just to normalize folder layout.
 
@@ -84,9 +88,13 @@ were inspected by responsibility and callers before selecting candidates.
 
 ## Planned implementation waves
 
-1. **Pilot and smallest shared owner:** extract the API frontier policy and Bot
-   dense-rank helper; record Activity's simple-view keep decision. Verify focused
-   API/Bot behavior and package typechecks before committing.
+1. **Pilot and smallest shared owner — complete (`TBD`):** extract the API
+   frontier policy, move the wordlist review routes into their owning controller,
+   and move Bot dense ranking out of the canvas/UI layer; record Activity's
+   simple-view and Pong lifecycle keep decisions. API research/contract/parity
+   tests (59 + 23), Bot tests (273), API/Bot typechecks and lint, docs generation,
+   and formatting passed. Docs build reports existing chunk-size, empty i18n,
+   missing 404 entry, and missing sitemap `site` warnings.
 2. **Activity state ownership:** inspect baselines and extract only the Pong
    session behavior and cards protocol/view updates that have bounded interfaces.
    Verify affected Activity tests, architecture, typecheck, lint, build, and visual
@@ -112,5 +120,7 @@ were inspected by responsibility and callers before selecting candidates.
   largest implementation candidates.
 - [x] Read-only audits completed for Activity, API, Bot, and packages.
 - [x] Cross-runtime pilot decisions recorded above.
-- [ ] Implementation waves and per-area checks.
+- [x] First API/Bot pilot wave and per-area checks.
+- [ ] Activity state-owner assessment and any justified extraction.
+- [ ] Remaining package contract and module inventory decisions.
 - [ ] Repository-wide completion audit and final commit(s).
