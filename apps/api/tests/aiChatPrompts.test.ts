@@ -1,19 +1,21 @@
 import { describe, expect, it } from 'bun:test';
+import { AGENT_TASK_SYSTEM_PROMPT } from 'modules/ai-chat/agent/agent-prompts';
 import { AGENT_CAPABILITIES } from 'modules/ai-chat/capabilities';
 import {
-  AGENT_TASK_SYSTEM_PROMPT,
+  MAIN_CLASSIFY_SYSTEM_PROMPT,
+  mainClassificationSchema,
+  SUB_CLASSIFIERS,
+} from 'modules/ai-chat/classification-prompts';
+import { SIGNATURE_LINES } from 'modules/ai-chat/persona';
+import {
   buildResponsePrompt,
   buildRevisionInput,
   buildRevisionPrompt,
   FALLBACK_FORMAT,
   GUARDRAIL_ROAST_PROMPT,
-  MAIN_CLASSIFY_SYSTEM_PROMPT,
-  mainClassificationSchema,
   resolveSpeakerRole,
   revisionSchema,
-  SIGNATURE_LINES,
-  SUB_CLASSIFIERS,
-} from 'modules/ai-chat/prompts';
+} from 'modules/ai-chat/response-prompts';
 import { AGENT_TOOLS } from 'modules/ai-chat/tools/registry';
 import type { ResponseCategory } from 'modules/ai-chat/types';
 

@@ -6,16 +6,16 @@ import { AI_AGENT_DAILY_QUOTA_SERVICE } from 'modules/ai-chat/ai-chat.tokens';
 import { DailyQuotaService } from 'modules/ai-chat/daily-quota.service';
 import { GuardrailService } from 'modules/ai-chat/guardrail.service';
 import { ResponsesClient } from 'modules/ai-chat/llm/responses.client';
-import {
-  GUARDRAIL_ROAST_PROMPT,
-  THREAD_ASK_SYSTEM_PROMPT,
-  THREAD_COMPACTION_PROMPT,
-} from 'modules/ai-chat/prompts';
 import { RateLimitService } from 'modules/ai-chat/rate-limit.service';
+import { GUARDRAIL_ROAST_PROMPT } from 'modules/ai-chat/response-prompts';
 import {
   SandboxCapacityError,
   SandboxManager,
 } from 'modules/ai-chat/sandbox/sandbox-manager.service';
+import {
+  THREAD_ASK_SYSTEM_PROMPT,
+  THREAD_COMPACTION_PROMPT,
+} from 'modules/ai-chat/thread/thread-prompts';
 import {
   ThreadSessionStore,
   type ThreadMode,

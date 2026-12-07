@@ -1,6 +1,6 @@
 import { describe, expect, it, mock } from 'bun:test';
+import { AGENT_TASK_SYSTEM_PROMPT } from 'modules/ai-chat/agent/agent-prompts';
 import { ResponsesClient } from 'modules/ai-chat/llm/responses.client';
-import { AGENT_TASK_SYSTEM_PROMPT } from 'modules/ai-chat/prompts';
 import type { TraceLlmEvent } from 'modules/ai-chat/trace/ai-trace-recorder.service';
 import type OpenAI from 'openai';
 import { z } from 'zod';

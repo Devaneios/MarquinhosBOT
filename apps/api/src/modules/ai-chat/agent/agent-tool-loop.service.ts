@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { getErrorMessage } from 'common/errors/error-handling';
 import { logger } from 'common/logging/logger';
+import { AGENT_TASK_SYSTEM_PROMPT } from 'modules/ai-chat/agent/agent-prompts';
 import { ToolDispatcher } from 'modules/ai-chat/agent/tool-dispatcher';
 import {
   AI_AGENT_DAILY_QUOTA_SERVICE,
@@ -12,7 +13,6 @@ import {
   OpenAiClient,
   type OpenAiToolMessage,
 } from 'modules/ai-chat/openai.client';
-import { AGENT_TASK_SYSTEM_PROMPT } from 'modules/ai-chat/prompts';
 import {
   SandboxCapacityError,
   SandboxManager,

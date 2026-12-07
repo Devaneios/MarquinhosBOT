@@ -1,21 +1,23 @@
 import { Injectable } from '@nestjs/common';
 import { logger } from 'common/logging/logger';
 import { AgentToolLoopService } from 'modules/ai-chat/agent/agent-tool-loop.service';
+import {
+  MAIN_CLASSIFY_SYSTEM_PROMPT,
+  mainClassificationSchema,
+  SUB_CLASSIFIERS,
+} from 'modules/ai-chat/classification-prompts';
 import { GuardrailService } from 'modules/ai-chat/guardrail.service';
 import { OpenAiClient } from 'modules/ai-chat/openai.client';
+import { RateLimitService } from 'modules/ai-chat/rate-limit.service';
 import {
   buildResponsePrompt,
   buildRevisionInput,
   buildRevisionPrompt,
   FALLBACK_FORMAT,
   GUARDRAIL_ROAST_PROMPT,
-  MAIN_CLASSIFY_SYSTEM_PROMPT,
-  mainClassificationSchema,
   resolveSpeakerRole,
   revisionSchema,
-  SUB_CLASSIFIERS,
-} from 'modules/ai-chat/prompts';
-import { RateLimitService } from 'modules/ai-chat/rate-limit.service';
+} from 'modules/ai-chat/response-prompts';
 import {
   AiTraceRecorder,
   type TraceContext,

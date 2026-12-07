@@ -1,12 +1,14 @@
 import { createHash } from 'crypto';
+import { AGENT_TASK_SYSTEM_PROMPT } from 'modules/ai-chat/agent/agent-prompts';
 import {
-  AGENT_TASK_SYSTEM_PROMPT,
-  GUARDRAIL_ROAST_PROMPT,
   MAIN_CLASSIFY_SYSTEM_PROMPT,
   SUB_CLASSIFIERS,
+} from 'modules/ai-chat/classification-prompts';
+import { GUARDRAIL_ROAST_PROMPT } from 'modules/ai-chat/response-prompts';
+import {
   THREAD_ASK_SYSTEM_PROMPT,
   THREAD_COMPACTION_PROMPT,
-} from 'modules/ai-chat/prompts';
+} from 'modules/ai-chat/thread/thread-prompts';
 
 export interface PromptRef {
   promptId: string;

@@ -2,13 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { logger } from 'common/logging/logger';
 import { OpenAiClient } from 'modules/ai-chat/openai.client';
 import {
-  EMOJI_REACTION_SYSTEM_PROMPT,
-  emojiChoiceSchema,
-} from 'modules/ai-chat/prompts';
-import {
   DEFAULT_FALLBACK_REACTABLE,
   resolveReactable,
 } from 'modules/emoji-reaction/emoji-catalog';
+import {
+  EMOJI_REACTION_SYSTEM_PROMPT,
+  emojiChoiceSchema,
+} from 'modules/emoji-reaction/emoji-prompts';
 
 export interface EmojiReactionRequest {
   content: string;

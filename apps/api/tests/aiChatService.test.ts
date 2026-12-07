@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it, mock } from 'bun:test';
 import { AgentToolLoopService } from 'modules/ai-chat/agent/agent-tool-loop.service';
 import { AiChatService } from 'modules/ai-chat/ai-chat.service';
-import { GuardrailService } from 'modules/ai-chat/guardrail.service';
-import type { OpenAiClient } from 'modules/ai-chat/openai.client';
 import {
   MAIN_CLASSIFY_SYSTEM_PROMPT,
   SUB_CLASSIFIERS,
-} from 'modules/ai-chat/prompts';
+} from 'modules/ai-chat/classification-prompts';
+import { GuardrailService } from 'modules/ai-chat/guardrail.service';
+import type { OpenAiClient } from 'modules/ai-chat/openai.client';
 import type { RateLimitService } from 'modules/ai-chat/rate-limit.service';
 import {
   NOOP_TRACE,
