@@ -1,10 +1,8 @@
 import { afterEach, expect, it, spyOn } from 'bun:test';
 import { createHash } from 'node:crypto';
-import {
-  ParticleEffectMode,
-  startBannerParticleEffect,
-} from './bannerParticleAnimator';
+import { startBannerParticleEffect } from './bannerParticleAnimator';
 import goldenFrames from './bannerParticleFrames.fixture.json';
+import { ParticleEffectMode } from './constants';
 
 const restores: Array<() => void> = [];
 afterEach(() => {

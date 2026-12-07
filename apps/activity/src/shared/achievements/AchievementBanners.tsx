@@ -4,8 +4,11 @@ import {
   useLayoutEffect,
   type ReactNode,
 } from 'react';
-import { AchievementBannerCard, BannerPlayback } from './AchievementBannerCard';
-import { useBannerQueue, type AchievementBanner } from './useBannerQueue';
+import { AchievementBannerCard } from './AchievementBannerCard';
+import { PAUSED_BANNERS_STYLE } from './bannerStyles';
+import { BannerPlayback } from './constants';
+import type { AchievementBanner } from './types';
+import { useBannerQueue } from './useBannerQueue';
 
 const PublishBannersContext = createContext<
   (banners: AchievementBanner[]) => void
@@ -38,7 +41,7 @@ export function AchievementBanners({ children }: { children: ReactNode }) {
           className="achievement-banners"
           inert={isPaused}
           aria-hidden={isPaused}
-          style={{ visibility: isPaused ? 'hidden' : undefined }}
+          style={isPaused ? PAUSED_BANNERS_STYLE : undefined}
         >
           {visibleSlots
             .map(({ banner, slotIndex, isParked }) => (

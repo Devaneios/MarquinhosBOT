@@ -1,35 +1,10 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
-import type { AchievementRarity } from './rarityPalette';
-
-export interface AchievementBanner {
-  title: string;
-  name: string;
-  reward: string;
-  rarity: AchievementRarity;
-  dismissLabel: string;
-  icon: ReactNode;
-  action?: { label: string; onClick: () => void };
-}
-
-export interface QueuedBanner extends AchievementBanner {
-  id: number;
-}
-
-export interface BannerSlot {
-  banner: QueuedBanner;
-  slotIndex: number;
-  isParked: boolean;
-}
-
-const DESKTOP_MEDIA_QUERY = '(min-width: 640px)';
-const DESKTOP_SLOT_LIMIT = 3;
-const MOBILE_SLOT_LIMIT = 2;
+  DESKTOP_MEDIA_QUERY,
+  DESKTOP_SLOT_LIMIT,
+  MOBILE_SLOT_LIMIT,
+} from './constants';
+import type { AchievementBanner, BannerSlot, QueuedBanner } from './types';
 
 export function useBannerQueue() {
   const nextIdRef = useRef(0);

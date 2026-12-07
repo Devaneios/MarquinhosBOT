@@ -1,6 +1,4 @@
-import type { WordleAchievementStatus } from '@marquinhos/contracts/wordle';
-
-export type AchievementRarity = WordleAchievementStatus['rarity'];
+import type { AchievementRarity } from './types';
 
 export const ACHIEVEMENT_RARITY_PALETTES = {
   common: {

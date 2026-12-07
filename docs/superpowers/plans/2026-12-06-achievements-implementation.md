@@ -132,3 +132,16 @@ A pedido do usuário, a refatoração paralela foi incorporada e corrigida:
   desktop/celular, sem erros no console. CSS e paletas preservados.
 - Activity: 349 testes passam, 10 integrações com banco opcionais puladas nesta
   correção restrita ao cliente. Typecheck e build passam no checkout atual.
+
+### Separação de constantes, tipos e estilos
+
+A pedido do usuário, o módulo dos banners passou a concentrar configurações em
+`constants.ts`, tipos/interfaces em `types.ts` e classes/estilos dinâmicos em
+`bannerStyles.ts`. O CSS e os keyframes foram movidos de `global.css` para
+`banners.css`, importado pela folha global. Paletas continuam em seu arquivo
+próprio. Componentes e hooks consomem essas fontes sem reexportações intermediárias.
+
+A comparação do CSS confirmou conteúdo idêntico desconsiderando formatação.
+Passaram os 349 testes da Activity (incluindo os frames de regressão), typecheck,
+build e diff check. Oxlint mantém os avisos anteriores de efeitos/Fast Refresh,
+sem erros. Nenhum comportamento, tempo, cor ou regra de fila foi alterado.

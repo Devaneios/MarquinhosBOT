@@ -1,23 +1,18 @@
+import { createBannerFragments } from './bannerFragments';
 import {
+  DISSOLVE_CANVAS_PADDING_PX,
+  IDLE_CANVAS_PADDING_PX,
   IDLE_CYCLE_MS,
+  IDLE_MAX_ALPHA,
   ParticleEffectMode,
-  createBannerFragments,
-  type Dimensions,
-  type ParticleEffectConfig,
-  type ParticleFragment,
-} from './bannerFragments';
-
-export { ParticleEffectMode, type ParticleEffectConfig };
-
-export interface BannerParticleController {
-  pause(): void;
-  resume(): void;
-  stop(): void;
-}
-
-const DISSOLVE_CANVAS_PADDING_PX = 88;
-const IDLE_CANVAS_PADDING_PX = 64;
-const IDLE_MAX_ALPHA = 0.85;
+} from './constants';
+import type {
+  BannerParticleController,
+  Dimensions,
+  ParticleEffectConfig,
+  ParticleEffectMode as ParticleEffectModeType,
+  ParticleFragment,
+} from './types';
 
 /** Starts one RAF effect; pause/resume retain its playhead and stop releases its clip path.
  * Returns undefined for empty bounds, unavailable canvas, or reduced motion.
@@ -151,7 +146,7 @@ function drawFragment(
   context: CanvasRenderingContext2D,
   fragment: ParticleFragment,
   progress: number,
-  mode: ParticleEffectMode,
+  mode: ParticleEffectModeType,
   dpr: number,
 ): void {
   const eased = easeOutQuad(progress);

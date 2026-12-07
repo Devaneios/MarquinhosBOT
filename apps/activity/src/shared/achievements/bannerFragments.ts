@@ -1,62 +1,23 @@
 import {
-  ACHIEVEMENT_RARITY_PALETTES,
-  type AchievementRarity,
-} from './rarityPalette';
-
-export const ParticleEffectMode = {
-  IdleSparks: 'idle-sparks',
-  Dissolve: 'dissolve',
-} as const;
-export type ParticleEffectMode =
-  (typeof ParticleEffectMode)[keyof typeof ParticleEffectMode];
-
-export type ParticleEffectConfig =
-  | { mode: typeof ParticleEffectMode.IdleSparks; rarity: AchievementRarity }
-  | {
-      mode: typeof ParticleEffectMode.Dissolve;
-      rarity: AchievementRarity;
-      durationMs: number;
-    };
-
-export interface Dimensions {
-  width: number;
-  height: number;
-}
-
-export interface ParticleFragment {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  releaseMs: number;
-  lifetimeMs: number;
-  displacementX: number;
-  displacementY: number;
-  gravity: number;
-  color: string;
-  cutoutPath: string;
-}
-
-export const IDLE_CYCLE_MS = 2400;
-
-const DISSOLVE_PIXEL_SIZE = 4;
-const IDLE_PIXEL_SIZE = 3;
-const CORNER_CUT_DEPTH_PX = 4;
-const CORNER_CUT_SPAN_PX = 8;
-const HASH_PRIME_X = 73856093;
-const HASH_PRIME_Y = 19349663;
-const MAX_SPRAY_HALF_ANGLE_RAD = Math.PI / 3;
-const DISSOLVE_WAVE_SPAN_RATIO = 0.48;
-const RELEASE_QUANTUM_MS = 16;
-
-interface CellGeometry {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  distanceFromSide: number;
-  distanceFromTopOrBottom: number;
-}
+  CORNER_CUT_DEPTH_PX,
+  CORNER_CUT_SPAN_PX,
+  DISSOLVE_PIXEL_SIZE,
+  DISSOLVE_WAVE_SPAN_RATIO,
+  HASH_PRIME_X,
+  HASH_PRIME_Y,
+  IDLE_CYCLE_MS,
+  IDLE_PIXEL_SIZE,
+  MAX_SPRAY_HALF_ANGLE_RAD,
+  ParticleEffectMode,
+  RELEASE_QUANTUM_MS,
+} from './constants';
+import { ACHIEVEMENT_RARITY_PALETTES } from './rarityPalette';
+import type {
+  CellGeometry,
+  Dimensions,
+  ParticleEffectConfig,
+  ParticleFragment,
+} from './types';
 
 export function createBannerFragments(
   bounds: Dimensions,
@@ -147,7 +108,7 @@ function isInsideCornerChamfer(cell: CellGeometry): boolean {
   return nearestEdge < CORNER_CUT_DEPTH_PX && secondEdge < CORNER_CUT_SPAN_PX;
 }
 
-// Keep these source bands aligned with the worn notches in global.css.
+// Keep these source bands aligned with the worn notches in banners.css.
 function isOnWornNotchBand(cell: CellGeometry, bounds: Dimensions): boolean {
   const distRight = bounds.width - cell.x - cell.width;
   const distBottom = bounds.height - cell.y - cell.height;

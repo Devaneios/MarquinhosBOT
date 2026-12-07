@@ -1,0 +1,381 @@
+.achievement-banners {
+  position: fixed;
+  z-index: 100;
+  inset-inline: 20px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(400px, calc(100% - 40px));
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.achievement-banners:has(.achievement-banner-row) {
+  view-transition-name: achievement-banners;
+}
+
+::view-transition-group(achievement-banners) {
+  z-index: 100;
+  pointer-events: none;
+}
+
+.achievement-banner-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  align-content: end;
+  transition: grid-template-rows calc(var(--banner-exit-time) * 0.82)
+    cubic-bezier(0.42, 0, 0.2, 1) calc(var(--banner-exit-time) * 0.18);
+}
+
+.achievement-banner-row[data-leaving='true'] {
+  grid-template-rows: 0fr;
+}
+
+.achievement-banner-slot {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  animation: achievement-banner-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.achievement-banner-motion {
+  position: relative;
+  flex: none;
+  padding-top: 16px;
+}
+
+.achievement-banner-surface {
+  position: relative;
+}
+
+.achievement-banner-row[data-leaving='true'] .achievement-banner-surface {
+  animation: achievement-banner-exit var(--banner-exit-time) linear both;
+}
+
+.achievement-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 12px;
+  filter: drop-shadow(0 4px 0 #110d13) drop-shadow(0 7px 12px #0008);
+}
+
+.achievement-banner::before,
+.achievement-banner::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+}
+
+.achievement-banner::before {
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    var(--banner-rarity-highlight),
+    var(--banner-rarity-color) 44%,
+    var(--banner-rarity-shadow) 85%,
+    var(--banner-rarity-deep)
+  );
+  /* Keep the chipped bands aligned with the origin ranges in dissolveBanner.ts. */
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    12px 0,
+    12px 4px,
+    16px 4px,
+    16px 8px,
+    20px 8px,
+    20px 4px,
+    24px 4px,
+    24px 0,
+    24px 6px,
+    27px 6px,
+    27px 3px,
+    30px 3px,
+    30px 8px,
+    33px 8px,
+    33px 4px,
+    36px 4px,
+    36px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 52px),
+    calc(100% - 4px) calc(100% - 52px),
+    calc(100% - 4px) calc(100% - 48px),
+    calc(100% - 8px) calc(100% - 48px),
+    calc(100% - 8px) calc(100% - 44px),
+    calc(100% - 4px) calc(100% - 44px),
+    calc(100% - 4px) calc(100% - 40px),
+    100% calc(100% - 40px),
+    100% calc(100% - 40px),
+    calc(100% - 4px) calc(100% - 40px),
+    calc(100% - 4px) calc(100% - 36px),
+    calc(100% - 8px) calc(100% - 36px),
+    calc(100% - 8px) calc(100% - 32px),
+    calc(100% - 4px) calc(100% - 32px),
+    calc(100% - 4px) calc(100% - 28px),
+    100% calc(100% - 28px),
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    calc(100% - 36px) 100%,
+    calc(100% - 36px) calc(100% - 4px),
+    calc(100% - 33px) calc(100% - 4px),
+    calc(100% - 33px) calc(100% - 8px),
+    calc(100% - 30px) calc(100% - 8px),
+    calc(100% - 30px) calc(100% - 4px),
+    calc(100% - 27px) calc(100% - 4px),
+    calc(100% - 27px) 100%,
+    calc(100% - 24px) 100%,
+    calc(100% - 24px) calc(100% - 4px),
+    calc(100% - 20px) calc(100% - 4px),
+    calc(100% - 20px) calc(100% - 8px),
+    calc(100% - 16px) calc(100% - 8px),
+    calc(100% - 16px) calc(100% - 4px),
+    calc(100% - 12px) calc(100% - 4px),
+    calc(100% - 12px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px),
+    0 52px,
+    4px 52px,
+    4px 48px,
+    8px 48px,
+    8px 44px,
+    4px 44px,
+    4px 40px,
+    0 40px,
+    4px 40px,
+    4px 36px,
+    8px 36px,
+    8px 32px,
+    4px 32px,
+    4px 28px,
+    0 28px,
+    0 8px
+  );
+}
+
+.achievement-banner::after {
+  inset: 2px;
+  background:
+    linear-gradient(
+        110deg,
+        transparent 36%,
+        color-mix(in srgb, var(--banner-rarity-highlight) 52%, transparent) 50%,
+        transparent 64%
+      ) -140%
+      0 / 55% 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 3px, #0f0a152b 3px 4px),
+    linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--banner-rarity-color) 22%, #392337),
+      color-mix(in srgb, var(--banner-rarity-color) 12%, #241a2a) 48%,
+      color-mix(in srgb, var(--banner-rarity-color) 17%, #1d1826)
+    );
+  animation: achievement-banner-glint 680ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+  box-shadow:
+    inset 0 0 0 2px #170f1b,
+    inset 0 4px color-mix(in srgb, var(--banner-rarity-color) 32%, #634334);
+  clip-path: polygon(
+    0 6px,
+    6px 6px,
+    6px 0,
+    10px 0,
+    10px 6px,
+    14px 6px,
+    14px 10px,
+    18px 10px,
+    18px 6px,
+    22px 6px,
+    22px 0,
+    22px 8px,
+    25px 8px,
+    25px 5px,
+    28px 5px,
+    28px 10px,
+    31px 10px,
+    31px 6px,
+    34px 6px,
+    34px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 6px,
+    100% 6px,
+    100% calc(100% - 50px),
+    calc(100% - 6px) calc(100% - 50px),
+    calc(100% - 6px) calc(100% - 46px),
+    calc(100% - 10px) calc(100% - 46px),
+    calc(100% - 10px) calc(100% - 42px),
+    calc(100% - 6px) calc(100% - 42px),
+    calc(100% - 6px) calc(100% - 38px),
+    100% calc(100% - 38px),
+    100% calc(100% - 38px),
+    calc(100% - 6px) calc(100% - 38px),
+    calc(100% - 6px) calc(100% - 32px),
+    calc(100% - 10px) calc(100% - 32px),
+    calc(100% - 10px) calc(100% - 28px),
+    calc(100% - 6px) calc(100% - 28px),
+    calc(100% - 6px) calc(100% - 22px),
+    100% calc(100% - 22px),
+    100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    calc(100% - 34px) 100%,
+    calc(100% - 34px) calc(100% - 6px),
+    calc(100% - 31px) calc(100% - 6px),
+    calc(100% - 31px) calc(100% - 10px),
+    calc(100% - 28px) calc(100% - 10px),
+    calc(100% - 28px) calc(100% - 6px),
+    calc(100% - 25px) calc(100% - 6px),
+    calc(100% - 25px) 100%,
+    calc(100% - 22px) 100%,
+    calc(100% - 22px) calc(100% - 6px),
+    calc(100% - 28px) calc(100% - 6px),
+    calc(100% - 28px) calc(100% - 10px),
+    calc(100% - 32px) calc(100% - 10px),
+    calc(100% - 32px) calc(100% - 6px),
+    calc(100% - 38px) calc(100% - 6px),
+    calc(100% - 38px) 100%,
+    6px 100%,
+    6px calc(100% - 6px),
+    0 calc(100% - 6px),
+    0 50px,
+    6px 50px,
+    6px 46px,
+    10px 46px,
+    10px 42px,
+    6px 42px,
+    6px 38px,
+    0 38px,
+    0 34px,
+    6px 34px,
+    6px 28px,
+    10px 28px,
+    10px 24px,
+    6px 24px,
+    6px 20px,
+    0 20px,
+    0 6px
+  );
+}
+
+.achievement-banner-row[data-leaving='true'] .achievement-banner {
+  animation: achievement-banner-fade var(--banner-exit-time) linear both;
+}
+
+.achievement-banner-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid color-mix(in srgb, var(--banner-rarity-color) 58%, #1c141e);
+  background: radial-gradient(
+    color-mix(in srgb, var(--banner-rarity-color) 20%, #493346),
+    color-mix(in srgb, var(--banner-rarity-color) 10%, #1a1422) 72%
+  );
+  box-shadow:
+    inset 0 0 0 2px #1c141e,
+    inset 0 -4px color-mix(in srgb, var(--banner-rarity-color) 18%, #301e30);
+  image-rendering: pixelated;
+}
+
+.achievement-banner-xp {
+  width: fit-content;
+  margin-top: 2px;
+  padding: 2px 4px;
+  border-left: 2px solid var(--banner-rarity-color);
+  background: color-mix(in srgb, var(--banner-rarity-color) 18%, #4b3033);
+  color: var(--banner-rarity-highlight);
+}
+
+.achievement-banner-title {
+  color: var(--banner-rarity-highlight);
+}
+
+.achievement-banner-motion:not([inert]) button {
+  pointer-events: auto;
+}
+
+.achievement-banner-trail {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+@keyframes achievement-banner-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@keyframes achievement-banner-exit {
+  from {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.48, 0, 0.7, 0.92);
+  }
+
+  38% {
+    transform: translateY(16px) scale(0.99);
+    animation-timing-function: cubic-bezier(0.32, 0.27, 0.61, 1);
+  }
+
+  to {
+    transform: translateY(86px) scale(0.94);
+  }
+}
+
+@keyframes achievement-banner-fade {
+  42% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes achievement-banner-glint {
+  to {
+    background-position:
+      220% 0,
+      0 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-banner-row {
+    transition: none;
+  }
+
+  .achievement-banner-row[data-leaving='true'] {
+    display: none;
+  }
+
+  .achievement-banner-slot {
+    animation: none;
+  }
+
+  .achievement-banner::after {
+    animation: none;
+  }
+
+  .achievement-banner-trail {
+    display: none;
+  }
+}

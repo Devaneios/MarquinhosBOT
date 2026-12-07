@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import {
   useCallback,
   useEffect,
@@ -6,41 +7,26 @@ import {
   useRef,
   useState,
   type FocusEvent,
-  type RefObject,
 } from 'react';
+import { startBannerParticleEffect } from './bannerParticleAnimator';
 import {
+  BANNER_DISPLAY_MS,
+  BANNER_EXIT_MS,
+  BANNER_STAGGER_MS,
+  BannerPhase,
+  BannerPlayback,
   ParticleEffectMode,
-  startBannerParticleEffect,
-  type BannerParticleController,
-  type ParticleEffectConfig,
-} from './bannerParticleAnimator';
-import type { AchievementRarity } from './rarityPalette';
-
-export const BannerPhase = {
-  Visible: 'visible',
-  Leaving: 'leaving',
-} as const;
-export type BannerPhase = (typeof BannerPhase)[keyof typeof BannerPhase];
-
-export const BannerPlayback = {
-  Playing: 'playing',
-  Paused: 'paused',
-} as const;
-export type BannerPlayback =
-  (typeof BannerPlayback)[keyof typeof BannerPlayback];
-
-export const BANNER_EXIT_MS = 1100;
-
-const BANNER_DISPLAY_MS = 4500;
-const BANNER_STAGGER_MS = BANNER_EXIT_MS + 40;
-
-interface UseBannerCardLifecycleOptions {
-  bannerId: number;
-  rarity: AchievementRarity;
-  slotIndex: number;
-  playback: BannerPlayback;
-  onRemove: (id: number) => void;
-}
+} from './constants';
+import type {
+  BannerClock,
+  BannerParticleController,
+  BannerParticleEffectOptions,
+  BannerPhaseTimerOptions,
+  BannerPhase as BannerPhaseType,
+  BannerPlayback as BannerPlaybackType,
+  ParticleEffectConfig,
+  UseBannerCardLifecycleOptions,
+} from './types';
 
 export function useBannerCardLifecycle({
   bannerId,
@@ -49,7 +35,7 @@ export function useBannerCardLifecycle({
   playback,
   onRemove,
 }: UseBannerCardLifecycleOptions) {
-  const [phase, setPhase] = useState<BannerPhase>(BannerPhase.Visible);
+  const [phase, setPhase] = useState<BannerPhaseType>(BannerPhase.Visible);
   const rowRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const trailCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -96,7 +82,7 @@ export function useBannerCardLifecycle({
   };
 }
 
-function useInteractionHold(playback: BannerPlayback) {
+function useInteractionHold(playback: BannerPlaybackType) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -148,15 +134,8 @@ function useBannerPhaseTimer({
   timerPlayback,
   onStartLeaving,
   onFinishLeaving,
-}: {
-  bannerId: number;
-  initialDelayMs: number;
-  phase: BannerPhase;
-  timerPlayback: BannerPlayback;
-  onStartLeaving: () => void;
-  onFinishLeaving: (id: number) => void;
-}) {
-  const clockRef = useRef<{ phase: BannerPhase; remainingMs: number }>({
+}: BannerPhaseTimerOptions) {
+  const clockRef = useRef<BannerClock>({
     phase: BannerPhase.Visible,
     remainingMs: BANNER_DISPLAY_MS + initialDelayMs,
   });
@@ -194,13 +173,7 @@ function useBannerParticleEffect({
   rarity,
   phase,
   playback,
-}: {
-  cardRef: RefObject<HTMLDivElement | null>;
-  trailCanvasRef: RefObject<HTMLCanvasElement | null>;
-  rarity: AchievementRarity;
-  phase: BannerPhase;
-  playback: BannerPlayback;
-}) {
+}: BannerParticleEffectOptions) {
   const controllerRef = useRef<BannerParticleController | undefined>(undefined);
 
   const syncInitialPlayback = useEffectEvent(() => {
@@ -270,8 +243,8 @@ function useBannerParticleEffect({
 
 function useSubtreeAnimationPause(
   rowRef: RefObject<HTMLDivElement | null>,
-  playback: BannerPlayback,
-  phase: BannerPhase,
+  playback: BannerPlaybackType,
+  phase: BannerPhaseType,
 ) {
   const pausedAnimationsRef = useRef<Animation[]>([]);
 
