@@ -42,7 +42,7 @@ existentes do bot. Sem novas dependências.
       anúncios. Migrations, contratos, API e testes em PostgreSQL isolado; commit.
 - [x] 4. Cartão de colagem com arte local; bot envia resultado e conquistas na
       mesma mensagem e edita entregas atrasadas. Testes de imagem e entrega; commit.
-- [ ] 5. Revisão de escopo e padrões, inspeção desktop/celular, testes dos
+- [x] 5. Revisão de escopo e padrões, inspeção desktop/celular, testes dos
       pacotes afetados, tipos, lint, build da documentação e registro final; commit.
 
 ## Responsabilidades
@@ -86,3 +86,31 @@ pendentes ao iniciar; alterações de produto serão verificadas por etapa.
 - Bot: 273 testes completos e 18 testes focados finais passaram; tipos e lint
   aprovados. Build produziu os executáveis e empacotou as 112 artes PNG locais.
   Colagem PNG inspecionada, com nomes, raridade e XP dentro de cada adesivo.
+
+- Bot commit: `22ad3dcb`.
+
+### Verificação final
+
+- API: 1.820 testes / 210 arquivos, zero falhas; tipos, ESLint e build aprovados.
+- Bot: 273 testes completos, 18 focados finais, tipos, ESLint e build aprovados.
+- Activity entregue: 348 testes, 10 integrações opcionais puladas na suíte sem
+  banco; as 10 passaram na execução com PostgreSQL. Tipos e build da versão
+  commitada aprovados. Oxlint sem erros, com avisos de Fast Refresh e efeitos.
+- Visual: componentes reais em 390 px e 1280 px; álbum, detalhe, estatísticas,
+  vitória real via WebSocket, retorno de foco, banners atuais e colagem PNG.
+- Docs: build Starlight/contratos/referências e links aprovado; permanece o aviso
+  já existente de sitemap sem `site`. `git diff --check` aprovado.
+- Migration executada somente em PostgreSQL descartável. Nenhum push, deploy,
+  envio real ao Discord ou alteração da flag de produção foi realizado.
+
+### Alterações paralelas preservadas
+
+Após `bb34b776`, apareceram alterações externas ao trabalho deste chat em
+`AchievementBanners.tsx` e novos arquivos `AchievementBannerCard.tsx`,
+`bannerFragments.ts`, `bannerParticleAnimator.ts`, `useBannerCardLifecycle.ts` e
+`useBannerQueue.ts`. Esses arquivos não foram incluídos nos commits seguintes.
+O build observado durante a refatoração apontou erros de tipos nesses arquivos.
+Para verificar a entrega sem sobrescrevê-los, o build final da Activity usou uma
+cópia temporária dos arquivos de `HEAD` com as dependências locais existentes.
+A validação dessa refatoração paralela continua pertencendo ao trabalho que a
+introduziu. O banco e o servidor visual descartáveis foram encerrados.
