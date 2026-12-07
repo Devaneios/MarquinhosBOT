@@ -8,13 +8,11 @@
 // two. Closing it would mean connecting to the validated IP with a manual Host
 // header; that is disproportionate here, and it is the same pragmatic tradeoff
 // already accepted for mounting docker.sock.
-import * as cheerio from 'cheerio';
 import { getErrorMessage } from 'common/errors/error-handling';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import TurndownService from 'turndown';
-import { gfm } from 'turndown-plugin-gfm';
+import { parseHtmlPage } from './html-parser';
 
 const PDF_EXTRACT_TIMEOUT_MS = 15_000;
 
@@ -26,8 +24,6 @@ export const MAX_REDIRECTS = 3;
 export const MAX_BODY_BYTES = 4 * 1024 * 1024;
 export const MAX_LINKS = 150;
 export const FETCH_TIMEOUT_MS = 8000;
-const MAX_LABEL_CHARS = 80;
-const MAX_TITLE_CHARS = 200;
 const USER_AGENT = 'MarquinhosBOT/1.0 (Discord bot; agent tool)';
 const ALLOWED_CONTENT_TYPES = [
   'text/html',
@@ -301,115 +297,6 @@ async function readCappedBody(
   return { bytes, truncated };
 }
 
-const createTurndownService = () =>
-  new TurndownService({
-    headingStyle: 'atx',
-    bulletListMarker: '-',
-    codeBlockStyle: 'fenced',
-    fence: '```',
-    linkStyle: 'inlined',
-    emDelimiter: '_',
-  }).use(gfm);
-
-const turndownService = createTurndownService();
-
-interface CodeElement {
-  textContent: string | null;
-  getAttribute(name: string): string | null;
-}
-
-function isCodeElement(value: unknown): value is CodeElement {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'getAttribute' in value &&
-    typeof value.getAttribute === 'function' &&
-    'textContent' in value
-  );
-}
-
-// Turndown's built-in <pre><code> rule fences the block but drops any
-// language-xxx/lang-xxx class hint, which matters when the reader is a
-// coding-context bot.
-turndownService.addRule('fencedCodeLanguage', {
-  filter: (node) =>
-    node.nodeName === 'PRE' && node.firstChild?.nodeName === 'CODE',
-  replacement: (_content, node) => {
-    const firstChild: unknown = node.firstChild;
-    const codeEl = isCodeElement(firstChild) ? firstChild : null;
-    const className = codeEl?.getAttribute('class') ?? '';
-    const lang = /(?:language|lang)-(\S+)/.exec(className)?.[1] ?? '';
-    return `\n\n\`\`\`${lang}\n${codeEl?.textContent}\n\`\`\`\n\n`;
-  },
-});
-
-const NOISE_SELECTOR =
-  'script, style, noscript, template, head, iframe, svg, form, nav, header, footer, aside';
-
-function htmlToMarkdown(html: string, base: URL): string {
-  const $ = cheerio.load(html);
-  $(NOISE_SELECTOR).remove();
-  $('img').remove();
-  $('a[href]').each((_, el) => {
-    const href = $(el).attr('href');
-    if (!href) return;
-    try {
-      $(el).attr('href', new URL(href, base).toString());
-    } catch {
-      $(el).removeAttr('href');
-    }
-  });
-  const bodyHtml = $('body').html() ?? $.html();
-  return turndownService.turndown(bodyHtml).trim();
-}
-
-function extractTitle(html: string): string {
-  const $ = cheerio.load(html);
-  const candidates = [
-    $('head > title').first().text(),
-    $('meta[property="og:title"]').attr('content') ?? '',
-    $('h1').first().text(),
-  ];
-  const title = candidates.find((value) => value.trim().length > 0) ?? '';
-  return title.trim().replace(/\s+/g, ' ').slice(0, MAX_TITLE_CHARS);
-}
-
-function extractLinks(html: string, base: URL): string[] {
-  const $ = cheerio.load(html);
-  const found = new Map<string, string>();
-  const self = new URL(base.toString());
-  self.hash = '';
-  const selfKey = self.toString();
-
-  $('a[href]').each((_, el) => {
-    if (found.size >= MAX_LINKS) return false;
-    const href = $(el).attr('href');
-    if (!href) return;
-    let target: URL;
-    try {
-      target = new URL(href, base);
-    } catch {
-      return;
-    }
-    if (target.protocol !== 'https:' && target.protocol !== 'http:') return;
-    if (target.hostname !== base.hostname) return;
-
-    target.hash = '';
-    const key = target.toString();
-    // In-page anchors collapse to the page itself once the fragment is gone;
-    // offering the current page as a hop only invites the model to loop.
-    if (key === selfKey || found.has(key)) return;
-
-    found.set(
-      key,
-      $(el).text().trim().replace(/\s+/g, ' ').slice(0, MAX_LABEL_CHARS),
-    );
-    return;
-  });
-
-  return [...found].map(([url, label]) => (label ? `${label} → ${url}` : url));
-}
-
 export type PageFetcher = (
   rawUrl: string,
   options?: FetchPageOptions,
@@ -557,12 +444,9 @@ export function createPageFetcher(
         );
       }
 
+      const parsedHtml = isHtml ? parseHtmlPage(text, current, mode) : null;
       const content =
-        mode === 'links'
-          ? ''
-          : isHtml
-            ? htmlToMarkdown(text, current)
-            : text.trim();
+        parsedHtml?.content ?? (mode === 'links' ? '' : text.trim());
 
       // An empty result on a body we cut short is a page we failed to read, not
       // a page with nothing on it. Saying so is what lets the caller log it and
@@ -580,9 +464,9 @@ export function createPageFetcher(
         contentType,
         isHtml,
         truncated,
-        title: isHtml ? extractTitle(text) : '',
+        title: parsedHtml?.title ?? '',
         content,
-        links: mode === 'links' ? extractLinks(text, current) : [],
+        links: parsedHtml?.links ?? [],
       };
     }
   };

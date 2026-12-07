@@ -32,43 +32,15 @@ import {
   TextChannel,
   ThreadAutoArchiveDuration,
 } from 'discord.js';
+import {
+  stopReadySchedulers,
+  trackReadyInterval,
+  trackReadyTimeout,
+} from './readySchedulers';
 
 const api = MarquinhosApiService.getInstance();
 
-const activeTimeouts = new Set<ReturnType<typeof setTimeout>>();
-const activeIntervals = new Set<ReturnType<typeof setInterval>>();
-
-function trackTimeout(
-  fn: () => void,
-  ms: number,
-): ReturnType<typeof setTimeout> {
-  const handle = setTimeout(() => {
-    activeTimeouts.delete(handle);
-    fn();
-  }, ms);
-  activeTimeouts.add(handle);
-  return handle;
-}
-
-function trackInterval(
-  fn: () => void,
-  ms: number,
-): ReturnType<typeof setInterval> {
-  const handle = setInterval(fn, ms);
-  activeIntervals.add(handle);
-  return handle;
-}
-
-export function stopReadySchedulers(): void {
-  for (const handle of activeTimeouts) {
-    clearTimeout(handle);
-  }
-  activeTimeouts.clear();
-  for (const handle of activeIntervals) {
-    clearInterval(handle);
-  }
-  activeIntervals.clear();
-}
+export { stopReadySchedulers };
 
 export class ReadyListener extends Listener<typeof Events.ClientReady> {
   public constructor(context: Listener.LoaderContext) {
@@ -143,14 +115,14 @@ function startTermoCommunityNotifications(client: Client<true>): void {
     }
   };
   void poll();
-  trackInterval(() => {
+  trackReadyInterval(() => {
     void poll();
   }, 60_000);
 }
 
 function startBichoGame(client: Client<true>) {
   client.user.setActivity(getBicho());
-  trackInterval(() => {
+  trackReadyInterval(() => {
     client.user.setActivity(getBicho());
   }, 100 * 1000);
 }
@@ -410,9 +382,9 @@ function startTermoScheduler(client: Client<true>): void {
     `Terminhos: próxima palavra em ${Math.round(msToMidnight / 60000)} minutos`,
   );
 
-  trackTimeout(() => {
+  trackReadyTimeout(() => {
     rotateTermoWord(client);
-    trackInterval(() => rotateTermoWord(client), 24 * 60 * 60 * 1000);
+    trackReadyInterval(() => rotateTermoWord(client), 24 * 60 * 60 * 1000);
   }, msToMidnight);
 }
 
@@ -504,7 +476,7 @@ async function broadcastTermoWins(client: Client<true>): Promise<void> {
 
 function startTermoWinAnnouncer(client: Client<true>): void {
   const FIFTEEN_SECONDS = 15 * 1000;
-  trackInterval(() => {
+  trackReadyInterval(() => {
     void broadcastTermoWins(client);
     void retryPendingLeaderboards(client);
   }, FIFTEEN_SECONDS);
@@ -512,7 +484,7 @@ function startTermoWinAnnouncer(client: Client<true>): void {
 
 function startTermoStatsBroadcast(client: Client<true>): void {
   const TWO_HOURS = 2 * 60 * 60 * 1000;
-  trackInterval(() => broadcastTermoStats(client), TWO_HOURS);
+  trackReadyInterval(() => broadcastTermoStats(client), TWO_HOURS);
 }
 
 function msUntilNextWednesdayAt5PM(): number {
@@ -580,7 +552,7 @@ function scheduleNextWednesday(client: Client<true>): void {
   logger.info(
     `Wednesday image: próximo post em ${Math.round(ms / 60000)} minutos`,
   );
-  trackTimeout(async () => {
+  trackReadyTimeout(async () => {
     await postWednesdayImage(client);
     scheduleNextWednesday(client);
   }, ms);
