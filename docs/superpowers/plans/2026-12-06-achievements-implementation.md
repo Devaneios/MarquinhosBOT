@@ -38,7 +38,7 @@ existentes do bot. Sem novas dependências.
 - [x] 2. Integrar detalhe e estatísticas ao tabuleiro; acrescentar ação, limites
       e pausa ao banner existente. Verificar testes de estado/integração e tipos;
       commit preservando o CSS visual existente.
-- [ ] 3. Atribuição persistente por partida e entrega/edição recuperável de
+- [x] 3. Atribuição persistente por partida e entrega/edição recuperável de
       anúncios. Migrations, contratos, API e testes em PostgreSQL isolado; commit.
 - [ ] 4. Cartão de colagem com arte local; bot envia resultado e conquistas na
       mesma mensagem e edita entregas atrasadas. Testes de imagem e entrega; commit.
@@ -74,3 +74,10 @@ pendentes ao iniciar; alterações de produto serão verificadas por etapa.
   A pausa preserva relógios e playheads CSS/canvas; resize não reinicia a saída.
 - Ajuste visual final: álbum ocupa a largura disponível e nomes longos quebram
   dentro do cartão no celular.
+
+- Backend: atribuição por sessão, migration 0036 e quatro rotas autenticadas de
+  entrega. Testes focados de atribuição/claims/contratos e migration passaram em
+  PostgreSQL descartável; paridade HTTP mantém o golden Express e verifica
+  explicitamente as quatro adições Nest (4 testes, 467 assertions).
+- Activity: commit `bb34b776`. A partida de inspeção visual também confirmou
+  persistência real do acerto, desbloqueio e XP no banco de teste.

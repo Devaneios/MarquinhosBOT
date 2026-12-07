@@ -1,5 +1,6 @@
 import type { Db } from '@marquinhos/database/client';
 import {
+  wordleAnnouncementDeliveries,
   wordleCommunityDailyPresence,
   wordleCommunityFirstSolves,
   wordleCommunityWinAnnouncements,
@@ -133,6 +134,9 @@ export class WordleGlobalDayService {
         await tx
           .delete(wordleCommunityFirstSolves)
           .where(eq(wordleCommunityFirstSolves.word_date, date));
+        await tx
+          .delete(wordleAnnouncementDeliveries)
+          .where(eq(wordleAnnouncementDeliveries.word_date, date));
         await tx
           .delete(wordleCommunityWinAnnouncements)
           .where(eq(wordleCommunityWinAnnouncements.word_date, date));

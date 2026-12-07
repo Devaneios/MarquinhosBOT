@@ -231,3 +231,26 @@ confere o canal indicado e usa `/admin termo conciliar`: informe o ID da mensage
 quando ela existir, ou escolha a opção de ausência somente após confirmar que
 nenhuma mensagem foi enviada. A segunda opção libera uma nova tentativa. Evite
 liberá-la enquanto houver uma solicitação de envio ainda em andamento.
+
+## Victory announcement recovery
+
+Victory delivery uses `wordle_announcement_deliveries`, independently of the
+community-event announcements above. Migration `0036` adds this ledger and
+nullable achievement source session/date fields. Apply it through the normal
+release migration process; tests use disposable PostgreSQL databases.
+
+The bot lists pending wins for seven Wordle dates (100 candidates per poll),
+claims a 120-second lease, then sends or edits and acknowledges the exact
+revision. Concurrent command and scheduler attempts share the same claim.
+Late awards update the original message and destination. Existing legacy claims
+and the new ledger exclude each other to avoid mixed-version duplicate sends.
+
+On an ambiguous send/ack failure, the bot searches at most ten pages of 100
+messages for its own stable nonce. Missing history permission, absent nonce or
+an inconclusive search leaves the delivery pending with a warning. Inspect the
+original channel and logs; do not clear the ledger to force a resend. This
+ledger is not reconciled by `/admin termo conciliar`, which owns community events.
+A confirmed Discord `Unknown Message` makes a delivery terminal. No replacement
+is posted. Achievement flag changes update the same message; disabling removes
+its collage without suppressing the victory result. Historical unlock backfills
+without source-session attribution never enter that collage.

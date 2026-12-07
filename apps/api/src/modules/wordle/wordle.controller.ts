@@ -296,6 +296,89 @@ export class WordleController {
     };
   }
 
+  @Get('announcement-deliveries/:guildId')
+  @OnRouteError({
+    event: 'wordle.controller.list_deliveries_failed',
+    message: 'Erro interno.',
+  })
+  async listAnnouncementDeliveries(
+    @ContractInput(
+      contract.listAnnouncementDeliveries,
+      'guildId é obrigatório.',
+    )
+    input: ContractInputValue<typeof contract.listAnnouncementDeliveries>,
+  ): Promise<
+    ContractResponseInput<typeof contract.listAnnouncementDeliveries>
+  > {
+    return {
+      data: await this.service.listAnnouncementDeliveries(input.params.guildId),
+    };
+  }
+
+  @Post('announcement-deliveries/claim')
+  @HttpCode(200)
+  @OnRouteError({
+    event: 'wordle.controller.claim_delivery_failed',
+    message: 'Erro interno.',
+  })
+  async claimAnnouncementDelivery(
+    @ContractInput(
+      contract.claimAnnouncementDelivery,
+      'Identidade e destino obrigatórios.',
+    )
+    input: ContractInputValue<typeof contract.claimAnnouncementDelivery>,
+  ): Promise<ContractResponseInput<typeof contract.claimAnnouncementDelivery>> {
+    return {
+      data: {
+        delivery: await this.service.claimAnnouncementDelivery(input.body),
+      },
+    };
+  }
+
+  @Post('announcement-deliveries/complete')
+  @HttpCode(200)
+  @OnRouteError({
+    event: 'wordle.controller.complete_delivery_failed',
+    message: 'Erro interno.',
+  })
+  async completeAnnouncementDelivery(
+    @ContractInput(
+      contract.completeAnnouncementDelivery,
+      'Identidade e recibo obrigatórios.',
+    )
+    input: ContractInputValue<typeof contract.completeAnnouncementDelivery>,
+  ): Promise<
+    ContractResponseInput<typeof contract.completeAnnouncementDelivery>
+  > {
+    return {
+      data: {
+        completed: await this.service.completeAnnouncementDelivery(input.body),
+      },
+    };
+  }
+
+  @Post('announcement-deliveries/release')
+  @HttpCode(200)
+  @OnRouteError({
+    event: 'wordle.controller.release_delivery_failed',
+    message: 'Erro interno.',
+  })
+  async releaseAnnouncementDelivery(
+    @ContractInput(
+      contract.releaseAnnouncementDelivery,
+      'Identidade e motivo obrigatórios.',
+    )
+    input: ContractInputValue<typeof contract.releaseAnnouncementDelivery>,
+  ): Promise<
+    ContractResponseInput<typeof contract.releaseAnnouncementDelivery>
+  > {
+    return {
+      data: {
+        released: await this.service.releaseAnnouncementDelivery(input.body),
+      },
+    };
+  }
+
   @Get('streak/:userId/:guildId')
   @OnRouteError({
     event: 'wordle.controller.get_streak_failed',

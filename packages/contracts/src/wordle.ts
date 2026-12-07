@@ -197,6 +197,33 @@ export const guessRowSchema = z.object({
 });
 export type GuessRow = z.infer<typeof guessRowSchema>;
 
+/** Complete win delivery snapshot. A recovery-required initial send must be located before retrying. */
+export const wordleAnnouncementDeliverySchema = z.object({
+  userId: z.string(),
+  wordDate: z.iso.date(),
+  guesses: z.array(guessRowSchema),
+  attempts: z.number().int().nonnegative(),
+  achievements: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      rarity: achievementRaritySchema,
+      rewardXp: z.number().int().nonnegative(),
+      icon: z.string(),
+    }),
+  ),
+  revision: z.string().min(1),
+  claimToken: z.uuid(),
+  nonce: z.string().min(1),
+  channelId: z.string().min(1),
+  messageId: z.string().nullable(),
+  recoveryRequired: z.boolean(),
+  createdAt: z.number(),
+});
+export type WordleAnnouncementDelivery = z.output<
+  typeof wordleAnnouncementDeliverySchema
+>;
+
 const wordleUserConfigBaseSchema = z.object({
   invertActionKeys: z.boolean(),
   enableSounds: z.boolean(),

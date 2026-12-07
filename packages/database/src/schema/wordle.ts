@@ -418,6 +418,11 @@ export const wordleGlobalAchievements = pgTable(
       .notNull()
       .references(() => achievements.id),
     unlocked_at: bigint('unlocked_at', { mode: 'number' }).notNull(),
+    source_word_date: text('source_word_date'),
+    source_session_id: text('source_session_id').references(
+      () => wordleGlobalSessions.id,
+      { onDelete: 'set null' },
+    ),
   },
   (t) => [primaryKey({ columns: [t.user_id, t.achievement_id] })],
 );
@@ -790,4 +795,28 @@ export const wordleGlobalCutovers = pgTable(
       sql`${t.source_digest} ~ '^[0-9a-f]{64}$'`,
     ),
   ],
+);
+
+/** Durable, fenced delivery of a win and its attributed achievements. Legacy claims remain terminal. */
+export const wordleAnnouncementDeliveries = pgTable(
+  'wordle_announcement_deliveries',
+  {
+    guild_id: text('guild_id').notNull(),
+    user_id: text('user_id').notNull(),
+    word_date: text('word_date').notNull(),
+    channel_id: text('channel_id').notNull(),
+    message_id: text('message_id'),
+    nonce: text('nonce').notNull(),
+    delivered_revision: text('delivered_revision'),
+    claim_token: text('claim_token'),
+    claimed_revision: text('claimed_revision'),
+    lease_until: bigint('lease_until', { mode: 'number' }).notNull().default(0),
+    recovery_required: boolean('recovery_required').notNull().default(false),
+    claim_requires_recovery: boolean('claim_requires_recovery')
+      .notNull()
+      .default(false),
+    terminal: boolean('terminal').notNull().default(false),
+    created_at: bigint('created_at', { mode: 'number' }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.guild_id, t.user_id, t.word_date] })],
 );

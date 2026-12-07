@@ -33,6 +33,7 @@ import {
   eq,
   gte,
   inArray,
+  isNotNull,
   isNull,
   sql,
 } from 'drizzle-orm';
@@ -412,6 +413,74 @@ export class WordleGlobalAchievementService {
           ),
         );
       if (definitions.length === 0) return { unlockedIds: [], newDates };
+      // Attribution uses counterfactual history and preserved lifetime stats,
+      // never the reconciliation timestamp. Only pending accepted plays may
+      // introduce a public source; recovered historical unlocks stay unassigned.
+      const pendingSources = await tx
+        .selectDistinct({
+          date: wordleGlobalAcceptedGuesses.word_date,
+          sessionId: wordleGlobalAcceptedGuesses.session_id,
+        })
+        .from(wordleGlobalAcceptedGuesses)
+        .where(
+          and(
+            eq(wordleGlobalAcceptedGuesses.user_id, userId),
+            eq(wordleGlobalAcceptedGuesses.achievement_reconciled, false),
+            isNotNull(wordleGlobalAcceptedGuesses.achievement_guild_id),
+          ),
+        )
+        .orderBy(asc(wordleGlobalAcceptedGuesses.word_date));
+      const attributed = new Map<string, { date: string; sessionId: string }>();
+      for (const source of pendingSources) {
+        if (!sessionByDate.has(source.date)) continue;
+        const beforeDate = new Date(
+          Date.parse(`${source.date}T00:00:00Z`) - 86_400_000,
+        )
+          .toISOString()
+          .slice(0, 10);
+        const beforeHistory = history.filter((day) => day.date < source.date);
+        const afterHistory = history.filter((day) => day.date <= source.date);
+        const [beforeStats, afterStats] = await Promise.all([
+          this.historyService.getStats(userId, source.date, tx, beforeDate),
+          this.historyService.getStats(userId, source.date, tx, source.date),
+        ]);
+        const before = analyzeWordleAchievements(beforeHistory, {
+          ...options,
+          today: source.date,
+          aggregateStats: beforeStats,
+        });
+        const after = analyzeWordleAchievements(afterHistory, {
+          ...options,
+          today: source.date,
+          aggregateStats: afterStats,
+        });
+        const beforePatterns = new Set(
+          before.discoverPatterns(new Set()).map((match) => match.patternId),
+        );
+        const afterPatterns = new Set(
+          after.discoverPatterns(new Set()).map((match) => match.patternId),
+        );
+        // Persisted discoveries with unavailable boards remain prior evidence.
+        for (const discovery of stored) {
+          const date = rows.find(
+            ({ session }) => session.id === discovery.session_id,
+          )?.session.word_date;
+          if (!date || date < source.date)
+            beforePatterns.add(discovery.pattern_id);
+          if (!date || date <= source.date)
+            afterPatterns.add(discovery.pattern_id);
+        }
+        const prior = new Set(
+          before
+            .evaluate(beforePatterns)
+            .filter((item) => item.met)
+            .map((item) => item.id),
+        );
+        for (const item of after.evaluate(afterPatterns)) {
+          if (item.met && !prior.has(item.id) && !attributed.has(item.id))
+            attributed.set(item.id, source);
+        }
+      }
       const inserted = await tx
         .insert(wordleGlobalAchievements)
         .values(
@@ -419,6 +488,8 @@ export class WordleGlobalAchievementService {
             user_id: userId,
             achievement_id: definition.id,
             unlocked_at: now,
+            source_word_date: attributed.get(definition.id)?.date ?? null,
+            source_session_id: attributed.get(definition.id)?.sessionId ?? null,
           })),
         )
         .onConflictDoNothing()

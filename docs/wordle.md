@@ -13,18 +13,18 @@ the release procedure and preservation gates, see
 
 ## Capability map
 
-| Responsibility | Owner |
-| --- | --- |
-| HTTP entry point, stable gameplay operations, channel configuration | [`wordle.controller.ts`](../apps/api/src/modules/wordle/wordle.controller.ts), [`wordle.service.ts`](../apps/api/src/modules/wordle/wordle.service.ts), [`wordle.module.ts`](../apps/api/src/modules/wordle/wordle.module.ts) |
-| Global answer, player session, drafts, leaderboard and announcement coordination | [`gameplay/`](../apps/api/src/modules/wordle/gameplay) |
-| Combined stats, achievements, unlocks, settings and profile projections | [`progression/`](../apps/api/src/modules/wordle/progression) |
-| Guild participation, albums, goals, gallery, bingo and challenges | [`community/`](../apps/api/src/modules/wordle/community) |
-| Retryable Discord notification delivery | [`notifications/`](../apps/api/src/modules/wordle/notifications) |
-| Candidate, validation and reviewed word lists | [`words/`](../apps/api/src/modules/wordle/words) |
-| Source inventory, explicit cutover and migration-only reconciliation | [`migration/`](../apps/api/src/modules/wordle/migration) |
-| Game-day policy and startup gate | [`wordle-date.ts`](../apps/api/src/modules/wordle/wordle-date.ts), [`wordle-readiness.ts`](../apps/api/src/modules/wordle/wordle-readiness.ts) |
-| Request and Activity message schemas | [`HTTP contracts`](../packages/contracts/src/http/routes/wordle.ts), [`Activity messages`](../packages/contracts/src/activity/games/wordle.ts) |
-| Pure feedback, stats, achievement and streak rules | [`packages/domain/src/games/wordle/`](../packages/domain/src/games/wordle) |
+| Responsibility                                                                   | Owner                                                                                                                                                                                                                         |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HTTP entry point, stable gameplay operations, channel configuration              | [`wordle.controller.ts`](../apps/api/src/modules/wordle/wordle.controller.ts), [`wordle.service.ts`](../apps/api/src/modules/wordle/wordle.service.ts), [`wordle.module.ts`](../apps/api/src/modules/wordle/wordle.module.ts) |
+| Global answer, player session, drafts, leaderboard and announcement coordination | [`gameplay/`](../apps/api/src/modules/wordle/gameplay)                                                                                                                                                                        |
+| Combined stats, achievements, unlocks, settings and profile projections          | [`progression/`](../apps/api/src/modules/wordle/progression)                                                                                                                                                                  |
+| Guild participation, albums, goals, gallery, bingo and challenges                | [`community/`](../apps/api/src/modules/wordle/community)                                                                                                                                                                      |
+| Retryable Discord notification delivery                                          | [`notifications/`](../apps/api/src/modules/wordle/notifications)                                                                                                                                                              |
+| Candidate, validation and reviewed word lists                                    | [`words/`](../apps/api/src/modules/wordle/words)                                                                                                                                                                              |
+| Source inventory, explicit cutover and migration-only reconciliation             | [`migration/`](../apps/api/src/modules/wordle/migration)                                                                                                                                                                      |
+| Game-day policy and startup gate                                                 | [`wordle-date.ts`](../apps/api/src/modules/wordle/wordle-date.ts), [`wordle-readiness.ts`](../apps/api/src/modules/wordle/wordle-readiness.ts)                                                                                |
+| Request and Activity message schemas                                             | [`HTTP contracts`](../packages/contracts/src/http/routes/wordle.ts), [`Activity messages`](../packages/contracts/src/activity/games/wordle.ts)                                                                                |
+| Pure feedback, stats, achievement and streak rules                               | [`packages/domain/src/games/wordle/`](../packages/domain/src/games/wordle)                                                                                                                                                    |
 
 Runtime services must not import cutover implementations. Migration scripts
 and migration tests use those functions directly. Startup reads the receipt
@@ -128,6 +128,28 @@ Account deletion removes both legacy and global user progress, including
 word pool, which are not owned by an individual user. See
 [`UserService.deleteAllData()`](../apps/api/src/modules/user/user.service.ts).
 
+### Activity collection and statistics
+
+The personal achievement album groups emblems by family. Family, rarity,
+ownership and name filters combine without changing the full-collection
+progress. Locked emblems are greyscale with a lock; secret names and artwork
+remain concealed until earned. Milestones retain their catalog progression.
+
+The shared achievement detail shows saved drawing evidence before accepted
+models. A version and color selector replaces repeated previews. Missing
+historical evidence does not revoke an unlock. Collection details link to
+their members and return to the collection without stacking dialogs.
+
+Unlock banners keep their existing rarity effects and offer “Ver conquista”.
+They show at most two cards below 640 px and three above it. Opening a detail
+waits for letter reveal, suspends board input and freezes queued banners and
+their visual/timer playheads. Closing restores the opener or board control.
+Focus, hover and pressed touch also pause a banner's display time.
+
+Statistics have their own header entry. After a solve finishes revealing,
+both keyboards are replaced by the same full statistics panel below the
+board. Opening statistics or details preserves the draft and current game.
+
 ### Achievement feature flag
 
 `WORDLE_ACHIEVEMENTS_ENABLED` defaults to `false` in the API. Set it to `true`
@@ -146,3 +168,30 @@ Existing unlocks, evidence and XP are preserved. Catalog seeding and database
 migrations still run: this flag does not replace the global Wordle cutover or
 undo migration cleanup. Showcase, rewards and album retain their existing hidden
 Activity entry points.
+
+### Victory achievement delivery
+
+Victory announcements keep their existing result embed. A second embed in the
+same message contains an illustrated collage of the achievements attributed to
+that global session, including drawings earned before the solve. New unlocks
+store their source session/date; historical reconciliation without accepted
+pending session work has no public attribution. Existing unlocks and XP are
+not rewritten. Non-winning unlocks remain visible in the Activity.
+
+The bot-authenticated delivery contracts are `GET
+/api/wordle/announcement-deliveries/:guildId` and `POST
+/api/wordle/announcement-deliveries/{claim,complete,release}`. The declarations
+in `packages/contracts/src/http/routes/wordle.ts` own payloads and validation.
+Claims return an exclusive 120-second lease and a revision-fenced snapshot.
+The delivery retains its original channel, stable nonce and acknowledged
+message ID. Late achievements edit that message, preserving the result and
+unrelated attachments. Turning the achievement flag off removes the collage
+on the next delivery update while retaining the victory announcement.
+
+The pending scan covers today and the previous six configured Wordle dates,
+up to 100 candidates. An uncertain initial send requires positive recovery by
+bot author and nonce from at most 1,000 recent channel messages. Inconclusive
+recovery stays pending and logs a warning; it never authorizes a blind resend.
+A deleted original message is terminal and is not replaced. See the operations
+guide before diagnosing stalled deliveries. The bot build packages the existing
+local achievement PNGs for collage rendering; no external image service is used.

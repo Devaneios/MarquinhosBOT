@@ -273,6 +273,37 @@ export class WordleService {
     return this.announcements.unannounced(guildId, this.today());
   }
 
+  listAnnouncementDeliveries(guildId: string) {
+    return this.announcements.pendingDeliveries(guildId, this.today());
+  }
+
+  claimAnnouncementDelivery(input: {
+    userId: string;
+    guildId: string;
+    wordDate: string;
+    channelId: string;
+  }) {
+    return this.announcements.claimDelivery(
+      input.userId,
+      input.guildId,
+      input.wordDate,
+      input.channelId,
+      this.today(),
+    );
+  }
+
+  completeAnnouncementDelivery(
+    input: Parameters<WordleGlobalAnnouncementService['completeDelivery']>[0],
+  ) {
+    return this.announcements.completeDelivery(input);
+  }
+
+  releaseAnnouncementDelivery(
+    input: Parameters<WordleGlobalAnnouncementService['releaseDelivery']>[0],
+  ) {
+    return this.announcements.releaseDelivery(input);
+  }
+
   async validateGuess(guildId: string, guess: string) {
     const normalized = guess.trim().toLowerCase();
     const daily = await this.getDailyWord(guildId);

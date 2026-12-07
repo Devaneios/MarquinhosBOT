@@ -42,10 +42,12 @@ export class WordleHistoryService {
     return receipt?.cutoverDate ?? null;
   }
 
+  /** Preserves legacy session counts and streak carryover; throughDate restricts both sources for counterfactual evaluation. */
   async getStats(
     userId: string,
     today = getRecifeDate(),
     exec: DbExecutor = this.database,
+    throughDate?: string,
   ): Promise<WordlePlayerStats> {
     const cutoverDate = await this.getCutoverDate(exec);
     const legacyRows = cutoverDate
@@ -80,22 +82,26 @@ export class WordleHistoryService {
 
     return computePreservedWordleStats(
       [
-        ...legacyRows.map((row) => ({
-          source: 'legacy' as const,
-          sessionId: row.id,
-          date: row.word_date,
-          solved: row.solved,
-          solvedFromDraft: row.solved_from_draft,
-          attempts: row.attempts,
-        })),
-        ...globalRows.map((row) => ({
-          source: 'global' as const,
-          sessionId: row.id,
-          date: row.word_date,
-          solved: row.solved,
-          solvedFromDraft: row.solved_from_draft,
-          attempts: row.attempts,
-        })),
+        ...legacyRows
+          .filter((row) => !throughDate || row.word_date <= throughDate)
+          .map((row) => ({
+            source: 'legacy' as const,
+            sessionId: row.id,
+            date: row.word_date,
+            solved: row.solved,
+            solvedFromDraft: row.solved_from_draft,
+            attempts: row.attempts,
+          })),
+        ...globalRows
+          .filter((row) => !throughDate || row.word_date <= throughDate)
+          .map((row) => ({
+            source: 'global' as const,
+            sessionId: row.id,
+            date: row.word_date,
+            solved: row.solved,
+            solvedFromDraft: row.solved_from_draft,
+            attempts: row.attempts,
+          })),
       ],
       {
         today,

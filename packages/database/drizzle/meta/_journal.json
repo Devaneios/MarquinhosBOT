@@ -253,6 +253,13 @@
       "when": 1795371078890,
       "tag": "0035_wordle_achievements_only",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796591842154,
+      "tag": "0036_wordle_announcement_deliveries",
+      "breakpoints": true
     }
   ]
 }

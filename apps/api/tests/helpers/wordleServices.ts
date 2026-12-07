@@ -72,6 +72,7 @@ export function createWordleTestServices(
   );
   const globalAnnouncements = new WordleGlobalAnnouncementService(
     database,
+    createTestAppConfig({ WORDLE_ACHIEVEMENTS_ENABLED: 'true' }),
     now,
   );
   const globalLeaderboard = new WordleGlobalLeaderboardService(database);

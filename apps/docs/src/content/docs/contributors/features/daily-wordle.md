@@ -33,3 +33,52 @@ Existing unlocks, evidence and XP are preserved. Catalog seeding and database
 migrations still run: this flag does not replace the global Wordle cutover or
 undo migration cleanup. Showcase, rewards and album retain their existing hidden
 Activity entry points.
+
+## Activity collection and statistics
+
+The personal achievement album groups emblems by family. Family, rarity,
+ownership and name filters combine without changing the full-collection
+progress. Locked emblems are greyscale with a lock; secret names and artwork
+remain concealed until earned. Milestones retain their catalog progression.
+
+The shared achievement detail shows saved drawing evidence before accepted
+models. A version and color selector replaces repeated previews. Missing
+historical evidence does not revoke an unlock. Collection details link to
+their members and return to the collection without stacking dialogs.
+
+Unlock banners keep their existing rarity effects and offer “Ver conquista”.
+They show at most two cards below 640 px and three above it. Opening a detail
+waits for letter reveal, suspends board input and freezes queued banners and
+their visual/timer playheads. Closing restores the opener or board control.
+Focus, hover and pressed touch also pause a banner's display time.
+
+Statistics have their own header entry. After a solve finishes revealing,
+both keyboards are replaced by the same full statistics panel below the
+board. Opening statistics or details preserves the draft and current game.
+
+## Victory achievement delivery
+
+Victory announcements keep their existing result embed. A second embed in the
+same message contains an illustrated collage of the achievements attributed to
+that global session, including drawings earned before the solve. New unlocks
+store their source session/date; historical reconciliation without accepted
+pending session work has no public attribution. Existing unlocks and XP are
+not rewritten. Non-winning unlocks remain visible in the Activity.
+
+The bot-authenticated delivery contracts are `GET
+/api/wordle/announcement-deliveries/:guildId` and `POST
+/api/wordle/announcement-deliveries/{claim,complete,release}`. The declarations
+in `packages/contracts/src/http/routes/wordle.ts` own payloads and validation.
+Claims return an exclusive 120-second lease and a revision-fenced snapshot.
+The delivery retains its original channel, stable nonce and acknowledged
+message ID. Late achievements edit that message, preserving the result and
+unrelated attachments. Turning the achievement flag off removes the collage
+on the next delivery update while retaining the victory announcement.
+
+The pending scan covers today and the previous six configured Wordle dates,
+up to 100 candidates. An uncertain initial send requires positive recovery by
+bot author and nonce from at most 1,000 recent channel messages. Inconclusive
+recovery stays pending and logs a warning; it never authorizes a blind resend.
+A deleted original message is terminal and is not replaced. See the operations
+guide before diagnosing stalled deliveries. The bot build packages the existing
+local achievement PNGs for collage rendering; no external image service is used.
