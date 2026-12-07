@@ -95,10 +95,14 @@ were inspected by responsibility and callers before selecting candidates.
    tests (59 + 23), Bot tests (273), API/Bot typechecks and lint, docs generation,
    and formatting passed. Docs build reports existing chunk-size, empty i18n,
    missing 404 entry, and missing sitemap `site` warnings.
-2. **Activity state ownership:** inspect baselines and extract only the Pong
-   session behavior and cards protocol/view updates that have bounded interfaces.
-   Verify affected Activity tests, architecture, typecheck, lint, build, and visual
-   behavior where rendering is touched.
+2. **Activity state ownership — complete in this commit:** extract cards
+   protocol-to-view transitions into `useCardTableView` with direct coverage for
+   the selected-card invariant. Keep `PongBoard` as its session/canvas lifecycle
+   owner after confirming its netcode, input, and scene already have separate
+   owners and another hook would expose a wide interface. Activity architecture,
+   full test suite (352 pass, 10 optional WebSocket skips), typecheck, and build
+   passed. Lint reports the same three existing synchronous-effect warnings in
+   achievement queue/hold and Wordle board files.
 3. **API feature ownership:** move Wordle review routes to a dedicated controller.
    Verify route parity, guard/DI registration, route manifest, relevant tests,
    docs generation, typecheck/lint/build.
@@ -121,6 +125,6 @@ were inspected by responsibility and callers before selecting candidates.
 - [x] Read-only audits completed for Activity, API, Bot, and packages.
 - [x] Cross-runtime pilot decisions recorded above.
 - [x] First API/Bot pilot wave and per-area checks.
-- [ ] Activity state-owner assessment and any justified extraction.
+- [x] Activity state-owner assessment and justified cards extraction.
 - [ ] Remaining package contract and module inventory decisions.
 - [ ] Repository-wide completion audit and final commit(s).

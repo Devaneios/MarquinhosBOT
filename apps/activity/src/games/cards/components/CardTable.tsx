@@ -8,24 +8,16 @@ import {
 } from '@/games/shared/shell';
 import { colyseusUrl } from '@/platform/api/apiBase';
 import type { DiscordIdentity } from '@/platform/discord/auth';
-import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
 import { useColyseusRoom } from '@/platform/realtime/colyseus/useColyseusRoom';
 import { useNavigateHome } from '@/shared/motion/transitions';
 import {
   isHiddenCard,
-  serverMessageSchema,
   type CardsClientMessage,
-  type DisconnectNotice,
-  type LegalMove,
   type MaskedCard,
   type ScoreboardEntry,
   type TableView,
 } from '@marquinhos/contracts/activity/games/cards';
-import {
-  parseMessage,
-  type RestartStatus,
-} from '@marquinhos/contracts/activity/protocol';
-import { useState } from 'react';
+import type { RestartStatus } from '@marquinhos/contracts/activity/protocol';
 import { useTranslation } from 'react-i18next';
 import {
   moveLabel,
@@ -36,6 +28,7 @@ import {
   type Translate,
 } from '../rulesets/presentation';
 import { useCardTableSession } from '../session/useCardTableSession';
+import { isPlayable, useCardTableView } from '../session/useCardTableView';
 import { CardBack, CardFace } from './CardFace';
 import { PlayerBadge } from './PlayerBadge';
 import { SeatShell } from './SeatShell';
@@ -53,66 +46,26 @@ function CardTableBoard({
   const navigateHome = useNavigateHome();
   const { t } = useTranslation(['cards', 'common']);
   const presentation = presentationFor(ruleset, t);
-  const [view, setView] = useState<TableView | null>(null);
-  const [mySeatIndex, setMySeatIndex] = useState<number | null>(null);
-  const [rejection, setRejection] = useState<string | null>(null);
-  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
-  const [scoreboard, setScoreboard] = useState<ScoreboardEntry[] | null>(null);
-  const [restartStatus, setRestartStatus] = useState<RestartStatus | null>(
-    null,
-  );
-  const [restartRequested, setRestartRequested] = useState(false);
-  const [disconnected, setDisconnected] = useState<DisconnectNotice | null>(
-    null,
-  );
-  const [timedOut, setTimedOut] = useState<string | null>(null);
+  const {
+    view,
+    mySeatIndex,
+    rejection,
+    selectedCardId,
+    scoreboard,
+    restartStatus,
+    restartRequested,
+    disconnected,
+    timedOut,
+    onMessage,
+    selectCard,
+    requestRestart: markRestartRequested,
+  } = useCardTableView();
 
   const { send, connectionState } = useColyseusRoom(
     'cards',
     session,
     colyseusUrl(),
-    (raw: ActivityMessage) => {
-      const message = parseMessage(serverMessageSchema, raw);
-      if (!message) return;
-      switch (message.type) {
-        case 'init':
-          setMySeatIndex(message.payload.seatIndex);
-          break;
-        case 'state': {
-          const next = message.payload;
-          setView(next);
-          setRejection(null);
-          setTimedOut(null);
-          // Only drop the selection when the card is no longer playable —
-          // clearing it on every broadcast means an opponent's move wipes the
-          // card you were about to play.
-          setSelectedCardId((current) =>
-            current && isPlayable(next.legalMoves, current) ? current : null,
-          );
-          break;
-        }
-        case 'move_rejected':
-          setRejection(message.payload.reason);
-          break;
-        case 'match_over':
-          setScoreboard(message.payload.scoreboard);
-          break;
-        case 'restart_status':
-          setRestartStatus(message.payload);
-          break;
-        case 'opponent_disconnected':
-          setDisconnected(message.payload);
-          break;
-        case 'opponent_reconnected':
-          setDisconnected(null);
-          break;
-        case 'turn_timeout':
-          setTimedOut(message.payload.userId);
-          break;
-        case 'round_over':
-          break;
-      }
-    },
+    onMessage,
   );
 
   function sendMove(move: string, args?: unknown) {
@@ -123,7 +76,7 @@ function CardTableBoard({
   }
 
   function requestRestart() {
-    setRestartRequested(true);
+    markRestartRequested();
     send({ type: 'restart' } satisfies CardsClientMessage);
   }
 
@@ -282,9 +235,7 @@ function CardTableBoard({
                   !isHiddenCard(card) && isPlayable(view.legalMoves, card.id)
                 }
                 selected={!isHiddenCard(card) && selectedCardId === card.id}
-                onSelect={() =>
-                  !isHiddenCard(card) && setSelectedCardId(card.id)
-                }
+                onSelect={() => !isHiddenCard(card) && selectCard(card.id)}
               />
             ))}
           </div>
@@ -348,17 +299,6 @@ function CardTableBoard({
         />
       )}
     </div>
-  );
-}
-
-function isPlayable(legalMoves: LegalMove[], cardId: string): boolean {
-  return legalMoves.some(
-    (m) =>
-      m.move === 'play_card' &&
-      typeof m.args === 'object' &&
-      m.args !== null &&
-      'cardId' in m.args &&
-      m.args.cardId === cardId,
   );
 }
 
