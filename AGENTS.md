@@ -2,7 +2,7 @@
 
 ## Code organization
 
-For new modules and structural refactors, follow the [code organization specification](docs/superpowers/specs/2026-12-07-code-organization.md). It defines feature-local ownership of constants, types/interfaces, styles, hooks, and behavior, with runtime-specific rules and migration acceptance criteria.
+For new modules and structural refactors, follow the [code organization specification](docs/superpowers/specs/2026-12-07-code-organization.md). It prioritizes feature cohesion and justified extraction, distinguishes required constraints from project conventions, and defines incremental adoption and verification.
 
 ## Documentation
 
