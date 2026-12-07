@@ -6,6 +6,8 @@ RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-14}"
 POSTGRES_CONTAINER="${POSTGRES_CONTAINER:-marquinhos-postgres}"
 POSTGRES_USER="${POSTGRES_USER:-marquinhos}"
 POSTGRES_DB="${POSTGRES_DB:-marquinhos}"
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+source "$script_dir/lib/postgres-backup.sh"
 
 install -d -m 700 "$BACKUP_DIR"
 timestamp=$(date -u +%Y%m%dT%H%M%SZ)
@@ -16,16 +18,12 @@ if ! docker inspect "$POSTGRES_CONTAINER" >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! docker exec "$POSTGRES_CONTAINER" \
-      pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom > "$dump.partial" \
-   || [[ ! -s "$dump.partial" ]] \
-   || ! docker exec -i "$POSTGRES_CONTAINER" pg_restore --list < "$dump.partial" >/dev/null; then
-  rm -f "$dump.partial"
+if ! create_verified_postgres_dump \
+  "$POSTGRES_CONTAINER" "$POSTGRES_USER" "$POSTGRES_DB" "$dump"; then
   echo "Postgres backup failed verification" >&2
   exit 1
 fi
 
-mv "$dump.partial" "$dump"
 chmod 600 "$dump"
 echo "Verified Postgres backup: $dump"
 

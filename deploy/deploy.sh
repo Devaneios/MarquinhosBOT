@@ -8,6 +8,7 @@ fi
 
 component=$1
 root_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+source "$root_dir/deploy/lib/postgres-backup.sh"
 env_file="$root_dir/deploy/.env"
 
 [[ -f "$env_file" ]] || { echo "missing deployment environment file" >&2; exit 1; }
@@ -67,15 +68,11 @@ backup_api_data() {
     local dump="$BACKUP_DIR/marquinhos-postgres-$timestamp.dump"
     # Only a dump that pg_restore can read becomes a backup; otherwise stop
     # before the API (and its migrations) is touched.
-    if ! docker exec marquinhos-postgres \
-          pg_dump -U marquinhos -d marquinhos --format=custom > "$dump.partial" \
-       || [[ ! -s "$dump.partial" ]] \
-       || ! docker exec -i marquinhos-postgres pg_restore --list < "$dump.partial" >/dev/null; then
-      rm -f "$dump.partial"
+    if ! create_verified_postgres_dump \
+      marquinhos-postgres marquinhos marquinhos "$dump"; then
       echo "Postgres backup failed verification; aborting before the API is touched." >&2
       exit 1
     fi
-    mv "$dump.partial" "$dump"
     postgres_backup=$dump
     echo "Verified Postgres backup: $dump"
   fi
