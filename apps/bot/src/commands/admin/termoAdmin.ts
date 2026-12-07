@@ -11,7 +11,6 @@ import {
   type DailyEntry,
   type RankedEntry,
 } from '@marquinhos/ui/screens/termo';
-import { denseRanks } from '@marquinhos/utils/denseRanks';
 import {
   asTextChannel,
   baseEmbed,
@@ -36,6 +35,20 @@ const LeaderboardPeriodSchema = z.enum([
 ]);
 
 const api = MarquinhosApiService.getInstance();
+
+function denseRanks(keys: string[]): number[] {
+  const ranks: number[] = [];
+  keys.forEach((key, index) => {
+    if (index === 0) {
+      ranks.push(1);
+    } else {
+      ranks.push(
+        key === keys[index - 1] ? ranks[index - 1] : ranks[index - 1] + 1,
+      );
+    }
+  });
+  return ranks;
+}
 
 export async function handleTermoAdmin(
   interaction: Command.ChatInputCommandInteraction,
