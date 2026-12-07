@@ -25,12 +25,21 @@ were inspected by responsibility and callers before selecting candidates.
 
 ## Pilot findings
 
-| Runtime / module             | Decision                  | Reason and verification                                                                                                                                                                         |
-| ---------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Activity hub `GameCard`      | Keep cohesive             | The card has one view responsibility and composes preview, translated copy, and play link through small child interfaces. Splitting local markup/types would add navigation.                    |
-| Activity achievement banners | Existing complex UI pilot | Queue, pause lifecycle, timers, animation, types, constants, and substantial styles already have separate owners. Preserve this as a worked example, not a template.                            |
-| API deep research `Frontier` | Extract                   | Query sanitization/deduplication/depth policy and queue ordering form a pure domain operation with a stable seam; it can be maintained and tested independently of model/network orchestration. |
-| API `MatchRoom`              | Keep lifecycle owner      | Auth, Colyseus callbacks, membership, host/queue transitions, and game switching share ordering and per-room state. No smaller independent interface was established in this pass.              |
+| Runtime / module              | Decision                  | Reason and verification                                                                                                                                                                                                                                             |
+| ----------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Activity hub `GameCard`       | Keep cohesive             | The card has one view responsibility and composes preview, translated copy, and play link through small child interfaces. Splitting local markup/types would add navigation.                                                                                        |
+| Activity achievement banners  | Existing complex UI pilot | Queue, pause lifecycle, timers, animation, types, constants, and substantial styles already have separate owners. Preserve this as a worked example, not a template.                                                                                                |
+| Activity cards table          | Extract                   | Protocol-to-view transitions now have a reducer/hook owner; direct tests cover legal selection retention and clearing invalid selections.                                                                                                                          |
+| API deep research `Frontier`  | Extract                   | Query sanitization/deduplication/depth policy and queue ordering form a pure domain operation with a stable seam; it can be maintained and tested independently of model/network orchestration.                                                                     |
+| API HTML page parsing         | Extract                   | Title, same-host links, and HTML-to-Markdown conversion now live in `html-parser.ts`; fetch, redirects, URL safety, body bounds, and PDF handling remain with the fetcher. Existing integration tests (24) pass.                                                     |
+| API maze projection           | Extract                   | Pure fog visibility and viewport construction now live in `maze-viewport.ts`; database locking and move transactions remain in `MazeService`. Typecheck/lint pass; no focused viewport test existed.                                                                  |
+| API `MatchRoom`               | Keep lifecycle owner      | Auth, Colyseus callbacks, membership, host/queue transitions, and game switching share ordering and per-room state. No smaller independent interface was established in this pass.                                                                                    |
+| API Last.fm service           | Keep cohesive for now      | Queue retry, user/session state, and signed transport share credentials and durable row transitions; extracting it would create a service dependency without an independently owned queue boundary today. Revisit if queue operations gain another caller or separate lifecycle. |
+| Bot `/admin termo`            | Extract                   | The subgroup's command handling now has its own module; `/admin` remains the metadata-aware router for status, Termo, and wordlist groups. Bot typecheck/lint pass.                                                                                                  |
+| Bot `ready` schedulers        | Extract ownership         | Timeout/interval tracking and idempotent cleanup now have a dedicated lifecycle owner; scheduling order remains coordinated by `ReadyListener`. Focused shutdown test passes.                                                                                       |
+| Bot leaderboard renderer      | Keep cohesive             | The podium is currently a private part of the single leaderboard image renderer and shares its local styles, avatar layout, and `CanvasNode` helpers. Moving it would require exposing renderer internals without a second caller.                                  |
+| Package Wordle schema         | Keep cohesive for now      | The FK graph spans global and community projections and the schema index is consumed by Drizzle, DB typing, and ETL discovery. Split only when independent ownership pain justifies the new import surface and after checking migration/discovery behavior.           |
+| Package Pong engine           | Keep lifecycle owner      | Simulation phases mutate one state and rulesets already have a separate owner; no narrow mechanic boundary was found without exposing broad mutable state.                                                                                                        |
 
 ## Repository inventory and disposition
 
@@ -59,8 +68,12 @@ were inspected by responsibility and callers before selecting candidates.
   decorators, guards, and contract bindings.
 - Keep `MatchRoom` as lifecycle/state owner and `WordleService` as app-facing
   facade; their internal service families already have separate owners.
-- Assess each Nest module and realtime/game session group for independent policy
-  or resource ownership before changing it.
+- Keep transactionally coupled gamification and session state transitions with
+  their service/room owners. The maze viewport projection and HTML parser were
+  extracted because each has a pure, bounded input/output contract.
+- Keep the Last.fm integration grouped until its durable queue gains an
+  independent lifecycle/caller; its current retry path shares session state,
+  credentials, and transport behavior with the service.
 
 ### Bot
 
@@ -68,8 +81,12 @@ were inspected by responsibility and callers before selecting candidates.
 - Move `denseRanks` to a focused domain helper because it is used by both the
   leaderboard screen and admin command; avoid coupling admin ranking behavior
   to the canvas renderer.
-- Keep the Termo leaderboard drawing helpers and win-delivery recovery lifecycle
-  together; their layout/error sequencing is one responsibility.
+- Keep the Termo leaderboard as one image renderer, including its private
+  podium composition helpers; the pieces share local canvas styles and have no
+  independent caller. Keep win-delivery recovery sequencing with its owner.
+- Give `/admin termo` its own handler module while retaining `/admin` as the
+  Sapphire metadata/router boundary. Keep ready startup ordering in the
+  listener, with timer registration and cleanup owned by `readySchedulers`.
 - Assess command, listener, service, and UI groups without imposing browser/CSS
   structure on Bot code.
 
@@ -81,9 +98,10 @@ were inspected by responsibility and callers before selecting candidates.
 - Assess the Wordle HTTP contract grouping as a candidate because its routes map
   to distinct controllers/features; preserve route objects, schemas, OpenAPI
   metadata, examples, and generated reference behavior.
-- Keep database table declarations grouped when they share relation/ownership
-  context; keep domain engines cohesive unless a pure algorithm has real callers
-  and a smaller useful interface.
+- Keep the Wordle database declarations together until global/community schema
+  ownership can be split without creating reverse imports or breaking Drizzle
+  and ETL discovery. Keep Pong's mutable match engine and the one-off SQLite
+  import pipeline cohesive; their phases share one state/transaction owner.
 - Assess each package source group and retain runtime independence.
 
 ## Planned implementation waves
@@ -112,14 +130,21 @@ were inspected by responsibility and callers before selecting candidates.
    tests (20), Bot tests (273), Activity tests (352 + 10 optional skips), and
    docs generation/link checks passed. Generated OpenAPI retains the prior
    `wordle_<contract>` operation IDs. Existing docs warnings are listed above.
-4. **Remaining inventory:** evaluate the other API integration/game modules,
-   Bot startup/commands/UI, and database/domain packages. Implement further
-   extractions only when an independent responsibility gains a clear owner;
-   record explicit keep-together decisions for high-size or high-risk modules.
-5. **Completion audit:** reconcile every inventory area, inspect the final diff,
-   run scoped and repository-level checks that the changes require, and report
-   any area not migrated or evidence that could not be gathered. Do not claim
-   broad conformance from a subset of checks.
+4. **Remaining inventory — decisions recorded:** read-only audits covered the
+   API modules, Bot startup/commands/renderers, and domain/database packages.
+   Applied bounded extractions for HTML parsing, maze projection, scheduler
+   lifecycle, and Termo admin handlers; recorded keep decisions for tightly
+   coupled engines, one-purpose renderers, provider integrations, and schema
+   groups. Remaining source files follow the same ownership review; the size
+   scan is a prioritization aid, not a mandate to split every file.
+5. **Completion audit — complete:** reconcile the source inventory dispositions,
+   inspect the final diff, and run the checks owned by affected packages. This
+   rollout changes module ownership only; public routes, command metadata,
+   Activity message contracts, and environment settings did not change. Docs
+   generation/link checks from the contracts wave passed; API and Bot builds,
+   typechecks, and lint passed for the final code waves. The docs build still
+   emits the existing chunk-size, empty i18n, missing 404 entry, and missing
+   sitemap `site` warnings.
 
 ## Progress ledger
 
@@ -131,5 +156,18 @@ were inspected by responsibility and callers before selecting candidates.
 - [x] First API/Bot pilot wave and per-area checks.
 - [x] Activity state-owner assessment and justified cards extraction.
 - [x] Split Wordle HTTP contract ownership and update all consumers.
-- [ ] Remaining API/Bot/package module inventory decisions.
-- [ ] Repository-wide completion audit and final commit(s).
+- [x] Extract HTML document parsing from API page fetching; preserve the
+      integrated fetcher behavior (24 focused tests passed).
+- [x] Isolate ready-listener timer ownership and idempotent shutdown cleanup
+      (`readyShutdown.spec.ts` passed).
+- [x] Extract the pure maze viewport projection from the API DB/session owner;
+      typecheck, lint, and formatting passed. No focused viewport test existed.
+- [x] Record keep/extract decisions from API, Bot, Activity, and package audits.
+- [x] Extract `/admin termo` handlers from the metadata-aware router; Bot
+      typecheck, lint, and formatting passed.
+- [x] Repository-wide inventory reconciliation and final review; no blanket
+      split applied to the 786 implementation files. The 74-file size scan was
+      treated as a review queue, and every audited area received an extract or
+      keep-together disposition.
+- [x] Final API/Bot production builds, typechecks, lint, focused fetcher and
+      scheduler checks, and clean-diff review.
