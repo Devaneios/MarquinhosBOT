@@ -7,6 +7,7 @@ import crypto from 'crypto';
 import { DB } from 'database/database.tokens';
 import { and, eq } from 'drizzle-orm';
 import type { z } from 'zod';
+import { computeMazeViewport } from './maze-viewport';
 
 /**
  * Viewport cell types returned to the bot.
@@ -36,10 +37,6 @@ interface MazeSessionRow {
   completed_at: number | null;
 }
 
-const VIEWPORT_SIZE = 8;
-// Player sits at viewport index 3 (0-indexed), so view starts at player - 3
-const PLAYER_VIEWPORT_OFFSET = 3;
-
 function mazeWidth(maze: number[][]): number {
   const firstRow = maze[0];
   if (!firstRow) throw new Error('Invalid maze: empty grid');
@@ -50,93 +47,6 @@ function mazeCell(maze: number[][], row: number, col: number): number {
   const cell = maze[row]?.[col];
   if (cell === undefined) throw new Error('Invalid maze coordinates');
   return cell;
-}
-
-function computeFoggyVisibility(
-  maze: number[][],
-  px: number,
-  py: number,
-): Set<string> {
-  const visible = new Set<string>();
-  visible.add(`${py},${px}`);
-
-  const directions: [number, number][] = [
-    [-1, 0],
-    [1, 0],
-    [0, -1],
-    [0, 1],
-  ];
-  for (const [dr, dc] of directions) {
-    let r = py + dr;
-    let c = px + dc;
-    while (
-      r >= 0 &&
-      r < maze.length &&
-      c >= 0 &&
-      c < mazeWidth(maze) &&
-      mazeCell(maze, r, c) === 0
-    ) {
-      visible.add(`${r},${c}`);
-      r += dr;
-      c += dc;
-    }
-  }
-  return visible;
-}
-
-function computeViewport(
-  maze: number[][],
-  px: number,
-  py: number,
-  mode: 'open' | 'foggy',
-  exitX: number,
-  exitY: number,
-): number[][] {
-  const mazeHeight = maze.length;
-  const width = mazeWidth(maze);
-  const viewTopRow = py - PLAYER_VIEWPORT_OFFSET;
-  const viewTopCol = px - PLAYER_VIEWPORT_OFFSET;
-
-  const visible =
-    mode === 'foggy' ? computeFoggyVisibility(maze, px, py) : null;
-
-  const viewport: number[][] = [];
-  for (let vr = 0; vr < VIEWPORT_SIZE; vr++) {
-    const row: number[] = [];
-    for (let vc = 0; vc < VIEWPORT_SIZE; vc++) {
-      const mr = viewTopRow + vr;
-      const mc = viewTopCol + vc;
-
-      if (mr < 0 || mr >= mazeHeight || mc < 0 || mc >= width) {
-        row.push(4); // BORDER (out of bounds)
-        continue;
-      }
-
-      if (mc === px && mr === py) {
-        row.push(2); // PLAYER
-        continue;
-      }
-
-      if (mc === exitX && mr === exitY) {
-        if (visible === null || visible.has(`${mr},${mc}`)) {
-          row.push(3); // EXIT
-        } else {
-          row.push(5); // EXIT hidden in fog
-        }
-        continue;
-      }
-
-      if (visible !== null && !visible.has(`${mr},${mc}`)) {
-        row.push(5); // HIDDEN
-        continue;
-      }
-
-      // maze: 0 = path → type 1 (PATH), 1 = wall → type 0 (WALL)
-      row.push(mazeCell(maze, mr, mc) === 0 ? 1 : 0);
-    }
-    viewport.push(row);
-  }
-  return viewport;
 }
 
 @Injectable()
@@ -189,7 +99,7 @@ export class MazeService {
     return {
       sessionId,
       playerPosition: { x: startX, y: startY },
-      viewport: computeViewport(maze, startX, startY, mode, exitX, exitY),
+      viewport: computeMazeViewport(maze, startX, startY, mode, exitX, exitY),
       moves: 0,
       isCompleted: false,
     };
@@ -275,7 +185,7 @@ export class MazeService {
       return {
         sessionId,
         playerPosition: { x: newX, y: newY },
-        viewport: computeViewport(
+        viewport: computeMazeViewport(
           maze,
           newX,
           newY,
@@ -303,7 +213,7 @@ export class MazeService {
     return {
       sessionId,
       playerPosition: { x: newX, y: newY },
-      viewport: computeViewport(
+      viewport: computeMazeViewport(
         maze,
         newX,
         newY,
@@ -349,7 +259,7 @@ export class MazeService {
     return {
       sessionId: session.id,
       playerPosition: { x: session.player_x, y: session.player_y },
-      viewport: computeViewport(
+      viewport: computeMazeViewport(
         maze,
         session.player_x,
         session.player_y,
