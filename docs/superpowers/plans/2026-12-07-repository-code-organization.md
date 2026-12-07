@@ -11,17 +11,11 @@ every feature.
 
 ## Inventory baseline
 
-The initial source inventory found 254 Activity files, 242 API files, 146 Bot
-files, and 144 package files (786 total TypeScript/TSX implementation files;
-test/spec files excluded from these counts). The repository already organizes code by
-Activity layer and game, Nest feature modules, Bot commands/listeners/UI, and
-package/domain ownership. Activity also has an architecture test that enforces
-layer direction and its small allowed set of barrels.
-
-The size scan surfaced 74 non-test source files at 300+ lines. File size is a
-review signal only, not an extraction criterion. Contracts, generated-like
-declarations, schema groups, renderers, realtime lifecycle owners, and facades
-were inspected by responsibility and callers before selecting candidates.
+The initial source inventory and closeout were incomplete and are withdrawn.
+The user review correctly identified that the prior pass examined selected
+large modules and a limited set of ownership groups, not the whole codebase. A
+new tracked-file inventory and area-by-area coverage audit is in progress;
+reconciled counts and dispositions will replace this section after verification.
 
 ## Pilot findings
 
@@ -130,28 +124,20 @@ were inspected by responsibility and callers before selecting candidates.
    tests (20), Bot tests (273), Activity tests (352 + 10 optional skips), and
    docs generation/link checks passed. Generated OpenAPI retains the prior
    `wordle_<contract>` operation IDs. Existing docs warnings are listed above.
-4. **Remaining inventory — decisions recorded:** read-only audits covered the
-   API modules, Bot startup/commands/renderers, and domain/database packages.
-   Applied bounded extractions for HTML parsing, maze projection, scheduler
-   lifecycle, and Termo admin handlers; recorded keep decisions for tightly
-   coupled engines, one-purpose renderers, provider integrations, and schema
-   groups. Remaining source files follow the same ownership review; the size
-   scan is a prioritization aid, not a mandate to split every file.
-5. **Completion audit — complete:** reconcile the source inventory dispositions,
-   inspect the final diff, and run the checks owned by affected packages. This
-   rollout changes module ownership only; public routes, command metadata,
-   Activity message contracts, and environment settings did not change. Docs
-   generation/link checks from the contracts wave passed; API and Bot builds,
-   typechecks, and lint passed for the final code waves. The docs build still
-   emits the existing chunk-size, empty i18n, missing 404 entry, and missing
-   sitemap `site` warnings.
+4. **Inventory audit — reopened:** three independent readers are mapping every
+   tracked code-bearing area, including small modules, tests, scripts, and
+   configuration. The prior size scan is not sufficient evidence for
+   repository-wide coverage.
+5. **Completion audit — pending:** reconcile exact tracked-file counts and
+   ownership dispositions, inspect the final diff, and run checks for the full
+   set of adopted areas. Do not describe prior selective checks as repository-
+   wide verification.
 
 ## Progress ledger
 
 - [x] Clean branch and approved specification confirmed (`81f5fdb6`).
-- [x] Counted source implementation files by runtime/package and inspected the
-      largest implementation candidates.
-- [x] Read-only audits completed for Activity, API, Bot, and packages.
+- [ ] Rebuild exact tracked-file counts and audit all assigned areas. The
+      previous completion statement is withdrawn after the user's review.
 - [x] Cross-runtime pilot decisions recorded above.
 - [x] First API/Bot pilot wave and per-area checks.
 - [x] Activity state-owner assessment and justified cards extraction.
@@ -162,12 +148,9 @@ were inspected by responsibility and callers before selecting candidates.
       (`readyShutdown.spec.ts` passed).
 - [x] Extract the pure maze viewport projection from the API DB/session owner;
       typecheck, lint, and formatting passed. No focused viewport test existed.
-- [x] Record keep/extract decisions from API, Bot, Activity, and package audits.
+- [ ] Reconcile keep/extract decisions for every area in the tracked inventory.
 - [x] Extract `/admin termo` handlers from the metadata-aware router; Bot
       typecheck, lint, and formatting passed.
-- [x] Repository-wide inventory reconciliation and final review; no blanket
-      split applied to the 786 implementation files. The 74-file size scan was
-      treated as a review queue, and every audited area received an extract or
-      keep-together disposition.
-- [x] Final API/Bot production builds, typechecks, lint, focused fetcher and
-      scheduler checks, and clean-diff review.
+- [ ] Finish a repository-wide inventory and reconcile every area's coverage.
+- [ ] Run final scoped checks for all adopted changes. Prior builds/typechecks
+      are evidence only for the changes they covered.
