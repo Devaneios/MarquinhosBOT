@@ -114,3 +114,21 @@ Para verificar a entrega sem sobrescrevê-los, o build final da Activity usou um
 cópia temporária dos arquivos de `HEAD` com as dependências locais existentes.
 A validação dessa refatoração paralela continua pertencendo ao trabalho que a
 introduziu. O banco e o servidor visual descartáveis foram encerrados.
+
+### Correção da refatoração dos banners
+
+A pedido do usuário, a refatoração paralela foi incorporada e corrigida:
+
+- `enum`s substituídos por constantes e uniões compatíveis com
+  `erasableSyntaxOnly`; contexto de canvas validado antes de criar o callback.
+- Restaurada a ordem aritmética original da onda de dissolução: a reorganização
+  alterava arredondamentos e adiantava algumas partículas em 16 ms.
+- Comparação direta com o renderizador anterior passou para quatro raridades,
+  repouso/dissolução e dois tamanhos. Seus frames foram preservados em fixture
+  de regressão. O renderizador duplicado anterior foi removido; os testes de
+  pausa passaram a exercitar o módulo novo.
+- Refs retornadas diretamente pelo hook, eliminando os três avisos novos de refs.
+- Fila, pausa, retorno após resize e efeitos reais conferidos no navegador em
+  desktop/celular, sem erros no console. CSS e paletas preservados.
+- Activity: 349 testes passam, 10 integrações com banco opcionais puladas nesta
+  correção restrita ao cliente. Typecheck e build passam no checkout atual.
