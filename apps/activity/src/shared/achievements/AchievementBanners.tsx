@@ -1,33 +1,9 @@
-import {
-  createContext,
-  useContext,
-  useLayoutEffect,
-  type ReactNode,
-} from 'react';
+import type { ReactNode } from 'react';
 import { AchievementBannerCard } from './AchievementBannerCard';
 import { PAUSED_BANNERS_STYLE } from './bannerStyles';
 import { BannerPlayback } from './constants';
-import type { AchievementBanner } from './types';
-import { useBannerQueue } from './useBannerQueue';
-
-const PublishBannersContext = createContext<
-  (banners: AchievementBanner[]) => void
->(() => {});
-
-const AcquirePauseContext = createContext<() => () => void>(() => () => {});
-
-export function useAchievementBanners() {
-  return useContext(PublishBannersContext);
-}
-
-/** Freezes the queue and remaining display times while this owner is paused. */
-export function useAchievementBannersPaused(paused: boolean) {
-  const acquirePause = useContext(AcquirePauseContext);
-  useLayoutEffect(() => {
-    if (!paused) return;
-    return acquirePause();
-  }, [acquirePause, paused]);
-}
+import { AcquirePauseContext, PublishBannersContext } from './contexts';
+import { useBannerQueue } from './hooks/useBannerQueue';
 
 export function AchievementBanners({ children }: { children: ReactNode }) {
   const { visibleSlots, isPaused, publish, remove, acquirePause } =

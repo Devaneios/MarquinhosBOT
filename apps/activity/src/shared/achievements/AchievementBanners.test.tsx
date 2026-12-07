@@ -9,11 +9,9 @@ import {
   spyOn,
 } from 'bun:test';
 import { StrictMode } from 'react';
-import {
-  AchievementBanners,
-  useAchievementBanners,
-  useAchievementBannersPaused,
-} from './AchievementBanners';
+import { AchievementBanners } from './AchievementBanners';
+import { useAchievementBanners } from './hooks/useAchievementBanners';
+import { useAchievementBannersPaused } from './hooks/useAchievementBannersPaused';
 
 let desktop = false;
 let resize: (() => void) | undefined;

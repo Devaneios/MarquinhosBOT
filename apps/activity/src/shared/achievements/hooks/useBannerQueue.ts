@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  DESKTOP_MEDIA_QUERY,
-  DESKTOP_SLOT_LIMIT,
-  MOBILE_SLOT_LIMIT,
-} from './constants';
-import type { AchievementBanner, BannerSlot, QueuedBanner } from './types';
+import type { AchievementBanner, BannerSlot, QueuedBanner } from '../types';
+import { useResponsiveSlotLimit } from './useResponsiveSlotLimit';
 
+/** Owns the queue and pause leases; each acquired lease must be released once by its owner. */
 export function useBannerQueue() {
   const nextIdRef = useRef(0);
   const [queue, setQueue] = useState<QueuedBanner[]>([]);
@@ -49,26 +46,6 @@ export function useBannerQueue() {
   }
 
   return { visibleSlots, isPaused, publish, remove, acquirePause };
-}
-
-function getSlotLimit(media: MediaQueryList): number {
-  return media.matches ? DESKTOP_SLOT_LIMIT : MOBILE_SLOT_LIMIT;
-}
-
-function useResponsiveSlotLimit(): number {
-  const [slotLimit, setSlotLimit] = useState(() =>
-    getSlotLimit(window.matchMedia(DESKTOP_MEDIA_QUERY)),
-  );
-
-  useEffect(() => {
-    const media = window.matchMedia(DESKTOP_MEDIA_QUERY);
-    const update = () => setSlotLimit(getSlotLimit(media));
-    media.addEventListener('change', update);
-    update();
-    return () => media.removeEventListener('change', update);
-  }, []);
-
-  return slotLimit;
 }
 
 // Keep overflow banners mounted so they can be parked instead of losing timer state.

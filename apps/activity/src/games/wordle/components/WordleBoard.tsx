@@ -7,10 +7,8 @@ import {
   ErrorScreen,
   GameHeader,
 } from '@/games/shared/shell';
-import {
-  useAchievementBanners,
-  useAchievementBannersPaused,
-} from '@/shared/achievements/AchievementBanners';
+import { useAchievementBanners } from '@/shared/achievements/hooks/useAchievementBanners';
+import { useAchievementBannersPaused } from '@/shared/achievements/hooks/useAchievementBannersPaused';
 import { transitionTo, useNavigateHome } from '@/shared/motion/transitions';
 import type { WordleUserConfig } from '@marquinhos/contracts/wordle';
 import {

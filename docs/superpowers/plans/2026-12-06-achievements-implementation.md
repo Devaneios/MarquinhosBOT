@@ -145,3 +145,15 @@ A comparação do CSS confirmou conteúdo idêntico desconsiderando formatação
 Passaram os 349 testes da Activity (incluindo os frames de regressão), typecheck,
 build e diff check. Oxlint mantém os avisos anteriores de efeitos/Fast Refresh,
 sem erros. Nenhum comportamento, tempo, cor ou regra de fila foi alterado.
+
+### Organização dos hooks
+
+Os nove hooks dos banners foram movidos para `hooks/`, cada um em seu arquivo:
+publicação, pausa, fila, breakpoint, ciclo de vida, interação, timer, partículas
+e pausa de animações nativas. Contextos compartilhados ficam em `contexts.ts`.
+Componentes e chamadores importam os hooks diretamente, sem definições ou
+reexportações nos arquivos de componentes. Extração sem mudança de comportamento.
+
+Typecheck, build e os 349 testes da Activity passaram; as 10 integrações com banco
+continuam opcionais nesta reorganização do cliente. Oxlint não apresenta mais
+os avisos de Fast Refresh nos componentes de banners; mantém os avisos de efeitos.

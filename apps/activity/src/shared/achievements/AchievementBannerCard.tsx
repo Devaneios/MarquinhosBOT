@@ -4,8 +4,8 @@ import {
   getBannerRowStyle,
 } from './bannerStyles';
 import { BannerPhase } from './constants';
+import { useBannerCardLifecycle } from './hooks/useBannerCardLifecycle';
 import type { AchievementBannerCardProps } from './types';
-import { useBannerCardLifecycle } from './useBannerCardLifecycle';
 
 export function AchievementBannerCard({
   banner,
