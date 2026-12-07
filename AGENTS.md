@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Code organization
+
+For new modules and structural refactors, follow the [code organization specification](docs/superpowers/specs/2026-12-07-code-organization.md). It defines feature-local ownership of constants, types/interfaces, styles, hooks, and behavior, with runtime-specific rules and migration acceptance criteria.
+
 ## Documentation
 
 When a change adds or modifies an HTTP route, WebSocket event, Discord command, or environment variable, update its source contract or metadata and the corresponding feature or setup guide in the same diff.
