@@ -12,7 +12,7 @@ import {
   type AutocompleteInteraction,
   type ChatInputCommandInteraction,
 } from 'discord.js';
-import { announceTermoWin } from './announceTermoWin';
+import { deliverTermoWinToDiscord } from './deliverTermoWin';
 import { buildKeyboardAttachment, buildTermoActionRow } from './termoResponse';
 
 const api = MarquinhosApiService.getInstance();
@@ -157,16 +157,14 @@ export class TermoCommand extends MarquinhosCommand {
 
     if (result.solved) {
       try {
-        // Claim before announcing, not after: the poller (ready.ts) races
-        // this same win, and claiming after sending would leave a window
-        // where both this command and the poller see it as unannounced and
-        // both post it.
-        const claimRes = await api.markWordleAnnounced(
-          userId,
-          interaction.guildId!,
-        );
-        const claimed = claimRes.data.claimed;
-        if (!claimed) return;
+        // The guess response has no word date; select this user's latest pending win.
+        const pending = (
+          await api.getWordleAnnouncementDeliveries(interaction.guildId)
+        ).data;
+        const win = pending
+          .filter((item) => item.userId === userId)
+          .sort((a, b) => b.wordDate.localeCompare(a.wordDate))[0];
+        if (!win) return;
 
         const name =
           requireGuildMember(interaction.member, interaction).nickname ||
@@ -175,9 +173,20 @@ export class TermoCommand extends MarquinhosCommand {
           interaction.user.globalName ||
           'Alguém';
 
-        await announceTermoWin(this.container.client, channel, name, result);
-      } catch {
-        /* silently ignore */
+        await deliverTermoWinToDiscord({
+          client: this.container.client,
+          api,
+          guildId: interaction.guildId,
+          userId,
+          wordDate: win.wordDate,
+          channelId,
+          name,
+        });
+      } catch (error) {
+        logger.warn(
+          'Terminhos: immediate win delivery failed; poller will retry',
+          { userId, guildId: interaction.guildId, error },
+        );
       }
     }
   }

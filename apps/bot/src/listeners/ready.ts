@@ -1,4 +1,4 @@
-import { announceTermoWin } from '@marquinhos/commands/games/announceTermoWin';
+import { deliverTermoWinToDiscord } from '@marquinhos/commands/games/deliverTermoWin';
 import {
   previousRecifeDate,
   wordleTimeZone,
@@ -458,31 +458,27 @@ async function broadcastTermoWins(client: Client<true>): Promise<void> {
       const channelId = cfgRes.data.channelId;
       if (!channelId) continue;
 
-      const winsRes = await api.getUnannouncedWordleWins(guildId);
+      const winsRes = await api.getWordleAnnouncementDeliveries(guildId);
       const wins = winsRes.data;
       if (!wins || wins.length === 0) continue;
-
-      const channel = asTextChannel(client.channels.cache.get(channelId));
-      if (!channel) continue;
 
       const guild = client.guilds.cache.get(guildId);
 
       for (const win of wins) {
         try {
-          // Claim before announcing, not after: /termo's own instant
-          // announcement races this poller, and claiming after sending
-          // would leave a window where both see the win as unannounced and
-          // both post it.
-          const claimRes = await api.markWordleAnnounced(win.userId, guildId);
-          const claimed = claimRes.data.claimed;
-          if (!claimed) continue;
-
           const member = await guild?.members
             .fetch(win.userId)
             .catch(() => null);
           const name = member?.nickname || member?.displayName || 'Alguém';
 
-          await announceTermoWin(client, channel, name, win, {
+          await deliverTermoWinToDiscord({
+            client,
+            api,
+            guildId,
+            userId: win.userId,
+            wordDate: win.wordDate,
+            channelId,
+            name,
             showPlayButton: true,
           });
         } catch (err) {

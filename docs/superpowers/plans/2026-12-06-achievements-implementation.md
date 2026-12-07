@@ -40,7 +40,7 @@ existentes do bot. Sem novas dependências.
       commit preservando o CSS visual existente.
 - [x] 3. Atribuição persistente por partida e entrega/edição recuperável de
       anúncios. Migrations, contratos, API e testes em PostgreSQL isolado; commit.
-- [ ] 4. Cartão de colagem com arte local; bot envia resultado e conquistas na
+- [x] 4. Cartão de colagem com arte local; bot envia resultado e conquistas na
       mesma mensagem e edita entregas atrasadas. Testes de imagem e entrega; commit.
 - [ ] 5. Revisão de escopo e padrões, inspeção desktop/celular, testes dos
       pacotes afetados, tipos, lint, build da documentação e registro final; commit.
@@ -81,3 +81,8 @@ pendentes ao iniciar; alterações de produto serão verificadas por etapa.
   explicitamente as quatro adições Nest (4 testes, 467 assertions).
 - Activity: commit `bb34b776`. A partida de inspeção visual também confirmou
   persistência real do acerto, desbloqueio e XP no banco de teste.
+
+- Backend commit: `a2de6ed9`; suíte completa da API: 1.820 testes, zero falhas.
+- Bot: 273 testes completos e 18 testes focados finais passaram; tipos e lint
+  aprovados. Build produziu os executáveis e empacotou as 112 artes PNG locais.
+  Colagem PNG inspecionada, com nomes, raridade e XP dentro de cada adesivo.

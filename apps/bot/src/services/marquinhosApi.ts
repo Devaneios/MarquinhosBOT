@@ -439,6 +439,40 @@ export class MarquinhosApiService {
     });
   }
 
+  /** Lists retryable win sends and same-message achievement updates. */
+  async getWordleAnnouncementDeliveries(guildId: string) {
+    return callContract(this.client, wordle.listAnnouncementDeliveries, {
+      params: { guildId },
+    });
+  }
+
+  /** Claims a fenced snapshot before sending or editing a Discord message. */
+  async claimWordleAnnouncementDelivery(
+    body: ContractRequest<typeof wordle.claimAnnouncementDelivery>['body'],
+  ) {
+    return callContract(this.client, wordle.claimAnnouncementDelivery, {
+      body,
+    });
+  }
+
+  /** Records the exact delivered snapshot and original Discord message. */
+  async completeWordleAnnouncementDelivery(
+    body: ContractRequest<typeof wordle.completeAnnouncementDelivery>['body'],
+  ) {
+    return callContract(this.client, wordle.completeAnnouncementDelivery, {
+      body,
+    });
+  }
+
+  /** Releases failed work without treating an uncertain send as safe to repeat. */
+  async releaseWordleAnnouncementDelivery(
+    body: ContractRequest<typeof wordle.releaseAnnouncementDelivery>['body'],
+  ) {
+    return callContract(this.client, wordle.releaseAnnouncementDelivery, {
+      body,
+    });
+  }
+
   // Only autocomplete uses this, and it must answer within Discord's 3
   // seconds, so a slow API gets no second try.
   async validateWordleGuess(guildId: string, guess: string) {
