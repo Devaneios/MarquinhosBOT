@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const gameIdSchema = z.enum([
   'slots',
+  'blackjack',
   'pong',
   'wordle',
   'cards',
@@ -24,6 +25,17 @@ export const gameIdSchema = z.enum([
 ]);
 
 export type GameId = z.infer<typeof gameIdSchema>;
+
+export const privateCasinoGames = [
+  'slots',
+  'blackjack',
+] as const satisfies readonly GameId[];
+/** These games require a signed single-player guild session and cannot enter a shared room. */
+export function isPrivateCasino(
+  game: GameId,
+): game is (typeof privateCasinoGames)[number] {
+  return privateCasinoGames.some((id) => game === id);
+}
 
 // 'multi' is the only mode where two connections share one match; 'single'
 // (vs. the bot) and 'local' (hot-seat on one keyboard) are private to the

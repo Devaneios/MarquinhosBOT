@@ -25,10 +25,15 @@ function renderHub() {
 }
 
 describe('HubScreen', () => {
-  it('publishes Terminhos and slots even when other games are playable', () => {
+  it('publishes Terminhos, slots and blackjack even when other games are playable', () => {
     renderHub();
 
-    expect(screen.getAllByRole('link')).toHaveLength(2);
+    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(
+      screen
+        .getByRole('link', { name: 'Jogar Blackjack' })
+        .getAttribute('href'),
+    ).toBe('/games/blackjack');
     expect(
       screen
         .getByRole('link', { name: 'Jogar Caça-níqueis' })

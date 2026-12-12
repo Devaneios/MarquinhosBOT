@@ -73,7 +73,9 @@ export function GamePreview({
           : 'min-h-64 bg-marquinhos-bg/40 px-4 py-7 sm:min-h-80 sm:px-6 md:py-10 [@media(max-height:600px)]:min-h-0 [@media(max-height:600px)]:py-5',
       )}
     >
-      {gameId === 'slots' ? (
+      {gameId === 'blackjack' ? (
+        <img alt="" width="112" height="112" src="/blackjack.svg" />
+      ) : gameId === 'slots' ? (
         <span className="rounded-xl border-4 border-amber-400 bg-stone-100 p-3 text-3xl shadow-lg">
           <svg
             width="156"

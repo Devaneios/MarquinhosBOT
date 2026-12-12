@@ -1,6 +1,7 @@
 import { GAME_REGISTRY } from '@/games/registry';
 import { getParticipantDisplayNames } from '@/platform/discord/participants';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
+import { isPrivateCasino } from '@marquinhos/contracts/activity/gameId';
 import {
   ACTION_REJECTED,
   parseMessage,
@@ -124,7 +125,7 @@ export function RoomHeader({ onLeave }: RoomHeaderProps) {
       {pickerOpen && !matchInProgress && (
         <div className="flex flex-wrap gap-2">
           {GAME_REGISTRY.filter(
-            (g) => g.status === 'PLAY' && g.id !== 'slots',
+            (g) => g.status === 'PLAY' && !isPrivateCasino(g.id),
           ).map((g) => (
             <button
               key={g.id}

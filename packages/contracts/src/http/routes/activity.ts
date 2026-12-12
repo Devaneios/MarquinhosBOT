@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { activityModeSchema, gameIdSchema } from '../../activity/gameId';
+import {
+  activityModeSchema,
+  gameIdSchema,
+  isPrivateCasino,
+  privateCasinoGames,
+} from '../../activity/gameId';
 import { defineContract, envelope } from '../contract';
 
 const requiredString = z.string().min(1);
@@ -222,11 +227,11 @@ export const wsSession = defineContract({
       roomId: z.string().min(1).optional(),
     })
     .superRefine((body, context) => {
-      if (body.game === 'slots' && body.mode !== 'single')
+      if (isPrivateCasino(body.game) && body.mode !== 'single')
         context.addIssue({
           code: 'custom',
           path: ['mode'],
-          message: 'Slots requires single mode',
+          message: 'Slots and Blackjack require single mode',
         });
       if (body.mode === 'multi' && !body.roomId) {
         context.addIssue({
@@ -239,7 +244,7 @@ export const wsSession = defineContract({
   response: envelope(wsSessionSchema),
   docs: {
     description:
-      'Issue a five-minute credential for joining a Colyseus match. Multi mode requires a room ID. Slots requires single mode. Multi mode, Slots and daily Wordle require guild membership. Pong reads options.bestOf and options.ranked, while Truco reads options.winningScore. Unsupported option values fall back to ruleset defaults.',
+      'Issue a five-minute credential for joining a Colyseus match. Multi mode requires a room ID. Slots and Blackjack require single mode. Multi mode, Slots, Blackjack and daily Wordle require guild membership. Pong reads options.bestOf and options.ranked, while Truco reads options.winningScore. Unsupported option values fall back to ruleset defaults.',
     tags: activityTags,
     security: activitySecurity,
     examples: {
@@ -484,13 +489,13 @@ export const createRoom = defineContract({
     accessToken: requiredString,
     instanceId: requiredString,
     guildId: requiredString,
-    game: gameIdSchema.exclude(['slots']),
+    game: gameIdSchema.exclude(privateCasinoGames),
     queueEnabled: z.boolean(),
   }),
   response: envelope(createdRoomSchema),
   docs: {
     description:
-      'Allocate a multiplayer room ID and issue a credential for its creator in the specified Discord Activity instance. Slots is single-player only. The creator chooses whether to enable the player queue.',
+      'Allocate a multiplayer room ID and issue a credential for its creator in the specified Discord Activity instance. Slots and Blackjack are single-player only. The creator chooses whether to enable the player queue.',
     tags: activityTags,
     security: activitySecurity,
     examples: {

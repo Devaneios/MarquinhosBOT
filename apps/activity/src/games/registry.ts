@@ -1,5 +1,6 @@
 import { battleshipGame } from '@/games/battleship';
 import { bingoSpeedGame } from '@/games/bingo-speed';
+import { blackjackGame } from '@/games/blackjack';
 import { boggleWordRaceGame } from '@/games/boggle-word-race';
 import { cardsGame } from '@/games/cards';
 import { checkersGame } from '@/games/checkers';
@@ -22,6 +23,7 @@ import type { GameModule } from './GameModule';
 
 export const GAME_REGISTRY: GameModule[] = [
   slotsGame,
+  blackjackGame,
   cardsGame,
   pongGame,
   wordleGame,

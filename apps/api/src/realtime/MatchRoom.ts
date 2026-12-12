@@ -1,5 +1,6 @@
 import {
   gameIdSchema,
+  isPrivateCasino,
   type ActivityMode,
   type GameId,
 } from '@marquinhos/contracts/activity/gameId';
@@ -55,7 +56,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
         ADAPTER_REGISTRY[g] !== undefined &&
         g !== 'cards' &&
         g !== 'pong' &&
-        g !== 'slots',
+        !isPrivateCasino(g),
     ),
   );
 
@@ -150,13 +151,13 @@ export function createMatchRoom(dependencies: RoomDependencies) {
         }
       }
       if (
-        this.game === 'slots' &&
-        (session.game !== 'slots' ||
+        isPrivateCasino(this.game) &&
+        (session.game !== this.game ||
           session.mode !== 'single' ||
           !session.guildMembershipVerified ||
           session.guildId !== this.identity.guildId)
       )
-        throw new Error('Invalid slots session');
+        throw new Error('Invalid private casino session');
       if (this.game === 'wordle' && !canPlayCommunityWordle(session)) {
         throw new Error(WORDLE_MEMBERSHIP_ERROR);
       }
@@ -369,7 +370,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
         'switch_game',
         (client: AuthedClient, payload: unknown) => {
           const auth = requireAuth(client);
-          if (this.game === 'slots' || auth.userId !== this.hostUserId) {
+          if (isPrivateCasino(this.game) || auth.userId !== this.hostUserId) {
             client.send(ACTION_REJECTED, {
               error: 'Only the host can switch games',
             });
@@ -574,7 +575,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     }
 
     override async onDrop(client: AuthedClient) {
-      if (this.game !== 'wordle' && this.game !== 'slots') return;
+      if (this.game !== 'wordle' && !isPrivateCasino(this.game)) return;
       for (const limiter of this.rateLimiters.values()) limiter.clear(client);
       this.reconnectDrops.set(client.sessionId, this.sessionGeneration);
       try {

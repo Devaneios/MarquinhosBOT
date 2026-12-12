@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Marquinhos com as mãos apoiadas na mesa</title>
+  <g id="gabinete">
+    <path fill="#21112e" d="M7 1h17v1h1v1h1v1h1v15h-1v1h-1v1H7v-1H6v-1H4V4h1V3h1V2h1z"/>
+    <path fill="#471f66" d="M7 2h17v1h1v1h1v15H7v-1H5V4h1V3h1z"/>
+    <path fill="#7538a3" d="M8 2h16v1h1v1h1v15h-1v1H8v-1H7v-1H6V4h1V3h1z"/>
+    <path fill="#b45ce8" d="M9 2h15v1h1v1h1v14h-1v1H9v-1H7V4h1V3h1z"/>
+    <path fill="#df99ff" d="M9 2h15v1h1v1h1v3h-1V5h-1V4H9v1H8V3h1z"/>
+    <path fill="#7538a3" d="M9 4h16v14H9z"/>
+    <path fill="#071309" d="M10 4h14v1h1v12h-1v1H10v-1H9V5h1z"/>
+    <path fill="#0e2211" d="M10 5h14v12H10z"/>
+    <path fill="#144a1c" d="M10 5h3v1h-2v1h-1zm14 12h-3v-1h2v-1h1z"/>
+  </g>
+  <style>
+    .face { display: none; fill: #25ff36 }
+    .face:target { display: inline }
+    .face:target ~ #rosto { display: none }
+  </style>
+  <g id="wink" class="face">
+    <path d="M11 7h3v3h-3zM20 7h3v1h-2v1h2v1h-3V9h-1V8h1zM13 13h1v1h6v-2h2v2h-1v1h-7v-1h-1z"/>
+    <path fill="#a6ffab" d="M11 7h1v1h-1z"/>
+  </g>
+  <g id="joy" class="face">
+    <path d="M11 8h1V7h2v1h1v2h-1V9h-2v1h-1zM19 8h1V7h2v1h1v2h-1V9h-2v1h-1zM13 12h8v2h-1v1h-6v-1h-1z"/>
+    <path fill="#a6ffab" d="M15 14h4v1h-4z"/>
+  </g>
+  <g id="stars" class="face">
+    <path d="M12 6h1v1h1v1h1v1h-1v1h-1v1h-1v-1h-1V9h-1V8h1V7h1zM21 6h1v1h1v1h1v1h-1v1h-1v1h-1v-1h-1V9h-1V8h1V7h1zM14 12h6v2h-1v1h-4v-1h-1z"/>
+    <path fill="#a6ffab" d="M11 8h3v1h-3zM20 8h3v1h-3z"/>
+  </g>
+  <g id="surprise" class="face">
+    <path d="M11 6h4v4h-4zM19 6h4v4h-4zM15 12h4v4h-4z"/>
+    <path fill="#0e2211" d="M12 7h2v2h-2zM20 7h2v2h-2zM16 13h2v2h-2z"/>
+  </g>
+  <g id="poker" class="face">
+    <path d="M11 8h4v2h-4zM19 8h4v2h-4zM14 13h6v1h-6z"/>
+  </g>
+  <g id="curious" class="face">
+    <path d="M11 6h4v1h-4zM12 8h3v3h-3zM20 8h2v2h-2zM15 14h3v-1h2v1h-1v1h-4z"/>
+    <path fill="#a6ffab" d="M12 8h1v1h-1z"/>
+  </g>
+  <g id="worried" class="face">
+    <path d="M11 7h2V6h2v1h-1v1h-3zM19 6h2v1h2v1h-3V7h-1zM12 9h2v2h-2zM20 9h2v2h-2zM14 14h1v-1h4v1h1v1h-1v-1h-4v1h-1z"/>
+  </g>
+  <g id="sleepy" class="face">
+    <path d="M11 9h1v1h2V9h1v2h-4zM19 9h1v1h2V9h1v2h-4zM16 13h2v2h-2z"/>
+  </g>
+  <g id="side" class="face">
+    <path d="M11 7h4v4h-2V8h-2zM19 7h4v4h-2V8h-2zM14 14h5v-1h2v1h-1v1h-6z"/>
+  </g>
+  <g id="oops" class="face">
+    <path d="M11 7h1v1h1v1h1v1h-1v1h-1v1h-1v-2h1V9h-1zM23 7h-1v1h-1v1h-1v1h1v1h1v1h1v-2h-1V9h1zM14 13h2v1h2v-1h2v1h-1v1h-4v-1h-1z"/>
+  </g>
+  <g id="rosto">
+    <path fill="#25ff36" d="M11 7h3v3h-3zm9 0h3v3h-3zm2 6v1h-1v1h-7v-1h-1v-1h1v1h7v-1z"/>
+    <path fill="#a6ffab" d="M11 7h1v1h-1zm9 0h1v1h-1z"/>
+    <path fill="#144a1c" d="M11 10h3v1h-3zm9 0h3v1h-3zm-5 5h5v1h-5z"/>
+  </g>
+  <g id="uniforme">
+    <path fill="#21112e" d="M9 20h15v2h2v2h1v6H6v-6h1v-2h2z"/>
+    <path fill="#471f66" d="M9 21h4v4h1v2h1v2H8v-6h1zm11 0h3v2h2v6h-7v-2h1v-2h1z"/>
+    <path fill="#fff4d9" d="M12 21h9v3h-2v2h-1v2h-1v1h-1v-1h-1v-2h-1v-2h-2z"/>
+    <path fill="#21112e" d="M11 20h4v1h3v-1h4v5h-4v-1h-3v1h-4zm5 6h1v1h-1z"/>
+    <path fill="#e73358" d="M12 21h2v1h5v-1h2v3h-2v-1h-5v1h-2z"/>
+    <path fill="#ffcc65" d="M15 22h3v1h-3z"/>
+  </g>
+  <g id="maos">
+    <path fill="#21112e" d="M4 25h5v1h2v5H2v-5h2zm19 0h5v1h2v5h-9v-5h2z"/>
+    <path fill="#b45ce8" d="M4 26h5v1h1v3H3v-3h1zm19 0h5v1h1v3h-7v-3h1z"/>
+    <path fill="#df99ff" d="M4 26h5v1H4zm19 0h5v1h-5z"/>
+    <path fill="#7538a3" d="M5 28h1v2H5zm2 0h1v2H7zm17 0h1v2h-1zm2 0h1v2h-1z"/>
+  </g>
+</svg>

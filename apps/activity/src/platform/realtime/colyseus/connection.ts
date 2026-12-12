@@ -1,6 +1,9 @@
 import { devinfo, devwarn } from '@/shared/logging/devlog';
 import { Client, type Room } from '@colyseus/sdk';
-import type { GameId } from '@marquinhos/contracts/activity/gameId';
+import {
+  isPrivateCasino,
+  type GameId,
+} from '@marquinhos/contracts/activity/gameId';
 import type { WsSession } from '@marquinhos/contracts/http/routes/activity';
 
 export interface ActivityMessage {
@@ -40,12 +43,13 @@ export function connectToRoom(
       game,
     })
     .then((room) => {
-      if (game === 'wordle' || game === 'slots')
+      if (game === 'wordle' || isPrivateCasino(game))
         room.reconnection.minUptime = 0;
       room.onMessage('*', (type, payload) =>
         onMessage({ type: String(type), payload }),
       );
       if (game === 'pong') room.send('sync');
+      if (game === 'blackjack') room.send('blackjack_sync');
       if (game === 'slots') room.send('slots_sync');
       if (game === 'wordle') room.send('wordle_sync');
       return room;
@@ -73,6 +77,7 @@ export function wireRoomLifecycle(
   room.onReconnect(() => {
     devinfo('[colyseus] reconnected');
     onConnectionStateChange('connected');
+    if (game === 'blackjack') room.send('blackjack_sync');
     if (game === 'slots') room.send('slots_sync');
     if (game === 'wordle') room.send('wordle_sync');
   });

@@ -33,3 +33,16 @@ export function determineWinner(
   if (playerTotal < dealerTotal) return 'lose';
   return 'push';
 }
+
+/** Scores suit-major deck indices. A soft hand has a second playable value ten points lower. */
+export function handValue(cards: readonly number[]) {
+  let total = 0;
+  let ace = false;
+  for (const card of cards) {
+    const rank = card % 13;
+    if (rank === 0) ace = true;
+    total += Math.min(10, rank + 1);
+  }
+  const soft = ace && total <= 11;
+  return { total: soft ? total + 10 : total, soft };
+}

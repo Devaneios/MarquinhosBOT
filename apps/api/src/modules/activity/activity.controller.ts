@@ -1,3 +1,4 @@
+import { isPrivateCasino } from '@marquinhos/contracts/activity/gameId';
 import type { ContractResponseInput } from '@marquinhos/contracts/http/contract';
 import * as contract from '@marquinhos/contracts/http/routes/activity';
 import { roomListingSchema } from '@marquinhos/contracts/http/routes/activity';
@@ -78,7 +79,7 @@ export class ActivityController {
     const requiresGuildMembership =
       request.mode === 'multi' ||
       request.game === 'wordle' ||
-      request.game === 'slots';
+      isPrivateCasino(request.game);
     const user = requiresGuildMembership
       ? await this.access.authenticateMember(accessToken, request.guildId)
       : await this.access.authenticate(accessToken);

@@ -1,6 +1,9 @@
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { useNavigateHome } from '@/shared/motion/transitions';
-import { isGameId } from '@marquinhos/contracts/activity/gameId';
+import {
+  isGameId,
+  isPrivateCasino,
+} from '@marquinhos/contracts/activity/gameId';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { RoomLobbyScreen, type RoomReadyInfo } from './screens/RoomLobbyScreen';
@@ -17,7 +20,7 @@ export function RoomRoute({ identity }: { identity: DiscordIdentity }) {
       <RoomLobbyScreen
         identity={identity}
         preselectedGame={
-          isGameId(createGame) && createGame !== 'slots'
+          isGameId(createGame) && !isPrivateCasino(createGame)
             ? createGame
             : undefined
         }

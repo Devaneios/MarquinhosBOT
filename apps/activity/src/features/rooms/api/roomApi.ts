@@ -1,7 +1,10 @@
 import { apiBase } from '@/platform/api/apiBase';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { fetchContract } from '@marquinhos/api-client/browser';
-import type { GameId } from '@marquinhos/contracts/activity/gameId';
+import {
+  isPrivateCasino,
+  type GameId,
+} from '@marquinhos/contracts/activity/gameId';
 import type {
   CreatedRoom,
   RoomListing,
@@ -19,8 +22,8 @@ export function createRoom({
   identity: DiscordIdentity;
   queueEnabled: boolean;
 }): Promise<CreatedRoom> {
-  if (game === 'slots')
-    return Promise.reject(new Error('Caça-níqueis é individual.'));
+  if (isPrivateCasino(game))
+    return Promise.reject(new Error('Este jogo é individual.'));
   return fetchContract(apiBase(), activityApi.createRoom, {
     body: {
       accessToken: identity.accessToken,

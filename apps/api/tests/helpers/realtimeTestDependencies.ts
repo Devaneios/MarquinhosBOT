@@ -1,4 +1,5 @@
 import { db, type Db } from '@marquinhos/database/client';
+import { BlackjackService } from '../../src/modules/activity/games/blackjack/blackjack.service';
 import { BoggleWordBankService } from '../../src/modules/activity/games/boggle/boggle-word-bank.service';
 import { PongCompetitionService } from '../../src/modules/activity/games/pong/pong-competition.service';
 import { AchievementService } from '../../src/modules/gamification/achievement.service';
@@ -16,6 +17,7 @@ export function createRealtimeTestDependencies(
   const achievements = new AchievementService(leveling, database);
 
   return {
+    blackjack: new BlackjackService(database),
     gamification: new GamificationService(leveling, achievements, database),
     wordle: createWordleTestService(undefined, database),
     wordBank: new WordBankService(database),

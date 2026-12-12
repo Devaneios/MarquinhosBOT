@@ -1,3 +1,4 @@
+import { isPrivateCasino } from '@marquinhos/contracts/activity/gameId';
 import { readPongSessionOptions } from '@marquinhos/contracts/activity/games/pong';
 import type * as contract from '@marquinhos/contracts/http/routes/activity';
 import {
@@ -76,7 +77,7 @@ export class ActivitySessionService {
       guildId,
       mode,
       game,
-      ...((game === 'wordle' || game === 'slots') && mode !== 'multi'
+      ...((game === 'wordle' || isPrivateCasino(game)) && mode !== 'multi'
         ? { guildMembershipVerified: true }
         : {}),
       ...(difficulty !== undefined ? { difficulty } : {}),

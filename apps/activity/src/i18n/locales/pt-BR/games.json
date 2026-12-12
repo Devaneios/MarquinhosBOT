@@ -138,5 +138,231 @@
   "snake-game": {
     "name": "Snake",
     "blurb": "Faça sua cobrinha crescer, desvie das paredes e de si mesma, e sobreviva mais que o adversário."
+  },
+  "blackjack": {
+    "dealing": "Distribuindo as cartas…",
+    "moving": "Jogada em andamento…",
+    "dealerTurn": "Vez da banca",
+    "name": "Blackjack",
+    "category": "Cartas · Solo",
+    "blurb": "Enfrente a banca e chegue mais perto de 21 sem passar. Use as mesmas moedas do Caça-níqueis.",
+    "hidden": "Carta fechada",
+    "balance": "Moedas",
+    "dealer": "Banca",
+    "bet": "Aposta",
+    "inPlay": "Na mesa",
+    "pays": "Blackjack paga 3 por 2",
+    "you": "Você",
+    "hand": "Mão {{n}}",
+    "waiting": "Aguardando a mesa…",
+    "start": "Escolha uma ficha",
+    "lost": "Conexão encerrada. Volte pelo menu para retomar.",
+    "choose": "Sua vez",
+    "turn": "Sua vez · mão {{n}}",
+    "win": "Vitória",
+    "loss": "Derrota",
+    "natural": "Blackjack!",
+    "push": "Empate",
+    "hit": "Comprar",
+    "stand": "Parar",
+    "double": "Dobrar",
+    "split": "Dividir",
+    "deal": "Apostar {{bet}}",
+    "again": "Jogar por {{bet}}",
+    "empty": "Saldo abaixo de 10 moedas.",
+    "lower": "Escolha uma ficha menor.",
+    "fast": "Rápido",
+    "refresh": "Atualizar saldo",
+    "rules": "Como jogar",
+    "rulesText": "Chegue mais perto de 21 que a banca sem ultrapassar. O ás vale 1 ou 11. A banca para em 17, inclusive com ás valendo 11. Vitória paga 1 por 1 e empate devolve a aposta. Só as duas cartas iniciais podem formar blackjack.",
+    "splitText": "Dobrar adiciona outra aposta e compra uma última carta. Divida um par do mesmo valor impresso uma vez pela mesma aposta. Ases divididos recebem só uma carta cada. Nas demais mãos, você pode dobrar antes de comprar.",
+    "resume": "A aposta sai do saldo ao jogar. Ao voltar no mesmo servidor, você retoma a mão em aberto.",
+    "records": "Recordes e histórico",
+    "stats": "{{rounds}} rodadas · {{wins}} com lucro · Melhor resultado +{{best}} · Saldo líquido {{net}}",
+    "awards": "Conquistas",
+    "first": "Primeira rodada com lucro",
+    "ace": "Vencer com blackjack",
+    "two": "Vencer as duas mãos divididas",
+    "history": "Últimas rodadas",
+    "none": "Nenhuma rodada concluída.",
+    "speech": {
+      "welcome": [
+        "Opa! Eu sou o MarquinhosBOT.",
+        "Chegou bem na hora. Acabei de embaralhar.",
+        "Puxa uma cadeira. A mesa é sua!",
+        "Boa! Já ajeitei a gravata."
+      ],
+      "resume": [
+        "Guardei do jeitinho que tava. *piscadela*",
+        "Onde a gente parou?",
+        "Olha quem voltou!",
+        "Ninguém mexeu nas suas cartas."
+      ],
+      "chip": [
+        "Hmmm...",
+        "Essa é a tua.",
+        "Decide essa aposta aí.",
+        "Anotado."
+      ],
+      "deal": [
+        "Duas pra você, duas pra mim.",
+        "Lá vai!",
+        "Uma pra cá, outra pra lá…",
+        "Cartas na mesa!",
+        "Vamos ver o que saiu."
+      ],
+      "hit": [
+        "Opa, mais uma!",
+        "Tá na mão!",
+        "Gostou?",
+        "Cartas, cartinhas"
+      ],
+      "dealerDraw": [
+        "Deixa eu ver o que vem…",
+        "Ainda não deu 17.",
+        "Agora eu compro.",
+        "Mais uma pra mim!"
+      ],
+      "stand": [
+        "Parou por aqui.",
+        "Fechou essa mão!",
+        "Essa mão fica como está.",
+        "Pediu pra parar..."
+      ],
+      "double": [
+        "Metade do dobro pra você.",
+        "Aposta em dobro.",
+        "Dobrei a aposta!",
+        "Dobrou ou nada"
+      ],
+      "split": [
+        "Agora são duas!",
+        "Cada um com o seu.",
+        "Separei o par pra você.",
+        "Uma aqui, outra ali. Pronto!"
+      ],
+      "next": [
+        "Agora, a segunda mão.",
+        "Vamos pra mão da direita.",
+        "Falta decidir a outra mão.",
+        "A primeira fechou. Vez da segunda!"
+      ],
+      "twentyOne": [
+        "Cravou 21!",
+        "Vinte e um na mosca!",
+        "Nem um ponto a mais. 21!",
+        "Chegou no teto: 21!"
+      ],
+      "natural": [
+        "Blackjack de primeira!",
+        "Ás e dez pontos. Que dupla!",
+        "Duas cartas, 21.",
+        "Blackjack!",
+        "Vinte e um logo de cara!"
+      ],
+      "dealerNatural": [
+        "Blackjack, que azar!",
+        "Opa, tirei 21 de saída.",
+        "Ás e dez pontos pra mim!",
+        "Meu blackjack veio de primeira."
+      ],
+      "bothNatural": [
+        "Dois blackjacks! Deu empate.",
+        "Um blackjack pra cada lado!",
+        "Olha só, dois 21 de saída!",
+        "Blackjack em dobro e ninguém leva."
+      ],
+      "bust": [
+        "Ih, passou de 21.",
+        "Essa última pesou.",
+        "Passou do ponto!",
+        "Opa, estourou a mão."
+      ],
+      "dealerBust": [
+        "Passei de 21. Essa é sua!",
+        "Eita, eu que estourei!",
+        "Comprei demais. Você levou!",
+        "Minha conta passou do limite."
+      ],
+      "win": [
+        "Essa é sua!",
+        "Levou a melhor!",
+        "Boa!",
+        "Ganhei? Não. Você ganhou!",
+        "Pode conferir, você levou."
+      ],
+      "loss": [
+        "Essa ficou com a banca.",
+        "Levei essa por aqui.",
+        "Dessa vez deu banca.",
+        "Minha mão levou a melhor."
+      ],
+      "push": [
+        "Empate! Devolvi sua ficha.",
+        "Iguais até no placar.",
+        "Ninguém levou. Tudo de volta!",
+        "Deu empate. A aposta volta."
+      ],
+      "splitWin": [
+        "As duas são suas!",
+        "Duas mãos, duas vitórias!",
+        "Levou a da esquerda e a da direita.",
+        "Fez dois a zero na banca!"
+      ],
+      "splitLoss": [
+        "A banca levou as duas.",
+        "As duas ficaram comigo.",
+        "Dessa vez, ganhei nas duas mãos.",
+        "Duas pra banca nessa rodada."
+      ],
+      "splitMixed": [
+        "Uma de cada jeito, hein?",
+        "Duas mãos, destinos diferentes.",
+        "Cada mão contou uma história.",
+        "Olha o resultado de cada lado."
+      ],
+      "low": [
+        "Essa ficha não cabe no saldo.",
+        "O saldo ficou abaixo da ficha.",
+        "Essa ficha ficou grande demais.",
+        "Essa aposta passou do saldo."
+      ],
+      "empty": [
+        "O mínimo da mesa é 10 moedas.",
+        "O saldo ficou abaixo do mínimo.",
+        "Não dá pra cobrir a ficha de 10.",
+        "Menos de 10 moedas na carteira."
+      ],
+      "rejected": [
+        "Opa, confere a mesa de novo.",
+        "Essa jogada não entrou.",
+        "A mesa mudou. Dá uma olhada.",
+        "Essa não deu pra fazer."
+      ],
+      "idle": [
+        "Essa gravata tá reta?",
+        "Pisca uma vez se ainda tá aí.",
+        "Juro que vi um pixel se mexer.",
+        "Alguém aí pediu café?",
+        "Tô treinando minha cara de pôquer.",
+        "Já contei as cartas. São 52.",
+        "Se eu dormir, viro protetor de tela.",
+        "Esse feltro combina com meus olhos.",
+        "Sem pressa. Eu fico por aqui.",
+        "Será que dá pra jogar paciência?",
+        "Acho que ouvi uma ficha cair.",
+        "Tem um fiapo na minha gravata."
+      ],
+      "thinking": [
+        "Pode pensar. Eu espero.",
+        "Minha cara não entrega nada, né?",
+        "Vou ficar bem quietinho… agora.",
+        "Tá fazendo a conta de cabeça?",
+        "Se precisar, conto nos pixels.",
+        "Eu também penso melhor em silêncio.",
+        "As cartas não vão sair correndo.",
+        "Tô aqui segurando a mesa."
+      ]
+    }
   }
 }

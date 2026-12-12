@@ -201,18 +201,21 @@ describe('wsSession body', () => {
   });
 });
 
-it('allows slots only in private single mode', () => {
-  const base = {
-    accessToken: 'token',
-    instanceId: 'instance',
-    guildId: 'guild',
-    game: 'slots',
-  };
-  expect(wsSession.body.safeParse({ ...base, mode: 'single' }).success).toBe(
-    true,
-  );
-  for (const mode of ['multi', 'local'])
-    expect(
-      wsSession.body.safeParse({ ...base, mode, roomId: 'ROOM01' }).success,
-    ).toBe(false);
-});
+it.each(['slots', 'blackjack'])(
+  'allows %s only in private single mode',
+  (game) => {
+    const base = {
+      accessToken: 'token',
+      instanceId: 'instance',
+      guildId: 'guild',
+      game,
+    };
+    expect(wsSession.body.safeParse({ ...base, mode: 'single' }).success).toBe(
+      true,
+    );
+    for (const mode of ['multi', 'local'])
+      expect(
+        wsSession.body.safeParse({ ...base, mode, roomId: 'ROOM01' }).success,
+      ).toBe(false);
+  },
+);

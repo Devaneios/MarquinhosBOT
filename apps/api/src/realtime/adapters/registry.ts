@@ -3,6 +3,7 @@ import type { GameRoomAdapter } from '../GameRoomAdapter';
 import type { RoomDependencies } from '../room-dependencies';
 import { battleshipAdapter } from './battleshipAdapter';
 import { bingoSpeedAdapter } from './bingoSpeedAdapter';
+import { blackjackAdapter } from './blackjackAdapter';
 import { boggleAdapter } from './boggleAdapter';
 import { cardTableAdapter } from './cardTableAdapter';
 import { checkersAdapter } from './checkersAdapter';
@@ -33,6 +34,7 @@ export function createAdapterRegistry(
   });
 
   return {
+    blackjack: withDependencies(blackjackAdapter),
     slots: withDependencies(slotsAdapter),
     hangman: withDependencies(hangmanAdapter),
     'tic-tac-toe': withDependencies(ticTacToeAdapter),

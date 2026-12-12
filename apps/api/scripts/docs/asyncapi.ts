@@ -4,6 +4,7 @@ import {
 } from '@marquinhos/contracts/activity/gameId';
 import * as battleship from '@marquinhos/contracts/activity/games/battleship';
 import * as bingoSpeed from '@marquinhos/contracts/activity/games/bingoSpeed';
+import * as blackjack from '@marquinhos/contracts/activity/games/blackjack';
 import * as boggle from '@marquinhos/contracts/activity/games/boggleWordRace';
 import * as cards from '@marquinhos/contracts/activity/games/cards';
 import * as checkers from '@marquinhos/contracts/activity/games/checkers';
@@ -55,6 +56,7 @@ const gameProtocols = {
   'minesweeper-versus': minesweeper,
   pong,
   'rock-paper-scissors': rockPaperScissors,
+  blackjack,
   slots,
   'snake-game': snake,
   'tic-tac-toe': ticTacToe,
@@ -103,6 +105,8 @@ const gameDescriptions: Record<GameId, string> = {
   pong: 'Clients send sequenced input and lobby controls. The server sends binary game snapshots and structured lobby and connection messages.',
   'rock-paper-scissors':
     'The server collects player choices and publishes a round result after both choices are in.',
+  blackjack:
+    'Private guild wallet. Send versioned actions. Sync after reconnect to recover the ongoing hand without resending a wager.',
   slots:
     'Private single-player slots using guild coins. Send versioned actions and request the latest state after reconnecting.',
   'snake-game':

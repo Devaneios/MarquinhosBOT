@@ -304,7 +304,7 @@ describe('ActivityController HTTP routes', () => {
     );
   });
 
-  it.each(['wordle', 'slots'])(
+  it.each(['wordle', 'slots', 'blackjack'])(
     'requires guild membership for %s and marks it verified',
     async (game) => {
       await withServer(

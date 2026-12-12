@@ -7,7 +7,10 @@ import { MenuScreen } from '@/games/shared/shell/menu/MenuScreen';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { getParticipantDisplayNames } from '@/platform/discord/participants';
 import { devwarn } from '@/shared/logging/devlog';
-import type { GameId } from '@marquinhos/contracts/activity/gameId';
+import {
+  isPrivateCasino,
+  type GameId,
+} from '@marquinhos/contracts/activity/gameId';
 import { isQueueEligible } from '@marquinhos/contracts/activity/room';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -224,7 +227,7 @@ export function RoomLobbyScreen({
           ) : pickerOpen ? (
             <div className="flex flex-col gap-2">
               {GAME_REGISTRY.filter(
-                (g) => g.status === 'PLAY' && g.id !== 'slots',
+                (g) => g.status === 'PLAY' && !isPrivateCasino(g.id),
               ).map((g) => (
                 <MenuAction
                   key={g.id}

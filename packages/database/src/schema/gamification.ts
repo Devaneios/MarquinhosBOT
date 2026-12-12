@@ -4,6 +4,7 @@ import {
   check,
   index,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   text,
@@ -159,4 +160,14 @@ export const slotsStats = pgTable(
     primaryKey({ columns: [t.guild_id, t.user_id] }),
     index('idx_slots_stats_prizes').on(t.guild_id, t.best.desc(), t.user_id),
   ],
+);
+
+export const blackjackTables = pgTable(
+  'blackjack_tables',
+  {
+    guild_id: text('guild_id').notNull(),
+    user_id: text('user_id').notNull(),
+    snapshot: jsonb('snapshot').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.guild_id, t.user_id] })],
 );
