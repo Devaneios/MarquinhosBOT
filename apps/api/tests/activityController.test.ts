@@ -304,42 +304,45 @@ describe('ActivityController HTTP routes', () => {
     );
   });
 
-  it('requires guild membership for daily Wordle and marks it verified', async () => {
-    await withServer(
-      async (server) => {
-        const denied = await post(server, '/ws-session', {
-          accessToken: 'tok_abc',
-          instanceId: 'inst-1',
-          guildId: 'other-guild',
-          mode: 'single',
-          game: 'wordle',
-        });
-        expect(denied.status).toBe(403);
+  it.each(['wordle', 'slots'])(
+    'requires guild membership for %s and marks it verified',
+    async (game) => {
+      await withServer(
+        async (server) => {
+          const denied = await post(server, '/ws-session', {
+            accessToken: 'tok_abc',
+            instanceId: 'inst-1',
+            guildId: 'other-guild',
+            mode: 'single',
+            game,
+          });
+          expect(denied.status).toBe(403);
 
-        const allowed = await post(server, '/ws-session', {
-          accessToken: 'tok_abc',
-          instanceId: 'inst-1',
-          guildId: 'my-guild',
-          mode: 'single',
-          game: 'wordle',
-        });
-        const session = wsSessionSchema.parse(
-          (allowed.body as { data: unknown }).data,
-        );
-        expect(verifyWsSessionToken(session.token)).toMatchObject({
-          guildId: 'my-guild',
-          guildMembershipVerified: true,
-        });
-      },
-      {
-        discord: {
-          ...defaultDiscord(),
-          isGuildMember: async (_token: string, guildId: string) =>
-            guildId === 'my-guild',
+          const allowed = await post(server, '/ws-session', {
+            accessToken: 'tok_abc',
+            instanceId: 'inst-1',
+            guildId: 'my-guild',
+            mode: 'single',
+            game,
+          });
+          const session = wsSessionSchema.parse(
+            (allowed.body as { data: unknown }).data,
+          );
+          expect(verifyWsSessionToken(session.token)).toMatchObject({
+            guildId: 'my-guild',
+            guildMembershipVerified: true,
+          });
         },
-      },
-    );
-  });
+        {
+          discord: {
+            ...defaultDiscord(),
+            isGuildMember: async (_token: string, guildId: string) =>
+              guildId === 'my-guild',
+          },
+        },
+      );
+    },
+  );
 
   it('checks membership against the guild claimed in the request', async () => {
     const seen: { token: string; guildId: string }[] = [];

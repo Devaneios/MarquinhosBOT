@@ -7,7 +7,6 @@ export * from './core/GameUtils';
 export * from './casino/blackjack';
 export * from './casino/dice';
 export * from './casino/roulette';
-export * from './casino/slots';
 
 // Strategy Games
 export * from './strategy/maze';

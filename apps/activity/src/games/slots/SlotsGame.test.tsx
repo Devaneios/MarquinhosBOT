@@ -12,7 +12,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { trajectory } from './motion';
 
 it(
-  'sends versioned bets, waits for confirmed prizes and restarts after stop',
+  'sends versioned bets, waits for confirmed prizes and restarts after a finished session',
   async () => {
     const send = mock((_message: ActivityMessage) => {});
     let deliver: (message: ActivityMessage) => void;
@@ -86,11 +86,7 @@ it(
     );
     fireEvent.click(screen.getByLabelText('Diminuir multiplicador'));
     expect(screen.getByRole('status').textContent).toContain('15 × 2');
-    fireEvent.click(screen.getByText('Encerrar partida'));
-    expect(send).toHaveBeenLastCalledWith({
-      type: 'slots_action',
-      payload: { kind: 'stop', version: 1 },
-    });
+    expect(screen.queryByText('Encerrar partida')).toBeNull();
     update({ ...result, version: 2, finished: true });
     fireEvent.click(screen.getByText('Jogar de novo'));
     expect(send).toHaveBeenLastCalledWith({

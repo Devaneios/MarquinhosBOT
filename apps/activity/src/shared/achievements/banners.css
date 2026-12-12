@@ -305,7 +305,7 @@
   color: var(--banner-rarity-highlight);
 }
 
-.achievement-banner-motion:not([inert]) button {
+.achievement-banner-row:not([inert]) .achievement-banner-motion:not([inert]) {
   pointer-events: auto;
 }
 

@@ -174,7 +174,7 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
     if (pending === 'spin') return 'Aguardando resultado…';
     if (rolling) return 'Girando…';
     if (state.finished) return `Fim de jogo · ${state.total} pontos`;
-    if (!last) return 'Escolha o multiplicador e gire';
+    if (!last) return 'Puxe a alavanca para girar';
     if (!last.multiplier) return 'Sem prêmio neste giro';
     const match = last.multiplier === 2 ? 'Par' : 'Trio';
     return `+${last.bet * last.multiplier} pontos · ${match} · ${last.bet} × ${last.multiplier}`;
@@ -186,18 +186,28 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
         <section className="slots-machine slots-live" aria-label="Caça-níqueis">
           <div className="slots-score">
             <span>
-              Giros feitos <b>{displayed?.spins ?? 0}</b>
+              Giros <b>{displayed?.spins ?? 0}</b>
             </span>
             <span>
               Pontos <b>{displayed?.total ?? 0}</b>
             </span>
           </div>
-          <Reels
-            key={rolling ? 'moving' : 'rest'}
-            rest={reels}
-            highlight={!rolling && !!last?.multiplier}
-            spin={rolling ? animation.spin : undefined}
-          />
+          <div className="slots-window">
+            <Reels
+              key={rolling ? 'moving' : 'rest'}
+              rest={reels}
+              highlight={!rolling && !!last?.multiplier}
+              spin={rolling ? animation.spin : undefined}
+            />
+            {!state?.finished && (
+              <Lever
+                disabled={locked}
+                onSpin={() =>
+                  state && act({ kind: 'spin', bet, version: state.version })
+                }
+              />
+            )}
+          </div>
           <p role="status">{status()}</p>
           {state?.finished ? (
             <button
@@ -228,28 +238,6 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
                   +
                 </button>
               </div>
-              <button
-                className="slots-main"
-                disabled={locked}
-                onClick={() =>
-                  state && act({ kind: 'spin', bet, version: state.version })
-                }
-              >
-                {rolling
-                  ? 'Girando…'
-                  : pending === 'spin'
-                    ? 'Aguarde…'
-                    : 'Girar'}
-              </button>
-              <button
-                className="slots-stop"
-                disabled={locked || !state?.spins}
-                onClick={() =>
-                  state && act({ kind: 'stop', version: state.version })
-                }
-              >
-                Encerrar partida
-              </button>
             </>
           )}
         </section>
@@ -291,5 +279,83 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
         </aside>
       </main>
     </div>
+  );
+}
+
+function Lever({
+  disabled,
+  onSpin,
+}: {
+  disabled: boolean;
+  onSpin: () => void;
+}) {
+  const [start, setStart] = useState<number>();
+  const [pull, setPull] = useState(0);
+  const [animate, setAnimate] = useState(false);
+  return (
+    <button
+      className="slots-lever"
+      aria-label="Girar"
+      title="Puxar alavanca"
+      disabled={disabled}
+      onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        setStart(event.clientY);
+      }}
+      onPointerMove={(event) => {
+        if (start === undefined || !event.isPrimary) return;
+        const travel = event.currentTarget.clientHeight * 0.66;
+        setPull(Math.min(1, Math.max(0, (event.clientY - start) / travel)));
+      }}
+      data-animate={animate}
+      onAnimationEnd={() => setAnimate(false)}
+      onPointerUp={() => setAnimate(pull < 0.5)}
+      onLostPointerCapture={() => {
+        setStart(undefined);
+        setPull(0);
+      }}
+      onClick={(event) => {
+        if (event.detail === 0) setAnimate(true);
+        onSpin();
+      }}
+    >
+      <svg viewBox="0 0 32 96" aria-hidden="true" shapeRendering="crispEdges">
+        <path fill="#1e102b" d="M0 32h10v4h10v4h4v18h-4v4H10v4H0z" />
+        <path fill="#ba572e" d="M0 34h8v30H0zM10 38h8v4h4v14h-4v4h-8z" />
+        <path fill="#ffbf43" d="M0 36h8v20H0zM10 40h6v4h4v8H10z" />
+        <path fill="#fff4ad" d="M0 38h8v5H0zM10 44h10v3H10z" />
+        <g transform="translate(17 49)">
+          <g
+            className="slots-arm"
+            style={pull ? { transform: `scaleY(${1 - 2 * pull})` } : undefined}
+          >
+            <path fill="#21122c" d="M-5 -32h10V2H-5z" />
+            <path fill="#807294" d="M-3 -32h6V0h-6z" />
+            <path fill="#fff7da" d="M-2 -32h3V0h-3z" />
+          </g>
+          <g
+            className="slots-knob"
+            style={
+              pull ? { transform: `translateY(${64 * pull}px)` } : undefined
+            }
+          >
+            <path
+              fill="#21122c"
+              d="M-7 -46H7v3h4v4h3v14h-3v4H7v3H-7v-3h-4v-4h-3v-14h3v-4h4z"
+            />
+            <path
+              fill="#a30e41"
+              d="M-6 -44H6v3h3v3h3v12H9v3H6v3H-6v-3h-3v-3h-3v-12h3v-3h3z"
+            />
+            <path
+              fill="#ff3347"
+              d="M-6 -44H6v3h3v11H6v4H-6v-2h-4v-10h2v-3h2z"
+            />
+            <path fill="#fff1cb" d="M-6 -40h6v3h-4v4h-3v-5h1z" />
+          </g>
+        </g>
+      </svg>
+    </button>
   );
 }

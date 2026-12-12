@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio';
 import TurndownService from 'turndown';
 import { gfm } from 'turndown-plugin-gfm';
 
-const MAX_LINKS = 150;
+export const MAX_LINKS = 150;
 const MAX_LABEL_CHARS = 80;
 const MAX_TITLE_CHARS = 200;
 const NOISE_SELECTOR =

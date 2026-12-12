@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { GamesCommand } from '../src/commands/games/games';
-import { SlotsGame } from '../src/game/casino/slots';
+import { DiceGame } from '../src/game/casino/dice';
 import { GameManager } from '../src/game/core/GameManager';
 import { GameType } from '../src/game/core/GameTypes';
 
@@ -11,7 +11,7 @@ function playInteraction(userId: string) {
     channelId: 'channel-play',
     options: {
       getSubcommand: () => 'play',
-      getString: () => 'slots',
+      getString: () => 'dice',
       getUser: () => null,
     },
     reply: mock(async () => ({})),
@@ -23,7 +23,7 @@ afterEach(() => mock.restore());
 describe('/games play', () => {
   // A leftover session blocks the player (and opponent) until it expires.
   it('ends the session when the game fails to start', async () => {
-    spyOn(SlotsGame.prototype, 'start').mockRejectedValue(new Error('boom'));
+    spyOn(DiceGame.prototype, 'start').mockRejectedValue(new Error('boom'));
     const command = Object.create(GamesCommand.prototype) as GamesCommand;
 
     await expect(
@@ -32,6 +32,6 @@ describe('/games play', () => {
 
     const manager = GameManager.getInstance();
     expect(manager.getPlayerSession('player-1', 'guild-play')).toBeUndefined();
-    expect(manager.canUserPlay('player-1', GameType.SLOTS)).toBe(true);
+    expect(manager.canUserPlay('player-1', GameType.DICE)).toBe(true);
   });
 });

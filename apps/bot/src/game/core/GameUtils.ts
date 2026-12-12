@@ -129,7 +129,6 @@ export class GameUtils {
   static getGameTypeEmoji(gameType: GameType): string {
     const emojis: Record<GameType, string> = {
       [GameType.BLACKJACK]: '🃏',
-      [GameType.SLOTS]: '🎰',
       [GameType.ROULETTE]: '🎲',
       [GameType.DICE]: '🎲',
       [GameType.TIC_TAC_TOE]: '⭕',
@@ -143,7 +142,6 @@ export class GameUtils {
   static getGameTypeName(gameType: GameType): string {
     const names: Record<GameType, string> = {
       [GameType.BLACKJACK]: 'Blackjack',
-      [GameType.SLOTS]: 'Caça-níqueis',
       [GameType.ROULETTE]: 'Roleta Russa',
       [GameType.DICE]: 'Dados Mágicos',
       [GameType.TIC_TAC_TOE]: 'Jogo da Velha',

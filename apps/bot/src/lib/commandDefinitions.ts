@@ -300,7 +300,7 @@ export const commandDefinitions = {
       builder
         .setName(name)
         .setDescription(
-          'Central de jogos do Marquinhos - 7 mini games disponíveis!',
+          'Central de jogos do Marquinhos - 6 mini games disponíveis!',
         )
         .addSubcommand((sub) =>
           sub.setName('list').setDescription('Ver todos os jogos disponíveis'),
@@ -315,7 +315,6 @@ export const commandDefinitions = {
                 .setDescription('Escolha o jogo')
                 .setRequired(true)
                 .addChoices(
-                  { name: '🎰 Caça-níqueis', value: 'slots' },
                   { name: '🃏 Blackjack', value: 'blackjack' },
                   { name: '🎲 Dados Mágicos', value: 'dice' },
                   { name: '🔫 Roleta Russa', value: 'roulette' },

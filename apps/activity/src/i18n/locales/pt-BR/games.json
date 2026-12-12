@@ -1,4 +1,9 @@
 {
+  "slots": {
+    "name": "Caça-níqueis",
+    "category": "Sorte · Solo",
+    "blurb": "Gire os três rolos e combine símbolos para ganhar até 100 vezes a aposta."
+  },
   "cards": {
     "name": "Truco",
     "blurb": "Mesa de cartas local, lobby, gerenciamento de mão e fim de partida, ainda sem conexão com um backend multiplayer real."

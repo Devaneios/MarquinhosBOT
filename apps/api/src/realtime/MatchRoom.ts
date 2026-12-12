@@ -51,7 +51,11 @@ export function createMatchRoom(dependencies: RoomDependencies) {
   // ruleset/winningScore/bestOf/ranked) that switch_game has no way to supply.
   const SWITCHABLE_GAMES: ReadonlySet<GameId> = new Set(
     gameIdSchema.options.filter(
-      (g) => ADAPTER_REGISTRY[g] !== undefined && g !== 'cards' && g !== 'pong',
+      (g) =>
+        ADAPTER_REGISTRY[g] !== undefined &&
+        g !== 'cards' &&
+        g !== 'pong' &&
+        g !== 'slots',
     ),
   );
 
@@ -76,7 +80,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     private ctx!: AdapterContext;
     private members: Member[] = [];
     private sessionGeneration = 0;
-    private readonly wordleDrops = new Map<string, number>();
+    private readonly reconnectDrops = new Map<string, number>();
     private hostUserId: string | null = null;
     private mode: ActivityMode = 'multi';
     private queueEnabled = false;
@@ -145,6 +149,14 @@ export function createMatchRoom(dependencies: RoomDependencies) {
           throw new Error('Room key does not match target room');
         }
       }
+      if (
+        this.game === 'slots' &&
+        (session.game !== 'slots' ||
+          session.mode !== 'single' ||
+          !session.guildMembershipVerified ||
+          session.guildId !== this.identity.guildId)
+      )
+        throw new Error('Invalid slots session');
       if (this.game === 'wordle' && !canPlayCommunityWordle(session)) {
         throw new Error(WORDLE_MEMBERSHIP_ERROR);
       }
@@ -357,7 +369,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
         'switch_game',
         (client: AuthedClient, payload: unknown) => {
           const auth = requireAuth(client);
-          if (auth.userId !== this.hostUserId) {
+          if (this.game === 'slots' || auth.userId !== this.hostUserId) {
             client.send(ACTION_REJECTED, {
               error: 'Only the host can switch games',
             });
@@ -562,9 +574,9 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     }
 
     override async onDrop(client: AuthedClient) {
-      if (this.game !== 'wordle') return;
+      if (this.game !== 'wordle' && this.game !== 'slots') return;
       for (const limiter of this.rateLimiters.values()) limiter.clear(client);
-      this.wordleDrops.set(client.sessionId, this.sessionGeneration);
+      this.reconnectDrops.set(client.sessionId, this.sessionGeneration);
       try {
         await this.allowReconnection(client, 30);
       } catch {
@@ -573,8 +585,8 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     }
 
     override onReconnect(client: AuthedClient) {
-      const previousGeneration = this.wordleDrops.get(client.sessionId);
-      this.wordleDrops.delete(client.sessionId);
+      const previousGeneration = this.reconnectDrops.get(client.sessionId);
+      this.reconnectDrops.delete(client.sessionId);
       if (previousGeneration === undefined) return;
       const auth = requireAuth(client);
       const member = this.members.find((item) => item.userId === auth.userId);
@@ -594,8 +606,8 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     }
 
     override onLeave(client: AuthedClient) {
-      const droppedGeneration = this.wordleDrops.get(client.sessionId);
-      this.wordleDrops.delete(client.sessionId);
+      const droppedGeneration = this.reconnectDrops.get(client.sessionId);
+      this.reconnectDrops.delete(client.sessionId);
       if (
         droppedGeneration !== undefined &&
         droppedGeneration !== this.sessionGeneration

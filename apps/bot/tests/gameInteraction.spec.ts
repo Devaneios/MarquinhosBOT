@@ -33,7 +33,7 @@ afterEach(() => {
 
 describe('handleGameInteraction error escalation', () => {
   it('reports unexpected (non-UserFacingError) errors from handlePlayerAction', async () => {
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'host');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'host');
     sessionIds.push(session.id);
     session.players.push({ userId: 'host', username: 'host' } as any);
     manager.registerGameInstance(session.id, {
@@ -64,7 +64,7 @@ describe('handleGameInteraction error escalation', () => {
   });
 
   it('does not report UserFacingError instances', async () => {
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'host');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'host');
     sessionIds.push(session.id);
     session.players.push({ userId: 'host', username: 'host' } as any);
     manager.registerGameInstance(session.id, {

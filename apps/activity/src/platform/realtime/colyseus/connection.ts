@@ -40,11 +40,13 @@ export function connectToRoom(
       game,
     })
     .then((room) => {
-      if (game === 'wordle') room.reconnection.minUptime = 0;
+      if (game === 'wordle' || game === 'slots')
+        room.reconnection.minUptime = 0;
       room.onMessage('*', (type, payload) =>
         onMessage({ type: String(type), payload }),
       );
       if (game === 'pong') room.send('sync');
+      if (game === 'slots') room.send('slots_sync');
       if (game === 'wordle') room.send('wordle_sync');
       return room;
     });
@@ -71,6 +73,7 @@ export function wireRoomLifecycle(
   room.onReconnect(() => {
     devinfo('[colyseus] reconnected');
     onConnectionStateChange('connected');
+    if (game === 'slots') room.send('slots_sync');
     if (game === 'wordle') room.send('wordle_sync');
   });
   // onLeave only fires for a genuinely terminal disconnect: consented

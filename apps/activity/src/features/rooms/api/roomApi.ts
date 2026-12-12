@@ -19,6 +19,8 @@ export function createRoom({
   identity: DiscordIdentity;
   queueEnabled: boolean;
 }): Promise<CreatedRoom> {
+  if (game === 'slots')
+    return Promise.reject(new Error('Caça-níqueis é individual.'));
   return fetchContract(apiBase(), activityApi.createRoom, {
     body: {
       accessToken: identity.accessToken,

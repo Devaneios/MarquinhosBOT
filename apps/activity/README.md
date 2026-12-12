@@ -19,6 +19,17 @@ anything game-specific lives on the client (move labels, HUD, seat names). A
 ruleset with no entry there still plays; it just renders raw move ids. The table
 itself never branches on which game it is showing.
 
+## Slots motion preview
+
+With Vite running, open `/preview.html?reels#/games/slots` on the Activity origin.
+The development preview starts with one reel. Select **Três rolos** to compare
+the stops for a miss, pair or triple. **Copiar JSON** exports the tuning values
+for `src/games/slots/motion.ts`. The preview never joins a room or awards points.
+
+Live play uses the confirmed Colyseus result. The score changes after the last
+stop. Reduced motion and session recovery show the confirmed state directly.
+The hub, reels and prize table share eight 24 × 24 sprites in `public/slots.svg`.
+
 ## Architecture
 
 `src/architecture.test.ts` enforces the dependency direction below; imports use the `@/` alias for `src/`.

@@ -13,6 +13,7 @@ import * as hangman from '@marquinhos/contracts/activity/games/hangman';
 import * as minesweeper from '@marquinhos/contracts/activity/games/minesweeperVersus';
 import * as pong from '@marquinhos/contracts/activity/games/pong';
 import * as rockPaperScissors from '@marquinhos/contracts/activity/games/rockPaperScissors';
+import * as slots from '@marquinhos/contracts/activity/games/slots';
 import * as snake from '@marquinhos/contracts/activity/games/snakeGame';
 import * as ticTacToe from '@marquinhos/contracts/activity/games/ticTacToe';
 import * as tower from '@marquinhos/contracts/activity/games/towerUnstable';
@@ -54,6 +55,7 @@ const gameProtocols = {
   'minesweeper-versus': minesweeper,
   pong,
   'rock-paper-scissors': rockPaperScissors,
+  slots,
   'snake-game': snake,
   'tic-tac-toe': ticTacToe,
   'tower-unstable': tower,
@@ -101,6 +103,8 @@ const gameDescriptions: Record<GameId, string> = {
   pong: 'Clients send sequenced input and lobby controls. The server sends binary game snapshots and structured lobby and connection messages.',
   'rock-paper-scissors':
     'The server collects player choices and publishes a round result after both choices are in.',
+  slots:
+    'Private single-player slots. Send versioned actions and request the latest state after reconnecting.',
   'snake-game':
     'Clients send direction changes. The server owns movement, collisions, and the match clock.',
   'tic-tac-toe':

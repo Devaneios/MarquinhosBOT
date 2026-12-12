@@ -16,7 +16,11 @@ export function RoomRoute({ identity }: { identity: DiscordIdentity }) {
     return (
       <RoomLobbyScreen
         identity={identity}
-        preselectedGame={isGameId(createGame) ? createGame : undefined}
+        preselectedGame={
+          isGameId(createGame) && createGame !== 'slots'
+            ? createGame
+            : undefined
+        }
         onRoomReady={setJoined}
         onBack={() => navigateHome()}
       />

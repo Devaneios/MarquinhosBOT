@@ -9,6 +9,7 @@ import { hangmanGame } from '@/games/hangman';
 import { minesweeperVersusGame } from '@/games/minesweeper-versus';
 import { pongGame } from '@/games/pong';
 import { rockPaperScissorsGame } from '@/games/rock-paper-scissors';
+import { slotsGame } from '@/games/slots';
 import { snakeGame } from '@/games/snake-game';
 import { ticTacToeGame } from '@/games/tic-tac-toe';
 import { towerUnstableGame } from '@/games/tower-unstable';
@@ -20,6 +21,7 @@ import { wordleRaceGame } from '@/games/wordle-race';
 import type { GameModule } from './GameModule';
 
 export const GAME_REGISTRY: GameModule[] = [
+  slotsGame,
   cardsGame,
   pongGame,
   wordleGame,

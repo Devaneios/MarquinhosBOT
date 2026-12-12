@@ -76,7 +76,7 @@ export class ActivitySessionService {
       guildId,
       mode,
       game,
-      ...(game === 'wordle' && mode !== 'multi'
+      ...((game === 'wordle' || game === 'slots') && mode !== 'multi'
         ? { guildMembershipVerified: true }
         : {}),
       ...(difficulty !== undefined ? { difficulty } : {}),

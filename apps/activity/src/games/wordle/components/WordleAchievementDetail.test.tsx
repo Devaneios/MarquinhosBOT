@@ -3,6 +3,7 @@ import type { WordleAchievementStatus } from '@marquinhos/contracts/wordle';
 import { WORDLE_ACHIEVEMENT_CATALOG } from '@marquinhos/domain/games/wordle/achievements/catalog';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, mock } from 'bun:test';
+import { useState } from 'react';
 import { WordleAchievementDetail } from './WordleAchievementDetail';
 import { WordleAchievementsScreen } from './WordleAchievementsScreen';
 import { collectionMembers, orderAlbum } from './wordleAchievementAlbum';
@@ -41,6 +42,30 @@ const drawing = status('wordle_v2_pattern_letter_a', {
 });
 
 describe('achievement detail and album invariants', () => {
+  it('closes and releases the modal when a refresh removes the selected achievement', () => {
+    const onClose = mock(() => {});
+    const previousOverflow = document.body.style.overflow;
+    function DetailOwner({ items }: { items: WordleAchievementStatus[] }) {
+      const [open, setOpen] = useState(true);
+      return open ? (
+        <WordleAchievementDetail
+          achievementId={drawing.id}
+          achievements={items}
+          onClose={() => {
+            onClose();
+            setOpen(false);
+          }}
+        />
+      ) : null;
+    }
+    const view = render(<DetailOwner items={[drawing]} />);
+    expect(document.body.style.overflow).toBe('hidden');
+    view.rerender(<DetailOwner items={[]} />);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(document.body.style.overflow).toBe(previousOverflow);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('preserves a granted drawing without fabricating evidence and selects one model version', () => {
     render(
       <WordleAchievementDetail

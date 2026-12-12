@@ -19,7 +19,7 @@ import {
 const gameManager = GameManager.getInstance();
 
 // ---------------------------------------------------------------------------
-// Dispatch tables for the 7 games' buttons (casino: blackjack, slots,
+// Dispatch tables for the 6 games' buttons (casino: blackjack,
 // roulette, dice; strategy: maze, rock-paper-scissors, tic-tac-toe).
 // ---------------------------------------------------------------------------
 
@@ -28,10 +28,6 @@ const STATIC_BUTTONS = new Map<string, ButtonResult>([
   ['bj_hit', { kind: 'action', action: { type: 'hit' } }],
   ['bj_stand', { kind: 'action', action: { type: 'stand' } }],
   ['bj_double', { kind: 'action', action: { type: 'double' } }],
-  // Slots
-  ['slots_spin', { kind: 'action', action: { type: 'spin' } }],
-  ['slots_bet_down', { kind: 'action', action: { type: 'bet_down' } }],
-  ['slots_bet_up', { kind: 'action', action: { type: 'bet_up' } }],
   // Dice
   ['dice_roll', { kind: 'action', action: { type: 'roll' } }],
   ['dice_cancel_bet', { kind: 'action', action: { type: 'cancel_bet' } }],
@@ -184,7 +180,6 @@ function legacyParseButton(customId: string): ButtonResult {
 
 const GAME_BUTTON_PREFIXES = [
   'bj_',
-  'slots_',
   'dice_',
   'roulette_',
   'rps_',

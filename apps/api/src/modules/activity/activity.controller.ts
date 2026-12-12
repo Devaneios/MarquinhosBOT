@@ -76,7 +76,9 @@ export class ActivityController {
   ): Promise<ContractResponseInput<typeof contract.wsSession>> {
     const { accessToken, ...request } = input.body;
     const requiresGuildMembership =
-      request.mode === 'multi' || request.game === 'wordle';
+      request.mode === 'multi' ||
+      request.game === 'wordle' ||
+      request.game === 'slots';
     const user = requiresGuildMembership
       ? await this.access.authenticateMember(accessToken, request.guildId)
       : await this.access.authenticate(accessToken);

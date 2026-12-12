@@ -12,6 +12,7 @@ import { hangmanAdapter } from './hangmanAdapter';
 import { minesweeperAdapter } from './minesweeperAdapter';
 import { pongAdapter } from './pongAdapter';
 import { rpsAdapter } from './rpsAdapter';
+import { slotsAdapter } from './slotsAdapter';
 import { snakeAdapter } from './snakeAdapter';
 import { ticTacToeAdapter } from './ticTacToeAdapter';
 import { towerUnstableAdapter } from './towerUnstableAdapter';
@@ -32,6 +33,7 @@ export function createAdapterRegistry(
   });
 
   return {
+    slots: withDependencies(slotsAdapter),
     hangman: withDependencies(hangmanAdapter),
     'tic-tac-toe': withDependencies(ticTacToeAdapter),
     'connect-four': withDependencies(connectFourAdapter),

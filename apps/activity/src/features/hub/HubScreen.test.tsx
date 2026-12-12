@@ -25,16 +25,20 @@ function renderHub() {
 }
 
 describe('HubScreen', () => {
-  it('publishes only Terminhos even when other games are playable', () => {
+  it('publishes Terminhos and slots even when other games are playable', () => {
     renderHub();
 
-    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getAllByRole('link')).toHaveLength(2);
+    expect(
+      screen
+        .getByRole('link', { name: 'Jogar Caça-níqueis' })
+        .getAttribute('href'),
+    ).toBe('/games/slots');
     expect(
       screen
         .getByRole('link', { name: 'Jogar Terminhos' })
         .getAttribute('href'),
     ).toBe('/games/wordle');
-    expect(screen.queryByRole('heading', { name: 'Mais jogos' })).toBeNull();
     expect(screen.queryByText('Ponguinhos')).toBeNull();
     expect(screen.queryByText('Terminhos multiplayer')).toBeNull();
   });
@@ -86,6 +90,7 @@ describe('HubScreen', () => {
   });
 
   it('keeps the page usable when no published game is playable', () => {
+    HUB_GAME_IDS.splice(1);
     GAME_REGISTRY.find((game) => game.id === 'wordle')!.status = 'COMING SOON';
     renderHub();
 

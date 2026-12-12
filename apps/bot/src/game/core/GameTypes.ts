@@ -8,7 +8,6 @@ import {
 export enum GameType {
   // Casino Games
   BLACKJACK = 'blackjack',
-  SLOTS = 'slots',
   ROULETTE = 'roulette',
   DICE = 'dice',
 
@@ -270,7 +269,6 @@ export abstract class BaseGame<
 // Game Categories Configuration
 export const GAME_CONFIGS: Record<GameType, GameConfig> = {
   [GameType.BLACKJACK]: { maxPlayers: 1, minPlayers: 1, timeLimit: 300 },
-  [GameType.SLOTS]: { maxPlayers: 1, minPlayers: 1, timeLimit: 60 },
   [GameType.ROULETTE]: { maxPlayers: 6, minPlayers: 1, timeLimit: 120 },
   [GameType.DICE]: { maxPlayers: 4, minPlayers: 1, timeLimit: 180 },
 
@@ -285,7 +283,6 @@ export const GAME_CONFIGS: Record<GameType, GameConfig> = {
 
 export const GAME_COOLDOWNS: Record<GameType, number> = {
   [GameType.BLACKJACK]: 30,
-  [GameType.SLOTS]: 15,
   [GameType.ROULETTE]: 120,
   [GameType.DICE]: 20,
 

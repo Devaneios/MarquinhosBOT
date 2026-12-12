@@ -25,7 +25,6 @@ const apiService = MarquinhosApiService.getInstance();
 import { BlackjackGame } from '@marquinhos/game/casino/blackjack';
 import { DiceGame } from '@marquinhos/game/casino/dice';
 import { RouletteGame } from '@marquinhos/game/casino/roulette';
-import { SlotsGame } from '@marquinhos/game/casino/slots';
 import { MazeGame } from '@marquinhos/game/strategy/maze';
 import { RockPaperScissorsGame } from '@marquinhos/game/strategy/rockPaperScissors';
 import { TicTacToeGame } from '@marquinhos/game/strategy/ticTacToe';
@@ -33,7 +32,6 @@ import { TicTacToeGame } from '@marquinhos/game/strategy/ticTacToe';
 const gameManager = GameManager.getInstance();
 
 const GAME_TYPE_MAP: Record<string, GameType> = {
-  slots: GameType.SLOTS,
   blackjack: GameType.BLACKJACK,
   dice: GameType.DICE,
   roulette: GameType.ROULETTE,
@@ -46,7 +44,6 @@ const GAME_REGISTRY: Record<
   GameType,
   new (session: GameSession) => BaseGame<unknown>
 > = {
-  [GameType.SLOTS]: SlotsGame,
   [GameType.BLACKJACK]: BlackjackGame,
   [GameType.DICE]: DiceGame,
   [GameType.ROULETTE]: RouletteGame,
@@ -89,8 +86,7 @@ async function showGameList(interaction: ChatInputCommandInteraction) {
     .addFields(
       {
         name: '🎰 Cassino e Sorte',
-        value:
-          '🎰 Caça-níqueis\n🃏 Blackjack\n🎲 Dados Mágicos\n🔫 Roleta Russa',
+        value: '🃏 Blackjack\n🎲 Dados Mágicos\n🔫 Roleta Russa',
         inline: true,
       },
       {

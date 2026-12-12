@@ -102,6 +102,9 @@ export function WordleAchievementDetail({
   const selectedAchievement = achievements.find(
     (item) => item.id === currentId,
   );
+  useEffect(() => {
+    if (!selectedAchievement) close();
+  }, [selectedAchievement]);
   if (!selectedAchievement) return null;
   const isUnlocked = selectedAchievement.unlockedAt !== null;
   const hidden = selectedAchievement.hidden ?? false;

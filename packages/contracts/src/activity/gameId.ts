@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const gameIdSchema = z.enum([
+  'slots',
   'pong',
   'wordle',
   'cards',

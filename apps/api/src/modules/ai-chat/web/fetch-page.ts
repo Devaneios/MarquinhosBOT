@@ -14,6 +14,8 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseHtmlPage } from './html-parser';
 
+export { MAX_LINKS } from './html-parser';
+
 const PDF_EXTRACT_TIMEOUT_MS = 15_000;
 
 export const MAX_REDIRECTS = 3;
@@ -22,7 +24,6 @@ export const MAX_REDIRECTS = 3;
 // inline script before the article starts, so the cap landed inside markup that
 // the noise filter then removed, leaving an empty string.
 export const MAX_BODY_BYTES = 4 * 1024 * 1024;
-export const MAX_LINKS = 150;
 export const FETCH_TIMEOUT_MS = 8000;
 const USER_AGENT = 'MarquinhosBOT/1.0 (Discord bot; agent tool)';
 const ALLOWED_CONTENT_TYPES = [

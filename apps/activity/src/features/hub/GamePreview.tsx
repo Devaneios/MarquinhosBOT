@@ -1,4 +1,5 @@
 import { FEEDBACK_COLORS } from '@/games/shared/letterFeedback';
+import { hrefFor } from '@/shared/slotSymbols';
 import { cn } from '@/shared/utils/cn';
 import type { GameId } from '@marquinhos/contracts/activity/gameId';
 import { useTranslation } from 'react-i18next';
@@ -72,7 +73,20 @@ export function GamePreview({
           : 'min-h-64 bg-marquinhos-bg/40 px-4 py-7 sm:min-h-80 sm:px-6 md:py-10 [@media(max-height:600px)]:min-h-0 [@media(max-height:600px)]:py-5',
       )}
     >
-      {gameId === 'wordle' ? (
+      {gameId === 'slots' ? (
+        <span className="rounded-xl border-4 border-amber-400 bg-stone-100 p-3 text-3xl shadow-lg">
+          <svg
+            width="156"
+            height="48"
+            viewBox="0 0 78 24"
+            shapeRendering="crispEdges"
+          >
+            {(['🍒', '💎', '🔔'] as const).map((id, index) => (
+              <use key={id} href={hrefFor(id)} x={index * 27} />
+            ))}
+          </svg>
+        </span>
+      ) : gameId === 'wordle' ? (
         <WordlePreview compact={compact} />
       ) : (
         <span className="notch-6 flex h-20 w-20 items-center justify-center border border-marquinhos-accent/30 bg-marquinhos-bg font-pixel text-2xl text-marquinhos-accent">

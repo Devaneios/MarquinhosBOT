@@ -123,7 +123,9 @@ export function RoomHeader({ onLeave }: RoomHeaderProps) {
 
       {pickerOpen && !matchInProgress && (
         <div className="flex flex-wrap gap-2">
-          {GAME_REGISTRY.filter((g) => g.status === 'PLAY').map((g) => (
+          {GAME_REGISTRY.filter(
+            (g) => g.status === 'PLAY' && g.id !== 'slots',
+          ).map((g) => (
             <button
               key={g.id}
               type="button"

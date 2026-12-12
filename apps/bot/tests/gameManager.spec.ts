@@ -31,14 +31,14 @@ afterEach(() => {
 describe('GameManager.createSession / getSession', () => {
   it('returns a session with the expected shape', () => {
     const session = manager.createSession(
-      GameType.SLOTS,
+      GameType.DICE,
       'guild-1',
       'channel-1',
       'host-1',
     );
 
     expect(session.id).toBeString();
-    expect(session.type).toBe(GameType.SLOTS);
+    expect(session.type).toBe(GameType.DICE);
     expect(session.guildId).toBe('guild-1');
     expect(session.channelId).toBe('channel-1');
     expect(session.hostId).toBe('host-1');
@@ -62,8 +62,8 @@ describe('GameManager.createSession / getSession', () => {
   });
 
   it('each createSession call produces a distinct session id', () => {
-    const a = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
-    const b = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const a = manager.createSession(GameType.DICE, 'g', 'c', 'h');
+    const b = manager.createSession(GameType.DICE, 'g', 'c', 'h');
 
     expect(a.id).not.toBe(b.id);
   });
@@ -71,18 +71,18 @@ describe('GameManager.createSession / getSession', () => {
 
 describe('GameManager.acquireSessionLock', () => {
   it('returns true on first acquisition', () => {
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'h');
     expect(manager.acquireSessionLock(session.id)).toBe(true);
   });
 
   it('returns false on second acquisition without release', () => {
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'h');
     manager.acquireSessionLock(session.id);
     expect(manager.acquireSessionLock(session.id)).toBe(false);
   });
 
   it('returns true again after release', () => {
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'h');
     manager.acquireSessionLock(session.id);
     manager.releaseSessionLock(session.id);
     expect(manager.acquireSessionLock(session.id)).toBe(true);
@@ -91,7 +91,7 @@ describe('GameManager.acquireSessionLock', () => {
 
 describe('GameManager.endSession', () => {
   it('returns true and removes the session', () => {
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'h');
     const result = manager.endSession(session.id);
 
     expect(result).toBe(true);
@@ -103,11 +103,11 @@ describe('GameManager.endSession', () => {
   });
 
   it('releases the lock when ending a locked session', () => {
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'h');
     manager.acquireSessionLock(session.id);
     manager.endSession(session.id);
 
-    const session2 = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const session2 = manager.createSession(GameType.DICE, 'g', 'c', 'h');
     expect(manager.acquireSessionLock(session2.id)).toBe(true);
   });
 });
@@ -116,7 +116,7 @@ describe('GameManager session count', () => {
   it('tracks active session count', () => {
     expect(manager.getActiveSessionsCount()).toBe(0);
 
-    const s1 = manager.createSession(GameType.SLOTS, 'g', 'c', 'h');
+    const s1 = manager.createSession(GameType.DICE, 'g', 'c', 'h');
     expect(manager.getActiveSessionsCount()).toBe(1);
 
     manager.createSession(GameType.BLACKJACK, 'g', 'c2', 'h');
@@ -135,7 +135,7 @@ describe('GameManager.endSessionWithResult', () => {
       },
     );
 
-    const session = manager.createSession(GameType.SLOTS, 'g', 'c', 'host');
+    const session = manager.createSession(GameType.DICE, 'g', 'c', 'host');
 
     await manager.endSessionWithResult(session.id, {
       winners: ['host'],

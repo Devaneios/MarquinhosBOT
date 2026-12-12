@@ -223,7 +223,9 @@ export function RoomLobbyScreen({
             </>
           ) : pickerOpen ? (
             <div className="flex flex-col gap-2">
-              {GAME_REGISTRY.filter((g) => g.status === 'PLAY').map((g) => (
+              {GAME_REGISTRY.filter(
+                (g) => g.status === 'PLAY' && g.id !== 'slots',
+              ).map((g) => (
                 <MenuAction
                   key={g.id}
                   label={t(`games:${g.id}.name`)}

@@ -1,4 +1,4 @@
-const PAYOUTS: Record<string, number> = {
+const PAYOUTS = {
   '💎💎💎': 100,
   '7️⃣7️⃣7️⃣': 50,
   '⭐⭐⭐': 25,
