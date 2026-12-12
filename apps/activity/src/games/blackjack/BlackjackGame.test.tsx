@@ -1,17 +1,19 @@
 import '@/i18n';
 import games from '@/i18n/locales/pt-BR/games.json';
 import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 import { expect, it, mock } from 'bun:test';
 import { MemoryRouter } from 'react-router-dom';
+import type { TableProps } from './tableScene';
 
 it('sends one confirmed wager and resumes a split without changing the original chip', async () => {
+  let board: TableProps;
+  mock.module('./BlackjackCanvas', () => ({
+    BlackjackCanvas: (props: TableProps) => {
+      board = props;
+      return null;
+    },
+  }));
   const send = mock((_message: ActivityMessage) => undefined);
   let deliver: (message: ActivityMessage) => void;
   const token = mock(async () => ({ token: 'test', roomKey: 'private' }));
@@ -41,7 +43,7 @@ it('sends one confirmed wager and resumes a split without changing the original 
       <BlackjackGame identity={identity} onAuthInvalid={() => undefined} />
     </MemoryRouter>,
   );
-  await screen.findByText('Apostar 20');
+  await waitFor(() => expect(board).toBeDefined());
   expect(token).toHaveBeenCalledWith({
     game: 'blackjack',
     mode: 'single',
@@ -68,12 +70,12 @@ it('sends one confirmed wager and resumes a split without changing the original 
       staked: 0,
     },
   };
-  const bubble = () => document.querySelector('.bj-bubble')?.textContent;
+  const bubble = () => board.line;
   const speech = games.blackjack.speech;
   update(state);
   expect(speech.welcome).toContain(bubble()!);
-  fireEvent.click(screen.getByText('Apostar 20'));
-  fireEvent.click(screen.getByText('Apostar 20'));
+  act(() => board.deal(board.bet));
+  act(() => board.deal(board.bet));
   expect(send).toHaveBeenCalledTimes(1);
   expect(send).toHaveBeenCalledWith({
     type: 'blackjack_action',
@@ -93,15 +95,11 @@ it('sends one confirmed wager and resumes a split without changing the original 
   expect(speech.deal).toContain(dealLine!);
   update(hand);
   expect(bubble()).toBe(dealLine);
-  expect(screen.queryByLabelText('Carta fechada')).toBeNull();
-  expect(screen.queryByText('Dividir')).toBeNull();
-  await waitFor(
-    () =>
-      expect(screen.getByText('Dividir').hasAttribute('disabled')).toBe(false),
-    { timeout: 3500 },
-  );
-  expect(screen.getByLabelText('Carta fechada')).toBeTruthy();
-  fireEvent.click(screen.getByText('Dividir'));
+  expect(board!.hidden).toBe(false);
+  expect(board!.state?.allowed).not.toContain('split');
+  await waitFor(() => expect(board.locked).toBe(false), { timeout: 3500 });
+  expect(board!.hidden).toBeTruthy();
+  act(() => board.move('split'));
   expect(send).toHaveBeenLastCalledWith({
     type: 'blackjack_action',
     payload: { kind: 'split', version: 1 },
@@ -118,9 +116,9 @@ it('sends one confirmed wager and resumes a split without changing the original 
     allowed: ['hit', 'stand', 'double'],
   });
   update(hand);
-  expect(screen.getByRole('status').textContent).toContain('mão 2');
-  expect(screen.queryByText('Dividir')).toBeNull();
-  expect(screen.getByText('9 / 19')).toBeTruthy();
+  expect(board!.status).toContain('mão 2');
+  expect(board!.state?.allowed).not.toContain('split');
+  expect(board!.state?.hands[1]?.cards).toEqual([20, 0]);
   update({
     ...state,
     version: 4,
@@ -133,7 +131,7 @@ it('sends one confirmed wager and resumes a split without changing the original 
     ],
   });
   expect(speech.splitWin).toContain(bubble()!);
-  expect(screen.getByRole('status').textContent).toContain('+60');
-  expect(screen.getByText('Jogar por 20')).toBeTruthy();
-  expect(screen.queryByLabelText('Carta fechada')).toBeNull();
+  expect(board!.status).toContain('+60');
+  expect(board!.bet).toBe(20);
+  expect(board!.hidden).toBe(false);
 });

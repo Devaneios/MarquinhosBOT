@@ -140,7 +140,8 @@
     "blurb": "Faça sua cobrinha crescer, desvie das paredes e de si mesma, e sobreviva mais que o adversário."
   },
   "blackjack": {
-    "controls": "Arraste uma ficha até o círculo ou selecione o valor e toque em Apostar. Na sua vez, toque no baralho para comprar, nas fichas para dobrar, no par para dividir ou na mão aberta para parar.",
+    "renderError": "Não foi possível desenhar a mesa. Volte ao menu e abra o Blackjack novamente.",
+    "controls": "Arraste uma ficha até o círculo ou selecione o valor e toque em Apostar. Na sua vez, toque no baralho para comprar, nas fichas para dobrar, no par para dividir ou na mão aberta para parar. No teclado, use as setas para escolher e Enter para confirmar.",
     "dealing": "Distribuindo as cartas…",
     "moving": "Jogada em andamento…",
     "dealerTurn": "Vez da banca",
