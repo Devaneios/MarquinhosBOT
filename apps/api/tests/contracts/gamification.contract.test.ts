@@ -50,6 +50,7 @@ describe('gamification contracts', () => {
     expect(added.message).toBe('XP added');
     expect(added.data.onCooldown).toBe(false);
     expect(added.data.userLevel.userId).toBe('u1');
+    expect(level.data.coins).toBe(100);
     expect(level.data.guildId).toBe(guildId);
     expect(level.data.lastXpGain).toBeInstanceOf(Date);
   });

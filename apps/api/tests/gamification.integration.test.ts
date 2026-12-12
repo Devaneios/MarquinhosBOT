@@ -165,3 +165,21 @@ describe('recordGameResult', () => {
     expect(level?.total_xp ?? 0).toBe(0);
   });
 });
+
+it('settles concurrent bets against the same guild balance without spending XP', async () => {
+  const service = createGamificationService();
+  const user = randomUUID();
+  const guild = randomUUID();
+  expect((await service.getUserLevel(user, guild)).coins).toBe(100);
+  const spend = () => service.settleWager(user, guild, 80, 0);
+  const results = await Promise.all([spend(), spend()]);
+  expect(results).toContain(20);
+  expect(results).toContain(null);
+  expect(await service.settleWager(user, guild, 25, 1500)).toBeNull();
+  expect(await service.settleWager(user, guild, 20, 40)).toBe(40);
+  expect(await service.getUserLevel(user, guild)).toMatchObject({
+    coins: 40,
+    xp: 0,
+  });
+  expect((await service.getUserLevel(user, randomUUID())).coins).toBe(100);
+});

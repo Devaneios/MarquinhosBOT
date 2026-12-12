@@ -48,6 +48,42 @@ function creds(userId: string) {
 }
 
 describe('private slots', () => {
+  it('returns 489 stakes across the 512 equally likely outcomes', async () => {
+    const { calculatePayout } =
+      await import('@marquinhos/domain/games/casino/slots');
+    let total = 0;
+    for (const a of slots.symbols)
+      for (const b of slots.symbols)
+        for (const c of slots.symbols)
+          total += calculatePayout([a, b, c]).multiplier;
+    expect(total / slots.symbols.length ** 3).toBe(489 / 512);
+  });
+
+  it('rejects an unaffordable spin without advancing the match', async () => {
+    const a = creds('low-balance');
+    const room = await colyseus.createRoom('match', { ...a, game: 'slots' });
+    const client = await colyseus.connectTo(room, a);
+    const read = async () =>
+      slots.stateSchema.parse(await nextMessage(client, 'slots_state'));
+    expect((await read()).coins).toBe(100);
+    await testRoomDependencies.gamification.settleWager(
+      'low-balance',
+      'guild-1',
+      95,
+      0,
+    );
+    client.send('slots_sync');
+    expect((await read()).coins).toBe(5);
+    client.send('slots_action', { kind: 'spin', bet: 10, version: 0 });
+    expect(
+      await nextMessage<{ error: string }>(client, 'action_rejected'),
+    ).toEqual({
+      error: 'Saldo insuficiente.',
+    });
+    client.send('slots_sync');
+    expect(await read()).toMatchObject({ coins: 5, spins: 0, version: 0 });
+  });
+
   it('validates bets, rejects replay and records a match once', async () => {
     const a = creds('user-a');
     const room = await colyseus.createRoom('match', { ...a, game: 'slots' });
@@ -61,6 +97,7 @@ describe('private slots', () => {
     const spin = { kind: 'spin', bet: 10, version: 0 };
     client.send('slots_action', spin);
     const first = await read();
+    expect(first.coins).toBe(90 + first.total);
     expect(first.spins).toBe(1);
     expect(first.total).toBe(10 * first.last!.multiplier);
     client.send('slots_action', spin);
@@ -92,6 +129,7 @@ describe('private slots', () => {
     });
     client.send('slots_action', { kind: 'restart', version: 2 });
     expect(await read()).toMatchObject({
+      coins: first.coins,
       spins: 0,
       total: 0,
       finished: false,

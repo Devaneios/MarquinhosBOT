@@ -7,6 +7,7 @@ export interface XpConfig {
 export interface UserLevel {
   user_id: string;
   guild_id: string;
+  coins: number;
   level: number;
   xp: number;
   total_xp: number;

@@ -2,6 +2,7 @@ import type { Db, DbExecutor } from '@marquinhos/database/client';
 import {
   gameResults,
   userGameResults,
+  userLevels,
   userStats,
   xpConfig,
   xpCooldowns,
@@ -65,6 +66,36 @@ export class GamificationService {
 
   getUserLevel(userId: string, guildId: string): Promise<UserLevel> {
     return this.levelingService.getUserLevel(userId, guildId);
+  }
+
+  /** Settles one server-calculated wager on an initialized guild profile.
+   * The pre-prize balance must cover the stake. Returns null if unavailable.
+   */
+  async settleWager(
+    userId: string,
+    guildId: string,
+    stake: number,
+    prize: number,
+  ) {
+    if (
+      !Number.isSafeInteger(stake) ||
+      stake <= 0 ||
+      !Number.isSafeInteger(prize) ||
+      prize < 0
+    )
+      throw new RangeError('Invalid wager');
+    const [row] = await this.database
+      .update(userLevels)
+      .set({ coins: sql`${userLevels.coins} - ${stake} + ${prize}` })
+      .where(
+        and(
+          eq(userLevels.user_id, userId),
+          eq(userLevels.guild_id, guildId),
+          sql`${userLevels.coins} >= ${stake}`,
+        ),
+      )
+      .returning({ coins: userLevels.coins });
+    return row?.coins ?? null;
   }
 
   async addXP(

@@ -7,29 +7,45 @@ import { recordMatchResult } from 'modules/activity/shared/record-match-result';
 import type { GameRoomAdapter } from '../GameRoomAdapter';
 import { broadcastMessage, sendMessage } from '../sendMessage';
 
+function sync(
+  session: SlotsSession,
+  userId: string,
+  client: import('colyseus').Client,
+) {
+  return session.enqueue(async () => {
+    await session.refresh(userId);
+    sendMessage<SlotsServerMessage>(client, {
+      type: 'slots_state',
+      payload: session.state,
+    });
+  });
+}
+
 export const slotsAdapter: GameRoomAdapter<SlotsSession> = {
   maxPlayers: 1,
   supportsBot: false,
   supportsQueue: false,
   setup(ctx, deps) {
-    const session = new SlotsSession((userId, durationMs) =>
-      recordMatchResult(deps.gamification, {
-        gameType: 'slots',
-        guildId: ctx.guildId,
-        durationMs,
-        results: [{ userId, position: 1 }],
-      }),
+    const session = new SlotsSession(
+      async (userId) =>
+        (await deps.gamification.getUserLevel(userId, ctx.guildId)).coins,
+      (userId, stake, prize) =>
+        deps.gamification.settleWager(userId, ctx.guildId, stake, prize),
+      (userId, durationMs) =>
+        recordMatchResult(deps.gamification, {
+          gameType: 'slots',
+          guildId: ctx.guildId,
+          durationMs,
+          results: [{ userId, position: 1 }],
+        }),
     );
     return {
       session,
       messageHandlers: {
         slots_sync: {
           rateLimit: { windowMs: 1000, max: 4 },
-          handle(_auth, client) {
-            sendMessage<SlotsServerMessage>(client, {
-              type: 'slots_state',
-              payload: session.state,
-            });
+          handle(auth, client) {
+            return sync(session, auth.userId, client);
           },
         },
         slots_action: {
@@ -41,31 +57,36 @@ export const slotsAdapter: GameRoomAdapter<SlotsSession> = {
                 type: 'action_rejected',
                 payload: { error: 'Ação inválida.' },
               });
-            const error = session.act(auth.userId, parsed.data);
-            if (error)
-              return sendMessage<SlotsServerMessage>(client, {
-                type: 'action_rejected',
-                payload: { error },
+            return session.enqueue(async () => {
+              const before = session.state.coins;
+              const error = await session.act(auth.userId, parsed.data);
+              if (error && session.state.coins !== before)
+                broadcastMessage<SlotsServerMessage>(ctx, {
+                  type: 'slots_state',
+                  payload: session.state,
+                });
+              if (error)
+                return sendMessage<SlotsServerMessage>(client, {
+                  type: 'action_rejected',
+                  payload: { error },
+                });
+              broadcastMessage<SlotsServerMessage>(ctx, {
+                type: 'slots_state',
+                payload: session.state,
               });
-            broadcastMessage<SlotsServerMessage>(ctx, {
-              type: 'slots_state',
-              payload: session.state,
             });
           },
         },
       },
     };
   },
-  onJoin(session, _auth, client) {
-    sendMessage<SlotsServerMessage>(client, {
-      type: 'slots_state',
-      payload: session.state,
-    });
+  onJoin(session, auth, client) {
+    return sync(session, auth.userId, client);
   },
   onLeave() {
     // Other tabs can still be playing. Only room disposal ends the last game.
   },
   onDispose(session) {
-    session.finish();
+    void session.enqueue(() => session.finish());
   },
 };

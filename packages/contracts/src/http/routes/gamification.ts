@@ -170,18 +170,20 @@ export const getUserLevel = defineContract({
   method: 'GET',
   path: '/api/gamification/level/:userId/:guildId',
   params: userGuildParams,
-  response: envelope(userLevelSchema),
+  response: envelope(
+    userLevelSchema.extend({ coins: z.number().int().nonnegative() }),
+  ),
   docs: {
     description:
-      'Read XP and level in one guild. The first lookup initializes the user level and statistics rows when absent.',
+      'Read coins, XP and level in one guild. The first lookup initializes the user level and statistics rows when absent.',
     tags: tag,
     security,
     examples: { params: { userId, guildId } },
     success: {
       200: {
         description:
-          'Guild level, current progress, total XP, and latest XP timestamp.',
-        example: { data: userLevelExample },
+          'Guild coin balance, level, current progress, total XP, and latest XP timestamp.',
+        example: { data: { ...userLevelExample, coins: 100 } },
       },
     },
     errors: {

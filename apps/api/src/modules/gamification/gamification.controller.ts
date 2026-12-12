@@ -80,7 +80,7 @@ export class GamificationController {
   ): Promise<ContractResponseInput<typeof contract.getUserLevel>> {
     const { userId, guildId } = input.params;
     const row = await this.service.getUserLevel(userId, guildId);
-    return { data: formatLevel(row) };
+    return { data: { ...formatLevel(row), coins: row.coins } };
   }
 
   @Get('leaderboard/:guildId')

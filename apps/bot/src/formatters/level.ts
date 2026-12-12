@@ -6,7 +6,7 @@ import { EmbedBuilder, User } from 'discord.js';
 export function buildLevelEmbed(
   client: BaseEmbedClient,
   user: Pick<User, 'username' | 'displayAvatarURL'>,
-  data: UserLevel,
+  data: UserLevel & { coins: number },
 ): EmbedBuilder {
   const requiredXP = requiredXpForLevel(data.level);
   const progressPercentage = Math.floor((data.xp / requiredXP) * 100);
@@ -19,6 +19,7 @@ export function buildLevelEmbed(
     .setDescription(
       `**Cargo Atual:** ${getBadgeForLevel(data.level)}\n\n` +
         `**Nível:** \`${data.level}\`\n` +
+        `**Moedas:** \`${data.coins}\`\n` +
         `**Experiência:** \`${data.xp} / ${requiredXP} XP\`\n\n` +
         `**Progresso:**\n` +
         `${createProgressBar(progressPercentage)} \`${progressPercentage}%\`\n\n` +

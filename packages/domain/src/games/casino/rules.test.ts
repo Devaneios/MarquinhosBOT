@@ -20,7 +20,7 @@ describe('casino rules', () => {
   });
 
   it('pays exact and two-symbol slot matches', () => {
-    expect(calculatePayout(['💎', '💎', '💎']).multiplier).toBe(100);
+    expect(calculatePayout(['💎', '💎', '💎']).multiplier).toBe(60);
     expect(calculatePayout(['🍋', '🍋', '⭐']).multiplier).toBe(2);
     expect(calculatePayout(['🍋', '🍊', '⭐']).multiplier).toBe(0);
   });

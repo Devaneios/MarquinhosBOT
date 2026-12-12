@@ -167,17 +167,21 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
   }
   const last = displayed?.last;
   const reels = last?.reels ?? initial;
+  const insufficient = !!state && bet > state.coins;
   function status() {
     if (lost) return 'Conexão encerrada. Volte ao menu para entrar de novo.';
     if (warning) return warning;
     if (!state) return 'Conectando…';
     if (pending === 'spin') return 'Aguardando resultado…';
     if (rolling) return 'Girando…';
-    if (state.finished) return `Fim de jogo · ${state.total} pontos`;
+    if (state.finished) return `Fim de jogo · ${state.total} moedas em prêmios`;
+    if (state.coins < betRange.min)
+      return `Saldo abaixo de ${betRange.min} moedas`;
+    if (insufficient) return 'Diminua a aposta para girar';
     if (!last) return 'Puxe a alavanca para girar';
     if (!last.multiplier) return 'Sem prêmio neste giro';
     const match = last.multiplier === 2 ? 'Par' : 'Trio';
-    return `+${last.bet * last.multiplier} pontos · ${match} · ${last.bet} × ${last.multiplier}`;
+    return `Prêmio: ${last.bet * last.multiplier} moedas · ${match} · ${last.bet} × ${last.multiplier}`;
   }
   return (
     <div className="slots-page">
@@ -189,7 +193,7 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
               Giros <b>{displayed?.spins ?? 0}</b>
             </span>
             <span>
-              Pontos <b>{displayed?.total ?? 0}</b>
+              Moedas <b>{displayed?.coins ?? '—'}</b>
             </span>
           </div>
           <div className="slots-window">
@@ -201,7 +205,7 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
             />
             {!state?.finished && (
               <Lever
-                disabled={locked}
+                disabled={locked || insufficient}
                 onSpin={() =>
                   state && act({ kind: 'spin', bet, version: state.version })
                 }
@@ -221,18 +225,25 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
             <>
               <div className="slots-bet">
                 <button
-                  aria-label="Diminuir multiplicador"
+                  aria-label="Diminuir aposta"
                   disabled={locked || bet <= betRange.min}
-                  onClick={() => setBet(bet - betRange.step)}
+                  onClick={() => {
+                    setWarning('');
+                    setBet(bet - betRange.step);
+                  }}
                 >
                   −
                 </button>
                 <span>
-                  Multiplicador <b>{bet}</b>
+                  Aposta <b>{bet}</b>
                 </span>
                 <button
-                  aria-label="Aumentar multiplicador"
-                  disabled={locked || bet >= betRange.max}
+                  aria-label="Aumentar aposta"
+                  disabled={
+                    locked ||
+                    bet >= betRange.max ||
+                    bet + betRange.step > (state?.coins ?? 0)
+                  }
                   onClick={() => setBet(bet + betRange.step)}
                 >
                   +
@@ -275,7 +286,10 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
               ×
             </b>
           </div>
-          <p>O multiplicador define os pontos. Os giros não gastam saldo.</p>
+          <p>
+            Cada giro custa a aposta em moedas. O prêmio é a aposta multiplicada
+            pelo valor da tabela.
+          </p>
         </aside>
       </main>
     </div>

@@ -51,8 +51,15 @@ it(
     });
     const update = (payload: unknown) =>
       act(() => deliver({ type: 'slots_state', payload }));
-    update({ version: 0, total: 0, spins: 0, last: null, finished: false });
-    fireEvent.click(screen.getByLabelText('Aumentar multiplicador'));
+    update({
+      coins: 100,
+      version: 0,
+      total: 0,
+      spins: 0,
+      last: null,
+      finished: false,
+    });
+    fireEvent.click(screen.getByLabelText('Aumentar aposta'));
     fireEvent.click(spin);
     expect(send).toHaveBeenCalledWith({
       type: 'slots_action',
@@ -61,6 +68,7 @@ it(
     expect(spin.hasAttribute('disabled')).toBe(true);
     const result = {
       version: 1,
+      coins: 115,
       total: 30,
       spins: 1,
       last: { bet: 15, reels: ['🍋', '🍋', '⭐'], multiplier: 2 },
@@ -69,8 +77,8 @@ it(
     update(result);
     const status = screen.getByRole('status');
     expect(status.textContent).toBe('Girando…');
-    expect(screen.queryByText('30')).toBeNull();
-    await waitFor(() => expect(status.textContent).toContain('+30 pontos'), {
+    expect(screen.getByText('100')).toBeTruthy();
+    await waitFor(() => expect(status.textContent).toContain('30 moedas'), {
       container: status,
       timeout: trajectory(2).end + 1000,
     });
@@ -84,9 +92,17 @@ it(
     expect(screen.getByText('Dois iguais').getAttribute('data-win')).toBe(
       'true',
     );
-    fireEvent.click(screen.getByLabelText('Diminuir multiplicador'));
+    expect(screen.getByText('115')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Diminuir aposta'));
     expect(screen.getByRole('status').textContent).toContain('15 × 2');
     expect(screen.queryByText('Encerrar partida')).toBeNull();
+    update({ ...result, coins: 5 });
+    expect(spin.hasAttribute('disabled')).toBe(true);
+    fireEvent.click(screen.getByLabelText('Diminuir aposta'));
+    expect(spin.hasAttribute('disabled')).toBe(false);
+    update({ ...result, coins: 0 });
+    expect(spin.hasAttribute('disabled')).toBe(true);
+    expect(status.textContent).toContain('Saldo abaixo');
     update({ ...result, version: 2, finished: true });
     fireEvent.click(screen.getByText('Jogar de novo'));
     expect(send).toHaveBeenLastCalledWith({

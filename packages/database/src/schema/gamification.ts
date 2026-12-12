@@ -20,6 +20,7 @@ export const userLevels = pgTable(
   {
     user_id: text('user_id').notNull(),
     guild_id: text('guild_id').notNull(),
+    coins: integer('coins').notNull().default(100),
     level: integer('level').notNull().default(1),
     xp: integer('xp').notNull().default(0),
     total_xp: integer('total_xp').notNull().default(0),
@@ -28,6 +29,7 @@ export const userLevels = pgTable(
   },
   (t) => [
     primaryKey({ columns: [t.user_id, t.guild_id] }),
+    check('user_levels_coins_nonnegative', sql`${t.coins} >= 0`),
     index('idx_user_levels_leaderboard').on(
       t.guild_id,
       t.level.desc(),

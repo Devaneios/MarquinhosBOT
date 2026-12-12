@@ -104,7 +104,7 @@ const gameDescriptions: Record<GameId, string> = {
   'rock-paper-scissors':
     'The server collects player choices and publishes a round result after both choices are in.',
   slots:
-    'Private single-player slots. Send versioned actions and request the latest state after reconnecting.',
+    'Private single-player slots using guild coins. Send versioned actions and request the latest state after reconnecting.',
   'snake-game':
     'Clients send direction changes. The server owns movement, collisions, and the match clock.',
   'tic-tac-toe':

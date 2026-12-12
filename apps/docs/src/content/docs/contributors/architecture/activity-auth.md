@@ -51,4 +51,8 @@ Request `POST /api/activities/ws-session` with `game=slots` and `mode=single`. T
 
 The client sends `slots_sync` after joining or reconnecting. The server replies with `slots_state`. Send `slots_action` with the latest version and a kind of `spin`, `stop` or `restart`. Spins require a bet from 5 to 100 in steps of 5. The first spins of separate matches by the same player must be at least 15 seconds apart on the same API process. Invalid payloads and early starts receive `action_rejected`. Stale actions return the latest snapshot. Never replay a pending spin after a disconnect. The server reserves the seat for 30 seconds.
 
-Only the server draws the three symbols. Prizes accumulate as points without a wallet debit. Stopping or disposing of a nonempty game records one solo result through gamification. Restarting a finished game clears its points. Live state expires with the room.
+Each guild profile starts with 100 virtual coins, independent of XP. The bot reads the balance through `GET /api/gamification/level/:userId/:guildId` and shows it in `/level`. Migration `0037_guild_coins` initializes existing profiles. There is no automatic refill.
+
+Only the server draws the three symbols. One conditional database update requires enough coins before the payout and applies the stake and gross prize together. A pair pays 2×. Triples pay 4× through 60×. The 512 equally likely outcomes return 489 stakes in total (95.51% on average). The client receives the updated guild balance in `slots_state.coins` and the session’s cumulative gross prizes in `total`. Insufficient funds return `action_rejected` without advancing the spin. Join and sync refresh the balance from storage.
+
+Stopping or disposing of a nonempty game records one solo result through gamification. Restarting clears the session totals. The wallet persists across restarts and room disposal.

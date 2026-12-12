@@ -682,7 +682,7 @@ export const commandDefinitions = {
     build: (builder, name) =>
       builder
         .setName(name)
-        .setDescription('Mostra seu nível e XP atual')
+        .setDescription('Mostra nível, XP e saldo de moedas no servidor')
         .addUserOption((option) =>
           option
             .setName('usuario')

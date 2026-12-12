@@ -1,0 +1,2 @@
+ALTER TABLE "user_levels" ADD COLUMN "coins" integer DEFAULT 100 NOT NULL;--> statement-breakpoint
+ALTER TABLE "user_levels" ADD CONSTRAINT "user_levels_coins_nonnegative" CHECK ("user_levels"."coins" >= 0);

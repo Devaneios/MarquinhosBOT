@@ -32,6 +32,7 @@ export const clientMessageSchema = z.union([
 ]);
 export const stateSchema = z.object({
   version,
+  coins: z.number().int().nonnegative(),
   spins: z.number().int().nonnegative(),
   total: z.number().int().nonnegative(),
   finished: z.boolean(),

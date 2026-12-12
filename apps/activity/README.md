@@ -24,9 +24,9 @@ itself never branches on which game it is showing.
 With Vite running, open `/preview.html?reels#/games/slots` on the Activity origin.
 The development preview starts with one reel. Select **Três rolos** to compare
 the stops for a miss, pair or triple. **Copiar JSON** exports the tuning values
-for `src/games/slots/motion.ts`. The preview never joins a room or awards points.
+for `src/games/slots/motion.ts`. The preview never joins a room or spends or awards coins.
 
-Live play uses the confirmed Colyseus result. The score changes after the last
+Live play uses the confirmed Colyseus result. The guild coin balance changes after the last
 stop. Reduced motion and session recovery show the confirmed state directly.
 The hub, reels and prize table share eight 24 × 24 sprites in `public/slots.svg`.
 
