@@ -176,7 +176,8 @@ async function doctor() {
         {
           name: 'API Docker socket access',
           ok: socket.code === 0,
-          detail: 'API must be running with the host Docker socket mounted',
+          detail:
+            'Check that the API image includes the Docker CLI and can access the mounted host socket',
         },
       ]) && ok;
   }
@@ -246,15 +247,16 @@ async function main() {
       );
     }
   }
-  const sandbox = await compose(['build', 'sandbox']);
-  if (sandbox.code) return sandbox.code;
+  // API, bot and Activity share the same local image.
+  const build = await compose(['build', 'sandbox', 'api']);
+  if (build.code) return build.code;
   console.log(
     `Activity: ${settings.DEV_PUBLIC_ORIGIN}. Tunnel destination: http://activity:5173. Stop the old manual connector before using this stack.`,
   );
   return (
     await compose([
       'up',
-      '--build',
+      '--no-build',
       '--abort-on-container-failure',
       'api',
       'bot',
