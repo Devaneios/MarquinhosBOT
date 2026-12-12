@@ -142,3 +142,21 @@ export const userGameResults = pgTable(
     index('idx_user_game_results_user_game').on(t.user_id, t.game_result_id),
   ],
 );
+
+export const slotsStats = pgTable(
+  'slots_stats',
+  {
+    guild_id: text('guild_id').notNull(),
+    user_id: text('user_id').notNull(),
+    spins: integer('spins').notNull(),
+    wins: integer('wins').notNull(),
+    wagered: bigint('wagered', { mode: 'number' }).notNull(),
+    prizes: bigint('prizes', { mode: 'number' }).notNull(),
+    best: integer('best').notNull(),
+    multiplier: integer('multiplier').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.guild_id, t.user_id] }),
+    index('idx_slots_stats_prizes').on(t.guild_id, t.best.desc(), t.user_id),
+  ],
+);

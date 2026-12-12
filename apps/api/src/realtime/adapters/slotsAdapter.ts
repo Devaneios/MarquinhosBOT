@@ -16,7 +16,7 @@ function sync(
     await session.refresh(userId);
     sendMessage<SlotsServerMessage>(client, {
       type: 'slots_state',
-      payload: session.state,
+      payload: session.snapshot(userId),
     });
   });
 }
@@ -30,7 +30,7 @@ export const slotsAdapter: GameRoomAdapter<SlotsSession> = {
       async (userId) =>
         (await deps.gamification.getUserLevel(userId, ctx.guildId)).coins,
       (userId, stake, prize) =>
-        deps.gamification.settleWager(userId, ctx.guildId, stake, prize),
+        deps.gamification.settleSlots(userId, ctx.guildId, stake, prize),
       (userId, durationMs) =>
         recordMatchResult(deps.gamification, {
           gameType: 'slots',
@@ -42,6 +42,19 @@ export const slotsAdapter: GameRoomAdapter<SlotsSession> = {
     return {
       session,
       messageHandlers: {
+        slots_records_request: {
+          rateLimit: { windowMs: 1000, max: 4 },
+          async handle(auth, client) {
+            const payload = await deps.gamification.slotsRecords(
+              auth.userId,
+              ctx.guildId,
+            );
+            sendMessage<SlotsServerMessage>(client, {
+              type: 'slots_records',
+              payload,
+            });
+          },
+        },
         slots_sync: {
           rateLimit: { windowMs: 1000, max: 4 },
           handle(auth, client) {
@@ -58,21 +71,20 @@ export const slotsAdapter: GameRoomAdapter<SlotsSession> = {
                 payload: { error: 'Ação inválida.' },
               });
             return session.enqueue(async () => {
-              const before = session.state.coins;
               const error = await session.act(auth.userId, parsed.data);
-              if (error && session.state.coins !== before)
-                broadcastMessage<SlotsServerMessage>(ctx, {
+              if (error) {
+                sendMessage<SlotsServerMessage>(client, {
                   type: 'slots_state',
-                  payload: session.state,
+                  payload: session.snapshot(auth.userId),
                 });
-              if (error)
                 return sendMessage<SlotsServerMessage>(client, {
                   type: 'action_rejected',
                   payload: { error },
                 });
+              }
               broadcastMessage<SlotsServerMessage>(ctx, {
                 type: 'slots_state',
-                payload: session.state,
+                payload: session.snapshot(auth.userId),
               });
             });
           },

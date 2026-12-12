@@ -1,6 +1,6 @@
 import { symbols } from '@marquinhos/contracts/activity/games/slots';
 import { describe, expect, it } from 'bun:test';
-import { defaults, stripIcon, trajectory } from './motion';
+import { defaults, fastMotion, stripIcon, trajectory } from './motion';
 
 describe('mechanical reels', () => {
   it('stops left to right at a fixed cadence independent of render frequency', () => {
@@ -67,4 +67,13 @@ describe('mechanical reels', () => {
       expect(a.blur).toBeCloseTo(b.blur, 4);
     }
   });
+});
+
+it('settles fast reels in sequence without overlapping brakes', () => {
+  const tracks = [0, 1, 2].map((i) => trajectory(i, fastMotion));
+  expect(tracks.map((r) => r.end)).toEqual([950, 1300, 1650]);
+  for (const [i, r] of tracks.entries()) {
+    if (i) expect(r.brake).toBeGreaterThanOrEqual(tracks[i - 1]!.end);
+    expect(r.sample(r.end)).toEqual({ position: r.steps, blur: 0 });
+  }
 });

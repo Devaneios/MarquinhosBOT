@@ -17,18 +17,26 @@ import {
   serverMessageSchema,
   symbols,
   type SlotsAction,
+  type SlotsRecords,
   type SlotsState,
 } from '@marquinhos/contracts/activity/games/slots';
 import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { calculatePayout } from '@marquinhos/domain/games/casino/slots';
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { CoinBalance } from './CoinBalance';
+import { defaults, fastMotion, trajectory, type Icon } from './motion';
+import { Records } from './Records';
 import { Reels, type Spin } from './Reels';
-import { PrizeIcons } from './Symbols';
-import { trajectory, type Icon } from './motion';
 import './slots.css';
+import { PrizeIcons, ReelIcons } from './Symbols';
+import { useSlotsPreference } from './useSlotsPreference';
+import { useSlotsSound } from './useSlotsSound';
+
+const signed = (value: number) => (value > 0 ? '+' + value : String(value));
 
 const initial: Icon[] = ['🍒', '💎', '🔔'];
-const end = trajectory(2).end;
+
 const Lab = import.meta.env.DEV
   ? lazy(() => import('./Playground').then((m) => ({ default: m.Playground })))
   : null;
@@ -77,6 +85,31 @@ function LiveGame({ identity, onAuthInvalid }: GameProps) {
 }
 
 function Machine({ session, back }: { session: WsSession; back: () => void }) {
+  const { t } = useTranslation('games', { keyPrefix: 'slots' });
+  const [warning, setWarning] = useState('');
+  const sound = useSlotsSound();
+  const [fast, setFast] = useSlotsPreference('fast');
+  const [haptics, setHaptics] = useSlotsPreference('haptics');
+  const config = fast ? fastMotion : defaults;
+  const end = trajectory(2, config).end;
+  const [openRecords, setOpenRecords] = useState(false);
+  const [records, setRecords] = useState<SlotsRecords>();
+  const [retry, setRetry] = useState(false);
+  const [deadline, setDeadline] = useState(0);
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    if (!deadline) return;
+    const update = () => {
+      const left = Math.max(0, deadline - Date.now());
+      setSeconds(Math.ceil(left / 1000));
+      if (!left) {
+        setDeadline(0);
+        setWarning('');
+      }
+    };
+    const timer = setInterval(update, 100);
+    return () => clearInterval(timer);
+  }, [deadline]);
   const [state, setState] = useState<SlotsState>();
   const [bet, setBet] = useState<number>(betRange.initial);
   const [pending, setPending] = useState<SlotsAction['kind']>();
@@ -88,7 +121,6 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
   }>();
   const rolling = animation?.phase === 'spinning';
   const displayed = rolling ? animation.before : state;
-  const [warning, setWarning] = useState('');
   const { send, connectionState } = useColyseusRoom(
     'slots',
     session,
@@ -97,6 +129,10 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
       const msg = parseMessage(serverMessageSchema, raw);
       if (!msg) return;
 
+      if (msg.type === 'slots_records') {
+        setRecords(msg.payload);
+        return;
+      }
       if (msg.type === 'action_rejected') {
         setPending(undefined);
         setWarning(msg.payload.error);
@@ -105,26 +141,31 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
       const next = msg.payload;
       if (state && next.version < state.version) return;
       setPending(undefined);
+      setDeadline(next.waitMs ? Date.now() + next.waitMs : 0);
+      setSeconds(Math.ceil(next.waitMs / 1000));
       if (
         state &&
         pending === 'spin' &&
         next.spins === state.spins + 1 &&
         next.last &&
         !next.finished &&
-        !document.hidden &&
-        !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        !document.hidden
       ) {
-        setAnimation({
-          before: state,
-          phase: 'spinning',
-          spin: {
-            from: state.last?.reels ?? initial,
-            to: next.last.reels,
-            started: performance.now(),
-          },
-        });
+        const moving = !window.matchMedia?.('(prefers-reduced-motion: reduce)')
+          .matches;
+        sound.result(next.last.multiplier, moving, config);
+        if (moving)
+          setAnimation({
+            before: state,
+            phase: 'spinning',
+            spin: {
+              from: state.last?.reels ?? initial,
+              to: next.last.reels,
+              started: performance.now(),
+            },
+          });
       } else if (next.version !== state?.version) setAnimation(undefined);
-      if (next.spins === 0) setBet(betRange.initial);
+      if (!next.spins && state?.finished) setBet(betRange.initial);
       setState(next);
       setWarning('');
     },
@@ -147,7 +188,21 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', skip);
     };
-  }, [animation, rolling]);
+  }, [animation, rolling, end]);
+  useEffect(() => {
+    if (!openRecords || connectionState !== 'connected' || rolling || pending)
+      return;
+    send({ type: 'slots_records_request' });
+    const timer = setTimeout(() => setRetry(true), 4500);
+    return () => clearTimeout(timer);
+  }, [
+    openRecords,
+    connectionState,
+    rolling,
+    pending,
+    displayed?.version,
+    send,
+  ]);
   useEffect(() => {
     if (state && !pending) return;
     const timer = setInterval(() => send({ type: 'slots_sync' }), 3500);
@@ -165,67 +220,168 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
     setPending(action.kind);
     send({ type: 'slots_action', payload: action });
   }
+  const pairMultiplier = calculatePayout([
+    symbols[0],
+    symbols[0],
+    symbols[1],
+  ]).multiplier;
   const last = displayed?.last;
   const reels = last?.reels ?? initial;
   const insufficient = !!state && bet > state.coins;
-  function status() {
-    if (lost) return 'Conexão encerrada. Volte ao menu para entrar de novo.';
-    if (warning) return warning;
-    if (!state) return 'Conectando…';
-    if (pending === 'spin') return 'Aguardando resultado…';
-    if (rolling) return 'Girando…';
-    if (state.finished) return `Fim de jogo · ${state.total} moedas em prêmios`;
-    if (state.coins < betRange.min)
-      return `Saldo abaixo de ${betRange.min} moedas`;
-    if (insufficient) return 'Diminua a aposta para girar';
-    if (!last) return 'Puxe a alavanca para girar';
-    if (!last.multiplier) return 'Sem prêmio neste giro';
-    const match = last.multiplier === 2 ? 'Par' : 'Trio';
-    return `Prêmio: ${last.bet * last.multiplier} moedas · ${match} · ${last.bet} × ${last.multiplier}`;
+  const blocked = locked || insufficient || !!deadline || !!state?.finished;
+  function spin() {
+    if (!state || blocked) return;
+    act({ kind: 'spin', bet, version: state.version });
+    sound.pull();
+    if (haptics && navigator.vibrate) navigator.vibrate(18);
   }
+  useEffect(() => {
+    function key(event: KeyboardEvent) {
+      if (
+        event.code !== 'Space' ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey ||
+        event.shiftKey
+      )
+        return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest(
+          'button,input,textarea,select,a,summary,[contenteditable],[role="button"]',
+        )
+      )
+        return;
+      event.preventDefault();
+      if (!event.repeat) spin();
+    }
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  });
+  const net = displayed ? signed(displayed.total - displayed.wagered) : '—';
+  const tier =
+    rolling || !last
+      ? undefined
+      : last.multiplier === 60
+        ? 'jackpot'
+        : last.multiplier > 2
+          ? 'triple'
+          : last.multiplier
+            ? 'pair'
+            : 'loss';
+  function status() {
+    if (lost) return t('lost');
+    if (!state) return t('connecting');
+    if (pending === 'spin') return t('pending');
+    if (rolling) return t('rolling');
+    if (state.finished)
+      return (
+        <>
+          {t('finish', { total: state.total })}
+          <small>{t('summary', { amount: state.wagered, net })}</small>
+          <small>
+            {t('stats', {
+              best: state.best,
+              rate: Math.round((state.wins * 100) / Math.max(1, state.spins)),
+            })}
+          </small>
+        </>
+      );
+    if (!last) return t('start');
+    const amount = last.bet * last.multiplier;
+    return (
+      <>
+        <strong>
+          {tier === 'jackpot' && t('jackpot')} {signed(amount - last.bet)}
+        </strong>
+        <small>
+          {amount
+            ? t('prize', { amount, bet: last.bet, multiplier: last.multiplier })
+            : t('loss')}
+        </small>
+      </>
+    );
+  }
+  const notice =
+    state &&
+    !lost &&
+    !rolling &&
+    !state.finished &&
+    (seconds
+      ? t('wait', { seconds })
+      : warning ||
+        (state.coins < betRange.min
+          ? t('low', { min: betRange.min })
+          : insufficient
+            ? t('lower')
+            : ''));
   return (
     <div className="slots-page">
       <GameHeader titleKey="slots.name" titleNs="games" onBack={back} />
       <main>
-        <section className="slots-machine slots-live" aria-label="Caça-níqueis">
+        <section
+          className="slots-machine slots-live"
+          aria-label={t('name')}
+          data-tier={tier}
+          data-rolling={rolling}
+        >
           <div className="slots-score">
             <span>
-              Giros <b>{displayed?.spins ?? 0}</b>
+              {t('spins')} <b>{displayed?.spins ?? 0}</b>
             </span>
             <span>
-              Moedas <b>{displayed?.coins ?? '—'}</b>
+              {t('coins')}{' '}
+              {displayed ? <CoinBalance coins={displayed.coins} /> : <b>—</b>}
+            </span>
+            <span>
+              {t('net')} <b>{net}</b>
             </span>
           </div>
           <div className="slots-window">
+            {animation?.phase === 'revealing' &&
+              (tier === 'triple' || tier === 'jackpot') && (
+                <div className="slots-shower" aria-hidden="true">
+                  {Array.from(
+                    { length: tier === 'jackpot' ? 22 : 9 },
+                    (_, i) => (
+                      <i
+                        key={i}
+                        style={{
+                          left: ((i * 37) % 94) + '%',
+                          animationDelay: (i % 5) * 22 + 'ms',
+                        }}
+                      />
+                    ),
+                  )}
+                </div>
+              )}
             <Reels
               key={rolling ? 'moving' : 'rest'}
+              config={config}
               rest={reels}
               highlight={!rolling && !!last?.multiplier}
               spin={rolling ? animation.spin : undefined}
             />
-            {!state?.finished && (
-              <Lever
-                disabled={locked || insufficient}
-                onSpin={() =>
-                  state && act({ kind: 'spin', bet, version: state.version })
-                }
-              />
-            )}
+            {!state?.finished && <Lever disabled={blocked} onSpin={spin} />}
           </div>
-          <p role="status">{status()}</p>
+          <p role="status">
+            {status()}
+            {notice && <small>{notice}</small>}
+          </p>
           {state?.finished ? (
             <button
               className="slots-main"
               disabled={locked}
               onClick={() => act({ kind: 'restart', version: state.version })}
             >
-              Jogar de novo
+              {t('restart')}
             </button>
           ) : (
             <>
               <div className="slots-bet">
                 <button
-                  aria-label="Diminuir aposta"
+                  aria-label={t('minus')}
                   disabled={locked || bet <= betRange.min}
                   onClick={() => {
                     setWarning('');
@@ -235,10 +391,10 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
                   −
                 </button>
                 <span>
-                  Aposta <b>{bet}</b>
+                  {t('bet')} <b>{bet}</b>
                 </span>
                 <button
-                  aria-label="Aumentar aposta"
+                  aria-label={t('plus')}
                   disabled={
                     locked ||
                     bet >= betRange.max ||
@@ -249,7 +405,89 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
                   +
                 </button>
               </div>
+              <div className="slots-presets">
+                {[5, 10, 25, 50, 100].map((value) => (
+                  <button
+                    key={value}
+                    disabled={locked || value > (state?.coins ?? 0)}
+                    aria-pressed={value === bet}
+                    onClick={() => {
+                      setWarning('');
+                      setBet(value);
+                    }}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
             </>
+          )}
+          <div className="slots-tools">
+            <button
+              disabled={locked}
+              aria-pressed={fast}
+              onClick={() => setFast(!fast)}
+            >
+              {t('fast')}
+            </button>
+            {typeof navigator.vibrate === 'function' && (
+              <button
+                aria-pressed={haptics}
+                onClick={() => setHaptics(!haptics)}
+              >
+                {t('haptics')}
+              </button>
+            )}
+            <button
+              aria-label={t('sound')}
+              aria-pressed={sound.enabled}
+              onClick={sound.toggle}
+            >
+              {sound.enabled ? t('soundOn') : t('soundOff')}
+            </button>
+          </div>
+          {!!state?.spins && !state.finished && (
+            <div className="slots-tools">
+              <button
+                disabled={locked}
+                onClick={() => act({ kind: 'stop', version: state.version })}
+              >
+                {t('stop')}
+              </button>
+            </div>
+          )}
+          <details
+            className="slots-history"
+            onToggle={(event) => {
+              setOpenRecords(event.currentTarget.open);
+              setRecords(undefined);
+              setRetry(false);
+            }}
+          >
+            <summary>{t('records')}</summary>
+            {records ? (
+              <Records records={records} />
+            ) : retry ? (
+              <button onClick={() => send({ type: 'slots_records_request' })}>
+                {t('retry')}
+              </button>
+            ) : (
+              t('loading')
+            )}
+          </details>
+          {!!displayed?.history.length && (
+            <details className="slots-history">
+              <summary>{t('history')}</summary>
+              {displayed.history.map((entry, i) => (
+                <div key={displayed.spins - i}>
+                  <ReelIcons icons={entry.reels} />
+                  <span>
+                    {entry.bet} × {entry.multiplier}
+                  </span>
+                  <b>{signed(entry.bet * (entry.multiplier - 1))}</b>
+                </div>
+              ))}
+            </details>
           )}
         </section>
         <button
@@ -258,12 +496,12 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
           aria-controls="slot-prizes"
           onClick={() => togglePrizes(!showPrizes)}
         >
-          {showPrizes ? 'Ocultar prêmios' : 'Ver prêmios'}
+          {showPrizes ? t('hide') : t('show')}
         </button>
         <aside id="slot-prizes" data-open={showPrizes}>
-          <h2>Prêmios</h2>
+          <h2>{t('prizes')}</h2>
           {[...symbols].reverse().map((icon) => {
-            const trio = [icon, icon, icon];
+            const multiplier = calculatePayout([icon, icon, icon]).multiplier;
             return (
               <div
                 key={icon}
@@ -275,21 +513,17 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
                 }
               >
                 <PrizeIcons icon={icon} />
-                <b>{calculatePayout(trio).multiplier}×</b>
+                <span>{multiplier}×</span>
+                <b>{multiplier * bet}</b>
               </div>
             );
           })}
           <div data-win={!rolling && last?.multiplier === 2}>
-            Dois iguais{' '}
-            <b>
-              {calculatePayout([symbols[0], symbols[0], symbols[1]]).multiplier}
-              ×
-            </b>
+            <span>{t('pair')}</span>
+            <span>{pairMultiplier}×</span>
+            <b>{bet * pairMultiplier}</b>
           </div>
-          <p>
-            Cada giro custa a aposta em moedas. O prêmio é a aposta multiplicada
-            pelo valor da tabela.
-          </p>
+          <p>{t('rules', { bet })}</p>
         </aside>
       </main>
     </div>
@@ -303,14 +537,15 @@ function Lever({
   disabled: boolean;
   onSpin: () => void;
 }) {
+  const { t } = useTranslation('games', { keyPrefix: 'slots' });
   const [start, setStart] = useState<number>();
   const [pull, setPull] = useState(0);
   const [animate, setAnimate] = useState(false);
   return (
     <button
       className="slots-lever"
-      aria-label="Girar"
-      title="Puxar alavanca"
+      aria-label={t('spin')}
+      title={t('pull')}
       disabled={disabled}
       onPointerDown={(event) => {
         if (!event.isPrimary || event.button !== 0) return;

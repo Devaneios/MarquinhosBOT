@@ -267,6 +267,13 @@
       "when": 1797054725326,
       "tag": "0037_guild_coins",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1797056736987,
+      "tag": "0038_slots_stats",
+      "breakpoints": true
     }
   ]
 }

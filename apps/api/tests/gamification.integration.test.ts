@@ -183,3 +183,47 @@ it('settles concurrent bets against the same guild balance without spending XP',
   });
   expect((await service.getUserLevel(user, randomUUID())).coins).toBe(100);
 });
+
+it('keeps Slots records private per guild, ranks one best per player and skips rejected wagers', async () => {
+  const service = createGamificationService();
+  const guild = randomUUID(),
+    user = randomUUID(),
+    other = randomUUID(),
+    elsewhere = randomUUID();
+  for (const [id, room] of [
+    [user, guild],
+    [other, guild],
+    [user, elsewhere],
+  ] as const)
+    await service.getUserLevel(id, room);
+  await service.settleSlots(user, guild, 10, 600);
+  await service.settleSlots(user, guild, 20, 40);
+  await service.settleSlots(user, guild, 5, 0);
+  await service.settleSlots(other, guild, 50, 1500);
+  await service.settleSlots(user, elsewhere, 100, 6000);
+  expect(await service.settleSlots(other, guild, 50, 0)).toBe(1500);
+  expect(await service.slotsRecords(user, guild)).toEqual({
+    spins: 3,
+    wins: 2,
+    wagered: 35,
+    prizes: 640,
+    best: 600,
+    multiplier: 60,
+    top: [
+      { mine: false, prize: 1500 },
+      { mine: true, prize: 600 },
+    ],
+  });
+  const low = randomUUID();
+  await service.getUserLevel(low, guild);
+  await Promise.all([
+    service.settleSlots(low, guild, 100, 0),
+    service.settleSlots(low, guild, 100, 0),
+  ]);
+  expect(await service.settleSlots(low, guild, 5, 300)).toBeNull();
+  expect(await service.slotsRecords(low, guild)).toMatchObject({
+    spins: 1,
+    wagered: 100,
+    best: 0,
+  });
+});

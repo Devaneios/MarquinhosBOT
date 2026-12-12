@@ -10,13 +10,18 @@ import { randomInt } from 'node:crypto';
 const nextGame = new Map<string, number>();
 const cooldownMs = 15_000;
 
-const initial: SlotsState = {
+type Match = Omit<SlotsState, 'waitMs'>;
+const initial: Match = {
   coins: 0,
   version: 0,
   spins: 0,
+  wins: 0,
+  best: 0,
   total: 0,
   finished: false,
   last: null,
+  history: [],
+  wagered: 0,
 };
 
 /** One private match. Only the first spin starts a recordable game. */
@@ -46,8 +51,12 @@ export class SlotsSession {
     const coins = await this.balance(userId);
     this.current = { ...this.current, coins };
   }
-  get state() {
-    return this.current;
+  /** Includes the current delay for this player without advancing the version. */
+  snapshot(userId: string): SlotsState {
+    const deadline = this.current.spins
+      ? this.nextSpin
+      : (nextGame.get(userId) ?? 0);
+    return { ...this.current, waitMs: Math.max(0, deadline - Date.now()) };
   }
   /** Applies a validated action once, ignoring stale versions. Settles the wager before publishing a spin. Returns a rejection for cooldown or insufficient coins. */
   async act(userId: string, action: SlotsAction) {
@@ -65,7 +74,7 @@ export class SlotsSession {
       const remaining = (nextGame.get(userId) ?? 0) - now;
       if (remaining > 0)
         return `Aguarde ${Math.ceil(remaining / 1000)} s para iniciar outra partida.`;
-    } else if (now < this.nextSpin) return;
+    } else if (now < this.nextSpin) return 'Aguarde o próximo giro.';
     const draw = () => symbols[randomInt(symbols.length)]!;
     const reels: NonNullable<SlotsState['last']>['reels'] = [
       draw(),
@@ -94,14 +103,19 @@ export class SlotsSession {
       this.started = now;
       this.player = userId;
     }
+    const last = { reels, bet: action.bet, multiplier };
     this.nextSpin = now + 750;
     this.current = {
       coins,
       version: s.version + 1,
       spins: s.spins + 1,
+      wins: s.wins + Number(multiplier > 0),
+      best: Math.max(s.best, action.bet * multiplier),
       total: s.total + action.bet * multiplier,
       finished: false,
-      last: { reels, bet: action.bet, multiplier },
+      last,
+      history: [last, ...s.history].slice(0, 5),
+      wagered: s.wagered + action.bet,
     };
   }
   /** Stop and room disposal may both run. Record at most once. */

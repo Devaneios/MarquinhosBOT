@@ -386,7 +386,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .slots-arm,
   .slots-knob {
-    transition: transform 0.24s ease-out;
+    transition: transform 0.36s cubic-bezier(0.2, 1.32, 0.46, 1);
   }
   .slots-lever:active g {
     transition-duration: 60ms;
@@ -408,10 +408,22 @@
   40% {
     transform: translateY(64px);
   }
+  74% {
+    transform: translateY(-4px);
+  }
+  88% {
+    transform: translateY(2px);
+  }
 }
 @keyframes slots-rotate {
   40% {
     transform: scaleY(-1);
+  }
+  74% {
+    transform: scaleY(1.125);
+  }
+  88% {
+    transform: scaleY(0.9375);
   }
 }
 @media (max-height: 540px) and (min-width: 540px) {
@@ -448,5 +460,260 @@
   }
   .slots-live .slots-bet button {
     min-width: 40px;
+  }
+}
+
+.slots-live .slots-score span {
+  letter-spacing: 0.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.slots-live .slots-score b {
+  font-size: clamp(15px, 4vw, 20px);
+  letter-spacing: 0;
+}
+.slots-live small {
+  display: block;
+  font-weight: 500;
+  color: #fff6df;
+}
+.slots-live strong {
+  font-size: 1.3em;
+  color: #88ffbf;
+}
+.slots-live[data-tier='loss'] strong {
+  color: #ffad98;
+}
+.slots-presets,
+.slots-tools,
+.slots-history div {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+.slots-live .slots-presets button,
+.slots-live .slots-tools button {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  background: #411632;
+  color: #fff4d8;
+  box-shadow: 0 2px #490d29;
+  font-size: 0.9em;
+}
+.slots-live .slots-presets button:not(.slots-main, .slots-lever) {
+  padding: 0;
+}
+.slots-live button[aria-pressed='true'] {
+  background: #ffce66;
+  color: #381127;
+}
+.slots-history {
+  font-size: 0.9em;
+  background: #32132c;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-radius: 4px;
+}
+.slots-history summary {
+  cursor: pointer;
+  line-height: 40px;
+  color: #ffe5a6;
+}
+.slots-history div {
+  padding-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.slots-page aside div b {
+  min-width: 4ch;
+  text-align: right;
+}
+.slots-live[data-tier='pair'] .slots-window {
+  border-color: #ffeb88;
+  box-shadow: 0 0 12px #ffbf57;
+}
+.slots-live:is([data-tier='triple'], [data-tier='jackpot']) .slots-window {
+  border-color: #fff9be;
+  box-shadow: 0 0 22px #fff06b;
+}
+.slots-live[data-tier='jackpot']::before {
+  filter: brightness(1.6) drop-shadow(0 0 5px gold);
+}
+.slots-shower {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+.slots-shower i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: -14px;
+  background: #ffe95f;
+  box-shadow:
+    inset 2px 2px #fffbd6,
+    inset -3px -3px #db7623;
+  clip-path: polygon(
+    25% 0,
+    75% 0,
+    75% 15%,
+    100% 15%,
+    100% 85%,
+    75% 85%,
+    75% 100%,
+    25% 100%,
+    25% 85%,
+    0 85%,
+    0 15%,
+    25% 15%
+  );
+  animation: slots-fall 330ms ease-in forwards;
+}
+@keyframes slots-fall {
+  to {
+    top: 105%;
+    transform: rotateY(540deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slots-shower {
+    display: block;
+  }
+  .slots-live[data-tier='jackpot'] .slots-window {
+    animation: slots-glow 0.65s ease-in-out 3 alternate;
+  }
+}
+@keyframes slots-glow {
+  to {
+    box-shadow: 0 0 34px 6px #ffde76;
+  }
+}
+@media (max-height: 540px) and (min-width: 540px) {
+  .slots-presets,
+  .slots-tools,
+  .slots-history {
+    margin: 0;
+  }
+  .slots-live .slots-presets {
+    grid-column: 1;
+  }
+  .slots-history {
+    grid-column: 1/-1;
+  }
+}
+.slots-live .slots-reels::after {
+  inset: 0;
+  border: none;
+  background: linear-gradient(
+    117deg,
+    transparent 14%,
+    #ffffff3d 14% 19%,
+    transparent 19% 21%,
+    #ffffff20 21% 23%,
+    transparent 23% 76%,
+    #ffffff29 76% 85%,
+    transparent 85%
+  );
+}
+.slots-live[data-tier='jackpot'] .slots-reels svg[data-hit='true'] {
+  background: radial-gradient(#fff, #ccfaff 56%, #6ed4ff);
+  outline-color: #7dfbff;
+}
+.slots-records {
+  padding: 0 4px 12px;
+}
+.slots-records h3 {
+  color: #ffdb8e;
+  font-size: 1em;
+  margin-block: 12px 6px;
+}
+.slots-records ul {
+  list-style: none;
+  padding: 0;
+}
+.slots-records ol {
+  padding-left: 22px;
+}
+.slots-records li {
+  padding: 4px 0;
+  border-bottom: 1px solid #ffffff1a;
+}
+.slots-records li b {
+  float: right;
+}
+.slots-records [data-earned='true'] {
+  color: #ffde73;
+}
+.slots-records [data-earned='false'] {
+  color: #d4becf;
+}
+.slots-live .slots-tools button:not(.slots-main, .slots-lever) {
+  padding-inline: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slots-live[data-rolling='true']::after {
+    content: '';
+    position: absolute;
+    inset: 5px 18px auto;
+    height: 16px;
+    background: radial-gradient(circle, #fff 4px, #fff19c 6px, transparent 7px)
+      left / 8.333% 100%;
+    mask-image: linear-gradient(90deg, transparent, #000 42% 55%, transparent);
+    mask-size: 32% 100%;
+    mask-repeat: no-repeat;
+    animation: slots-lights 1.2s linear infinite;
+  }
+  .slots-live .slots-reels svg[data-hit='true'] use:nth-child(3) {
+    transform-origin: 15px 23px;
+    animation: slots-pop 0.54s ease-out;
+  }
+  .slots-live .slots-reels svg:nth-child(2) use:nth-child(3) {
+    animation-delay: 0.07s;
+  }
+  .slots-live .slots-reels svg:nth-child(3) use:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .slots-live[data-tier='jackpot']
+    .slots-reels
+    svg[data-hit='true']
+    use:nth-child(3) {
+    animation: slots-diamond 1.2s ease-in-out 2;
+  }
+}
+@keyframes slots-lights {
+  from {
+    mask-position: -50% 0;
+  }
+  to {
+    mask-position: 150% 0;
+  }
+}
+@keyframes slots-pop {
+  35% {
+    transform: scale(1.12) rotate(-5deg);
+  }
+  68% {
+    transform: scale(0.98) rotate(3deg);
+  }
+}
+@keyframes slots-diamond {
+  35%,
+  65% {
+    transform: scale(1.13);
+    filter: brightness(1.35);
+  }
+  50% {
+    transform: scale(0.25, 1.12);
+  }
+}
+
+@media (max-height: 540px) and (min-width: 540px) {
+  .slots-live .slots-tools + .slots-tools {
+    grid-column: 1/-1;
   }
 }

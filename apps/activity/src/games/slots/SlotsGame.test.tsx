@@ -55,12 +55,22 @@ it(
       coins: 100,
       version: 0,
       total: 0,
+      history: [],
+      wagered: 0,
+      waitMs: 0,
       spins: 0,
+      best: 0,
+      wins: 0,
       last: null,
       finished: false,
     });
+    fireEvent.click(screen.getByRole('button', { name: '25' }));
+    expect(screen.getByText('1500')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '10' }));
     fireEvent.click(screen.getByLabelText('Aumentar aposta'));
-    fireEvent.click(spin);
+    fireEvent.keyDown(window, { code: 'Space', repeat: true });
+    expect(send).not.toHaveBeenCalled();
+    fireEvent.keyDown(window, { code: 'Space' });
     expect(send).toHaveBeenCalledWith({
       type: 'slots_action',
       payload: { kind: 'spin', bet: 15, version: 0 },
@@ -70,14 +80,26 @@ it(
       version: 1,
       coins: 115,
       total: 30,
+      wagered: 15,
+      waitMs: 750,
+      history: [{ bet: 15, reels: ['🍋', '🍋', '⭐'], multiplier: 2 }],
       spins: 1,
+      best: 30,
+      wins: 1,
       last: { bet: 15, reels: ['🍋', '🍋', '⭐'], multiplier: 2 },
       finished: false,
     };
     update(result);
     const status = screen.getByRole('status');
     expect(status.textContent).toBe('Girando…');
-    expect(screen.getByText('100')).toBeTruthy();
+    // The same snapshot may arrive during the roll after reconnecting.
+    update(result);
+    expect(status.textContent).toBe('Girando…');
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByRole('button', { name: 'Rápido' }).hasAttribute('disabled'),
+    ).toBe(true);
+    expect(screen.getByLabelText('100')).toBeTruthy();
     await waitFor(() => expect(status.textContent).toContain('30 moedas'), {
       container: status,
       timeout: trajectory(2).end + 1000,
@@ -89,20 +111,34 @@ it(
     expect(
       screen.getByRole('img', { name: 'Limão, Limão, Estrela' }),
     ).toBeTruthy();
-    expect(screen.getByText('Dois iguais').getAttribute('data-win')).toBe(
-      'true',
-    );
+    expect(
+      screen.getByText('Dois iguais').parentElement!.getAttribute('data-win'),
+    ).toBe('true');
     expect(screen.getByText('115')).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Diminuir aposta'));
     expect(screen.getByRole('status').textContent).toContain('15 × 2');
-    expect(screen.queryByText('Encerrar partida')).toBeNull();
-    update({ ...result, coins: 5 });
+    expect(status.textContent).toContain('+15');
+    expect(screen.getByText('Últimos giros')).toBeTruthy();
+    update({ ...result, waitMs: 2000 });
+    expect(status.textContent).toContain('Aguarde 2 s');
+    expect(spin.hasAttribute('disabled')).toBe(true);
+    fireEvent.click(screen.getByLabelText('Som'));
+    expect(screen.getByLabelText('Som').getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    update({ ...result, waitMs: 0, coins: 5 });
     expect(spin.hasAttribute('disabled')).toBe(true);
     fireEvent.click(screen.getByLabelText('Diminuir aposta'));
     expect(spin.hasAttribute('disabled')).toBe(false);
-    update({ ...result, coins: 0 });
+    update({ ...result, waitMs: 0, coins: 0 });
     expect(spin.hasAttribute('disabled')).toBe(true);
     expect(status.textContent).toContain('Saldo abaixo');
+    expect(status.textContent).toContain('+15');
+    fireEvent.click(screen.getByText('Encerrar partida'));
+    expect(send).toHaveBeenLastCalledWith({
+      type: 'slots_action',
+      payload: { kind: 'stop', version: 1 },
+    });
     update({ ...result, version: 2, finished: true });
     fireEvent.click(screen.getByText('Jogar de novo'));
     expect(send).toHaveBeenLastCalledWith({

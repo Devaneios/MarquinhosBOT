@@ -75,6 +75,7 @@ describe('private slots', () => {
     client.send('slots_sync');
     expect((await read()).coins).toBe(5);
     client.send('slots_action', { kind: 'spin', bet: 10, version: 0 });
+    expect((await read()).spins).toBe(0);
     expect(
       await nextMessage<{ error: string }>(client, 'action_rejected'),
     ).toEqual({
@@ -99,14 +100,32 @@ describe('private slots', () => {
     const first = await read();
     expect(first.coins).toBe(90 + first.total);
     expect(first.spins).toBe(1);
+    expect(first.history).toEqual([first.last!]);
+    expect(first.wagered).toBe(10);
+    expect(first.best).toBe(first.total);
+    expect(first.wins).toBe(Number(first.total > 0));
+    client.send('slots_records_request');
+    const records = slots.recordsSchema.parse(
+      await nextMessage(client, 'slots_records'),
+    );
+    expect(records).toMatchObject({
+      spins: 1,
+      best: first.total,
+      wagered: 10,
+      prizes: first.total,
+    });
+    expect(records.top).toEqual(
+      first.total ? [{ mine: true, prize: first.total }] : [],
+    );
+    const confirmed = { ...first, waitMs: expect.any(Number) };
     expect(first.total).toBe(10 * first.last!.multiplier);
     client.send('slots_action', spin);
-    expect(await read()).toEqual(first);
+    expect(await read()).toEqual(confirmed);
     client.reconnection.minUptime = 0;
     client.connection.close(4010);
-    expect(await read()).toEqual(first);
+    expect(await read()).toEqual(confirmed);
     client.send('slots_sync');
-    expect(await read()).toEqual(first);
+    expect(await read()).toEqual(confirmed);
     client.send('slots_action', { kind: 'stop', version: 1 });
     expect((await read()).finished).toBe(true);
     client.send('slots_action', { kind: 'stop', version: 2 });
@@ -130,12 +149,15 @@ describe('private slots', () => {
     client.send('slots_action', { kind: 'restart', version: 2 });
     expect(await read()).toMatchObject({
       coins: first.coins,
+      history: [],
+      wagered: 0,
       spins: 0,
       total: 0,
       finished: false,
       version: 3,
     });
     client.send('slots_action', { ...spin, version: 3 });
+    expect((await read()).waitMs).toBeGreaterThan(0);
     const rejected = await nextMessage<{ error: string }>(
       client,
       'action_rejected',
@@ -143,4 +165,40 @@ describe('private slots', () => {
     expect(rejected.error).toContain('Aguarde');
     expect(unparsedMessages([client], slots.serverMessageSchema)).toEqual([]);
   });
+});
+
+it('keeps the five latest bets and includes older stakes in the net result', async () => {
+  const { SlotsSession } =
+    await import('modules/activity/games/slots/slots-session');
+  const user = 'history-player';
+  let wallet = 500;
+  const session = new SlotsSession(
+    async () => wallet,
+    async (_, stake, prize) => (wallet += prize - stake),
+    () => undefined,
+  );
+  const start = Date.now();
+  const clock = spyOn(Date, 'now');
+  try {
+    for (let version = 0; version < 6; version++) {
+      clock.mockReturnValue(start + version * 750);
+      await session.act(user, {
+        kind: 'spin',
+        version,
+        bet: (version + 1) * 5,
+      });
+      if (!version)
+        expect(
+          await session.act(user, { kind: 'spin', version: 1, bet: 5 }),
+        ).toContain('Aguarde');
+    }
+  } finally {
+    clock.mockRestore();
+  }
+  wallet += 100;
+  await session.refresh(user);
+  const state = session.snapshot(user);
+  expect(state.history.map((entry) => entry.bet)).toEqual([30, 25, 20, 15, 10]);
+  expect(state.wagered).toBe(105);
+  expect(state.total - state.wagered).toBe(wallet - 600);
 });

@@ -1,6 +1,7 @@
 import type { Db, DbExecutor } from '@marquinhos/database/client';
 import {
   gameResults,
+  slotsStats,
   userGameResults,
   userLevels,
   userStats,
@@ -77,6 +78,77 @@ export class GamificationService {
     stake: number,
     prize: number,
   ) {
+    return this.applyWager(this.database, userId, guildId, stake, prize);
+  }
+
+  /** Atomically updates the wallet and guild Slots records for a server-drawn spin. Unfunded bets return null without changing either. */
+  settleSlots(userId: string, guildId: string, stake: number, prize: number) {
+    return this.database.transaction(async (tx) => {
+      const coins = await this.applyWager(tx, userId, guildId, stake, prize);
+      if (coins === null) return null;
+      const t = slotsStats;
+      const multiplier = prize / stake;
+      const wins = Number(prize > 0);
+      await tx
+        .insert(t)
+        .values({
+          guild_id: guildId,
+          user_id: userId,
+          spins: 1,
+          wins,
+          wagered: stake,
+          prizes: prize,
+          best: prize,
+          multiplier,
+        })
+        .onConflictDoUpdate({
+          target: [t.guild_id, t.user_id],
+          set: {
+            spins: sql`${t.spins}+1`,
+            wins: sql`${t.wins}+${wins}`,
+            wagered: sql`${t.wagered}+${stake}`,
+            prizes: sql`${t.prizes}+${prize}`,
+            best: sql`greatest(${t.best},${prize})`,
+            multiplier: sql`greatest(${t.multiplier},${multiplier})`,
+          },
+        });
+      return coins;
+    });
+  }
+
+  /** Use only verified room identities. Only the caller sees their totals. Guild rankings omit identifiers. */
+  async slotsRecords(userId: string, guildId: string) {
+    const t = slotsStats;
+    const [mine, top] = await Promise.all([
+      this.database
+        .select()
+        .from(t)
+        .where(and(eq(t.guild_id, guildId), eq(t.user_id, userId))),
+      this.database
+        .select({ prize: t.best, mine: sql<boolean>`${t.user_id} = ${userId}` })
+        .from(t)
+        .where(and(eq(t.guild_id, guildId), sql`${t.best}>0`))
+        .orderBy(desc(t.best), t.user_id)
+        .limit(5),
+    ]);
+    const {
+      spins = 0,
+      wins = 0,
+      wagered = 0,
+      prizes = 0,
+      best = 0,
+      multiplier = 0,
+    } = mine[0] ?? {};
+    return { spins, wins, wagered, prizes, best, multiplier, top };
+  }
+
+  private async applyWager(
+    db: DbExecutor,
+    userId: string,
+    guildId: string,
+    stake: number,
+    prize: number,
+  ) {
     if (
       !Number.isSafeInteger(stake) ||
       stake <= 0 ||
@@ -84,7 +156,7 @@ export class GamificationService {
       prize < 0
     )
       throw new RangeError('Invalid wager');
-    const [row] = await this.database
+    const [row] = await db
       .update(userLevels)
       .set({ coins: sql`${userLevels.coins} - ${stake} + ${prize}` })
       .where(

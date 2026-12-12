@@ -86,3 +86,16 @@ export function stripIcon(
     ((offset % symbols.length) + symbols.length) % symbols.length
   ]!;
 }
+
+export const fastMotion: Motion = {
+  ...defaults,
+  anticipation: 50,
+  acceleration: 150,
+  cruise: 400,
+  brake: 260,
+  settle: 90,
+  stagger: 25,
+  interval: 350,
+  speed: 16,
+  blur: 6,
+};

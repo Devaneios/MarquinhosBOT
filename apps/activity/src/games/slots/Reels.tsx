@@ -1,5 +1,6 @@
 import { hrefFor, names } from '@/shared/slotSymbols';
 import { useId, useLayoutEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   defaults,
   stripIcon,
@@ -25,14 +26,33 @@ export function Reels({
   config?: Motion;
   highlight?: boolean;
 }) {
+  const { t } = useTranslation('games');
   const prefix = useId().replace(/[^a-zA-Z0-9]/g, '');
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (!spin || !ref.current) return;
+    const machine = ref.current.closest('.slots-live');
+    const impacts: Animation[] = [];
     const tracks = Array.from(
       ref.current.querySelectorAll('svg'),
       (root, index) => {
         const motion = trajectory(index, config);
+        if (
+          machine?.animate &&
+          !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        ) {
+          const impact = machine.animate(
+            [
+              { translate: '0 0' },
+              { translate: '0 1.6px' },
+              { translate: '0 -0.7px' },
+              { translate: '0 0' },
+            ],
+            { duration: 135, delay: motion.end - 90 },
+          );
+          impact.currentTime = performance.now() - spin.started;
+          impacts.push(impact);
+        }
         const strip = root.querySelector('g')!;
         const tiles = root.querySelectorAll('use');
         const blur = root.querySelector('feGaussianBlur')!;
@@ -73,7 +93,10 @@ export function Reels({
       if (moving) frame = requestAnimationFrame(tick);
     }
     tick();
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      for (const impact of impacts) impact.cancel();
+    };
   }, [spin, config]);
   return (
     <div
@@ -81,7 +104,7 @@ export function Reels({
       ref={ref}
       role="img"
       aria-label={
-        spin ? 'Rolos girando' : rest.map((icon) => names[icon]).join(', ')
+        spin ? t('slots.moving') : rest.map((icon) => names[icon]).join(', ')
       }
     >
       {rest.map((icon, index) => (
