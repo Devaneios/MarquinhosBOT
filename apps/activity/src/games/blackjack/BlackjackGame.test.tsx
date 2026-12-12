@@ -94,7 +94,7 @@ it('sends one confirmed wager and resumes a split without changing the original 
   update(hand);
   expect(bubble()).toBe(dealLine);
   expect(screen.queryByLabelText('Carta fechada')).toBeNull();
-  expect(screen.getByText('Dividir').hasAttribute('disabled')).toBe(true);
+  expect(screen.queryByText('Dividir')).toBeNull();
   await waitFor(
     () =>
       expect(screen.getByText('Dividir').hasAttribute('disabled')).toBe(false),
@@ -119,7 +119,7 @@ it('sends one confirmed wager and resumes a split without changing the original 
   });
   update(hand);
   expect(screen.getByRole('status').textContent).toContain('mão 2');
-  expect(screen.getByText('Dividir').hasAttribute('disabled')).toBe(true);
+  expect(screen.queryByText('Dividir')).toBeNull();
   expect(screen.getByText('9 / 19')).toBeTruthy();
   update({
     ...state,

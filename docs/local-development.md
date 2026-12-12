@@ -85,6 +85,9 @@ Edit source normally. API and bot use Bun watch; Activity uses Vite hot updates.
 Dependency/package changes and API word-list changes require an image rebuild;
 restarting `pnpm run dev` rebuilds changed layers. Source directories are mounted
 read-only inside containers, with dependencies retained in the image.
+API, bot and Activity share one image. BuildKit caches the install layer until
+a package manifest, lockfile, workspace configuration, patch or earlier layer
+changes. It also keeps a separate pnpm store for subsequent installs.
 Activity mounts `apps/activity/achievement-art` read-only and
 `apps/activity/public` with write access. Its `predev` script generates approved
 badges into the Git-ignored `public/achievements` directory on each startup.

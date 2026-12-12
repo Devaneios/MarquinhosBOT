@@ -18,6 +18,7 @@ import {
 import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BettingSpot } from './BettingSpot';
 import './blackjack.css';
 import { Cards } from './Cards';
 import { outcome, type Cue } from './dealerSpeech';
@@ -25,7 +26,6 @@ import { useDealerSpeech } from './useDealerSpeech';
 import { useRoundPlayback } from './useRoundPlayback';
 
 const signed = (n: number) => (n > 0 ? '+' + n : String(n));
-const moves = ['hit', 'stand', 'double', 'split'] as const;
 
 export function BlackjackGame({ identity, onAuthInvalid }: GameProps) {
   const home = useNavigateHome();
@@ -171,6 +171,13 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
       return previous.results.map((r) => t(r)).join(' · ') + '  ' + signed(net);
     return t('start');
   }
+  function move(kind: BlackjackState['allowed'][number]) {
+    return {
+      disabled: locked || !state?.allowed.includes(kind),
+      onClick: () => state && act({ kind, version: state.version }),
+    };
+  }
+  const canSplit = state?.allowed.includes('split');
   return (
     <div className="bj-page">
       <GameHeader titleKey="blackjack.name" titleNs="games" onBack={back} />
@@ -213,22 +220,34 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
                 finished || frame?.phase === 'dealerTurn' ? 'done' : 'live'
               }
             >
-              <div className="bj-bank" aria-hidden="true">
+              <button
+                className="bj-bank"
+                {...move('double')}
+                hidden={active === null}
+              >
                 <i />
                 <i />
                 <i />
-              </div>
-              <div className="bj-shoe" aria-hidden="true" />
-
+                {t('double')}
+              </button>
+              <button
+                className="bj-shoe"
+                {...move('hit')}
+                hidden={active === null}
+              >
+                {t('hit')}
+              </button>
               <Cards
                 label={t('dealer')}
                 cards={state?.dealer ?? []}
                 hidden={frame?.hidden ?? active !== null}
               />
               <div className="bj-line">
-                <span>{t('pays')}</span>
+                <span role="status" data-profit={net > 0}>
+                  {status()}
+                </span>
               </div>
-              <div className="bj-players">
+              <div className="bj-players" data-pair={canSplit}>
                 {state?.hands.length ? (
                   state.hands.map((h, i) => (
                     <section key={i} data-playing={active === i}>
@@ -240,6 +259,11 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
                             : t('hand', { n: i + 1 })
                         }
                       />
+                      {canSplit && (
+                        <button className="bj-split" {...move('split')}>
+                          {t('split')}
+                        </button>
+                      )}
                       <div className="bj-stake" data-outcome={h.result}>
                         <i key={h.bet + String(h.result)} />
                         {h.bet} {h.result && t(h.result)}
@@ -250,58 +274,47 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
                   <Cards label={t('you')} cards={[]} />
                 )}
               </div>
+              {active === null ? (
+                <BettingSpot
+                  bet={bet}
+                  coins={coins}
+                  locked={locked}
+                  finished={finished}
+                  select={(value) => {
+                    if (value !== bet) speak('chip');
+                    setBet(value);
+                  }}
+                  deal={(value) =>
+                    state &&
+                    act({ kind: 'deal', bet: value, version: state.version })
+                  }
+                />
+              ) : (
+                <button className="bj-stand" {...move('stand')}>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    shapeRendering="crispEdges"
+                  >
+                    <path
+                      fill="#241727"
+                      d="M4 11V4h4V1h4V0h4v3h4v14h-2v3h-2v3H8v-3H6v-2H4v-2H2v-3H0V9h3v2z"
+                    />
+                    <path
+                      fill="#ffe4a1"
+                      d="M5 5h2v7h2V2h2v9h2V1h2v10h2V4h2v12h-2v3h-2v2H9v-2H7v-2H5v-2H3v-3H1v-2h2v2h2z"
+                    />
+                    <path fill="#be7039" d="M8 14h7v1H9v2H8zm2 5h5v2h-5z" />
+                  </svg>
+                  {t('stand')}
+                </button>
+              )}
+              {state && active === null && coins < bet && (
+                <p>{coins < 10 ? t('empty') : t('lower')}</p>
+              )}
             </div>
           </div>
           <div className="bj-panel">
-            <div role="status" className="bj-status" data-profit={net > 0}>
-              {status()}
-            </div>
-            {active === null ? (
-              <>
-                <div className="bj-chips">
-                  {chips.map((value) => (
-                    <button
-                      key={value}
-                      disabled={locked || coins < value}
-                      aria-pressed={bet === value}
-                      onClick={() => {
-                        if (value !== bet) speak('chip');
-                        setBet(value);
-                      }}
-                    >
-                      {value}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  className="bj-primary"
-                  disabled={locked || bet > coins}
-                  onClick={() =>
-                    state && act({ kind: 'deal', bet, version: state.version })
-                  }
-                >
-                  {finished ? t('again', { bet }) : t('deal', { bet })}
-                </button>
-                {state && coins < bet && (
-                  <p>{coins < 10 ? t('empty') : t('lower')}</p>
-                )}
-              </>
-            ) : (
-              <div className="bj-actions">
-                {moves.map((kind) => (
-                  <button
-                    className={kind === 'hit' ? 'bj-primary' : ''}
-                    key={kind}
-                    disabled={locked || !state?.allowed.includes(kind)}
-                    onClick={() =>
-                      state && act({ kind, version: state.version })
-                    }
-                  >
-                    {t(kind)}
-                  </button>
-                ))}
-              </div>
-            )}
             <div className="bj-options">
               <button
                 aria-pressed={fast}
@@ -329,6 +342,8 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
             </div>
             <details>
               <summary>{t('rules')}</summary>
+              <h3>{t('pays')}</h3>
+              <p>{t('controls')}</p>
               <p>{t('rulesText')}</p>
               <p>{t('splitText')}</p>
               <p>{t('resume')}</p>

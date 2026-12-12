@@ -140,6 +140,7 @@
     "blurb": "Faça sua cobrinha crescer, desvie das paredes e de si mesma, e sobreviva mais que o adversário."
   },
   "blackjack": {
+    "controls": "Arraste uma ficha até o círculo ou selecione o valor e toque em Apostar. Na sua vez, toque no baralho para comprar, nas fichas para dobrar, no par para dividir ou na mão aberta para parar.",
     "dealing": "Distribuindo as cartas…",
     "moving": "Jogada em andamento…",
     "dealerTurn": "Vez da banca",
@@ -155,7 +156,7 @@
     "you": "Você",
     "hand": "Mão {{n}}",
     "waiting": "Aguardando a mesa…",
-    "start": "Escolha uma ficha",
+    "start": "Arraste ou escolha uma ficha",
     "lost": "Conexão encerrada. Volte pelo menu para retomar.",
     "choose": "Sua vez",
     "turn": "Sua vez · mão {{n}}",
