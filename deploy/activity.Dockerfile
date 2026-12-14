@@ -1,15 +1,17 @@
+# syntax=docker/dockerfile:1.20
 FROM node:24-alpine AS deps
 RUN npm install -g pnpm@11.10.0
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
-COPY apps ./apps
-COPY packages ./packages
-RUN HUSKY=0 pnpm install --filter 'marquinhos-activity-client...' --frozen-lockfile
+COPY --parents apps/*/package.json packages/*/package.json ./
+RUN --mount=type=cache,id=pnpm-activity,target=/pnpm/store HUSKY=0 pnpm install --filter 'marquinhos-activity-client...' --store-dir=/pnpm/store --frozen-lockfile
 
 FROM oven/bun:1.4.2-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app /app
+COPY packages ./packages
+COPY apps/activity ./apps/activity
 ARG VITE_API_ORIGIN
 ARG VITE_DISCORD_CLIENT_ID
 ENV VITE_API_ORIGIN=$VITE_API_ORIGIN

@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.20
 FROM node:24-bookworm AS deps
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 make g++ pkg-config \
@@ -7,11 +8,10 @@ RUN npm install -g pnpm@11.10.0
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
-COPY apps ./apps
-COPY packages ./packages
+COPY --parents apps/*/package.json packages/*/package.json ./
 # Skip the root Husky hook while retaining native dependency install scripts.
-RUN npm pkg delete scripts.prepare \
-    && pnpm install --prod --filter-prod 'marquinhosbot...' --frozen-lockfile
+RUN --mount=type=cache,id=pnpm-bot,target=/pnpm/store npm pkg delete scripts.prepare \
+    && pnpm install --prod --filter-prod 'marquinhosbot...' --store-dir=/pnpm/store --frozen-lockfile
 
 # Upstream retains month-end builds for two years, but only the last 14 daily builds.
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS ffmpeg
@@ -39,6 +39,9 @@ RUN apk add --no-cache curl tar xz \
 FROM oven/bun:1.4.2-debian AS builder
 WORKDIR /app
 COPY --from=deps /app /app
+COPY packages ./packages
+COPY apps/bot ./apps/bot
+COPY apps/activity/achievement-art ./apps/activity/achievement-art
 WORKDIR /app/apps/bot
 RUN bun run build
 
@@ -54,6 +57,7 @@ COPY --from=ffmpeg /ffmpeg/ffmpeg /usr/local/bin/ffmpeg
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/apps/bot/node_modules ./apps/bot/node_modules
 COPY --from=deps /app/packages ./packages
+COPY packages ./packages
 COPY package.json ./
 COPY apps/bot/package.json ./apps/bot/package.json
 COPY --from=builder /app/apps/bot/dist ./apps/bot/dist

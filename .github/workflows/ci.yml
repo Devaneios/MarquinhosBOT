@@ -57,6 +57,7 @@ jobs:
       - run: npm install -g pnpm@11.10.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:deploy-env
+      - run: bash .github/scripts/reuse-ci.test.sh
       - run: ./node_modules/.bin/prettier --check "apps/*/src/**/*.{ts,tsx}" "apps/*/scripts/**/*.ts" "apps/*/tests/**/*.ts" "packages/*/src/**/*.ts"
       - run: pnpm run typecheck
       - run: pnpm run lint

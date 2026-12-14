@@ -37,7 +37,9 @@ Add the required variables `BACKUP_DIR`, `CORS_ORIGINS`, `DISCORD_CLIENT_ID`, `D
 
 ## Runner bootstrap
 
-Deploy runs the shared CI checks on a GitHub-hosted runner with disposable PostgreSQL and Redis services before the deployment job starts on the target host.
+Deploy requires the shared CI checks before starting work on the target host. A release tag waits for the main push run of `ci.yml` at the exact commit and requires both the workflow and its `verify` job to succeed. Failed or cancelled runs block deployment. Rerun CI successfully before retrying Deploy. If no matching run appears within 15 seconds, Deploy runs the full suite with disposable PostgreSQL and Redis, as it always does for development. Every deployment still builds and scans the selected images.
+
+Keep Docker BuildKit enabled on the runner. The API, bot and Activity Dockerfiles install from workspace manifests, patches and the frozen lockfile before copying source. Source-only builds can reuse the installation layer. Each image has a local pnpm store cache mount for dependency updates. Clearing the builder cache forces a cold build.
 
 The Compose CPU limits support hosts with one vCPU. The API can use up to one vCPU and shares the host's CPU time with the other services.
 

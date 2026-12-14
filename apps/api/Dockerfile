@@ -1,19 +1,19 @@
+# syntax=docker/dockerfile:1.20
 FROM node:24-alpine AS deps
 RUN apk add --no-cache python3 make g++
 RUN npm install -g pnpm@11.10.0
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
-COPY apps ./apps
-COPY packages ./packages
+COPY --parents apps/*/package.json packages/*/package.json ./
 # Skip the root Husky hook while retaining native dependency install scripts.
-RUN npm pkg delete scripts.prepare \
-    && pnpm install --prod --filter-prod 'marquinhos-web-api...' --frozen-lockfile
+RUN --mount=type=cache,id=pnpm-api,target=/pnpm/store npm pkg delete scripts.prepare \
+    && pnpm install --prod --filter-prod 'marquinhos-web-api...' --store-dir=/pnpm/store --frozen-lockfile
 
 FROM oven/bun:1.4.2-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app /app
 WORKDIR /app/apps/api
+COPY apps/api/scripts/build-valid-guesses.ts ./scripts/
+COPY apps/api/wordlist.txt apps/api/devaneios-wordlist.txt ./
 RUN bun run scripts/build-valid-guesses.ts
 
 FROM oven/bun:1.4.2-alpine AS runtime
@@ -26,6 +26,7 @@ RUN addgroup -S marquinhos && adduser -S marquinhos -G marquinhos \
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=deps /app/packages ./packages
+COPY packages ./packages
 COPY package.json ./
 COPY apps/api/package.json ./apps/api/package.json
 COPY apps/api/tsconfig.json ./apps/api/tsconfig.json

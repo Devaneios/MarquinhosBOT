@@ -18,9 +18,13 @@ permissions:
 
 jobs:
   changes:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     outputs:
       component: ${{ steps.component.outputs.component }}
+      reused: ${{ steps.ci.outputs.reused }}
       environment: ${{ steps.environment.outputs.environment }}
 
     steps:
@@ -92,14 +96,26 @@ jobs:
           fi
           echo "component=$component" >> "$GITHUB_OUTPUT"
 
+      - name: Check main CI for this release commit
+        id: ci
+        if: startsWith(github.ref, 'refs/tags/v') && steps.component.outputs.component != 'none'
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/reuse-ci.sh
+
   verify:
     needs: changes
-    if: needs.changes.outputs.component != 'none'
+    if: needs.changes.outputs.component != 'none' && needs.changes.outputs.reused != 'true'
     uses: ./.github/workflows/ci.yml
 
   deploy:
     needs: [changes, verify]
-    if: needs.changes.outputs.component != 'none'
+    if: >-
+      !cancelled() && needs.changes.result == 'success' &&
+      needs.changes.outputs.component != 'none' &&
+      (needs.verify.result == 'success' ||
+       (needs.verify.result == 'skipped' && needs.changes.outputs.reused == 'true'))
     runs-on: ${{ needs.changes.outputs.environment == 'production' && 'hostinger-runner' || 'devaneios-runner' }}
     environment: ${{ needs.changes.outputs.environment }}
     concurrency:
@@ -169,14 +185,13 @@ jobs:
           COMPONENT: ${{ needs.changes.outputs.component }}
         run: |
           docker_gid=$(getent group docker | cut -d: -f3)
-          services=""
           case "$COMPONENT" in
-            api) services="api sandbox" ;;
-            bot) services="bot" ;;
-            activity) services="gateway" ;;
-            all) services="api sandbox bot gateway" ;;
+            api) services=(api sandbox) ;;
+            bot) services=(bot) ;;
+            activity) services=(gateway) ;;
+            all) services=(api sandbox bot gateway) ;;
           esac
-          DOCKER_GID="$docker_gid" docker compose --env-file deploy/.env -f deploy/docker-compose.yml build $services
+          DOCKER_GID="$docker_gid" docker compose --env-file deploy/.env -f deploy/docker-compose.yml build "${services[@]}"
 
       - name: Scan API image
         if: needs.changes.outputs.component == 'api' || needs.changes.outputs.component == 'all'
