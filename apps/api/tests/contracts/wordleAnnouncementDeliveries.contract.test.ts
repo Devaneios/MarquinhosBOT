@@ -9,7 +9,10 @@ import { createTestDb, type TestDb } from '@marquinhos/database/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { DB } from '../../src/database/database.tokens';
 import { WordleModule } from '../../src/modules/wordle/wordle.module';
-import { WORDLE_NOW } from '../../src/modules/wordle/wordle.tokens';
+import {
+  WORDLE_NOW,
+  WORDLE_TODAY,
+} from '../../src/modules/wordle/wordle.tokens';
 import { startNestContractServer } from '../helpers/contractServer';
 
 let testDb: TestDb;
@@ -54,8 +57,10 @@ beforeAll(async () => {
       builder
         .overrideProvider(DB)
         .useValue(testDb.db)
+        .overrideProvider(WORDLE_TODAY)
+        .useValue(() => identity.wordDate)
         .overrideProvider(WORDLE_NOW)
-        .useValue(() => Date.parse('2026-12-06T15:00:00Z')),
+        .useValue(() => Date.parse(`${identity.wordDate}T15:00:00Z`)),
   );
 });
 afterAll(async () => {

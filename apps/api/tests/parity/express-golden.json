@@ -174,7 +174,7 @@
             },
             {
               "path": "body.game",
-              "message": "Invalid option: expected one of \"pong\"|\"wordle\"|\"cards\"|\"tic-tac-toe\"|\"connect-four\"|\"hangman\"|\"battleship\"|\"checkers\"|\"rock-paper-scissors\"|\"wordle-race\"|\"minesweeper-versus\"|\"trivia-quiz\"|\"dominoes-block\"|\"word-search-race\"|\"bingo-speed\"|\"tower-unstable\"|\"boggle-word-race\"|\"word-chain\"|\"snake-game\""
+              "message": "Invalid option: expected one of \"slots\"|\"blackjack\"|\"pong\"|\"wordle\"|\"cards\"|\"tic-tac-toe\"|\"connect-four\"|\"hangman\"|\"battleship\"|\"checkers\"|\"rock-paper-scissors\"|\"wordle-race\"|\"minesweeper-versus\"|\"trivia-quiz\"|\"dominoes-block\"|\"word-search-race\"|\"bingo-speed\"|\"tower-unstable\"|\"boggle-word-race\"|\"word-chain\"|\"snake-game\""
             }
           ]
         }
@@ -220,7 +220,7 @@
             },
             {
               "path": "body.game",
-              "message": "Invalid option: expected one of \"pong\"|\"wordle\"|\"cards\"|\"tic-tac-toe\"|\"connect-four\"|\"hangman\"|\"battleship\"|\"checkers\"|\"rock-paper-scissors\"|\"wordle-race\"|\"minesweeper-versus\"|\"trivia-quiz\"|\"dominoes-block\"|\"word-search-race\"|\"bingo-speed\"|\"tower-unstable\"|\"boggle-word-race\"|\"word-chain\"|\"snake-game\""
+              "message": "Invalid option: expected one of \"slots\"|\"blackjack\"|\"pong\"|\"wordle\"|\"cards\"|\"tic-tac-toe\"|\"connect-four\"|\"hangman\"|\"battleship\"|\"checkers\"|\"rock-paper-scissors\"|\"wordle-race\"|\"minesweeper-versus\"|\"trivia-quiz\"|\"dominoes-block\"|\"word-search-race\"|\"bingo-speed\"|\"tower-unstable\"|\"boggle-word-race\"|\"word-chain\"|\"snake-game\""
             }
           ]
         }
@@ -616,7 +616,7 @@
             },
             {
               "path": "body.game",
-              "message": "Invalid option: expected one of \"pong\"|\"wordle\"|\"cards\"|\"tic-tac-toe\"|\"connect-four\"|\"hangman\"|\"battleship\"|\"checkers\"|\"rock-paper-scissors\"|\"wordle-race\"|\"minesweeper-versus\"|\"trivia-quiz\"|\"dominoes-block\"|\"word-search-race\"|\"bingo-speed\"|\"tower-unstable\"|\"boggle-word-race\"|\"word-chain\"|\"snake-game\""
+              "message": "Invalid option: expected one of \"slots\"|\"blackjack\"|\"pong\"|\"wordle\"|\"cards\"|\"tic-tac-toe\"|\"connect-four\"|\"hangman\"|\"battleship\"|\"checkers\"|\"rock-paper-scissors\"|\"wordle-race\"|\"minesweeper-versus\"|\"trivia-quiz\"|\"dominoes-block\"|\"word-search-race\"|\"bingo-speed\"|\"tower-unstable\"|\"boggle-word-race\"|\"word-chain\"|\"snake-game\""
             }
           ]
         }
