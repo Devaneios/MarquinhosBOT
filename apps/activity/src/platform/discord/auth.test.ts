@@ -71,6 +71,11 @@ describe('runAuthFlow', () => {
     const [a, b] = await Promise.all([runAuthFlow(), runAuthFlow()]);
 
     expect(sdk.commands.authorize).toHaveBeenCalledTimes(1);
+    expect(sdk.commands.authorize).toHaveBeenCalledWith(
+      expect.objectContaining({
+        scope: expect.arrayContaining(['rpc.activities.write']),
+      }),
+    );
     expect(a).toEqual(b);
   });
 

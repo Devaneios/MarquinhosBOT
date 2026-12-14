@@ -36,7 +36,7 @@ async function doHandshake(): Promise<DiscordIdentity> {
     response_type: 'code',
     state: '',
     prompt: 'none',
-    scope: ['identify', 'guilds.members.read'],
+    scope: ['identify', 'guilds.members.read', 'rpc.activities.write'],
   });
   devlog('[auth] got authorization code');
 

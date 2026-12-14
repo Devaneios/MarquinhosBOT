@@ -41,6 +41,7 @@ import {
   WORDLE_FOCUS_KEYS,
 } from '../constants';
 import { useWordleBoard } from '../state/useWordleBoard';
+import { useWordlePresence } from '../state/useWordlePresence';
 import { AchievementIcon } from './AchievementIcon';
 import { CurrentRow } from './CurrentRow';
 import { GuessRow } from './GuessRow';
@@ -169,6 +170,15 @@ export function WordleBoard({
     enableArrowKeys: config.enableArrowKeys,
   });
   const screen = wordLength === null ? 'loading' : subScreen;
+  useWordlePresence({
+    screen: detailId || collectionDetailOpen ? 'detail' : screen,
+    connected: connectionState === 'connected',
+    wordLength,
+    attempts: revealingRow ?? guesses.length,
+    feedback: guesses[(revealingRow ?? guesses.length) - 1]?.feedback,
+    solved: solved && revealingRow === null,
+    streak: stats?.currentStreak ?? 0,
+  });
   const [entered, setEntered] = useState(false);
   const publishAchievements = useAchievementBanners();
   const publishedAchievements = useRef(new WeakSet<object>());

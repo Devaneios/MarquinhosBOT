@@ -1,4 +1,21 @@
 {
+  "presence": {
+    "title": "Jogando Terminhos",
+    "loading": "Carregando a palavra do dia",
+    "offline": "Aguardando conexão",
+    "settings": "Ajustando o teclado",
+    "stats": "Conferindo as estatísticas",
+    "achievements": "Explorando as conquistas",
+    "detail": "Conferindo uma conquista",
+    "album": "Folheando o álbum da comunidade",
+    "first": "{{letters}} letras · pensando no primeiro palpite",
+    "close": "Tentativa {{attempt}} · falta uma letra!",
+    "reorder": "Tentativa {{attempt}} · colocando as letras em ordem",
+    "blank": "Tentativa {{attempt}} · buscando novas letras",
+    "perfect": "Acertou de primeira!",
+    "win": "Acertou em {{count}} tentativas",
+    "streak": "{{result}} · {{days}} dias seguidos"
+  },
   "connectingSubtitle": "Conectando à sessão em tempo real e carregando a palavra do dia.",
   "solved_one": "Acertou em {{count}} tentativa.",
   "solved_other": "Acertou em {{count}} tentativas.",
