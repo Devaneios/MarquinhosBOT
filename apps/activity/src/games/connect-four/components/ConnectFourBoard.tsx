@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import {
   backChipClass,
   GameHeader,
@@ -21,6 +22,7 @@ import {
   applyConnectFourMessage,
   initialConnectFourView,
 } from '../session/connectFourMessages';
+import { boardStatus } from '../session/presence';
 
 const GAME_ID = 'connect-four';
 
@@ -76,6 +78,7 @@ export function ConnectFourBoard({
   const winnerLabel =
     state?.winner === 'p1' ? p1Label : state?.winner === 'p2' ? p2Label : '';
 
+  useGameStatus(boardStatus(view), connectionState);
   return (
     <div className="box-border flex flex-1 flex-col items-stretch justify-start gap-0">
       <GameHeader

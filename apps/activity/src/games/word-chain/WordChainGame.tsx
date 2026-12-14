@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import {
   ConnectingScreen,
   ErrorScreen,
@@ -23,6 +24,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { WordChainBoard } from './components/WordChainBoard';
+import { boardStatus } from './session/presence';
 import { useWordChainSession } from './session/useWordChainSession';
 import {
   applyWordChainMessage,
@@ -97,6 +99,10 @@ export function WordChainGame({
   const isCurrentPlayer = gameState.currentTurn === identity.userId;
   const isGameOver = gameState.gameOver;
 
+  useGameStatus(
+    session.status === 'ready' ? boardStatus(view, identity.userId) : null,
+    connectionState,
+  );
   if (session.status === 'selecting-mode') {
     return (
       <GameMenu

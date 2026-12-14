@@ -1,3 +1,4 @@
+import { GamePresence } from '@/games/shared/presence/GamePresence';
 import '@/i18n';
 import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
 import {
@@ -14,6 +15,10 @@ import { trajectory } from './motion';
 it(
   'sends versioned bets, waits for confirmed prizes and restarts after a finished session',
   async () => {
+    const presence = mock((_title: string, _summary: string) => {});
+    mock.module('@/platform/discord/useRichPresence', () => ({
+      useRichPresence: presence,
+    }));
     const send = mock((_message: ActivityMessage) => {});
     let deliver: (message: ActivityMessage) => void;
     const token = mock(async () => ({ token: 'signed', roomKey: 'private' }));
@@ -40,7 +45,9 @@ it(
     };
     render(
       <MemoryRouter>
-        <SlotsGame identity={identity} onAuthInvalid={() => {}} />
+        <GamePresence game="slots">
+          <SlotsGame identity={identity} onAuthInvalid={() => {}} />
+        </GamePresence>
       </MemoryRouter>,
     );
     const spin = await screen.findByRole('button', { name: 'Girar' });
@@ -90,6 +97,10 @@ it(
       finished: false,
     };
     update(result);
+    expect(presence).toHaveBeenLastCalledWith(
+      'Jogando Caça-níqueis',
+      'Girando os rolos',
+    );
     const status = screen.getByRole('status');
     expect(status.textContent).toBe('Girando…');
     // The same snapshot may arrive during the roll after reconnecting.
@@ -114,6 +125,10 @@ it(
     expect(
       screen.getByText('Dois iguais').parentElement!.getAttribute('data-win'),
     ).toBe('true');
+    expect(presence).toHaveBeenLastCalledWith(
+      'Jogando Caça-níqueis',
+      'Acertou um par · 2×',
+    );
     expect(screen.getByText('115')).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Diminuir aposta'));
     expect(screen.getByRole('status').textContent).toContain('15 × 2');

@@ -11,6 +11,7 @@ export interface RpsView {
   playerId: RpsPlayerId | null;
   phase: GamePhase;
   roundState: RpsRoundState | null;
+  finalScore: RpsRoundState['scores'] | null;
   myPick: RpsPick | null;
   roundResult: RoundResult | null;
   error: string | null;
@@ -19,6 +20,7 @@ export interface RpsView {
 export const initialRpsView: RpsView = {
   playerId: null,
   phase: 'waiting',
+  finalScore: null,
   roundState: null,
   myPick: null,
   roundResult: null,
@@ -35,7 +37,7 @@ export function applyRpsMessage(
     case 'init':
       return { ...view, playerId: message.payload.playerId };
     case 'game_start':
-      return { ...view, phase: 'playing' };
+      return { ...view, phase: 'playing', finalScore: null };
     case 'round_state':
       return { ...view, roundState: message.payload };
     case 'round_result':
@@ -45,8 +47,14 @@ export function applyRpsMessage(
         phase: 'round_result',
         myPick: null,
       };
-    case 'match_end':
-      return { ...view, phase: 'match_end' };
+    case 'match_end': {
+      // The last round_state precedes resolution of the deciding round.
+      const finalScore = { player1: 0, player2: 0 };
+      for (const round of message.payload.history) {
+        if (round.winner) finalScore[round.winner]++;
+      }
+      return { ...view, phase: 'match_end', finalScore };
+    }
     case 'error':
       return { ...view, error: message.payload.message };
     case 'opponent_disconnected':

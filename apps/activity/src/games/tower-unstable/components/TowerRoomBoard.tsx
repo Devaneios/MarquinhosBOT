@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -7,6 +8,7 @@ import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TowerCanvas } from '../rendering/TowerCanvas';
+import { boardStatus } from '../session/presence';
 import { applyTowerMessage, initialTowerView } from '../session/towerMessages';
 
 // Renders Tower Unstable inside a multiplayer Room view — driven by
@@ -28,6 +30,7 @@ export function TowerRoomBoard() {
 
   const userId = ctx?.currentUserId ?? '';
 
+  useGameStatus(boardStatus(view, userId));
   return (
     <div className="flex flex-1 flex-col items-center gap-4 p-4">
       <div className="relative border border-marquinhos-border bg-marquinhos-bg">

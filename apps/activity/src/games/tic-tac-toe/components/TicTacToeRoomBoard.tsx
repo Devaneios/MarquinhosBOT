@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -6,6 +7,7 @@ import {
 import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { useEffect, useState } from 'react';
 import { TicTacToeCanvas } from '../rendering/TicTacToeCanvas';
+import { boardStatus } from '../session/presence';
 import {
   applyTicTacToeMessage,
   initialTicTacToeView,
@@ -40,6 +42,7 @@ export function TicTacToeRoomBoard() {
 
   const isGameOver = gameState.winner !== null || gameState.isDraw;
 
+  useGameStatus(boardStatus(view));
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-4">
       {error && (

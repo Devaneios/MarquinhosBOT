@@ -1,3 +1,7 @@
+import {
+  useGameStatus,
+  type Status,
+} from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import {
   backChipClass,
@@ -80,6 +84,15 @@ function CardTableBoard({
     send({ type: 'restart' } satisfies CardsClientMessage);
   }
 
+  function presence(): Status {
+    if (restartRequested) return 'restart';
+    if (scoreboard) return 'table';
+    if (disconnected) return 'opponent';
+    if (!view) return 'waiting';
+    if (view.legalMoves.some((move) => move.move === 'accept')) return 'call';
+    return view.currentSeat === mySeatIndex ? 'card' : 'trick';
+  }
+  useGameStatus(presence(), connectionState);
   if (!view) {
     return (
       <div className="flex flex-1 items-center justify-center p-6">

@@ -1,12 +1,25 @@
 import { GAME_REGISTRY } from '@/games/registry';
+import { GamePresence } from '@/games/shared/presence/GamePresence';
 import { ConnectingScreen, ErrorScreen } from '@/games/shared/shell';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import type { GameId } from '@marquinhos/contracts/activity/gameId';
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RoomHeader } from '../components/RoomHeader';
 import { RoomConnectionProvider } from '../connection/RoomConnectionProvider';
+
+const RoomProgress = lazy(() => import('../connection/RoomProgress'));
+
+function RoomPresence({ initial }: { initial: GameId }) {
+  const ctx = useRoomConnectionContext();
+  const game = ctx?.roomState?.game ?? initial;
+  return (
+    <GamePresence game={game} room>
+      <RoomBoard />
+    </GamePresence>
+  );
+}
 
 function RoomBoard() {
   const ctx = useRoomConnectionContext();
@@ -32,6 +45,9 @@ function RoomBoard() {
   if (!game?.RoomBoard) {
     return (
       <div className="p-6 text-center text-sm text-marquinhos-text-dim">
+        <Suspense fallback={null}>
+          <RoomProgress />
+        </Suspense>
         {t('spectatingNoLiveView')}
       </div>
     );
@@ -78,7 +94,7 @@ export function RoomView({
       <div className="flex h-full flex-col">
         <RoomHeader onLeave={onLeave} />
         <div className="flex-1 overflow-auto">
-          <RoomBoard />
+          <RoomPresence initial={game} />
         </div>
       </div>
     </RoomConnectionProvider>

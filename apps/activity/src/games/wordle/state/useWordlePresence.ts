@@ -1,6 +1,5 @@
-import { discordSdk, isMock } from '@/platform/discord/sdk';
+import { useRichPresence } from '@/platform/discord/useRichPresence';
 import type { LetterFeedback } from '@marquinhos/contracts/wordle';
-import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface Progress {
@@ -49,47 +48,10 @@ function describe(
   return t('progress', { letters, attempt });
 }
 
-async function publish(
-  activity: {
-    details: string;
-    state: string;
-    timestamps: { start: number };
-  } | null,
-) {
-  try {
-    await discordSdk.commands.setActivity({ activity });
-  } catch {
-    // Presence is optional. A rejected RPC must never interrupt a match.
-  }
-}
-
 /** Publishes only revealed progress and clears the custom activity on exit. */
 export function useWordlePresence(progress: Progress) {
   const { t } = useTranslation('wordle');
   const details = t('presence.title');
   const state = describe(progress, t);
-  const [start] = useState(() => Math.floor(Date.now() / 1000));
-  const last = useRef<{ time: number; state: string; details: string } | null>(
-    null,
-  );
-  useEffect(() => {
-    if (
-      isMock ||
-      (last.current?.state === state && last.current.details === details)
-    )
-      return;
-    const delay = Math.max(400, (last.current?.time ?? 0) + 4000 - Date.now());
-    const timer = setTimeout(() => {
-      last.current = { time: Date.now(), state, details };
-      void publish({ details, state, timestamps: { start } });
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [details, state, start]);
-  useEffect(
-    () => () => {
-      if (last.current) void publish(null);
-      last.current = null;
-    },
-    [],
-  );
+  useRichPresence(details, state);
 }

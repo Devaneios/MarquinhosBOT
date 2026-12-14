@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -14,6 +15,7 @@ import {
   applyDominoesMessage,
   initialDominoesView,
 } from '../session/dominoesMessages';
+import { boardStatus } from '../session/presence';
 
 // Renders Dominoes inside a multiplayer Room view — driven by
 // RoomConnectionContext instead of DominoesBlockBoard's own useColyseusRoom
@@ -61,6 +63,7 @@ export function DominoesBlockRoomBoard() {
     setPendingEnds(ends);
   }
 
+  useGameStatus(boardStatus(view, selfId));
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-4">
       <div className="relative notch-8 border border-marquinhos-border bg-[#1c1b1c] shadow-[0_20px_40px_rgba(0,0,0,0.35)]">

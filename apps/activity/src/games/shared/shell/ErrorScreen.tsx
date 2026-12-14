@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useTranslation } from 'react-i18next';
 import { MenuAction } from './menu/MenuAction';
 import { MenuPanel } from './menu/MenuPanel';
@@ -17,6 +18,7 @@ export function ErrorScreen({
   backLabel,
   hint,
 }: ErrorScreenProps) {
+  useGameStatus('offline');
   const { t } = useTranslation('common');
 
   return (

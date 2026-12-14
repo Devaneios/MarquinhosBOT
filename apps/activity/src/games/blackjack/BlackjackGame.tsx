@@ -1,4 +1,8 @@
 import type { GameProps } from '@/games/GameModule';
+import {
+  useGameStatus,
+  type Status,
+} from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import { useGameSession } from '@/games/shared/session/useGameSession';
 import {
@@ -55,6 +59,7 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
   const [confirmed, setConfirmed] = useState<BlackjackState>();
   const [selectionVersion, setSelectionVersion] = useState<number>();
   const [bet, setBet] = useState(5);
+  const [panel, setPanel] = useState<'rules' | 'records' | null>(null);
   const [pending, setPending] = useState(false);
   const requested = useRef<BlackjackAction | undefined>(undefined);
   const { line, face, speak } = useDealerSpeech(
@@ -141,6 +146,7 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
   const locked =
     !!frame || !state || pending || connectionState !== 'connected';
   function act(action: BlackjackAction) {
+    setPanel(null);
     if (locked) return;
     requested.current = action;
     setPending(true);
@@ -158,6 +164,27 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
   const lost =
     connectionState === 'error' || connectionState === 'disconnected';
   const stats = state?.stats;
+  function presence(): Status {
+    if (!state) return 'connecting';
+    if (panel) return panel;
+    if (frame && frame.phase !== 'reaction')
+      return frame.phase === 'dealerTurn'
+        ? 'dealer'
+        : frame.phase === 'dealing'
+          ? 'deal'
+          : 'moving';
+    if (pending) return active === null ? 'deal' : 'moving';
+    if (active !== null)
+      return state.hands.length === 2 ? ['split', active + 1] : 'decision';
+    if (!previous || selectionVersion === state.version) return 'chips';
+    const [first, second] = previous.results;
+    if (second && second !== first) return 'mixed';
+    if (first === 'natural') return 'natural';
+    if (first === 'push') return 'push';
+    if (first === 'loss') return 'house';
+    return second ? 'doubleWin' : 'beat';
+  }
+  useGameStatus(presence(), connectionState);
   function status() {
     if (lost) return t('lost');
     if (error) return error;
@@ -192,6 +219,7 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
             face={lost ? 'worried' : face}
             select={(value) => {
               if (value !== bet) speak('chip');
+              setPanel(null);
               setSelectionVersion(state?.version);
               setBet(value);
             }}
@@ -230,7 +258,14 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
                 {t('refresh')}
               </button>
             </div>
-            <details>
+            <details
+              onToggle={(event) => {
+                const open = event.currentTarget.open;
+                setPanel((current) =>
+                  open ? 'rules' : current === 'rules' ? null : current,
+                );
+              }}
+            >
               <summary>{t('rules')}</summary>
               <h3>{t('pays')}</h3>
               <p>{t('controls')}</p>
@@ -239,7 +274,14 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
               <p>{t('resume')}</p>
             </details>
             {stats && state && (
-              <details>
+              <details
+                onToggle={(event) => {
+                  const open = event.currentTarget.open;
+                  setPanel((current) =>
+                    open ? 'records' : current === 'records' ? null : current,
+                  );
+                }}
+              >
                 <summary>{t('records')}</summary>
                 <p>
                   {t('stats', {

@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -7,6 +8,7 @@ import {
 import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { boardStatus } from '../session/presence';
 import {
   advanceAfterRoundResult,
   applyRpsMessage,
@@ -55,6 +57,7 @@ export function RpsRoomBoard() {
     ctx?.send({ type: 'pick', payload: { pick } } satisfies RpsClientMessage);
   };
 
+  useGameStatus(boardStatus(view));
   if (!roundState) {
     return (
       <div className="flex flex-1 items-center justify-center p-4 text-sm text-marquinhos-text-dim">

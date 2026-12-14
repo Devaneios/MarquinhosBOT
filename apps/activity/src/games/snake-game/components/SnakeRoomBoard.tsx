@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import { devlog } from '@/shared/logging/devlog';
 import {
@@ -19,6 +20,7 @@ import {
   INTERP_MS,
   KEY_TO_DIRECTION,
 } from '../rendering/snakeRendering';
+import { boardStatus } from '../session/presence';
 import { applySnakeMessage, initialSnakeView } from '../session/snakeMessages';
 
 // Renders Snake inside a multiplayer Room view — driven by
@@ -211,6 +213,7 @@ export function SnakeRoomBoard() {
           })
         : '';
 
+  useGameStatus(boardStatus(view));
   return (
     <div className="relative flex flex-1 items-center justify-center overflow-hidden">
       <canvas ref={canvasRef} className="block max-h-full max-w-full" />

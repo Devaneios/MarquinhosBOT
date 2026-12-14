@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import {
   ConnectingScreen,
   ErrorScreen,
@@ -18,6 +19,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { TicTacToeCanvas } from './rendering/TicTacToeCanvas';
+import { boardStatus } from './session/presence';
 import {
   applyTicTacToeMessage,
   initialTicTacToeView,
@@ -72,6 +74,10 @@ export function TicTacToeGame({
     navigate('/games/tic-tac-toe', { replace: true });
   }
 
+  useGameStatus(
+    sessionState.status === 'ready' ? boardStatus(view) : null,
+    connectionState,
+  );
   if (sessionState.status === 'selecting-mode') {
     return (
       <GameMenu

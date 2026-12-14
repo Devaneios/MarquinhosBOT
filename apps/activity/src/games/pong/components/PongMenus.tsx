@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { GameMenu } from '@/games/shared/shell';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { Route, Routes, useNavigate } from 'react-router-dom';
@@ -125,6 +126,7 @@ function ModeMenu({
 }
 
 function SettingsMenu({ settings }: { settings: PongMenuSettings }) {
+  useGameStatus('settings');
   const navigate = useNavigate();
   const {
     difficulty,
@@ -160,11 +162,13 @@ function SettingsMenu({ settings }: { settings: PongMenuSettings }) {
 }
 
 function HowToPlayMenu() {
+  useGameStatus('rules');
   const navigate = useNavigate();
   return <HowToPlay onBack={() => navigate('..', { relative: 'path' })} />;
 }
 
 function CompetitiveMenu({ identity }: { identity: DiscordIdentity }) {
+  useGameStatus('competitive');
   const navigate = useNavigate();
   return (
     <CompetitiveScreen

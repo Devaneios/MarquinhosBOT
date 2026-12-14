@@ -1,3 +1,4 @@
+import { GamePresence } from '@/games/shared/presence/GamePresence';
 import '@/i18n';
 import games from '@/i18n/locales/pt-BR/games.json';
 import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
@@ -13,6 +14,10 @@ it('sends one confirmed wager and resumes a split without changing the original 
       board = props;
       return null;
     },
+  }));
+  const presence = mock((_title: string, _summary: string) => {});
+  mock.module('@/platform/discord/useRichPresence', () => ({
+    useRichPresence: presence,
   }));
   const send = mock((_message: ActivityMessage) => undefined);
   let deliver: (message: ActivityMessage) => void;
@@ -40,7 +45,9 @@ it('sends one confirmed wager and resumes a split without changing the original 
   };
   render(
     <MemoryRouter>
-      <BlackjackGame identity={identity} onAuthInvalid={() => undefined} />
+      <GamePresence game="blackjack">
+        <BlackjackGame identity={identity} onAuthInvalid={() => undefined} />
+      </GamePresence>
     </MemoryRouter>,
   );
   await waitFor(() => expect(board).toBeDefined());
@@ -116,6 +123,10 @@ it('sends one confirmed wager and resumes a split without changing the original 
     allowed: ['hit', 'stand', 'double'],
   });
   update(hand);
+  expect(presence).toHaveBeenLastCalledWith(
+    'Jogando Blackjack',
+    'Mão dividida · jogando a mão 2 de 2',
+  );
   expect(board!.status).toContain('mão 2');
   expect(board!.state?.allowed).not.toContain('split');
   expect(board!.state?.hands[1]?.cards).toEqual([20, 0]);
@@ -130,6 +141,10 @@ it('sends one confirmed wager and resumes a split without changing the original 
       { cards: [20, 0], bet: 20, result: 'win' },
     ],
   });
+  expect(presence).toHaveBeenLastCalledWith(
+    'Jogando Blackjack',
+    'Venceu as duas mãos!',
+  );
   expect(speech.splitWin).toContain(bubble()!);
   expect(board!.status).toContain('+60');
   expect(board!.bet).toBe(20);

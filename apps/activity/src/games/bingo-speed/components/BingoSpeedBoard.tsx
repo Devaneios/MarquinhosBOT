@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import {
   GameHeader,
@@ -20,6 +21,7 @@ import {
   applyBingoSpeedMessage,
   initialBingoSpeedView,
 } from '../session/bingoSpeedMessages';
+import { boardStatus } from '../session/presence';
 
 export function BingoSpeedBoard({
   session,
@@ -49,6 +51,7 @@ export function BingoSpeedBoard({
     send({ type: 'claim_bingo' } satisfies BingoSpeedClientMessage);
   }, [send]);
 
+  useGameStatus(boardStatus(view, userId), connectionState);
   return (
     <div className="flex flex-1 flex-col overflow-hidden bg-[var(--color-marquinhos-bg)]">
       <GameHeader

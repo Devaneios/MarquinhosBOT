@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   SHIP_TYPES,
@@ -20,6 +21,7 @@ import {
   applyBattleshipMessage,
   initialBattleshipView,
 } from '../session/battleshipMessages';
+import { boardStatus } from '../session/presence';
 import { PlacementPanel } from './PlacementPanel';
 
 // Renders Battleship inside a multiplayer Room view — driven by
@@ -103,6 +105,7 @@ function BattleshipPlayerView() {
   const mySelfReady = side ? (state?.placementReady[side] ?? false) : false;
   const myTurn = state?.turn === side;
 
+  useGameStatus(boardStatus(view));
   return (
     <div className="flex flex-1 flex-col items-center gap-4 overflow-y-auto p-4 sm:p-6">
       {!state && (

@@ -6,6 +6,7 @@ import { MenuPanel } from '@/games/shared/shell/menu/MenuPanel';
 import { MenuScreen } from '@/games/shared/shell/menu/MenuScreen';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { getParticipantDisplayNames } from '@/platform/discord/participants';
+import { useRichPresence } from '@/platform/discord/useRichPresence';
 import { devwarn } from '@/shared/logging/devlog';
 import {
   isPrivateCasino,
@@ -51,6 +52,16 @@ export function RoomLobbyScreen({
   );
   const [queueEnabled, setQueueEnabled] = useState(false);
   const [busy, setBusy] = useState(false);
+  useRichPresence(
+    t('rooms:roomPresence'),
+    busy
+      ? t('rooms:entering')
+      : selectedGame && !pickerOpen
+        ? t('rooms:preparing', { game: t(`games:${selectedGame}.name`) })
+        : pickerOpen
+          ? t('rooms:picking')
+          : t('rooms:browsing'),
+  );
   const [actionRejected, setActionRejected] = useState(false);
 
   useEffect(() => {

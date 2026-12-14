@@ -1,3 +1,7 @@
+import {
+  useGameStatus,
+  type Status,
+} from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import {
   menuButtonPrimary,
@@ -461,6 +465,29 @@ export function PongBoard({
   const gameOver = winnerSlot !== null || matchStats?.phase === 'series-over';
   const readyPlayers =
     lobby?.players.filter((player) => player.ready).length ?? 0;
+  function presence(): Status {
+    if (requested) return 'restart';
+    if (pausedOpponent) return 'opponent';
+    if (mode === 'multi' && lobby && !lobby.started)
+      return ['ready', readyPlayers, lobby.players.length];
+    if (spectating) return ['spectating', lobby?.players.length ?? 2];
+    if (matchStats?.phase === 'countdown') return 'countdown';
+    if (matchStats?.phase === 'serving') return 'serve';
+    if (!score) return 'waiting';
+    if (soloChallenge) return gameOver ? 'over' : ['challenge', score.left];
+    if (matchStats && matchStats.score.length > 2)
+      return gameOver ? 'over' : ['room', matchStats.score.length];
+    return [
+      gameOver
+        ? 'pongEnd'
+        : matchStats?.phase === 'point-scored'
+          ? 'point'
+          : 'pong',
+      score.left,
+      score.right,
+    ];
+  }
+  useGameStatus(presence(), connectionState);
 
   return (
     <div className="box-border flex flex-1 flex-col items-stretch justify-start gap-0 px-4 py-4 sm:px-10 sm:py-6">

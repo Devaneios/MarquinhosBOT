@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import { GameHeader } from '@/games/shared/shell';
 import { colyseusUrl } from '@/platform/api/apiBase';
@@ -25,6 +26,7 @@ import {
   applyBattleshipMessage,
   initialBattleshipView,
 } from '../session/battleshipMessages';
+import { boardStatus } from '../session/presence';
 import { PlacementPanel } from './PlacementPanel';
 
 const GAME_ID = 'battleship';
@@ -95,6 +97,7 @@ export function BattleshipBoard({ session }: { session: WsSession }) {
   const mySelfReady = side ? (state?.placementReady[side] ?? false) : false;
   const myTurn = state?.turn === side;
 
+  useGameStatus(boardStatus(view), connectionState);
   return (
     <div className="flex flex-1 flex-col overflow-hidden bg-[var(--color-marquinhos-bg)]">
       <GameHeader

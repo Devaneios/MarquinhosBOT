@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { ViewTransition, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MenuPanel } from './menu/MenuPanel';
@@ -14,6 +15,7 @@ export function ConnectingScreen({
   subtitleNs = 'common',
   children,
 }: ConnectingScreenProps) {
+  useGameStatus('connecting');
   const { t } = useTranslation([subtitleNs, 'common']);
   const subtitle = subtitleKey ? t(`${subtitleNs}:${subtitleKey}`) : null;
 

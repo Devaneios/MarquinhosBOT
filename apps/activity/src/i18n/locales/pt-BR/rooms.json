@@ -1,4 +1,9 @@
 {
+  "roomPresence": "Salas do Marquinhos",
+  "entering": "Entrando em uma sala",
+  "preparing": "Preparando uma sala de {{game}}",
+  "picking": "Escolhendo o jogo da sala",
+  "browsing": "Procurando uma sala para jogar",
   "title": "SALAS",
   "hubTile": "Salas",
   "createRoom": "Criar sala",

@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -10,6 +11,7 @@ import {
   applyConnectFourMessage,
   initialConnectFourView,
 } from '../session/connectFourMessages';
+import { boardStatus } from '../session/presence';
 
 // Renders the Connect Four board inside a multiplayer Room view — driven by
 // RoomConnectionContext instead of ConnectFourBoard's own useColyseusRoom
@@ -41,6 +43,7 @@ export function ConnectFourRoomBoard() {
   const role = ctx?.role ?? null;
   const interactive = isMyTurn && role !== 'spectator' && role !== 'queued';
 
+  useGameStatus(boardStatus(view));
   return (
     <div className="flex flex-1 items-center justify-center p-4">
       <ConnectFourCanvas

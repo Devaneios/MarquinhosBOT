@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import {
   GameHeader,
@@ -21,6 +22,7 @@ import {
   applyCheckersMessage,
   initialCheckersView,
 } from '../session/checkersMessages';
+import { boardStatus } from '../session/presence';
 import type { GameMode } from '../types';
 
 const CHECKERS_GAME_ID = 'checkers';
@@ -70,6 +72,7 @@ export function CheckersBoard({
   const isMyTurn =
     !!state && !!myColor && state.turn === myColor && !state.winner;
 
+  useGameStatus(boardStatus(view), connectionState);
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 p-4 sm:p-6">
       <div className="w-full max-w-[520px]">

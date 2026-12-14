@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { boardStatus } from './presence';
 import {
   advanceAfterRoundResult,
   applyRpsMessage,
@@ -27,6 +28,7 @@ describe('applyRpsMessage', () => {
     );
     const advanced = advanceAfterRoundResult(shown);
 
+    expect(boardStatus(shown)).toEqual(['round', 1]);
     expect(shown.phase).toBe('round_result');
     expect(shown.myPick).toBeNull();
     expect(advanced.phase).toBe('playing');
@@ -42,6 +44,7 @@ describe('applyRpsMessage', () => {
       { type: 'match_end', payload: { winner: 'user-a', history: [result] } },
     );
 
+    expect(boardStatus(ended)).toEqual(['roundScore', 1, 0]);
     expect(advanceAfterRoundResult(ended).phase).toBe('match_end');
   });
 });

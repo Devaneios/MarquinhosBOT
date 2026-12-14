@@ -1,6 +1,7 @@
 import { HubScreen } from '@/features/hub/HubScreen';
 import { RoomRoute } from '@/features/rooms/RoomRoute';
 import { GAME_REGISTRY } from '@/games/registry';
+import { GamePresence } from '@/games/shared/presence/GamePresence';
 import { ConnectingScreen } from '@/games/shared/shell';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { Suspense } from 'react';
@@ -23,16 +24,21 @@ export function AppRoutes({
             key={game.id}
             path={`${game.id}/*`}
             element={
-              <Suspense
-                fallback={
-                  <ConnectingScreen
-                    subtitleKey="connectingSubtitle"
-                    subtitleNs="common"
+              <GamePresence game={game.id}>
+                <Suspense
+                  fallback={
+                    <ConnectingScreen
+                      subtitleKey="connectingSubtitle"
+                      subtitleNs="common"
+                    />
+                  }
+                >
+                  <game.Game
+                    identity={identity}
+                    onAuthInvalid={onAuthInvalid}
                   />
-                }
-              >
-                <game.Game identity={identity} onAuthInvalid={onAuthInvalid} />
-              </Suspense>
+                </Suspense>
+              </GamePresence>
             }
           />
         ))}

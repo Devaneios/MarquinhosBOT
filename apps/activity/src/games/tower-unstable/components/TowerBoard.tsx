@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import {
   GameHeader,
@@ -15,6 +16,7 @@ import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TowerCanvas } from '../rendering/TowerCanvas';
+import { boardStatus } from '../session/presence';
 import { applyTowerMessage, initialTowerView } from '../session/towerMessages';
 
 function sendLeaveOnDisconnect(room: { send: (type: string) => void }) {
@@ -54,6 +56,7 @@ export function TowerBoard({ session, userId, onMainMenu }: Props) {
     state?.status === 'playing' && state.currentPlayer === userId;
   const winnerIsMe = state?.status === 'ended' && state.winner === userId;
 
+  useGameStatus(boardStatus(view, userId), connectionState);
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <GameHeader

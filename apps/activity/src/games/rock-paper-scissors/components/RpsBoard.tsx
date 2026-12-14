@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { EndScreen, GameHeader } from '@/games/shared/shell';
 import { colyseusUrl } from '@/platform/api/apiBase';
 import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
@@ -14,6 +15,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {} from 'react-router-dom';
 import { PICK_ICONS, PICK_LABEL_KEYS } from '../constants';
+import { boardStatus } from '../session/presence';
 import {
   advanceAfterRoundResult,
   applyRpsMessage,
@@ -99,6 +101,7 @@ export function RpsBoard({
     send({ type: 'pick', payload: { pick } } satisfies RpsClientMessage);
   };
 
+  useGameStatus(boardStatus(view), connectionState);
   const isPlayerWinning = useMemo(() => {
     if (!roundState) return false;
     const winsNeeded = Math.floor(roundState.bestOf / 2) + 1;

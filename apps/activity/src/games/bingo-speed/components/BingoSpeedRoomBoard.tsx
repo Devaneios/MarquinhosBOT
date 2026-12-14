@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -11,6 +12,7 @@ import {
   applyBingoSpeedMessage,
   initialBingoSpeedView,
 } from '../session/bingoSpeedMessages';
+import { boardStatus } from '../session/presence';
 
 // Renders Bingo Speed inside a multiplayer Room view — driven by
 // RoomConnectionContext instead of BingoSpeedBoard's own useColyseusRoom
@@ -45,6 +47,7 @@ export function BingoSpeedRoomBoard() {
     ctx?.send({ type: 'claim_bingo' } satisfies BingoSpeedClientMessage);
   }, [ctx]);
 
+  useGameStatus(boardStatus(view, ctx?.currentUserId ?? ''));
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 p-4 sm:p-6">
       <div className="relative flex items-center justify-center overflow-hidden border border-marquinhos-border bg-marquinhos-bg">

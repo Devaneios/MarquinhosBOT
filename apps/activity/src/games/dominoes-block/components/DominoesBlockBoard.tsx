@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import { EndScreen, GameHeader } from '@/games/shared/shell';
 import { colyseusUrl } from '@/platform/api/apiBase';
@@ -22,6 +23,7 @@ import {
   initialDominoesView,
   isMatchOver,
 } from '../session/dominoesMessages';
+import { boardStatus } from '../session/presence';
 
 export function DominoesBlockBoard({
   session,
@@ -88,6 +90,7 @@ export function DominoesBlockBoard({
   const winners = state?.winners;
   const matchOver = isMatchOver(state);
 
+  useGameStatus(boardStatus(view, selfId), connectionState);
   return (
     <div className="flex flex-1 flex-col overflow-hidden bg-marquinhos-bg">
       <GameHeader

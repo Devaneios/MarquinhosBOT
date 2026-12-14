@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import type { WsSession } from '@/games/shared/session/gameSession';
 import {
   backChipClass,
@@ -28,6 +29,7 @@ import {
   INTERP_MS,
   KEY_TO_DIRECTION,
 } from '../rendering/snakeRendering';
+import { boardStatus } from '../session/presence';
 import { applySnakeMessage, initialSnakeView } from '../session/snakeMessages';
 import type { SnakeMode } from '../session/useSnakeSession';
 
@@ -236,6 +238,7 @@ export function SnakeBoard({
           })
         : '';
 
+  useGameStatus(boardStatus(view), connectionState);
   return (
     <div className="relative flex flex-1 items-center justify-center overflow-hidden">
       <canvas ref={canvasRef} className="block max-h-full max-w-full" />

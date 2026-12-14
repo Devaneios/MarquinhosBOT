@@ -1,5 +1,9 @@
 import type { GameProps } from '@/games/GameModule';
 import {
+  useGameStatus,
+  type Status,
+} from '@/games/shared/presence/useGameStatus';
+import {
   fetchWsSessionToken,
   type WsSession,
 } from '@/games/shared/session/gameSession';
@@ -92,6 +96,7 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
   const [haptics, setHaptics] = useSlotsPreference('haptics');
   const config = fast ? fastMotion : defaults;
   const end = trajectory(2, config).end;
+  const [panel, setPanel] = useState<'prizes' | 'records' | null>(null);
   const [openRecords, setOpenRecords] = useState(false);
   const [records, setRecords] = useState<SlotsRecords>();
   const [retry, setRetry] = useState(false);
@@ -217,6 +222,7 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
     connectionState !== 'connected';
   function act(action: SlotsAction) {
     if (locked) return;
+    setPanel(null);
     setPending(action.kind);
     send({ type: 'slots_action', payload: action });
   }
@@ -270,6 +276,16 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
           : last.multiplier
             ? 'pair'
             : 'loss';
+  function presence(): Status {
+    if (!displayed) return 'connecting';
+    if (rolling || pending === 'spin') return 'spin';
+    if (panel) return panel;
+    if (displayed.finished) return ['spinEnd', displayed.spins];
+    if (!last) return 'spinner';
+    if (tier && tier !== 'loss') return [tier, last.multiplier];
+    return ['spinAgain', displayed.spins];
+  }
+  useGameStatus(presence(), connectionState);
   function status() {
     if (lost) return t('lost');
     if (!state) return t('connecting');
@@ -459,7 +475,11 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
           <details
             className="slots-history"
             onToggle={(event) => {
-              setOpenRecords(event.currentTarget.open);
+              const open = event.currentTarget.open;
+              setPanel((current) =>
+                open ? 'records' : current === 'records' ? null : current,
+              );
+              setOpenRecords(open);
               setRecords(undefined);
               setRetry(false);
             }}
@@ -494,7 +514,12 @@ function Machine({ session, back }: { session: WsSession; back: () => void }) {
           className="slots-toggle"
           aria-expanded={showPrizes}
           aria-controls="slot-prizes"
-          onClick={() => togglePrizes(!showPrizes)}
+          onClick={() => {
+            setPanel((current) =>
+              !showPrizes ? 'prizes' : current === 'prizes' ? null : current,
+            );
+            togglePrizes(!showPrizes);
+          }}
         >
           {showPrizes ? t('hide') : t('show')}
         </button>

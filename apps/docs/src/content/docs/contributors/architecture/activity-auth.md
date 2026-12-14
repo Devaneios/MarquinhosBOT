@@ -29,7 +29,14 @@ sequenceDiagram
 
 ## Discord identity
 
-The SDK requests `identify`, `guilds.members.read`, and `rpc.activities.write`. Terminhos uses the last scope for Discord Rich Presence. It publishes the current screen, elapsed session time, attempt number, general clues and win or streak summaries. Guesses and answers stay out of presence. Leaving the board clears the custom activity. A failed presence update does not interrupt play. The HTTP API exchanges the authorization code using the Activity client credentials and returns the Discord access token. After SDK authentication, the iframe requires a guild ID and stores the user ID, guild ID, instance ID, and token for the rest of the Activity. Standalone development can use the SDK mock, which supplies a mock token and skips the code exchange. [SDK handshake](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/activity/src/platform/discord/auth.ts) · [Discord code exchange](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/integrations/discord/discord.service.ts) · [Activity HTTP contracts](https://github.com/Devaneios/MarquinhosBOT/blob/main/packages/contracts/src/http/routes/activity.ts)
+The SDK requests `identify`, `guilds.members.read`, and `rpc.activities.write`. The HTTP API exchanges the authorization code using the Activity client credentials and returns the Discord access token. After SDK authentication, the iframe requires a guild ID and stores the user ID, guild ID, instance ID, and token for the rest of the Activity. Standalone development can use the SDK mock, which supplies a mock token and skips the code exchange. [SDK handshake](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/activity/src/platform/discord/auth.ts) · [Discord code exchange](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/integrations/discord/discord.service.ts) · [Activity HTTP contracts](https://github.com/Devaneios/MarquinhosBOT/blob/main/packages/contracts/src/http/routes/activity.ts)
+
+### Discord Rich Presence
+
+The Activity uses `rpc.activities.write` to show the current game, elapsed session time and a localized progress summary. The game route owns the clock. The rooms lobby shows the selected game, and changing games in a room resets the summary and clock. Spectators and queued members see role-specific text. Terminhos keeps its own screen and attempt descriptions.
+
+Boards report public states through `useGameStatus`. In rooms without a board, `RoomProgress` reads validated messages from the existing connection. Keep guesses, answers, card faces, balances, bets, member IDs and room credentials out of the Discord payload. The publisher coalesces rapid updates, skips the standalone SDK mock and clears custom presence on exit. Rejected updates do not interrupt play.
+
 
 ## Room admission
 

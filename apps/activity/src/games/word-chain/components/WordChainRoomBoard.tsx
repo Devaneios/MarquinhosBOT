@@ -1,3 +1,4 @@
+import { useGameStatus } from '@/games/shared/presence/useGameStatus';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -9,6 +10,7 @@ import {
 } from '@marquinhos/contracts/activity/protocol';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { boardStatus } from '../session/presence';
 import {
   applyWordChainMessage,
   initialWordChainView,
@@ -79,6 +81,7 @@ export function WordChainRoomBoard() {
   const isCurrentPlayer = gameState.currentTurn === userId;
   const isGameOver = gameState.gameOver;
 
+  useGameStatus(boardStatus(view, userId));
   return (
     <div className="flex flex-1 flex-col gap-4 overflow-hidden p-4 sm:p-6">
       <div className="notch-8 relative flex-1 overflow-hidden border border-marquinhos-border bg-black/20">
