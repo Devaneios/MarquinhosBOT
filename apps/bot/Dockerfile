@@ -11,22 +11,23 @@ COPY apps ./apps
 COPY packages ./packages
 RUN HUSKY=0 pnpm install --filter 'marquinhosbot...' --frozen-lockfile
 
+# Upstream retains month-end builds for two years, but only the last 14 daily builds.
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS ffmpeg
 ARG TARGETARCH
 RUN apk add --no-cache curl tar xz \
     && case "$TARGETARCH" in \
         amd64) \
-            asset='ffmpeg-N-129308-g17de9f8597-linux64-lgpl.tar.xz'; \
-            checksum='671e661c5b0a9efd08e7dcb1922c1cc62c373adda4db4256b8fb7e5a87b39bac' \
+            asset='ffmpeg-N-129410-g7deb6639f9-linux64-lgpl.tar.xz'; \
+            checksum='0b657db17dd40917b19e8cf79a5c8808f15f1d9c21150d731df4fd9bb6ecba8b' \
             ;; \
         arm64) \
-            asset='ffmpeg-N-129308-g17de9f8597-linuxarm64-lgpl.tar.xz'; \
-            checksum='c23338337d870a038ce3e48042e11a9ff35bcb7e98c9c4bbc190ed7237ea5500' \
+            asset='ffmpeg-N-129410-g7deb6639f9-linuxarm64-lgpl.tar.xz'; \
+            checksum='ec1a54062d3a9e0b7ac4ce8955292ad555a7b279b3c4ceb576784339630de9b3' \
             ;; \
         *) echo "Unsupported target architecture: $TARGETARCH" >&2; exit 1 ;; \
     esac \
     && curl --fail --location --silent --show-error \
-        "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-26-12-56/$asset" \
+        "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/$asset" \
         --output /tmp/ffmpeg.tar.xz \
     && echo "$checksum  /tmp/ffmpeg.tar.xz" | sha256sum -cs \
     && mkdir -p /ffmpeg \
