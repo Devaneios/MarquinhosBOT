@@ -1,6 +1,7 @@
 import { Application, Texture } from 'pixi.js';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { loadTableArt } from './tableArt';
 import { renderTable, type TableProps } from './tableScene';
 
 export function BlackjackCanvas(props: TableProps) {
@@ -85,6 +86,10 @@ export function BlackjackCanvas(props: TableProps) {
             return;
           }
           ready = true;
+          return loadTableArt();
+        })
+        .then(() => {
+          if (disposed) return;
           refresh.current = paint;
           observer.observe(view);
           paint();

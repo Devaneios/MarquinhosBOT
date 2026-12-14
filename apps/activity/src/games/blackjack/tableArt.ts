@@ -1,6 +1,62 @@
 import { ranks, suits } from '@marquinhos/contracts/activity/games/blackjack';
-import { Container, Graphics, Text } from 'pixi.js';
-import { project, scaleAt } from './tableProjection';
+import {
+  Assets,
+  Container,
+  Graphics,
+  Rectangle,
+  Sprite,
+  Text,
+  Texture,
+} from 'pixi.js';
+
+const frames = new Map<string, Texture>();
+const sheets = ['table', 'cards', 'chips'] as const;
+
+/** Load the three 3×2 sheets once, sharing their sources across scene rebuilds. */
+export async function loadTableArt() {
+  await Promise.all(
+    sheets.map(async (sheet) => {
+      const source = (
+        await Assets.load<Texture>('/blackjack-' + sheet + '.webp')
+      ).source;
+      source.scaleMode = 'nearest';
+      const cell = source.width / 3;
+      for (let i = 0; i < 6; i++) {
+        const key = sheet + i;
+        if (!frames.has(key))
+          frames.set(
+            key,
+            new Texture({
+              source,
+              frame: new Rectangle(
+                (i % 3) * cell,
+                Math.floor(i / 3) * cell,
+                cell,
+                cell,
+              ),
+            }),
+          );
+      }
+    }),
+  );
+}
+
+/** Position a full sheet cell by its centre, including transparent padding. */
+export function sprite(
+  parent: Container,
+  sheet: (typeof sheets)[number],
+  index: number,
+  x: number,
+  y: number,
+  width: number,
+  height = width,
+) {
+  const node = parent.addChild(new Sprite(frames.get(sheet + index)));
+  node.anchor.set(0.5);
+  node.position.set(x, y);
+  node.setSize(width, height);
+  return node;
+}
 
 export const ink = 0x211329,
   gold = 0xffd171,
@@ -57,132 +113,39 @@ export function felt(parent: Container, w: number) {
   for (let i = 0; i < 9; i++)
     g.rect(0, 8 * i, w, 8).fill({ color: 0x100e21, alpha: 0.86 - i * 0.09 });
   g.rect(0, 76, w, 42).fill({ color: 0x140e20, alpha: 0.66 });
-  // Sample each cross-section in table space, then project. The rail closest
-  // to the player has a vertical lip below the playing surface.
-  function curve(y: number, bend: number) {
-    const half = c / scaleAt(y);
-    const path: number[] = [];
-    for (let i = -48; i <= 48; i++) {
-      const u = i / 40;
-      const p = project(0, y, half * u, -bend * u * u);
-      if (Math.abs(p.x) < c) path.push(c + p.x, p.y);
-    }
-    const edgeY =
-      path[1]! + ((path[3]! - path[1]!) * -path[0]!) / (path[2]! - path[0]!);
-    return [0, edgeY, ...path, w, edgeY];
-  }
-  const bend = Math.min(68, w * 0.105);
-  // Back edge and bevel are painted from back to front.
-  function surface(back: number, front: number, color: number, drop = 0) {
-    const near = curve(front, bend);
-    for (let i = 1; i < near.length; i += 2) near[i]! += drop;
-    const far = curve(back, bend * 1.5),
-      outline = [...far];
-    for (let i = near.length - 2; i >= 0; i -= 2)
-      outline.push(near[i]!, near[i + 1]!);
-    g.poly(outline).fill(color);
-  }
-  for (const [back, front, color, drop] of [
-    [128, 530, ink, 29],
-    [131, 530, 0x49202c, 24],
-    [134, 530, 0x80362e, 14],
-    [136, 530, 0x281626, 7],
-    [138, 530, 0xc26837, 0],
-    [142, 526, 0xfab963, 0],
-    [146, 521, 0x9f4730, 0],
-    [153, 516, 0x47202a, 0],
-    [157, 513, 0x09252e, 0],
-    [163, 509, 0x0a413f, 0],
-    [170, 505, 0x10554b, 0],
-  ] as const)
-    surface(back, front, color, drop);
-  function line(y: number, b: number, alpha: number, width: number) {
-    g.poly(curve(y, b), false).stroke({ color: 0xf3c679, alpha, width });
-  }
-  line(175, bend * 1.5, 0.65, 1.4);
-  line(501, bend, 0.7, 2);
-  for (let z = -405; z < 130; z += 15) {
-    for (let x = -Math.ceil(c / 8) * 12; x <= c * 1.5; x += 12) {
-      const p = project(0, 360, x, z);
-      if (Math.abs(p.x) > c || p.y < 179 || p.y > 492 - bend * (p.x / c) ** 2)
-        continue;
-      const size = scaleAt(p.y);
-      g.rect(c + p.x, p.y, 2 * size, size).fill({
-        color: 0x072636,
-        alpha: 0.32,
-      });
-    }
-  }
-  for (const y of [293, 298, 429, 434]) line(y, bend * 1.35, 0.34, 1.5);
-  // Radial card positions, with their long sides pointing towards the dealer.
-  for (const side of [-1, 1])
-    for (let i = 1; i <= 5; i++) {
-      const angle = side * (0.155 + (i - 1) * 0.119);
-      const path: number[] = [];
-      for (const [x, z] of [
-        [-39, -55],
-        [39, -55],
-        [39, 55],
-        [-39, 55],
-      ] as const) {
-        const p = project(
-          0,
-          360,
-          x * Math.cos(angle) + (z + 955) * Math.sin(angle),
-          (z + 955) * Math.cos(angle) - x * Math.sin(angle) - 955,
-        );
-        path.push(c + p.x, p.y);
-      }
-      if (path.some((n, j) => (j % 2 === 0 ? n < 0 || n > w : n < 299)))
-        continue;
-      g.poly(path).stroke({ color: 0xb2d59d, width: 2, alpha: 0.21 });
-    }
-}
-export function chip(parent: Container, value: number | string, color: number) {
-  const g = draw(parent);
 
-  g.circle(0, 5, 27)
-    .fill(ink)
-    .circle(0, 3, 26)
-    .fill(color)
-    .circle(0, 3, 26)
-    .fill({ color: ink, alpha: 0.42 })
-    .circle(0, 0, 26)
-    .fill(color);
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4;
-    g.moveTo(20 * Math.cos(a), 20 * Math.sin(a))
-      .lineTo(26 * Math.cos(a), 26 * Math.sin(a))
-      .stroke({ width: 8, color: cream });
-  }
-  g.circle(0, 0, 18).fill(ink).stroke({ width: 2, color: cream });
-  label(parent, String(value), 0, 0, 17, cream, 31);
+  // Keep the playable centre clear even when the side rails fall outside the viewport.
+  const span = Math.max(810, w * 1.32);
+  sprite(parent, 'table', 0, c, 377, span, 1120);
+  sprite(parent, 'table', 1, c, 365, span, 990);
+  const offset = Math.min(c - 49, 244);
+  sprite(parent, 'table', 3, c - offset, 148, 82);
+  sprite(parent, 'table', 4, c, 159, 77);
+  sprite(parent, 'table', 2, c + offset, 146, 78);
 }
+
+const chipIndex: Record<number, number> = { 1: 0, 5: 1, 20: 2, 10: 3, 50: 4 };
+export function chip(parent: Container, value: number | string, color: number) {
+  const index = typeof value === 'number' ? chipIndex[value] : undefined;
+  sprite(parent, 'chips', 5, 0, 5, 78, 92).alpha = 0.55;
+  const face = sprite(parent, 'chips', index ?? 0, 0, 0, 78, 96);
+  if (index === undefined) face.tint = color;
+  label(parent, String(value), 0, -2, 19, index === 0 ? ink : 0xffffff, 33);
+}
+
 export function card(parent: Container, id: number) {
-  const g = draw(parent);
-  g.roundRect(-28, -34, 58, 78, 5).fill({ color: 0x041c24, alpha: 0.65 });
-  g.roundRect(-27, -35, 54, 76, 4).fill(0xb78f7a);
-  g.roundRect(-27, -38, 54, 76, 4)
-    .fill(0xfff7de)
-    .stroke({ width: 2, color: ink });
-  if (id < 0) {
-    g.rect(-23, -34, 46, 68).fill(0x542867);
-    for (let x = -18; x <= 18; x += 9)
-      for (let y = -27; y <= 27; y += 9)
-        g.poly([x, y - 4, x + 4, y, x, y + 4, x - 4, y]).fill(0xa556c8);
-    g.poly([0, -19, 16, 0, 0, 19, -16, 0])
-      .fill(ink)
-      .stroke({ width: 2, color: gold });
-    label(parent, 'M', 0, 0, 20, gold);
-    return;
-  }
+  draw(parent)
+    .roundRect(-28, -34, 58, 78, 5)
+    .fill({ color: 0x041c24, alpha: 0.65 });
+  sprite(parent, 'cards', id < 0 ? 1 : 0, 0, 0, 94, 98);
+  if (id < 0) return;
   const s = Math.floor(id / 13),
     color = s === 1 || s === 2 ? 0xca2941 : ink;
   const rank = ranks[id % 13]!;
-  label(parent, rank, -16, -25, 22, color, 19);
-  label(parent, suits[s]!, -16, -8, 15, color);
-  label(parent, suits[s]!, 4, 4, 32, color);
-  label(parent, rank, 16, 26, 20, color, 18).rotation = Math.PI;
+  label(parent, rank, -14, -23, 22, color, 19);
+  label(parent, suits[s]!, -15, -6, 16, color);
+  sprite(parent, 'cards', [4, 2, 3, 5][s]!, 6, 1, 64);
+  label(parent, rank, 14, 23, 20, color, 18).rotation = Math.PI;
 }
 export function palm(parent: Container) {
   const g = draw(parent);

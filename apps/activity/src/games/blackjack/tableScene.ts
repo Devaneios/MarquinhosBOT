@@ -22,6 +22,7 @@ import {
   label,
   palm,
   pile,
+  sprite,
 } from './tableArt';
 import { tablePieces } from './tablePieces';
 import { ringPath } from './tableProjection';
@@ -152,8 +153,8 @@ export function renderTable(
   const dealer = root.addChild(new Sprite(texture));
   dealer.visible = !!texture;
   dealer.anchor.set(0.5, 1);
-  dealer.position.set(c, 170);
-  dealer.width = dealer.height = 128;
+  dealer.position.set(c, 142);
+  dealer.width = dealer.height = 98;
   if (p.line) {
     const bubble = group(root, c, 26);
     const text = label(bubble, p.line, 0, 0, 15, ink, w - 42, true);
@@ -356,14 +357,7 @@ export function renderTable(
     spot.visible = !hands.length;
     if (hands.length && coins < 5 && !p.locked)
       label(root, t('empty'), c + 38, 473, 14, gold, c - 20);
-    const ring = draw(spot);
-    ring
-      .poly(ringPath(0, 364, 84))
-      .stroke({ width: 2, color: gold, alpha: 0.72 });
-    if (!hands.length)
-      ring
-        .poly(ringPath(0, 364, 77))
-        .stroke({ width: 1, color: gold, alpha: 0.6 });
+    sprite(spot, 'table', 5, 0, 0, 242, 224);
     const hint = label(
       spot,
       coins < 5 ? t('empty') : t('drag'),
@@ -371,7 +365,7 @@ export function renderTable(
       0,
       14,
       gold,
-      144,
+      136,
     );
     const balance = label(
       root,

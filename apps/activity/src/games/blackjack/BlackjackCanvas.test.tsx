@@ -17,6 +17,7 @@ it('starts Pixi once per canvas in StrictMode and releases a late initialization
       destroy = destroy;
     },
   }));
+  mock.module('./tableArt', () => ({ loadTableArt: async () => {} }));
   const paint = mock(() => {});
   mock.module('./tableScene', () => ({ renderTable: paint }));
   const { BlackjackCanvas } = await import('./BlackjackCanvas');
