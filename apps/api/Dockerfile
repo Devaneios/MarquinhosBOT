@@ -6,7 +6,9 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
 COPY apps ./apps
 COPY packages ./packages
-RUN HUSKY=0 pnpm install --filter 'marquinhos-web-api...' --frozen-lockfile
+# Skip the root Husky hook while retaining native dependency install scripts.
+RUN npm pkg delete scripts.prepare \
+    && pnpm install --prod --filter-prod 'marquinhos-web-api...' --frozen-lockfile
 
 FROM oven/bun:1.4.2-alpine AS builder
 WORKDIR /app

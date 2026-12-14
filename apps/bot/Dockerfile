@@ -9,7 +9,9 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
 COPY apps ./apps
 COPY packages ./packages
-RUN HUSKY=0 pnpm install --filter 'marquinhosbot...' --frozen-lockfile
+# Skip the root Husky hook while retaining native dependency install scripts.
+RUN npm pkg delete scripts.prepare \
+    && pnpm install --prod --filter-prod 'marquinhosbot...' --frozen-lockfile
 
 # Upstream retains month-end builds for two years, but only the last 14 daily builds.
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS ffmpeg
