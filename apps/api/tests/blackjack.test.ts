@@ -82,3 +82,19 @@ it('serializes across instances, resumes a hand and shares the Slots wallet', as
   expect((await service.play(user, guild)).state.coins).toBe(20);
   expect((await service.play(user, 'other')).state.version).toBe(0);
 });
+it('validates chip increments and settles half coins in the player’s favor', () => {
+  const table = emptyTable();
+  for (const bet of [0, 1, 6, 105])
+    expect(advance(table, 100, { kind: 'deal', version: 0, bet })).toBeNull();
+  expect(
+    advance(table, 100, { kind: 'deal', version: 0, bet: 5 }, () => [
+      3, 9, 2, 0,
+    ]),
+  ).toBe(108);
+  expect(table.history[0]?.paid).toBe(13);
+  expect(
+    advance(table, 1000, { kind: 'deal', version: 1, bet: 1000 }, () => [
+      3, 9, 2, 0,
+    ]),
+  ).toBe(2500);
+});

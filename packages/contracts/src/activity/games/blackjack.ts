@@ -18,8 +18,10 @@ export const ranks = [
   'K',
 ] as const;
 export const suits = ['♠', '♥', '♦', '♣'] as const;
-export const chips = [10, 20, 50, 100] as const;
-const chipSchema = z.literal(chips);
+/** Wallet denominations include change below the minimum wager. */
+export const chips = [1, 5, 10, 20, 50, 100, 500, 1000] as const;
+/** The server also checks coverage against the locked guild wallet. */
+export const chipSchema = z.number().int().positive().multipleOf(5);
 const count = z.number().int().nonnegative();
 export const cardSchema = count.max(51);
 export const playSchema = z.enum(['hit', 'stand', 'double', 'split']);

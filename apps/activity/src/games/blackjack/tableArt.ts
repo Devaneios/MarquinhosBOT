@@ -1,5 +1,6 @@
 import { ranks, suits } from '@marquinhos/contracts/activity/games/blackjack';
 import { Container, Graphics, Text } from 'pixi.js';
+import { project, scaleAt } from './tableProjection';
 
 export const ink = 0x211329,
   gold = 0xffd171,
@@ -43,42 +44,103 @@ export function label(
   return node;
 }
 export function felt(parent: Container, w: number) {
-  const g = draw(parent);
-  for (const [inset, color] of [
-    [0, ink],
-    [3, 0x552637],
-    [7, 0xb65b39],
-    [10, 0xe59450],
-    [13, 0x70332c],
-    [18, 0x082832],
-    [22, 0x105046],
-    [27, 0x126050],
-  ] as const) {
-    g.roundRect(
-      inset,
-      126 + inset,
-      w - inset * 2,
-      433 - inset * 2,
-      Math.max(6, 48 - inset),
-    ).fill(color);
+  const g = draw(parent),
+    c = w / 2;
+  // Recessed wood panelling behind the dealer.
+  g.rect(0, 0, w, 175).fill(0x190f25);
+  for (let x = (c % 46) - 46; x < w; x += 46) {
+    g.rect(x, 0, 43, 149).fill(0x32172e);
+    g.rect(x + 3, 0, 36, 149).fill(0x462035);
+    g.rect(x + 7, 0, 26, 149).fill(0x35182d);
+    g.rect(x + 9, 0, 3, 149).fill(0x552336);
   }
-  g.roundRect(26, 152, w - 52, 381, 22).stroke({ width: 1.5, color: 0xcaa95a });
-  for (let x = 40; x < w - 32; x += 18)
-    for (let y = 170; y < 527; y += 18)
-      g.poly([x, y - 3, x + 2, y, x, y + 3, x - 2, y]).fill({
-        color: 0x072531,
-        alpha: 0.16,
+  for (let i = 0; i < 9; i++)
+    g.rect(0, 8 * i, w, 8).fill({ color: 0x100e21, alpha: 0.86 - i * 0.09 });
+  g.rect(0, 76, w, 42).fill({ color: 0x140e20, alpha: 0.66 });
+  // Sample each cross-section in table space, then project. The rail closest
+  // to the player has a vertical lip below the playing surface.
+  function curve(y: number, bend: number) {
+    const half = c / scaleAt(y);
+    const path: number[] = [];
+    for (let i = -48; i <= 48; i++) {
+      const u = i / 40;
+      const p = project(0, y, half * u, -bend * u * u);
+      if (Math.abs(p.x) < c) path.push(c + p.x, p.y);
+    }
+    const edgeY =
+      path[1]! + ((path[3]! - path[1]!) * -path[0]!) / (path[2]! - path[0]!);
+    return [0, edgeY, ...path, w, edgeY];
+  }
+  const bend = Math.min(68, w * 0.105);
+  // Back edge and bevel are painted from back to front.
+  function surface(back: number, front: number, color: number, drop = 0) {
+    const near = curve(front, bend);
+    for (let i = 1; i < near.length; i += 2) near[i]! += drop;
+    const far = curve(back, bend * 1.5),
+      outline = [...far];
+    for (let i = near.length - 2; i >= 0; i -= 2)
+      outline.push(near[i]!, near[i + 1]!);
+    g.poly(outline).fill(color);
+  }
+  for (const [back, front, color, drop] of [
+    [128, 530, ink, 29],
+    [131, 530, 0x49202c, 24],
+    [134, 530, 0x80362e, 14],
+    [136, 530, 0x281626, 7],
+    [138, 530, 0xc26837, 0],
+    [142, 526, 0xfab963, 0],
+    [146, 521, 0x9f4730, 0],
+    [153, 516, 0x47202a, 0],
+    [157, 513, 0x09252e, 0],
+    [163, 509, 0x0a413f, 0],
+    [170, 505, 0x10554b, 0],
+  ] as const)
+    surface(back, front, color, drop);
+  function line(y: number, b: number, alpha: number, width: number) {
+    g.poly(curve(y, b), false).stroke({ color: 0xf3c679, alpha, width });
+  }
+  line(175, bend * 1.5, 0.65, 1.4);
+  line(501, bend, 0.7, 2);
+  for (let z = -405; z < 130; z += 15) {
+    for (let x = -Math.ceil(c / 8) * 12; x <= c * 1.5; x += 12) {
+      const p = project(0, 360, x, z);
+      if (Math.abs(p.x) > c || p.y < 179 || p.y > 492 - bend * (p.x / c) ** 2)
+        continue;
+      const size = scaleAt(p.y);
+      g.rect(c + p.x, p.y, 2 * size, size).fill({
+        color: 0x072636,
+        alpha: 0.32,
       });
-  for (const x of [w * 0.2, w * 0.8])
-    for (const y of [137, 548]) {
-      g.circle(x, y, 5)
-        .fill(0x633026)
-        .circle(x, y - 1, 3)
-        .fill(gold);
+    }
+  }
+  for (const y of [293, 298, 429, 434]) line(y, bend * 1.35, 0.34, 1.5);
+  // Radial card positions, with their long sides pointing towards the dealer.
+  for (const side of [-1, 1])
+    for (let i = 1; i <= 5; i++) {
+      const angle = side * (0.155 + (i - 1) * 0.119);
+      const path: number[] = [];
+      for (const [x, z] of [
+        [-39, -55],
+        [39, -55],
+        [39, 55],
+        [-39, 55],
+      ] as const) {
+        const p = project(
+          0,
+          360,
+          x * Math.cos(angle) + (z + 955) * Math.sin(angle),
+          (z + 955) * Math.cos(angle) - x * Math.sin(angle) - 955,
+        );
+        path.push(c + p.x, p.y);
+      }
+      if (path.some((n, j) => (j % 2 === 0 ? n < 0 || n > w : n < 299)))
+        continue;
+      g.poly(path).stroke({ color: 0xb2d59d, width: 2, alpha: 0.21 });
     }
 }
 export function chip(parent: Container, value: number | string, color: number) {
   const g = draw(parent);
+
   g.circle(0, 5, 27)
     .fill(ink)
     .circle(0, 3, 26)
@@ -98,7 +160,8 @@ export function chip(parent: Container, value: number | string, color: number) {
 }
 export function card(parent: Container, id: number) {
   const g = draw(parent);
-  g.roundRect(-27, -36, 56, 78, 5).fill({ color: 0x041c24, alpha: 0.65 });
+  g.roundRect(-28, -34, 58, 78, 5).fill({ color: 0x041c24, alpha: 0.65 });
+  g.roundRect(-27, -35, 54, 76, 4).fill(0xb78f7a);
   g.roundRect(-27, -38, 54, 76, 4)
     .fill(0xfff7de)
     .stroke({ width: 2, color: ink });
@@ -116,10 +179,10 @@ export function card(parent: Container, id: number) {
   const s = Math.floor(id / 13),
     color = s === 1 || s === 2 ? 0xca2941 : ink;
   const rank = ranks[id % 13]!;
-  label(parent, rank, -16, -25, 19, color, 19);
+  label(parent, rank, -16, -25, 22, color, 19);
   label(parent, suits[s]!, -16, -8, 15, color);
   label(parent, suits[s]!, 4, 4, 32, color);
-  label(parent, rank, 16, 26, 17, color, 18).rotation = Math.PI;
+  label(parent, rank, 16, 26, 20, color, 18).rotation = Math.PI;
 }
 export function palm(parent: Container) {
   const g = draw(parent);
@@ -135,4 +198,36 @@ export function palm(parent: Container) {
                   </svg>`);
   g.scale.set(2);
   g.position.set(-20, -24);
+}
+
+const colors: Record<number, number> = {
+  1: 0x968495,
+  5: 0xde4255,
+  10: 0x318adf,
+  20: 0x35b789,
+  50: 0x9859d6,
+  100: 0x443c63,
+  500: 0xcf549d,
+  1000: 0xee9b25,
+};
+/** Compress repeated high denominations into a counted layer for large balances. */
+export function pile(
+  parent: Container,
+  layers: { value: number; count: number }[],
+  paint: (node: Container, value: number, color: number, size: number) => void,
+) {
+  for (const child of parent.removeChildren())
+    child.destroy({ children: true });
+  const height = layers.reduce((sum, l) => sum + Math.min(6, l.count), 0);
+  let y = 0;
+  for (const { value, count } of layers) {
+    for (let i = 0; i < Math.min(count, 6); i++) {
+      const token = group(parent, 0, y);
+
+      const size = 0.9 + Math.log10(value) * 0.05;
+      paint(token, value, colors[value]!, size * 0.91);
+      y -= Math.min(5, 36 / height);
+    }
+    if (count > 6) label(parent, '×' + count, 39, y + 8, 12, cream, 45);
+  }
 }

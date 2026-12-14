@@ -1,5 +1,6 @@
 import {
   cardSchema,
+  chipSchema,
   stateSchema,
   type BlackjackAction,
   type BlackjackState,
@@ -18,7 +19,7 @@ type Table = z.infer<typeof tableSchema>;
 
 export function emptyTable(): Table {
   return {
-    baseBet: 20,
+    baseBet: 5,
     version: 0,
     deck: [],
     dealer: [],
@@ -96,7 +97,9 @@ function settle(t: Table) {
         : outcome;
     h.result = result;
     stake += h.bet;
-    paid += h.bet * { win: 2, push: 1, natural: 2.5, loss: 0 }[result];
+    paid += Math.ceil(
+      h.bet * { win: 2, push: 1, natural: 2.5, loss: 0 }[result],
+    );
     return result;
   });
   t.active = null;
@@ -121,7 +124,12 @@ export function advance(
 ): number | null {
   if (action.version !== t.version) return null;
   if (action.kind === 'deal') {
-    if (t.active !== null || coins < action.bet) return null;
+    if (
+      t.active !== null ||
+      coins < action.bet ||
+      !chipSchema.safeParse(action.bet).success
+    )
+      return null;
     t.baseBet = action.bet;
     t.deck = makeDeck();
     const first = t.deck.pop()!,

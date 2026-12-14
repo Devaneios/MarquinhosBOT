@@ -141,7 +141,7 @@
   },
   "blackjack": {
     "renderError": "Não foi possível desenhar a mesa. Volte ao menu e abra o Blackjack novamente.",
-    "controls": "Arraste uma ficha até o círculo ou selecione o valor e toque em Apostar. Na sua vez, toque no baralho para comprar, nas fichas para dobrar, no par para dividir ou na mão aberta para parar. No teclado, use as setas para escolher e Enter para confirmar.",
+    "controls": "Toque na pilha para separar 5 ou segure para juntar mais. Arraste as fichas para o centro da mesa e solte para apostar. Puxe uma carta do baralho ou as fichas de 2× para sua mão. Afaste as cartas do par para dividir ou deslize a palma para o lado para parar. Também pode tocar nesses objetos. No teclado, ajuste a aposta com + e −, escolha com as setas e confirme com Enter.",
     "dealing": "Distribuindo as cartas…",
     "moving": "Jogada em andamento…",
     "dealerTurn": "Vez da banca",
@@ -153,11 +153,11 @@
     "dealer": "Banca",
     "bet": "Aposta",
     "inPlay": "Na mesa",
-    "pays": "Blackjack paga 3 por 2",
+    "pays": "Blackjack paga 3 por 2 (meia moeda arredondada para cima)",
     "you": "Você",
     "hand": "Mão {{n}}",
     "waiting": "Aguardando a mesa…",
-    "start": "Arraste ou escolha uma ficha",
+    "start": "Segure para juntar fichas",
     "lost": "Conexão encerrada. Volte pelo menu para retomar.",
     "choose": "Sua vez",
     "turn": "Sua vez · mão {{n}}",
@@ -169,10 +169,12 @@
     "stand": "Parar",
     "double": "Dobrar",
     "split": "Dividir",
+    "drop": "Solte aqui",
+    "drag": "Arraste para a mesa",
     "deal": "Apostar {{bet}}",
     "again": "Jogar por {{bet}}",
-    "empty": "Saldo abaixo de 10 moedas.",
-    "lower": "Escolha uma ficha menor.",
+    "empty": "Saldo abaixo de 5 moedas.",
+    "lower": "Toque na pilha para reduzir.",
     "fast": "Rápido",
     "refresh": "Atualizar saldo",
     "rules": "Como jogar",
@@ -330,10 +332,10 @@
         "Essa aposta passou do saldo."
       ],
       "empty": [
-        "O mínimo da mesa é 10 moedas.",
+        "O mínimo da mesa é 5 moedas.",
         "O saldo ficou abaixo do mínimo.",
-        "Não dá pra cobrir a ficha de 10.",
-        "Menos de 10 moedas na carteira."
+        "Não dá pra cobrir a ficha de 5.",
+        "Menos de 5 moedas na carteira."
       ],
       "rejected": [
         "Opa, confere a mesa de novo.",

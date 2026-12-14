@@ -10,7 +10,6 @@ import { colyseusUrl } from '@/platform/api/apiBase';
 import { useColyseusRoom } from '@/platform/realtime/colyseus/useColyseusRoom';
 import { useNavigateHome } from '@/shared/motion/transitions';
 import {
-  chips,
   serverMessageSchema,
   type BlackjackAction,
   type BlackjackState,
@@ -54,7 +53,8 @@ export function BlackjackGame({ identity, onAuthInvalid }: GameProps) {
 function Table({ session, back }: { session: WsSession; back: () => void }) {
   const { t } = useTranslation('games', { keyPrefix: 'blackjack' });
   const [confirmed, setConfirmed] = useState<BlackjackState>();
-  const [bet, setBet] = useState<(typeof chips)[number]>(20);
+  const [selectionVersion, setSelectionVersion] = useState<number>();
+  const [bet, setBet] = useState(5);
   const [pending, setPending] = useState(false);
   const requested = useRef<BlackjackAction | undefined>(undefined);
   const { line, face, speak } = useDealerSpeech(
@@ -99,7 +99,7 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
         speak(
           next.active !== null
             ? 'resume'
-            : next.coins < 10
+            : next.coins < 5
               ? 'empty'
               : next.coins < next.baseBet
                 ? 'low'
@@ -110,7 +110,7 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
         playback.stop();
         if (next.active === null) {
           cues.push(outcome(next));
-          if (next.coins < 10) cues.push('empty');
+          if (next.coins < 5) cues.push('empty');
           else if (next.coins < bet) cues.push('low');
         } else if (next.active === 1 && confirmed.active !== 1)
           cues.push('next');
@@ -129,7 +129,7 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
         next.active === null &&
         next.coins < bet
       ) {
-        speak(next.coins < 10 ? 'empty' : 'low');
+        speak(next.coins < 5 ? 'empty' : 'low');
       }
     },
   );
@@ -180,6 +180,9 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
             state={state}
             locked={locked}
             fast={fast}
+            selected={
+              !!state && selectionVersion === state.version && coins >= bet
+            }
             bet={bet}
             stake={stake}
             hidden={frame?.hidden ?? active !== null}
@@ -189,6 +192,7 @@ function Table({ session, back }: { session: WsSession; back: () => void }) {
             face={lost ? 'worried' : face}
             select={(value) => {
               if (value !== bet) speak('chip');
+              setSelectionVersion(state?.version);
               setBet(value);
             }}
             deal={(value) => {

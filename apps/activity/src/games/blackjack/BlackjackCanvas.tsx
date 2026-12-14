@@ -32,8 +32,18 @@ export function BlackjackCanvas(props: TableProps) {
       if (current().props.face === face || !textures.has(current().props.face))
         scene?.setFace(texture);
     }
-    function paint() {
+    let last: TableProps | undefined;
+    function paint(resized = false) {
       const data = current();
+      // Keep pointer capture through dealer chatter, never through a game update.
+      if (
+        !resized &&
+        scene?.busy &&
+        last?.state === data.props.state &&
+        last?.locked === data.props.locked
+      )
+        return;
+      last = data.props;
       const face = data.props.face;
       if (!loading.has(face))
         void load(face).catch(() => {
@@ -52,7 +62,7 @@ export function BlackjackCanvas(props: TableProps) {
     const observer = new ResizeObserver(() => {
       if (disposed || !ready) return;
       app.renderer.resize(view.clientWidth, view.clientHeight);
-      paint();
+      paint(true);
     });
     // StrictMode replays effects on the same canvas. Only the surviving
     // mount may acquire its WebGL context or start Pixi's asynchronous init.

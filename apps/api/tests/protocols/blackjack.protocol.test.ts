@@ -59,10 +59,11 @@ describe('blackjack', () => {
     expect((await read()).coins).toBe(100);
     client.send('blackjack_action', { kind: 'deal', version: 0, bet: 1 });
     await nextMessage(client, 'action_rejected');
-    const action = { kind: 'deal', version: 0, bet: 20 };
+    const action = { kind: 'deal', version: 0, bet: 5 };
     client.send('blackjack_action', action);
     const first = await read();
     expect(first.version).toBe(1);
+    expect(first.baseBet).toBe(5);
     if (first.active !== null) expect(first.dealer).toHaveLength(1);
     client.send('blackjack_action', action);
     expect(await read()).toEqual(first);
