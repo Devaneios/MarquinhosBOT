@@ -1,6 +1,7 @@
 import type { Command } from '@sapphire/framework';
 import {
   ChannelType,
+  InteractionContextType,
   PermissionFlagsBits,
   PermissionsBitField,
   type SlashCommandBuilder,
@@ -674,6 +675,17 @@ export const commandDefinitions = {
             .setMinValue(5)
             .setMaxValue(25)
             .setRequired(false),
+        ),
+  },
+  topicos: {
+    source: 'commands/social/topicos.ts',
+    options: { name: 'topicos', cooldownDelay: 3000 },
+    build: (builder, name) =>
+      builder
+        .setName(name)
+        .setContexts(InteractionContextType.Guild)
+        .setDescription(
+          'Escolha os canais e como receber alertas de novos tópicos',
         ),
   },
   level: {

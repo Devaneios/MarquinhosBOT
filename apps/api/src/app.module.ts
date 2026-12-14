@@ -15,6 +15,7 @@ import { HealthModule } from 'modules/health/health.module';
 import { MazeModule } from 'modules/maze/maze.module';
 import { PrivacyPolicyModule } from 'modules/privacy-policy/privacy-policy.module';
 import { ScrobbleModule } from 'modules/scrobble/scrobble.module';
+import { ThreadSubscriptionsModule } from 'modules/thread-subscriptions/thread-subscriptions.module';
 import { UserModule } from 'modules/user/user.module';
 import { WordleModule } from 'modules/wordle/wordle.module';
 import { RealtimeModule } from 'realtime/realtime.module';
@@ -42,6 +43,7 @@ import { StartupModule } from 'startup/startup.module';
     AuthModule,
     AiChatModule,
     EmojiReactionModule,
+    ThreadSubscriptionsModule,
     GamificationModule,
     HealthModule,
     MazeModule,

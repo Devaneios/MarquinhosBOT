@@ -11,6 +11,7 @@ import * as aiChat from '@marquinhos/contracts/http/routes/aiChat';
 import * as emojiReaction from '@marquinhos/contracts/http/routes/emojiReaction';
 import * as gamification from '@marquinhos/contracts/http/routes/gamification';
 import { health } from '@marquinhos/contracts/http/routes/health';
+import * as threads from '@marquinhos/contracts/http/routes/threadSubscriptions';
 import * as wordleAdmin from '@marquinhos/contracts/http/routes/wordle/admin';
 import * as wordleCommunity from '@marquinhos/contracts/http/routes/wordle/community';
 import * as wordleDeliveries from '@marquinhos/contracts/http/routes/wordle/deliveries';
@@ -184,6 +185,23 @@ export class MarquinhosApiService {
     return callContract(this.client, aiChat.getResearchJob, {
       params: { jobId },
     });
+  }
+
+  /** Lists or updates only the invoking member’s channel preferences. Throws on API failure. */
+  async threadSubscriptions(
+    body: ContractRequest<typeof threads.subscriptions>['body'],
+  ) {
+    return (await callContract(this.client, threads.subscriptions, { body }))
+      .data;
+  }
+
+  /** Candidates only. Check visibility on Discord before sending. Throws on API failure. */
+  async threadSubscribers(guildId: string, channelId: string) {
+    return (
+      await callContract(this.client, threads.subscribers, {
+        params: { guildId, channelId },
+      })
+    ).data;
   }
 
   async chooseEmojiReactions(

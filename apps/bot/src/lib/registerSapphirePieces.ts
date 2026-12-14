@@ -27,9 +27,14 @@ import { CheckInCommand } from '@marquinhos/commands/social/checkIn';
 import { ImportunateCommand } from '@marquinhos/commands/social/importunate';
 import { LeaderboardCommand } from '@marquinhos/commands/social/leaderboard';
 import { LevelCommand } from '@marquinhos/commands/social/level';
+import { TopicosCommand } from '@marquinhos/commands/social/topicos';
 import { GameButtonsHandler } from '@marquinhos/interaction-handlers/gameButtons';
 import { GameModalsHandler } from '@marquinhos/interaction-handlers/gameModals';
 import { TermoButtonsHandler } from '@marquinhos/interaction-handlers/termoButtons';
+import {
+  TopicModalHandler,
+  TopicPanelHandler,
+} from '@marquinhos/interaction-handlers/topics';
 import { WordlistReviewButtonsHandler } from '@marquinhos/interaction-handlers/wordlistReviewButtons';
 import { ChatInputCommandDeniedListener } from '@marquinhos/listeners/commandDenied';
 import {
@@ -39,6 +44,7 @@ import {
 import { GuildMemberAddListener } from '@marquinhos/listeners/guildMemberAdd';
 import { MessageCreateListener } from '@marquinhos/listeners/messageCreate';
 import { ReadyListener } from '@marquinhos/listeners/ready';
+import { ThreadCreateListener } from '@marquinhos/listeners/threadCreate';
 import { VoiceStateUpdateListener } from '@marquinhos/listeners/voiceStateUpdate';
 import { BotNotInOtherChannelPrecondition } from '@marquinhos/preconditions/BotNotInOtherChannel';
 import { CanJoinPrecondition } from '@marquinhos/preconditions/CanJoin';
@@ -48,6 +54,7 @@ import { UserInVoiceChannelPrecondition } from '@marquinhos/preconditions/UserIn
 import { container } from '@sapphire/framework';
 
 const commands = [
+  ['topicos', TopicosCommand],
   ['admin', AdminCommand],
   ['chaos', ChaosCommand],
   ['apistatus', ApiStatusCommand],
@@ -80,6 +87,8 @@ const commands = [
 ] as const;
 
 const interactionHandlers = [
+  ['topicPanel', TopicPanelHandler],
+  ['topicModal', TopicModalHandler],
   ['gameButtons', GameButtonsHandler],
   ['gameModals', GameModalsHandler],
   ['termoButtons', TermoButtonsHandler],
@@ -87,6 +96,7 @@ const interactionHandlers = [
 ] as const;
 
 const listeners = [
+  ['threadCreate', ThreadCreateListener],
   ['chatInputCommandDenied', ChatInputCommandDeniedListener],
   ['chatInputCommandError', ChatInputCommandErrorListener],
   ['autocompleteInteractionError', AutocompleteInteractionErrorListener],

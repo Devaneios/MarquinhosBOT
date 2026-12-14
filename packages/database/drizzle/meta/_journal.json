@@ -281,6 +281,13 @@
       "when": 1797057754569,
       "tag": "0039_blackjack_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797211747196,
+      "tag": "0040_thread_subscriptions",
+      "breakpoints": true
     }
   ]
 }

@@ -241,14 +241,16 @@ describe('HTTP parity safety net', () => {
   test('discovered Nest routes match the baseline paths, guards, and status codes', () => {
     const actual = discoverNestRoutes();
     // New Nest routes have their own live contract suite; retain the Express golden unchanged.
-    const deliveryRoutes = [
+    const newRoutes = [
+      'POST /api/thread-subscriptions',
+      'GET /api/thread-subscriptions/:guildId/:channelId',
       'GET /api/wordle/announcement-deliveries/:guildId',
       'POST /api/wordle/announcement-deliveries/claim',
       'POST /api/wordle/announcement-deliveries/complete',
       'POST /api/wordle/announcement-deliveries/release',
     ];
-    expect(actual).toHaveLength(manifest.routeCount + deliveryRoutes.length);
-    for (const id of deliveryRoutes) {
+    expect(actual).toHaveLength(manifest.routeCount + newRoutes.length);
+    for (const id of newRoutes) {
       expect(actual.find((route) => route.id === id)).toEqual({
         id,
         status: 200,
