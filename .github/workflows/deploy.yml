@@ -23,7 +23,7 @@ jobs:
       actions: read
     runs-on: ubuntu-latest
     outputs:
-      component: ${{ steps.component.outputs.component }}
+      components: ${{ steps.targets.outputs.components }}
       reused: ${{ steps.ci.outputs.reused }}
       environment: ${{ steps.environment.outputs.environment }}
 
@@ -49,56 +49,17 @@ jobs:
               ;;
           esac
 
-      - id: component
+      - id: targets
         env:
           DISPATCH_COMPONENT: ${{ inputs.component }}
           EVENT_BEFORE: ${{ github.event.before }}
-          EVENT_NAME: ${{ github.event_name }}
-          EVENT_REF: ${{ github.ref }}
-          EVENT_SHA: ${{ github.sha }}
         run: |
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            echo "component=$DISPATCH_COMPONENT" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [[ "$EVENT_REF" == refs/tags/* ]]; then
-            if ! previous=$(git describe --tags --abbrev=0 --match 'v*' "$EVENT_SHA^" 2>/dev/null); then
-              echo "component=all" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            files=$(git diff --name-only "$previous" "$EVENT_SHA")
-          else
-            files=$(git diff --name-only "$EVENT_BEFORE" "$EVENT_SHA" 2>/dev/null || git show --format='' --name-only "$EVENT_SHA")
-          fi
-          api=false
-          bot=false
-          activity=false
-          while IFS= read -r file; do
-            case "$file" in
-              apps/api/*) api=true ;;
-              apps/bot/*) bot=true ;;
-              apps/activity/*) activity=true ;;
-              package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|packages/*|deploy/*|.github/scripts/*|.github/workflows/*) api=true; bot=true; activity=true ;;
-            esac
-          done <<< "$files"
-          count=0
-          $api && ((count += 1))
-          $bot && ((count += 1))
-          $activity && ((count += 1))
-          if ((count == 0)); then
-            component=none
-          elif ((count == 1)); then
-            $api && component=api
-            $bot && component=bot
-            $activity && component=activity
-          else
-            component=all
-          fi
-          echo "component=$component" >> "$GITHUB_OUTPUT"
+          components=$(bash .github/scripts/deploy-components.sh)
+          echo "components=$components" >> "$GITHUB_OUTPUT"
 
       - name: Check main CI for this release commit
         id: ci
-        if: startsWith(github.ref, 'refs/tags/v') && steps.component.outputs.component != 'none'
+        if: startsWith(github.ref, 'refs/tags/v') && steps.targets.outputs.components != ''
         timeout-minutes: 45
         env:
           GH_TOKEN: ${{ github.token }}
@@ -106,14 +67,14 @@ jobs:
 
   verify:
     needs: changes
-    if: needs.changes.outputs.component != 'none' && needs.changes.outputs.reused != 'true'
-    uses: ./.github/workflows/ci.yml
+    if: needs.changes.outputs.components != '' && needs.changes.outputs.reused != 'true'
+    uses: ./.github/workflows/checks.yml
 
   deploy:
     needs: [changes, verify]
     if: >-
       !cancelled() && needs.changes.result == 'success' &&
-      needs.changes.outputs.component != 'none' &&
+      needs.changes.outputs.components != '' &&
       (needs.verify.result == 'success' ||
        (needs.verify.result == 'skipped' && needs.changes.outputs.reused == 'true'))
     runs-on: ${{ needs.changes.outputs.environment == 'production' && 'hostinger-runner' || 'devaneios-runner' }}
@@ -182,19 +143,23 @@ jobs:
 
       - name: Build candidate images
         env:
-          COMPONENT: ${{ needs.changes.outputs.component }}
+          COMPONENTS: ${{ needs.changes.outputs.components }}
         run: |
           docker_gid=$(getent group docker | cut -d: -f3)
-          case "$COMPONENT" in
-            api) services=(api sandbox) ;;
-            bot) services=(bot) ;;
-            activity) services=(gateway) ;;
-            all) services=(api sandbox bot gateway) ;;
-          esac
+          read -ra targets <<< "$COMPONENTS"
+          services=()
+          for target in "${targets[@]}"; do
+            case "$target" in
+              api) services+=(api sandbox) ;;
+              bot) services+=(bot) ;;
+              activity) services+=(gateway) ;;
+              *) exit 1 ;;
+            esac
+          done
           DOCKER_GID="$docker_gid" docker compose --env-file deploy/.env -f deploy/docker-compose.yml build "${services[@]}"
 
       - name: Scan API image
-        if: needs.changes.outputs.component == 'api' || needs.changes.outputs.component == 'all'
+        if: contains(needs.changes.outputs.components, 'api')
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -204,7 +169,7 @@ jobs:
           severity: CRITICAL
 
       - name: Scan bot image
-        if: needs.changes.outputs.component == 'bot' || needs.changes.outputs.component == 'all'
+        if: contains(needs.changes.outputs.components, 'bot')
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -214,7 +179,7 @@ jobs:
           severity: CRITICAL
 
       - name: Scan Activity image
-        if: needs.changes.outputs.component == 'activity' || needs.changes.outputs.component == 'all'
+        if: contains(needs.changes.outputs.components, 'activity')
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -225,9 +190,13 @@ jobs:
 
       - name: Deploy
         env:
-          COMPONENT: ${{ needs.changes.outputs.component }}
+          COMPONENTS: ${{ needs.changes.outputs.components }}
           SKIP_BUILD: '1'
-        run: bash deploy/deploy.sh "$COMPONENT"
+        run: |
+          read -ra targets <<< "$COMPONENTS"
+          for target in "${targets[@]}"; do
+            bash deploy/deploy.sh "$target"
+          done
 
       - name: Remove generated environment files
         if: always()

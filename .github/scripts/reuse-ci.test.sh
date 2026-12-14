@@ -33,7 +33,7 @@ gh() {
         failure|cancelled) result=$scenario ;;
         skipped) job=skipped ;;
       esac
-      printf '{"headSha":"%s","status":"%s","conclusion":"%s","jobs":[{"name":"verify","conclusion":"%s"}]}\n' \
+      printf '{"headSha":"%s","status":"%s","conclusion":"%s","jobs":[{"name":"verify / checks","conclusion":"%s"}]}\n' \
         "$sha" "$status" "$result" "$job"
       ;;
     *) return 1 ;;

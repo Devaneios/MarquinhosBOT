@@ -163,11 +163,13 @@ From the repository root, run the same checks as the
 pnpm run check:pipeline
 ```
 
-This runs deployment environment tests, the pipeline's Prettier check,
-typecheck, lint, workspace tests, development tooling checks, and builds in
-pipeline order, stopping at the first failure.
+The commit hooks run formatters and fixes on staged files and validate the commit message. Pushes leave the full typecheck to CI. Run `pnpm run typecheck` for earlier feedback.
 
-`test:deploy-env` checks deployment environment generation. `test:dev` runs the
+The pipeline tests deployment scripts, then runs two API shards alongside the other workspace suites and the development, formatting, lint and type checks. Each shard gets an independent Bun preload and PostgreSQL database. Keep the API shards in separate processes because their teardown drops the preload database. The script waits for every group and requires all to pass before building.
+
+The bot and Activity share one rendering of the achievement artwork. The docs build validates both the root site and the Pages base path using the same generated references. The final docs output targets Pages.
+
+`test:deploy-env` checks environment generation, CI reuse and component selection. `test:dev` runs the
 development tooling and gateway tests, then typechecks the development tooling.
 `test` includes both app and shared-package suites. Build outputs live in each
 app's `dist/` directory.

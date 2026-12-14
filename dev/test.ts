@@ -1,21 +1,23 @@
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-let failed = false;
-for (const [cwd, args] of [
-  [root, ['test', './dev']],
-  [root, ['test', 'apps/activity/devGateway.test.ts']],
-  [resolve(root, 'apps/api'), ['run', 'test']],
-  [resolve(root, 'apps/bot'), ['run', 'test']],
-  [resolve(root, 'apps/activity'), ['run', 'test']],
-] as const) {
-  // Database suites create their own throwaway databases on TEST_DATABASE_URL.
-  const child = Bun.spawn(['bun', ...args], {
-    cwd,
-    env: { ...process.env, NODE_ENV: 'test' },
-    stdout: 'inherit',
-    stderr: 'inherit',
-  });
-  if (await child.exited) failed = true;
-}
-process.exitCode = failed ? 1 : 0;
+
+// The development image has Bun and the installed workspace, without pnpm.
+// Keep each app in its own process so database preloads never share teardown.
+const results = await Promise.all(
+  [
+    [root, 'test:dev'],
+    [resolve(root, 'apps/api'), 'test'],
+    [resolve(root, 'apps/bot'), 'test'],
+    [resolve(root, 'apps/activity'), 'test'],
+  ].map(
+    ([cwd, script]) =>
+      Bun.spawn(['bun', 'run', script], {
+        cwd,
+        env: { ...process.env, NODE_ENV: 'test' },
+        stdout: 'inherit',
+        stderr: 'inherit',
+      }).exited,
+  ),
+);
+process.exitCode = results.some((code) => code !== 0) ? 1 : 0;

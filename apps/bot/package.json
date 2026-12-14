@@ -6,7 +6,7 @@
   "scripts": {
     "start": "bun run src/index.ts",
     "dev": "bun --watch src/index.ts",
-    "build": "bun ../activity/achievement-art/render.ts build && bun build src/index.ts src/register-slash-commands.ts --target=bun --external @meonode/canvas --external sharp --external @napi-rs/canvas --external mediaplex --external ffmpeg-static --external @snazzah/davey --outdir=./dist --sourcemap=external && cp -R src/resources dist/ && cp -R ../activity/public/achievements dist/resources/",
+    "build": "bun ../activity/achievement-art/render.ts build && bun run bundle",
     "typecheck": "tsc --noEmit",
     "test": "NODE_ENV=test bun --no-env-file test",
     "register-commands": "bun run src/register-slash-commands.ts",
@@ -14,7 +14,8 @@
     "lint:fix": "eslint 'src/**/*.ts' --fix",
     "lint:check": "eslint 'src/**/*.ts' --max-warnings=0",
     "format": "prettier --write \"src/**/*.ts\" && bun run lint:fix",
-    "format:check": "prettier --check \"src/**/*.ts\" && bun run lint:check"
+    "format:check": "prettier --check \"src/**/*.ts\" && bun run lint:check",
+    "bundle": "bun build src/index.ts src/register-slash-commands.ts --target=bun --external @meonode/canvas --external sharp --external @napi-rs/canvas --external mediaplex --external ffmpeg-static --external @snazzah/davey --outdir=./dist --sourcemap=external && cp -R src/resources dist/ && cp -R ../activity/public/achievements dist/resources/"
   },
   "author": "",
   "license": "GPL-3.0",

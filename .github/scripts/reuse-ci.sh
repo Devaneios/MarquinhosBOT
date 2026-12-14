@@ -23,7 +23,7 @@ done
 
 if ! jq -e --arg sha "$GITHUB_SHA" '
   .headSha == $sha and .conclusion == "success" and
-  any(.jobs[]; .name == "verify" and .conclusion == "success")
+  any(.jobs[]; .name == "verify / checks" and .conclusion == "success")
 ' <<< "$run" >/dev/null; then
   echo "::error::CI run $run_id did not verify $GITHUB_SHA successfully."
   exit 1

@@ -6,13 +6,14 @@
   "scripts": {
     "predev": "bun achievement-art/render.ts build",
     "dev": "vite",
-    "build": "bun achievement-art/render.ts build && tsc -b && vite build",
+    "build": "bun achievement-art/render.ts build && bun run typecheck && bun run bundle",
     "typecheck": "tsc -b --noEmit",
     "test": "VITE_DISCORD_CLIENT_ID=test bun test --isolate src",
     "lint": "oxlint",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "bundle": "vite build"
   },
   "dependencies": {
     "@colyseus/sdk": "^0.17.43",

@@ -10,6 +10,7 @@
       "outputs": []
     },
     "test": {
+      "cache": false,
       "dependsOn": ["^build"],
       "passThroughEnv": ["TEST_DATABASE_URL", "TEST_REDIS_URL", "REDIS_URL"],
       "outputs": []
