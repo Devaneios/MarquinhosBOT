@@ -31,6 +31,7 @@ describe('env schema', () => {
     });
     expect(result.NODE_ENV).toBe('production');
     expect(result.MARQUINHOS_TOKEN).toBe('token');
+    expect(result.MARQUINHOS_AI_ENABLED).toBe('false');
   });
 
   test('throws on missing required field', () => {

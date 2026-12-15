@@ -1,5 +1,18 @@
-import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
+import {
+  isAiEnabled,
+  isDevelopmentChannelAllowed,
+} from '@marquinhos/config/developmentScope';
 import { describe, expect, test } from 'bun:test';
+
+describe('isAiEnabled', () => {
+  test('stays off unless MARQUINHOS_AI_ENABLED is exactly true', () => {
+    expect(isAiEnabled({ MARQUINHOS_AI_ENABLED: 'true' })).toBe(true);
+    expect(isAiEnabled({ MARQUINHOS_AI_ENABLED: 'false' })).toBe(false);
+    expect(isAiEnabled({ MARQUINHOS_AI_ENABLED: undefined as never })).toBe(
+      false,
+    );
+  });
+});
 
 describe('development bot channel scope', () => {
   test('fails closed without development configuration and leaves production unrestricted', () => {
