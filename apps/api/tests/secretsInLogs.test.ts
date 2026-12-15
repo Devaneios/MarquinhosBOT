@@ -30,6 +30,12 @@ const restores: (() => void)[] = [];
 
 function captureConsole(): string[] {
   const lines: string[] = [];
+  const previousLogLevel = process.env.LOG_LEVEL;
+  process.env.LOG_LEVEL = 'warn';
+  restores.push(() => {
+    if (previousLogLevel === undefined) delete process.env.LOG_LEVEL;
+    else process.env.LOG_LEVEL = previousLogLevel;
+  });
   for (const method of ['error', 'warn', 'log'] as const) {
     const spy = spyOn(console, method).mockImplementation((...args) => {
       lines.push(args.map((arg) => Bun.inspect(arg)).join(' '));

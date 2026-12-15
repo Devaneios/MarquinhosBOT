@@ -16,6 +16,13 @@ export async function startGatewayTestServer() {
   const http = createServer(app);
   const server = new Server({
     greet: false,
+    logger: {
+      debug() {},
+      error() {},
+      info() {},
+      trace() {},
+      warn() {},
+    },
     transport: new WebSocketTransport({ server: http }),
   });
   server.define('gateway-probe', GatewayProbeRoom);

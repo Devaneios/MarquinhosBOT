@@ -99,18 +99,18 @@ explains the names used for rooms, sessions, and adapters.
 
 Run these from the repository root.
 
-| What you want to do                    | Command                 |
-| -------------------------------------- | ----------------------- |
-| Start development                      | `pnpm run dev`          |
-| Check the local setup                  | `pnpm run dev:doctor`   |
-| Stop and remove development containers | `pnpm run dev:down`     |
-| Register development slash commands    | `pnpm run dev:register` |
-| Run app and gateway tests in Docker    | `pnpm run dev:test`     |
-| Check types                            | `pnpm run typecheck`    |
-| Run linters                            | `pnpm run lint`         |
-| Run workspace tests                    | `pnpm run test`         |
-| Run all pipeline checks                 | `pnpm run check:pipeline` |
-| Build the apps                         | `pnpm run build`        |
+| What you want to do                    | Command                   |
+| -------------------------------------- | ------------------------- |
+| Start development                      | `pnpm run dev`            |
+| Check the local setup                  | `pnpm run dev:doctor`     |
+| Stop and remove development containers | `pnpm run dev:down`       |
+| Register development slash commands    | `pnpm run dev:register`   |
+| Run app and gateway tests in Docker    | `pnpm run dev:test`       |
+| Check types                            | `pnpm run typecheck`      |
+| Run linters                            | `pnpm run lint`           |
+| Run workspace tests                    | `pnpm run test`           |
+| Run all pipeline checks                | `pnpm run check:pipeline` |
+| Build the apps                         | `pnpm run build`          |
 
 `dev:test` runs the full Turbo test suite plus the gateway checks in Docker,
 using dummy credentials and disposable test databases. You don't need a Discord

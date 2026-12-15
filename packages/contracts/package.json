@@ -17,7 +17,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint 'src/**/*.ts'",
-    "test": "bun test src"
+    "test": "bun --no-env-file test --reporter=dots src"
   },
   "devDependencies": {
     "@marquinhos/eslint-config": "workspace:*",

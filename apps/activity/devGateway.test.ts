@@ -10,6 +10,24 @@ let origin: string;
 const previousTarget = process.env.DEV_API_TARGET;
 const previousOrigin = process.env.DEV_PUBLIC_ORIGIN;
 
+async function joinQuietly<T>(join: () => Promise<T>): Promise<T> {
+  const warn = console.warn;
+  console.warn = (...args: unknown[]) => {
+    if (
+      typeof args[0] === 'string' &&
+      args[0].startsWith('@colyseus/sdk: onMessage() not registered for type ')
+    ) {
+      return;
+    }
+    warn(...args);
+  };
+  try {
+    return await join();
+  } finally {
+    console.warn = warn;
+  }
+}
+
 beforeAll(async () => {
   api = await startGatewayTestServer();
   process.env.DEV_API_TARGET = api.origin;
@@ -158,13 +176,16 @@ wordleTest(
       );
       expect(preflight.status).toBe(204);
       expect(preflight.headers.get('access-control-allow-origin')).toBe(origin);
-      room = await new Client(
-        `ws://127.0.0.1:${gatewayAddress.port}/colyseus`,
-      ).joinOrCreate('match', {
-        token: fixture.token,
-        roomKey: fixture.key,
-        game: 'wordle',
-      });
+      room = await joinQuietly(() =>
+        new Client(
+          `ws://127.0.0.1:${gatewayAddress.port}/colyseus`,
+        ).joinOrCreate('match', {
+          token: fixture.token,
+          roomKey: fixture.key,
+          game: 'wordle',
+        }),
+      );
+      room.onMessage('*', () => {});
       const ready = new Promise<void>((resolve) =>
         room!.onMessage('init', () => resolve()),
       );

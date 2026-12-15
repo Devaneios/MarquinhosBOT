@@ -17,7 +17,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test --concurrency=3",
     "test:deploy-env": "bash .github/scripts/write-deploy-env.test.sh && bash .github/scripts/reuse-ci.test.sh && bash .github/scripts/deploy-components.test.sh",
-    "test:dev": "MARQUINHOS_SECRET_KEY=test bun test ./dev apps/activity/devGateway.test.ts && tsc -p dev/tsconfig.json",
+    "test:dev": "MARQUINHOS_SECRET_KEY=test bun --no-env-file test --reporter=dots ./dev apps/activity/devGateway.test.ts && tsc -p dev/tsconfig.json",
     "check:pipeline": "bash .github/scripts/check-pipeline.sh",
     "prepare": "husky"
   },

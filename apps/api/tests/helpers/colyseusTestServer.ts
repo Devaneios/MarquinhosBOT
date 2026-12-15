@@ -14,6 +14,30 @@ interface Inbox {
 }
 
 const inboxes = new WeakMap<object, Inbox>();
+const fallbackListeners = new WeakSet<object>();
+
+const originalConsoleInfo = console.info;
+console.info = (...args: unknown[]) => {
+  if (
+    typeof args[0] === 'string' &&
+    args[0].startsWith('[Colyseus reconnection]:')
+  ) {
+    return;
+  }
+  originalConsoleInfo(...args);
+};
+
+const originalConsoleWarn = console.warn;
+console.warn = (...args: unknown[]) => {
+  if (
+    typeof args[0] === 'string' &&
+    (args[0].startsWith('Room connection was closed unexpectedly (4002):') ||
+      args[0].startsWith('@colyseus/sdk:'))
+  ) {
+    return;
+  }
+  originalConsoleWarn(...args);
+};
 
 function inboxOf(room: object): Inbox {
   let inbox = inboxes.get(room);
@@ -33,6 +57,17 @@ clientRoomPrototype.dispatchMessage = function (
   type: string | number,
   message: unknown,
 ) {
+  if (!fallbackListeners.has(this)) {
+    fallbackListeners.add(this);
+    (
+      this as unknown as {
+        onMessage(
+          type: '*',
+          callback: (type: string | number, message: unknown) => void,
+        ): void;
+      }
+    ).onMessage('*', () => {});
+  }
   const inbox = inboxOf(this);
   inbox.log.push({ type: String(type), message });
   const waiter = inbox.waiters.findIndex(
@@ -126,7 +161,16 @@ export async function waitUntil(
 export async function bootColyseusTestServer(
   configure: (server: Server) => void,
 ): Promise<ColyseusTestServer> {
-  const server = new Server({ greet: false });
+  const server = new Server({
+    greet: false,
+    logger: {
+      debug() {},
+      error() {},
+      info() {},
+      trace() {},
+      warn() {},
+    },
+  });
   configure(server);
   await server.listen(0);
 

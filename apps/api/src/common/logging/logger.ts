@@ -14,8 +14,9 @@ const LEVEL_PRIORITY: Record<LogLevel, number> = {
 
 const DEFAULT_LEVEL: LogLevel = 'info';
 
-function currentLevel(): LogLevel {
+function currentLevel(): LogLevel | 'silent' {
   const configured = process.env.LOG_LEVEL?.toLowerCase();
+  if (configured === 'silent') return 'silent';
   if (configured && configured in LEVEL_PRIORITY) {
     return configured as LogLevel;
   }
@@ -23,7 +24,10 @@ function currentLevel(): LogLevel {
 }
 
 export function isLevelEnabled(level: LogLevel): boolean {
-  return LEVEL_PRIORITY[level] <= LEVEL_PRIORITY[currentLevel()];
+  const threshold = currentLevel();
+  return (
+    threshold !== 'silent' && LEVEL_PRIORITY[level] <= LEVEL_PRIORITY[threshold]
+  );
 }
 
 function replacer(_key: string, value: unknown): unknown {

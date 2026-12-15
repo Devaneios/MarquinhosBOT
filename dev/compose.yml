@@ -146,6 +146,7 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: test
+      TURBO_TELEMETRY_DISABLED: '1'
       TEST_DATABASE_URL: postgres://marquinhos:marquinhos@postgres:5432/marquinhos
       TEST_REDIS_URL: redis://redis:6379
       MARQUINHOS_TOKEN: test-token

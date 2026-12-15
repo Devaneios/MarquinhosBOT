@@ -19,3 +19,37 @@ const { cleanup } = await import('@testing-library/react');
 afterEach(() => {
   cleanup();
 });
+
+const originalConsoleInfo = console.info;
+console.info = (...args: unknown[]) => {
+  if (
+    typeof args[0] === 'string' &&
+    args[0].startsWith('[Colyseus reconnection]:')
+  ) {
+    return;
+  }
+  originalConsoleInfo(...args);
+};
+
+const originalConsoleWarn = console.warn;
+console.warn = (...args: unknown[]) => {
+  if (
+    typeof args[0] === 'string' &&
+    (args[0].startsWith('@colyseus/sdk:') ||
+      args[0].startsWith('react-i18next:: useTranslation:'))
+  ) {
+    return;
+  }
+  originalConsoleWarn(...args);
+};
+
+const originalConsoleError = console.error;
+console.error = (...args: unknown[]) => {
+  if (
+    typeof args[0] === 'string' &&
+    args[0].startsWith('[auth] handshake failed')
+  ) {
+    return;
+  }
+  originalConsoleError(...args);
+};
