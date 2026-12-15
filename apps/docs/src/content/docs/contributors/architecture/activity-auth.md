@@ -55,6 +55,17 @@ The hub refreshes every ten seconds. Active sharing refreshes every fifteen seco
 
 The production bot polls `POST /api/activities/presence/voice` every fifteen seconds with bot authentication. The response contains only channel IDs and counts by game, excluding spectators and waiting players. Restrict eligible channels using Discord permission overrides. The bot needs View Channel and Set Voice Channel Status plus Manage Channels when disconnected from voice. It never joins voice to update a status. A guild with no eligible channels is skipped.
 
+Before writing, the bot requests [channel info](https://docs.discord.com/developers/events/gateway-events#request-channel-info) through the Gateway. Missing snapshots, manual text and unchanged counts cause no write. The bot clears its own status when the last shared player leaves or expires. Reserve the format `🎮 Marquinhos · Terminhos (2) · Blackjack (1)` for the bot so it can recognize its previous text after restart. Manual updates racing a Discord write cannot be protected atomically. See [Set Voice Channel Status](https://docs.discord.com/developers/resources/channel#set-voice-channel-status).
+
+To verify a deployment, open the same instance with two Discord accounts. Opt in on one and enter Terminhos. Check the other account's hub, the profile image and the aggregate channel status. Join a multiplayer room, switch games and check the new icon and occupancy. Return to the hub and confirm the entry disappears. Repeat with a manual voice status already set and confirm it stays intact.
+
+### Deferred social features
+
+5. Maintain one editable game panel in channel chat and remove it when empty.
+6. Support invitations to a specific room with a validated join or spectate intent.
+7. Offer voluntary sharing of highlights such as a first-guess win or jackpot.
+8. Add opt-in spectator views for solo games with server-side filtering of hidden information.
+
 ## Room admission
 
 `POST /api/activities/ws-session` resolves the Discord access token before issuing a five-minute room credential. Multiplayer sessions, Slots, Blackjack and daily Wordle require a guild membership check. `POST /api/activities/rooms` allocates a multiplayer room ID and returns the creator's credential directly. Multiplayer room keys identify the Activity instance, room, and game. Single-player and local keys include the authenticated user so players sharing an Activity instance get separate sessions. Card keys can also include a ruleset. [Activity controller and membership checks](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/modules/activity/activity.controller.ts) · [Token expiry](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/modules/activity/ws-session-token.ts) · [Room key construction](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/modules/activity/room-key.ts)

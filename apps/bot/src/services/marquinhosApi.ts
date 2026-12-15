@@ -235,6 +235,13 @@ export class MarquinhosApiService {
     });
   }
 
+  /** Reads anonymous counts for channels in a single guild using the bot credential. */
+  async getVoicePresence(guildId: string, channelIds: string[]) {
+    return callContract(this.client, activity.voicePresence, {
+      body: { guildId, channelIds },
+    });
+  }
+
   async recordActivityDeepLink(userId: string, guildId: string, game: GameId) {
     return callContract(this.client, activity.recordDeepLink, {
       body: { userId, guildId, game },

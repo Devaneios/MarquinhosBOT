@@ -31,6 +31,7 @@ import {
   TextChannel,
   ThreadAutoArchiveDuration,
 } from 'discord.js';
+import { startActivityVoice } from './activityVoice';
 import {
   stopReadySchedulers,
   trackReadyInterval,
@@ -63,6 +64,7 @@ export class ReadyListener extends Listener<typeof Events.ClientReady> {
       }
       startBichoGame(client);
       if (env.NODE_ENV === 'development') return;
+      startActivityVoice(client, api);
       startTermoScheduler(client);
       startTermoStatsBroadcast(client);
       startTermoWinAnnouncer(client);
