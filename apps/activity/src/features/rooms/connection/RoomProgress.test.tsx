@@ -40,6 +40,7 @@ function room() {
             },
             roomState: {
               game,
+              maxPlayers: 4,
               queueEnabled: true,
               hostUserId: null,
               matchInProgress: true,
@@ -66,10 +67,16 @@ function room() {
         expect(listeners.size).toBe(1);
         listeners.forEach((f) => f({ type, payload }));
       }),
-    check: (details: string, state: string) => {
+    check: (details: string, state: string, players = 2) => {
       act(() => jest.advanceTimersByTime(4200));
       expect(setActivity).toHaveBeenLastCalledWith({
-        activity: { details, state, timestamps: { start: expect.any(Number) } },
+        activity: {
+          details,
+          state,
+          party: { size: [players, 4] },
+          assets: expect.objectContaining({ large_image: expect.any(String) }),
+          timestamps: { start: expect.any(Number) },
+        },
       });
     },
     close: () => {
@@ -103,9 +110,9 @@ it('clears old game progress, hides private payloads and gives room roles priori
   });
   r.check('Jogando Quiz', 'Pergunta 3 em andamento');
   r.change('trivia-quiz', 'spectator');
-  r.check('Assistindo a Quiz', 'Acompanhando a partida · 1 em jogo');
+  r.check('Assistindo a Quiz', 'Acompanhando a partida · 1 em jogo', 1);
   r.change('trivia-quiz', 'queued');
-  r.check('Na fila de Quiz', 'Na fila para a próxima partida');
+  r.check('Na fila de Quiz', 'Na fila para a próxima partida', 1);
   r.close();
 });
 

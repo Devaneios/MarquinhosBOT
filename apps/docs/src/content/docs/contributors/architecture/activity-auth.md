@@ -37,6 +37,11 @@ The Activity uses `rpc.activities.write` to show the current game, elapsed sessi
 
 Boards report public states through `useGameStatus`. In rooms without a board, `RoomProgress` reads validated messages from the existing connection. Keep guesses, answers, card faces, balances, bets, member IDs and room credentials out of the Discord payload. The publisher coalesces rapid updates, skips the standalone SDK mock and clears custom presence on exit. Rejected updates do not interrupt play.
 
+### Icons and seat counts
+
+Each game has a 1024 × 1024 PNG in `apps/activity/public/presence`. Production uses the public HTTPS Activity origin already configured in `VITE_API_ORIGIN`. Check that `/presence/wordle.png` on that host returns a PNG without authentication. Builds without an HTTPS origin use the Discord asset key `game-<game-id>`, which requires uploading the corresponding file in the Developer Portal.
+
+Colyseus sends the optional `maxPlayers` field on the server-to-client `room_state` event. It reflects the room adapter's seat limit, including per-session overrides. Only members with role `player` count toward `party.size`. Spectators and queued users can see the same occupancy. Standalone multiplayer boards use their own seat list or Pong ruleset. Older servers without a capacity still display the game and timer. Solo games omit occupancy.
 
 ## Room admission
 

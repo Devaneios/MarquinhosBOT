@@ -1,26 +1,45 @@
+import { PresenceGame } from '@/platform/discord/presenceContext';
 import { useRichPresence } from '@/platform/discord/useRichPresence';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import type { GameId } from '@marquinhos/contracts/activity/gameId';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Report } from './useGameStatus';
+import { Report, type BoardReport } from './useGameStatus';
 
 type Props = { game: GameId; room?: boolean; children: ReactNode };
 
 /** Owns one presence clock per game route, including changes of game within a room. */
 export function GamePresence(props: Props) {
-  if (props.game === 'wordle' && !props.room) return props.children;
-  return <Provider key={props.game} {...props} />;
+  const [board, report] = useState<BoardReport | null>(null);
+  const game = props.game;
+  return (
+    <PresenceGame.Provider
+      value={{ game, occupied: board?.occupied, capacity: board?.capacity }}
+    >
+      <Report.Provider value={report}>
+        {game === 'wordle' && !props.room ? (
+          props.children
+        ) : (
+          <Provider key={game} {...props} board={board} />
+        )}
+      </Report.Provider>
+    </PresenceGame.Provider>
+  );
 }
 
-function Provider({ game, children, room }: Props) {
+function Provider({
+  game,
+  children,
+  room,
+  board,
+}: Props & { board: BoardReport | null }) {
   const { t } = useTranslation(['common', 'games']);
   const ctx = useRoomConnectionContext();
-  const [summary, setSummary] = useState<string | null>(null);
+  const summary = board?.text;
   const players =
     ctx?.roomState?.members.filter((member) => member.role === 'player')
       .length ?? 0;
-  const watching = ctx?.role === 'spectator';
+  const watching = ctx?.role === 'spectator' || board?.spectator;
   const title = t(
     ctx?.role === 'queued'
       ? 'presence.queued'
@@ -52,5 +71,5 @@ function Provider({ game, children, room }: Props) {
     );
   }
   useRichPresence(title, status());
-  return <Report.Provider value={setSummary}>{children}</Report.Provider>;
+  return children;
 }

@@ -5,14 +5,22 @@ import { useTranslation } from 'react-i18next';
 
 type Key = keyof typeof common.presence;
 export type Status = Key | [Key, number, number?];
-export const Report = createContext<((state: string | null) => void) | null>(
-  null,
-);
+export type BoardReport = {
+  text: string;
+  occupied?: number;
+  capacity?: number;
+  spectator?: boolean;
+  offline: boolean;
+};
+export const Report = createContext<
+  ((state: BoardReport | null) => void) | null
+>(null);
 
 /** Reports a localized, public summary. Only numeric substitutions are accepted. */
 export function useGameStatus(
   status: Status | null,
   connection?: ColyseusConnectionState,
+  table?: { occupied: number; capacity: number; spectator: boolean },
 ) {
   const report = useContext(Report);
   const { t } = useTranslation('common');
@@ -25,9 +33,11 @@ export function useGameStatus(
         ? 'connecting'
         : 'offline';
   const text = visible ? t(`presence.${visible}`, { n, m }) : null;
+  const { occupied, capacity, spectator } = table ?? {};
+  const offline = visible === 'offline' || visible === 'connecting';
   useEffect(() => {
     if (!report || !text) return;
-    report(text);
+    report({ text, occupied, capacity, spectator, offline });
     return () => report(null);
-  }, [report, text]);
+  }, [report, text, occupied, capacity, spectator, offline]);
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { registerMatchRoomTestServer } from './helpers/matchRoomTestSetup';
-const { drainMessages, messageLog, nextMessage, pendingMessages, waitUntil } =
+const { messageLog, nextMessage, pendingMessages } =
   await import('./helpers/colyseusTestServer');
 const { roomKey } = await import('modules/activity/room-key');
 const { mintWsSessionToken } = await import('./helpers/wsSessionTokens');
@@ -477,6 +477,9 @@ describe('MatchRoom', () => {
 
       const types = messageLog(client).map((m) => m.type);
       expect(types).toContain(ROOM_STATE);
+      expect(
+        messageLog(client).find((m) => m.type === ROOM_STATE)?.message,
+      ).toMatchObject({ maxPlayers: 2, game: 'tic-tac-toe' });
       expect(types.indexOf(ROOM_STATE)).toBeLessThan(types.indexOf('init'));
 
       client.leave();

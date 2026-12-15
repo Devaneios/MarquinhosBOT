@@ -92,7 +92,17 @@ function CardTableBoard({
     if (view.legalMoves.some((move) => move.move === 'accept')) return 'call';
     return view.currentSeat === mySeatIndex ? 'card' : 'trick';
   }
-  useGameStatus(presence(), connectionState);
+  useGameStatus(
+    presence(),
+    connectionState,
+    view
+      ? {
+          capacity: view.seats.length,
+          occupied: view.seats.filter((s) => s.playerId !== null).length,
+          spectator: mySeatIndex === null,
+        }
+      : undefined,
+  );
   if (!view) {
     return (
       <div className="flex flex-1 items-center justify-center p-6">

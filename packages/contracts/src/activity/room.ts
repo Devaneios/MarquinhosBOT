@@ -15,6 +15,7 @@ export const roomStateSchema = z.object({
   game: gameIdSchema,
   hostUserId: z.string().nullable(),
   queueEnabled: z.boolean(),
+  maxPlayers: z.number().int().positive().optional(),
   matchInProgress: z.boolean(),
   members: z.array(roomMemberSchema),
 });

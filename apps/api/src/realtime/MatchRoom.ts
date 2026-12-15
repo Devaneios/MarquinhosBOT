@@ -253,6 +253,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
         game: this.game,
         hostUserId: this.hostUserId,
         queueEnabled: this.queueEnabled,
+        maxPlayers: this.maxPlayers,
         matchInProgress: this.isMatchInProgress(),
         members: this.members.map(({ userId, role }) => ({ userId, role })),
       };

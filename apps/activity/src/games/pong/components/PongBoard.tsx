@@ -32,6 +32,7 @@ import {
   type GameMode,
 } from '@marquinhos/contracts/activity/pong/types';
 import { parseMessage } from '@marquinhos/contracts/activity/protocol';
+import { getPongRuleset } from '@marquinhos/domain/games/pong/PongRulesetRegistry';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PongSfx } from '../audio/sfx';
@@ -487,7 +488,17 @@ export function PongBoard({
       score.right,
     ];
   }
-  useGameStatus(presence(), connectionState);
+  useGameStatus(
+    presence(),
+    connectionState,
+    mode === 'multi' && lobby
+      ? {
+          occupied: lobby.players.length,
+          capacity: getPongRuleset(lobby.config.ruleset).maxPlayers,
+          spectator: spectating,
+        }
+      : undefined,
+  );
 
   return (
     <div className="box-border flex flex-1 flex-col items-stretch justify-start gap-0 px-4 py-4 sm:px-10 sm:py-6">
