@@ -9,7 +9,9 @@ import {
   HttpStatus,
   Inject,
   Post,
+  UseGuards,
 } from '@nestjs/common';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { ActivityRateLimit, BotAuth } from 'common/decorators/auth.decorators';
 import {
   ContractInput,
@@ -33,11 +35,13 @@ import {
 } from 'modules/activity/activity.tokens';
 import { PongCompetitionService } from 'modules/activity/games/pong/pong-competition.service';
 import { PongTournamentService } from 'modules/activity/games/pong/pong-tournament.service';
+import { ActivityPresenceService } from './activity-presence.service';
 
 @Controller('activities')
 export class ActivityController {
   constructor(
     private readonly discordService: DiscordService,
+    private readonly presence: ActivityPresenceService,
     private readonly access: ActivityAccessService,
     private readonly competition: PongCompetitionService,
     private readonly tournaments: PongTournamentService,
@@ -46,6 +50,43 @@ export class ActivityController {
     @Inject(ACTIVITY_ROOM_QUERY)
     private readonly queryRooms: ActivityRoomQuery,
   ) {}
+
+  /** Verifies the token and Discord instance before replacing the caller's expiring entry. */
+  @Post('presence')
+  @HttpCode(200)
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 120, ttl: 60_000 } })
+  async syncPresence(
+    @ContractInput(contract.syncPresence)
+    input: ContractInputValue<typeof contract.syncPresence>,
+  ): Promise<ContractResponseInput<typeof contract.syncPresence>> {
+    const { accessToken, guildId, instanceId, playing } = input.body;
+    try {
+      const user = await this.access.authenticateMember(accessToken, guildId);
+      return {
+        data: await this.presence.sync(user.id, guildId, instanceId, playing),
+      };
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      throw this.httpError(503, 'Presence unavailable');
+    }
+  }
+
+  /** Returns per-channel player counts only to the authenticated bot. */
+  @Post('presence/voice')
+  @HttpCode(200)
+  @BotAuth()
+  async voicePresence(
+    @ContractInput(contract.voicePresence)
+    input: ContractInputValue<typeof contract.voicePresence>,
+  ): Promise<ContractResponseInput<typeof contract.voicePresence>> {
+    return {
+      data: await this.presence.voice(
+        input.body.guildId,
+        input.body.channelIds,
+      ),
+    };
+  }
 
   @Post('token')
   @HttpCode(HttpStatus.OK)

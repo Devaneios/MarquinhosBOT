@@ -549,3 +549,101 @@ export const listRooms = defineContract({
     errors: { ...activityMemberErrors, 503: membershipUnavailable },
   },
 });
+
+const snowflake = z.string().regex(/^\d{1,20}$/);
+export const sharedGameSchema = z.strictObject({
+  game: gameIdSchema,
+  role: z.enum(['solo', 'player', 'spectator', 'queued']),
+});
+export type SharedGame = z.infer<typeof sharedGameSchema>;
+const playingMember = sharedGameSchema.extend({ userId: snowflake });
+export type PlayingMember = z.infer<typeof playingMember>;
+
+export const syncPresence = defineContract({
+  method: 'POST',
+  path: '/api/activities/presence',
+  body: z.strictObject({
+    accessToken: requiredString,
+    guildId: snowflake,
+    instanceId: z.string().regex(/^[a-zA-Z0-9_-]{1,160}$/),
+    playing: sharedGameSchema.nullable(),
+  }),
+  response: envelope(z.array(playingMember)),
+  docs: {
+    description:
+      'Refresh an opted-in game and role for 45 seconds, or withdraw with null. Only participants of the verified Discord instance can see its other sharing members.',
+    tags: activityTags,
+    security: activitySecurity,
+    examples: {
+      body: { ...roomAccessExample, playing: { game: 'slots', role: 'solo' } },
+    },
+    success: {
+      200: {
+        description: 'Other visible participants in this instance.',
+        example: {
+          data: [{ userId: otherPlayerId, game: 'wordle', role: 'solo' }],
+        },
+      },
+    },
+    errors: {
+      ...activityMemberErrors,
+      403: {
+        description: 'The user is not in this server or Activity instance.',
+        example: { message: 'Not an Activity participant' },
+      },
+      429: {
+        description: 'Too many presence updates.',
+        example: { message: 'ThrottlerException: Too Many Requests' },
+      },
+      503: {
+        description: 'Discord instance verification unavailable.',
+        example: { message: 'Presence unavailable' },
+      },
+    },
+  },
+});
+
+export const voicePresence = defineContract({
+  method: 'POST',
+  path: '/api/activities/presence/voice',
+  body: z.strictObject({
+    guildId: snowflake,
+    channelIds: z.array(snowflake).min(1).max(500),
+  }),
+  response: envelope(
+    z.array(
+      z.object({
+        channelId: snowflake,
+        games: z.array(
+          z.object({ game: gameIdSchema, count: z.number().int().positive() }),
+        ),
+      }),
+    ),
+  ),
+  docs: {
+    description:
+      'Read aggregate counts of sharing players in the requested channels for automatic voice statuses. Excludes queued members and spectators.',
+    tags: activityTags,
+    security: ['botBearer'],
+    examples: { body: { guildId, channelIds: [instanceId] } },
+    success: {
+      200: {
+        description: 'Active channels only, without player identifiers.',
+        example: {
+          data: [
+            { channelId: instanceId, games: [{ game: 'slots', count: 2 }] },
+          ],
+        },
+      },
+    },
+    errors: {
+      400: badActivityRequest,
+      401: {
+        description: 'Missing or invalid bot credential.',
+        example: { message: 'Token not authorized' },
+      },
+      413: activityBodyErrors[413],
+      500: activityFailure,
+    },
+  },
+});

@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { matchMaker } from 'colyseus';
 import { CryptoModule } from 'common/crypto.module';
 import { BotAuthGuard } from 'common/guards/bot-auth.guard';
@@ -18,6 +18,7 @@ import { WsSessionTokenService } from 'modules/activity/ws-session-token';
 import { GamificationModule } from 'modules/gamification/gamification.module';
 import { RedisThrottlerStorage } from 'redis/redis-throttler.storage';
 import { RedisModule } from 'redis/redis.module';
+import { ActivityPresenceService } from './activity-presence.service';
 
 @Module({
   imports: [
@@ -36,6 +37,8 @@ import { RedisModule } from 'redis/redis.module';
   ],
   controllers: [ActivityController],
   providers: [
+    ThrottlerGuard,
+    ActivityPresenceService,
     BotAuthGuard,
     SharedBucketThrottlerGuard,
     ActivityAccessService,
