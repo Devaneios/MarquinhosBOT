@@ -1,5 +1,5 @@
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { runThreadTurn, type AiThreadChannel } from './aiThread';
+import * as aiChatApi from './api';
 
 /**
  * Prefixes the /ia command puts on the threads it opens. Recognising a thread by
@@ -40,10 +40,7 @@ export function isAiThread(
  */
 export async function handleAiThreadMessage(
   message: AiThreadMessage,
-  apiService: Pick<
-    MarquinhosApiService,
-    'askInThread'
-  > = MarquinhosApiService.getInstance(),
+  apiService: Pick<typeof aiChatApi, 'askInThread'> = aiChatApi,
 ): Promise<boolean> {
   if (message.author.bot) return false;
   if (!message.guildId) return false;

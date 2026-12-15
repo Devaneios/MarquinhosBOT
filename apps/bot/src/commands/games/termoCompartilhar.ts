@@ -1,6 +1,6 @@
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { getWordleAchievements } from '@marquinhos/services/wordle/wordleApi';
 import { logger } from '@marquinhos/utils/logger';
 import { Command } from '@sapphire/framework';
 import {
@@ -12,7 +12,6 @@ import {
 import { buildTermoAchievementsReply } from './termoAchievements';
 import { buildShareButtonId, selectShareAchievement } from './termoShare';
 
-const api = MarquinhosApiService.getInstance();
 export class TermoCompartilharCommand extends MarquinhosCommand {
   constructor(context: Command.LoaderContext) {
     super(context, commandDefinitions['termo-compartilhar']);
@@ -31,7 +30,7 @@ export class TermoCompartilharCommand extends MarquinhosCommand {
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     try {
       const channel = interaction.options.getChannel('canal', true);
-      const overview = await api.getWordleAchievements(
+      const overview = await getWordleAchievements(
         interaction.user.id,
         interaction.guildId,
       );
@@ -57,7 +56,6 @@ export class TermoCompartilharCommand extends MarquinhosCommand {
           displayName: member?.displayName ?? interaction.user.displayName,
           avatarUrl: user.displayAvatarURL(),
         },
-        api,
         id,
       );
       const row = new ActionRowBuilder<ButtonBuilder>().addComponents(

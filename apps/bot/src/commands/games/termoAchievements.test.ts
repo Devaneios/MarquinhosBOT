@@ -37,6 +37,7 @@ describe('buildTermoAchievementsReply', () => {
       { user: null },
       'guild-1',
       { id: 'user-1', displayName: 'Ana', avatarUrl: 'https://cdn/ana.png' },
+      undefined,
       {
         getWordleAchievements: async (userId: string, guildId: string) => {
           calls.push([userId, guildId]);
@@ -61,6 +62,7 @@ describe('buildTermoAchievementsReply', () => {
         { user: null },
         'guild-1',
         { id: 'user-1', displayName: 'Ana', avatarUrl: '' },
+        undefined,
         {
           getWordleAchievements: async () => {
             throw new Error('api down');
@@ -80,12 +82,14 @@ describe('buildTermoAchievementsReply', () => {
       { user: null },
       'guild-1',
       target,
+      undefined,
       { getWordleAchievements: async () => ({ data: overview }) } as never,
     );
     const featured = await buildTermoAchievementsReply(
       { user: null },
       'guild-1',
       target,
+      undefined,
       {
         getWordleAchievements: async () => ({
           data: { ...overview, showcase: ['wordle_first_win'] },
@@ -109,12 +113,14 @@ describe('buildTermoAchievementsReply', () => {
       { user: null },
       'guild-1',
       target,
+      undefined,
       { getWordleAchievements: async () => ({ data: overview }) } as never,
     );
     const decorated = await buildTermoAchievementsReply(
       { user: null },
       'guild-1',
       target,
+      undefined,
       {
         getWordleAchievements: async () => ({
           data: {
@@ -136,6 +142,7 @@ describe('buildTermoAchievementsReply', () => {
       { user: null },
       'guild-1',
       { id: 'user-1', displayName: 'Ana', avatarUrl: 'https://cdn/ana.png' },
+      'letra t',
       {
         getWordleAchievements: async () => ({
           data: {
@@ -157,7 +164,6 @@ describe('buildTermoAchievementsReply', () => {
           },
         }),
       } as never,
-      'letra t',
     );
     expect(reply.embeds[0]!.toJSON().title).toContain('Letra T');
     expect(reply.embeds[0]!.toJSON().description).not.toContain(
@@ -174,8 +180,8 @@ describe('buildTermoAchievementsReply', () => {
       { user: null },
       'guild-1',
       { id: 'user-1', displayName: 'Ana', avatarUrl: 'https://cdn/ana.png' },
-      { getWordleAchievements: async () => ({ data: overview }) } as never,
       'missing',
+      { getWordleAchievements: async () => ({ data: overview }) } as never,
     );
     expect(reply.embeds[0]!.toJSON().description).toContain('Nome ou ID');
     expect(reply.files).toHaveLength(0);
@@ -186,6 +192,7 @@ describe('buildTermoAchievementsReply', () => {
       { user: null },
       'guild-1',
       { id: 'user-1', displayName: 'Ana', avatarUrl: 'https://cdn/ana.png' },
+      'wordle_first_win',
       {
         getWordleAchievements: async () => ({
           data: {
@@ -214,7 +221,6 @@ describe('buildTermoAchievementsReply', () => {
           },
         }),
       } as never,
-      'wordle_first_win',
     );
     expect(
       reply.embeds[0]!.toJSON().fields?.find(
@@ -229,6 +235,7 @@ describe('buildTermoAchievementsReply', () => {
       { user: null },
       'guild-1',
       { id: 'user-1', displayName: 'Ana', avatarUrl: 'https://cdn/ana.png' },
+      'wordle_first_win',
       {
         getWordleAchievements: async () => ({
           data: {
@@ -249,7 +256,6 @@ describe('buildTermoAchievementsReply', () => {
           },
         }),
       } as never,
-      'wordle_first_win',
     );
     expect(reply.files).toHaveLength(0);
     expect(JSON.stringify(reply.embeds[0]!.toJSON())).not.toContain(

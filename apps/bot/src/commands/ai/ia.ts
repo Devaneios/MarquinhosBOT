@@ -5,8 +5,8 @@ import {
   runThreadTurn,
   type AiThreadChannel,
 } from '@marquinhos/services/aiChat/aiThread';
+import { startResearch } from '@marquinhos/services/aiChat/api';
 import { followResearchJob } from '@marquinhos/services/aiChat/researchProgress';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { getErrorMessage } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
 import { Command } from '@sapphire/framework';
@@ -16,8 +16,6 @@ import {
   MessageFlags,
   ThreadAutoArchiveDuration,
 } from 'discord.js';
-
-const apiService = MarquinhosApiService.getInstance();
 
 const ASK_PREFIX = '💭';
 const RESEARCH_PREFIX = '🔬';
@@ -73,7 +71,7 @@ export class IaCommand extends MarquinhosCommand {
     );
     if (!thread) return;
 
-    await runThreadTurn(thread, interaction.user.id, question, apiService);
+    await runThreadTurn(thread, interaction.user.id, question);
   }
 
   private async research(interaction: ChatInputCommandInteraction) {
@@ -90,7 +88,7 @@ export class IaCommand extends MarquinhosCommand {
     let start;
     try {
       start = (
-        await apiService.startResearch({
+        await startResearch({
           threadId: thread.id,
           guildId: interaction.guildId!,
           channelId: interaction.channelId,
@@ -120,7 +118,7 @@ export class IaCommand extends MarquinhosCommand {
       return;
     }
 
-    await followResearchJob(thread, start.jobId, { apiService });
+    await followResearchJob(thread, start.jobId);
   }
 
   /**

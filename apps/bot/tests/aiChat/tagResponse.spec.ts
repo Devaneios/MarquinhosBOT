@@ -1,6 +1,6 @@
 import { GuildConfig } from '@marquinhos/config/guild';
+import * as aiChatApi from '@marquinhos/services/aiChat/api';
 import { handleTagResponse } from '@marquinhos/services/aiChat/tagResponse';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { logger } from '@marquinhos/utils/logger';
 import { describe, expect, it, spyOn } from 'bun:test';
 import type { EmbedBuilder } from 'discord.js';
@@ -66,8 +66,8 @@ function makeMessage(
 }
 
 function fakeApiService(
-  respondToTag: MarquinhosApiService['respondToTag'],
-): Pick<MarquinhosApiService, 'respondToTag'> {
+  respondToTag: typeof aiChatApi.respondToTag,
+): Pick<typeof aiChatApi, 'respondToTag'> {
   return { respondToTag };
 }
 

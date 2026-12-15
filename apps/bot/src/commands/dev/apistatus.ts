@@ -1,10 +1,8 @@
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { healthCheck } from '@marquinhos/services/healthApi';
 import { baseEmbed } from '@marquinhos/utils/discord';
 import { Command } from '@sapphire/framework';
-
-const api = MarquinhosApiService.getInstance();
 
 export class ApiStatusCommand extends MarquinhosCommand {
   public constructor(context: Command.LoaderContext) {
@@ -15,7 +13,7 @@ export class ApiStatusCommand extends MarquinhosCommand {
     interaction: Command.ChatInputCommandInteraction,
   ) {
     await interaction.deferReply();
-    const online = await api.healthCheck();
+    const online = await healthCheck();
     const embed = baseEmbed(this.container.client);
     embed
       .setAuthor({

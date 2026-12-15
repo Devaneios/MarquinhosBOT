@@ -1,7 +1,8 @@
 import { GameManager } from '@marquinhos/game/core/GameManager';
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { healthCheck } from '@marquinhos/services/healthApi';
+import { getNextWordlistReviewWord } from '@marquinhos/services/wordle/wordleApi';
 import { baseEmbed } from '@marquinhos/utils/discord';
 import { getRecentErrors } from '@marquinhos/utils/errorHistory';
 import { logger } from '@marquinhos/utils/logger';
@@ -12,8 +13,6 @@ import {
   buildWordlistReviewActionRow,
   buildWordlistReviewContent,
 } from './wordlistReviewResponse';
-
-const api = MarquinhosApiService.getInstance();
 
 export class AdminCommand extends MarquinhosCommand {
   public constructor(context: Command.LoaderContext) {
@@ -50,7 +49,7 @@ export class AdminCommand extends MarquinhosCommand {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
         try {
-          const response = await api.getNextWordlistReviewWord();
+          const response = await getNextWordlistReviewWord();
           await interaction.editReply({
             content: buildWordlistReviewContent(response.data),
             components: response.data.done
@@ -72,7 +71,7 @@ export class AdminCommand extends MarquinhosCommand {
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     const start = performance.now();
-    const apiOnline = await api.healthCheck();
+    const apiOnline = await healthCheck();
     const latencyMs = Math.round(performance.now() - start);
 
     const debugInfo = GameManager.getInstance().debugInfo();

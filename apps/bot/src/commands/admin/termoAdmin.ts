@@ -4,7 +4,18 @@ import { previousRecifeDate } from '@marquinhos/commands/games/termoDate';
 import { sendTermoStatusBroadcast } from '@marquinhos/commands/games/termoLeaderboardImage';
 import { collectVerifiedLeaderboard } from '@marquinhos/commands/games/termoLeaderboardMembers';
 import { GuildConfig } from '@marquinhos/config/guild';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import {
+  createWordleBingo,
+  createWordleGoal,
+  forceNewWordleWord,
+  getWordleConfig,
+  getWordleDayGuesses,
+  getWordleLeaderboard,
+  listUncertainWordleNotifications,
+  resolveWordleNotification,
+  setWordleConfig,
+  setWordleNotificationConfig,
+} from '@marquinhos/services/wordle/wordleApi';
 import {
   buildTermoLeaderboardImage,
   buildWordHiddenPreviewImage,
@@ -33,8 +44,6 @@ const LeaderboardPeriodSchema = z.enum([
   'monthly',
   'all-time',
 ]);
-
-const api = MarquinhosApiService.getInstance();
 
 function denseRanks(keys: string[]): number[] {
   const ranks: number[] = [];
@@ -86,7 +95,7 @@ export async function handleTermoAdmin(
         });
         return;
       }
-      const config = await api.getWordleConfig(interaction.guildId);
+      const config = await getWordleConfig(interaction.guildId);
       const channel = config.data.channelId
         ? asTextChannel(
             interaction.client.channels.cache.get(config.data.channelId),
@@ -98,7 +107,7 @@ export async function handleTermoAdmin(
         });
         return;
       }
-      const day = await api.getWordleDayGuesses(interaction.guildId, date);
+      const day = await getWordleDayGuesses(interaction.guildId, date);
       if (!day.data || day.data.wordDate !== date) {
         await interaction.editReply({
           content: '❌ Não há partida registrada para essa data.',
@@ -133,7 +142,7 @@ export async function handleTermoAdmin(
       const firstDate = interaction.options.getString('inicio', true);
       const lastDate = interaction.options.getString('fim', true);
       const allowMulti = interaction.options.getBoolean('multiplas', true);
-      await api.createWordleBingo(
+      await createWordleBingo(
         interaction.guildId,
         firstDate,
         lastDate,
@@ -166,7 +175,7 @@ export async function handleTermoAdmin(
     try {
       if (sub === 'incertos') {
         const rows = (
-          await api.listUncertainWordleNotifications(interaction.guildId)
+          await listUncertainWordleNotifications(interaction.guildId)
         ).data;
         const lines = rows.map(
           (row) =>
@@ -203,7 +212,7 @@ export async function handleTermoAdmin(
           result === 'found'
             ? ({ id, result, messageId: messageId! } as const)
             : ({ id, result } as const);
-        const response = await api.resolveWordleNotification(
+        const response = await resolveWordleNotification(
           interaction.guildId,
           body,
         );
@@ -235,7 +244,7 @@ export async function handleTermoAdmin(
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     try {
       const channel = interaction.options.getChannel('canal');
-      await api.setWordleNotificationConfig(interaction.guildId, {
+      await setWordleNotificationConfig(interaction.guildId, {
         channelId: channel?.id ?? null,
         collective: interaction.options.getBoolean('coletivo', true),
         weekly: interaction.options.getBoolean('resumo', true),
@@ -269,12 +278,7 @@ export async function handleTermoAdmin(
       const target = interaction.options.getInteger('alvo', true);
       const firstDate = interaction.options.getString('inicio', true);
       const lastDate = interaction.options.getString('fim', true);
-      await api.createWordleGoal(
-        interaction.guildId,
-        target,
-        firstDate,
-        lastDate,
-      );
+      await createWordleGoal(interaction.guildId, target, firstDate, lastDate);
       await interaction.editReply({
         content: `✅ Meta agendada: ${target} participações de ${firstDate} a ${lastDate} (horário de Recife).`,
       });
@@ -292,7 +296,7 @@ export async function handleTermoAdmin(
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     try {
-      await api.setWordleConfig(interaction.guildId!, channel.id);
+      await setWordleConfig(interaction.guildId!, channel.id);
       const channelName = channel.name ? `#${channel.name}` : channel.id;
       const embed = new EmbedBuilder()
         .setTitle('Termo configurado')
@@ -312,7 +316,7 @@ export async function handleTermoAdmin(
     await interaction.deferReply();
 
     try {
-      const response = await api.forceNewWordleWord(interaction.guildId!);
+      const response = await forceNewWordleWord(interaction.guildId!);
       const result = response.data;
 
       const previewBuffer = await buildWordHiddenPreviewImage(
@@ -362,7 +366,7 @@ export async function handleTermoAdmin(
       await adminThread.edit({ flags: adminThread.flags.add(2097152) });
 
       try {
-        const configResponse = await api.getWordleConfig(interaction.guildId!);
+        const configResponse = await getWordleConfig(interaction.guildId!);
         const channelId = configResponse.data.channelId;
         if (!channelId) return;
         const wordleChannel = asTextChannel(
@@ -409,7 +413,7 @@ export async function handleTermoAdmin(
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     try {
-      const configResponse = await api.getWordleConfig(interaction.guildId!);
+      const configResponse = await getWordleConfig(interaction.guildId!);
       const channelId = configResponse.data.channelId;
       const channel = channelId
         ? asTextChannel(interaction.client.channels.cache.get(channelId))
@@ -456,7 +460,7 @@ export async function handleTermoAdmin(
       if (period === 'daily') {
         const response = await collectVerifiedLeaderboard(
           (offset) =>
-            api.getWordleLeaderboard(
+            getWordleLeaderboard(
               interaction.guildId!,
               period,
               undefined,
@@ -481,7 +485,7 @@ export async function handleTermoAdmin(
       } else {
         const response = await collectVerifiedLeaderboard(
           (offset) =>
-            api.getWordleLeaderboard(
+            getWordleLeaderboard(
               interaction.guildId!,
               period,
               undefined,

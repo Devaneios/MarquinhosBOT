@@ -1,5 +1,5 @@
 import type { GameId } from '@marquinhos/contracts/activity/gameId';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { getVoicePresence } from '@marquinhos/services/activityApi';
 import { logger } from '@marquinhos/utils/logger';
 import {
   ChannelType,
@@ -38,7 +38,7 @@ const labels: Record<GameId, string> = {
   'snake-game': 'Snake',
 };
 const prefix = '🎮 Marquinhos · ';
-type Api = Pick<MarquinhosApiService, 'getVoicePresence'>;
+type Api = { getVoicePresence: typeof getVoicePresence };
 
 const channelInfo = z.object({
   t: z.literal(GatewayDispatchEvents.ChannelInfo),

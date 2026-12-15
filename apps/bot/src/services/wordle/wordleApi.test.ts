@@ -22,13 +22,12 @@ mock.module('@marquinhos/api-client/bot', () => ({
   HttpError: class extends Error {},
 }));
 
-const { MarquinhosApiService } = await import('./marquinhosApi');
+const { submitWordleGuess } = await import('./wordleApi');
 
 describe('Wordle bot guess retries', () => {
   it('uses a unique request id and opts into safe HTTP retries', async () => {
     calls.length = 0;
-    const service = MarquinhosApiService.getInstance();
-    await service.submitWordleGuess('user', 'guild', 'termo');
+    await submitWordleGuess('user', 'guild', 'termo');
     expect(calls).toHaveLength(2);
     const call = calls[1];
     expect(call?.request).toMatchObject({

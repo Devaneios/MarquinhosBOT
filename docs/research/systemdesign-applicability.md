@@ -103,7 +103,7 @@ O [exercício](https://systemdesign.io/question/design-a-user-login-and-authenti
 
 O [exercício](https://systemdesign.io/question/design-a-distributed-tracing-system) pergunta como relacionar informações de uma mesma requisição.
 
-**Fato observado.** [AiTraceRecorder](../../apps/api/src/services/aiChat/AiTraceRecorder.ts) já registra eventos de modelo, ferramenta e sandbox. O [cliente do bot](../../apps/bot/src/services/marquinhosApi.ts) registra identificadores devolvidos por alguns fluxos de IA. Isso oferece parte do caminho, mas não representa instrumentação geral de HTTP, banco e jogos.
+**Fato observado.** [AiTraceRecorder](../../apps/api/src/services/aiChat/AiTraceRecorder.ts) já registra eventos de modelo, ferramenta e sandbox. Os [acessadores de IA do bot](../../apps/bot/src/services/aiChat/api.ts) registram identificadores devolvidos por alguns fluxos de IA. Isso oferece parte do caminho, mas não representa instrumentação geral de HTTP, banco e jogos.
 
 **Aplicação recomendada.** Relacionar `interactionId`, `requestId`, `traceId` e `jobId`, respeitando que uma interação pode gerar várias requisições e tentativas. Se houver instrumentação OpenTelemetry, propagar contexto entre serviços conforme a [documentação oficial](https://opentelemetry.io/docs/concepts/context-propagation/). Registrar duração por etapa, inclusive espera antes de executar um trabalho.
 

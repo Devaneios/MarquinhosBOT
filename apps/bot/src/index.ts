@@ -8,8 +8,8 @@ import { GameManager } from './game/core/GameManager';
 import { initializePlayer } from './lib/player';
 import { registerSapphirePieces } from './lib/registerSapphirePieces';
 import { stopReadySchedulers } from './listeners/ready';
-import { MarquinhosApiService } from './services/marquinhosApi';
 import { SpreadsheetService } from './services/spreadsheet';
+import { getWordlistPoolStats } from './services/wordle/wordleApi';
 import {
   flushPendingErrors,
   reportError,
@@ -115,8 +115,7 @@ async function main() {
     await client.login(env.MARQUINHOS_TOKEN);
     setDiscordClient(client);
     try {
-      const api = MarquinhosApiService.getInstance();
-      const { data } = await api.getWordlistPoolStats();
+      const { data } = await getWordlistPoolStats();
       logger.info(
         `Termo wordlist: ${data.remaining} palavras restantes de ${data.total} (${data.used} já usadas)`,
       );

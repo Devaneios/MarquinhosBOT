@@ -1,5 +1,5 @@
 import { alertMode } from '@marquinhos/contracts/http/routes/threadSubscriptions';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { threadSubscriptions } from '@marquinhos/services/threadSubscriptionsApi';
 import { logger } from '@marquinhos/utils/logger';
 import {
   ActionRowBuilder,
@@ -19,8 +19,7 @@ import {
   type ModalSubmitInteraction,
 } from 'discord.js';
 
-const api = MarquinhosApiService.getInstance();
-type Preferences = Awaited<ReturnType<typeof api.threadSubscriptions>>;
+type Preferences = Awaited<ReturnType<typeof threadSubscriptions>>;
 type Mode = Preferences[number]['mode'];
 const labels = {
   fallback: 'DM com menção se a DM estiver fechada',
@@ -170,7 +169,7 @@ export async function showTopics(
   change?: { mode: Mode | null; channelIds: string[] },
 ) {
   try {
-    const prefs = await api.threadSubscriptions({
+    const prefs = await threadSubscriptions({
       guildId: i.guildId,
       userId: i.user.id,
       change,

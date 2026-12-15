@@ -4,7 +4,7 @@ import {
   selectShareAchievement,
 } from '@marquinhos/commands/games/termoShare';
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { getWordleAchievements } from '@marquinhos/services/wordle/wordleApi';
 import { logger } from '@marquinhos/utils/logger';
 import {
   InteractionHandler,
@@ -17,7 +17,6 @@ import {
   PermissionFlagsBits,
 } from 'discord.js';
 
-const api = MarquinhosApiService.getInstance();
 const pending = new Set<string>();
 
 export class TermoShareButtonHandler extends InteractionHandler {
@@ -69,7 +68,7 @@ export class TermoShareButtonHandler extends InteractionHandler {
           ])
       )
         throw new Error('User cannot publish in destination');
-      const overview = await api.getWordleAchievements(
+      const overview = await getWordleAchievements(
         interaction.user.id,
         interaction.guildId,
       );
@@ -92,7 +91,6 @@ export class TermoShareButtonHandler extends InteractionHandler {
           displayName: member?.displayName ?? interaction.user.displayName,
           avatarUrl: user.displayAvatarURL(),
         },
-        api,
         selection.achievementId,
       );
       await channel.send(reply);

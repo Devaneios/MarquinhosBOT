@@ -4,13 +4,27 @@ import {
   describe,
   expect,
   it,
+  mock,
   type Mock,
   spyOn,
 } from 'bun:test';
-import { GameManager } from '../src/game/core/GameManager';
+import type { GameManager } from '../src/game/core/GameManager';
 import { GameState, GameType } from '../src/game/core/GameTypes';
-import { MarquinhosApiService } from '../src/services/marquinhosApi';
 import * as errorHandling from '../src/utils/errorHandling';
+
+const gamificationStub = {
+  postGameResult: async () => ({ data: {} }),
+};
+
+// Module mocks snapshot their exports at import time, so the mocked module
+// exports a stable wrapper that looks the stub up on every call. Tests keep
+// spying on the stub member.
+mock.module('@marquinhos/services/gamificationApi', () => ({
+  postGameResult: (...args: unknown[]) =>
+    (gamificationStub.postGameResult as (...a: unknown[]) => unknown)(...args),
+}));
+
+const { GameManager } = await import('../src/game/core/GameManager');
 
 let manager: GameManager;
 let reportErrorSpy: Mock<typeof errorHandling.reportError>;
@@ -129,11 +143,9 @@ describe('GameManager session count', () => {
 
 describe('GameManager.endSessionWithResult', () => {
   it('reports an error when postGameResult fails, without throwing', async () => {
-    spyOn(MarquinhosApiService.prototype, 'postGameResult').mockImplementation(
-      async () => {
-        throw new Error('api down');
-      },
-    );
+    spyOn(gamificationStub, 'postGameResult').mockImplementation(async () => {
+      throw new Error('api down');
+    });
 
     const session = manager.createSession(GameType.DICE, 'g', 'c', 'host');
 

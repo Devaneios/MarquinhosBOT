@@ -1,10 +1,10 @@
 import { WORDLE_ACHIEVEMENT_CATALOG } from '@marquinhos/domain/games/wordle/achievements/catalog';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as wordleApi from '@marquinhos/services/wordle/wordleApi';
 import { createHash } from 'node:crypto';
 import { buildTermoWinActionRow } from './termoResponse';
 
 type Api = Pick<
-  MarquinhosApiService,
+  typeof wordleApi,
   'claimWordleNotification' | 'settleWordleNotification'
 >;
 type Message = {

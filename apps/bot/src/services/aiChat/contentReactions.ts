@@ -1,6 +1,6 @@
 import { isAiChannel } from '@marquinhos/config/developmentScope';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { logger } from '@marquinhos/utils/logger';
+import * as emojiReactionsApi from '../emojiReactionsApi';
 
 export interface ContentReactionMessage {
   guildId?: string | null;
@@ -13,9 +13,9 @@ export interface ContentReactionMessage {
 export async function handleContentReaction(
   message: ContentReactionMessage,
   apiService: Pick<
-    MarquinhosApiService,
+    typeof emojiReactionsApi,
     'chooseEmojiReactions'
-  > = MarquinhosApiService.getInstance(),
+  > = emojiReactionsApi,
 ): Promise<void> {
   if (!isAiChannel(message)) return;
 

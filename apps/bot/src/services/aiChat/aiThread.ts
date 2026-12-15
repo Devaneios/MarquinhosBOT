@@ -1,4 +1,3 @@
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import {
   baseEmbed,
   MAX_EMBED_DESCRIPTION_LENGTH,
@@ -7,6 +6,7 @@ import {
 import { getErrorMessage } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
 import type { EmbedBuilder } from 'discord.js';
+import * as aiChatApi from './api';
 import { ERROR_FALLBACK_POOL, RATE_LIMITED_MESSAGE } from './cannedPools';
 
 const DEFAULT_EMBED_TITLE = '🧵 Resposta';
@@ -76,10 +76,7 @@ export async function runThreadTurn(
   thread: AiThreadChannel,
   userId: string,
   content: string,
-  apiService: Pick<
-    MarquinhosApiService,
-    'askInThread'
-  > = MarquinhosApiService.getInstance(),
+  apiService: Pick<typeof aiChatApi, 'askInThread'> = aiChatApi,
   typingIntervalMs = TYPING_INTERVAL_MS,
 ): Promise<void> {
   if (!thread.guildId) return;

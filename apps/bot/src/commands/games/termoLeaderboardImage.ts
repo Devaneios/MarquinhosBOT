@@ -1,4 +1,7 @@
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import {
+  getWordleLeaderboard,
+  getWordleStats,
+} from '@marquinhos/services/wordle/wordleApi';
 import {
   buildTermoLeaderboardImage,
   type DailyEntry,
@@ -12,8 +15,6 @@ import {
 } from 'discord.js';
 import { collectVerifiedLeaderboard } from './termoLeaderboardMembers';
 import { buildTermoWinActionRow } from './termoResponse';
-
-const api = MarquinhosApiService.getInstance();
 
 export interface DailyLeaderboardImage {
   buffer: Buffer;
@@ -34,8 +35,8 @@ export async function buildDailyLeaderboardAttachment(
   const { entries: verified, groupStreak } = await collectVerifiedLeaderboard(
     (offset) =>
       offset === 0
-        ? api.getWordleLeaderboard(guildId, 'daily', wordDate)
-        : api.getWordleLeaderboard(guildId, 'daily', wordDate, offset),
+        ? getWordleLeaderboard(guildId, 'daily', wordDate)
+        : getWordleLeaderboard(guildId, 'daily', wordDate, offset),
     (user) => guild.members.fetch({ user }),
   );
   if (verified.length === 0) return null;
@@ -85,7 +86,7 @@ export async function sendTermoStatusBroadcast(
     .setColor(0x588157)
     .setImage('attachment://termo-status.png');
 
-  const statsRes = await api.getWordleStats(guildId);
+  const statsRes = await getWordleStats(guildId);
   const wordDate = statsRes.data.wordDate;
   if (wordDate) {
     embed.setFooter({ text: wordDate.split('-').reverse().join('/') });

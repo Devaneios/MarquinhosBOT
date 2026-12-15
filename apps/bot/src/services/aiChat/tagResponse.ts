@@ -1,9 +1,9 @@
 import { isAiChannel } from '@marquinhos/config/developmentScope';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { baseEmbed } from '@marquinhos/utils/discord';
 import { getErrorMessage } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
 import type { EmbedBuilder } from 'discord.js';
+import * as aiChatApi from './api';
 import {
   ERROR_FALLBACK_POOL,
   LENGTH_GATE_POOL,
@@ -73,10 +73,7 @@ function splitReply(text: string): string[] {
 
 export async function handleTagResponse(
   message: TagResponseMessage,
-  apiService: Pick<
-    MarquinhosApiService,
-    'respondToTag'
-  > = MarquinhosApiService.getInstance(),
+  apiService: Pick<typeof aiChatApi, 'respondToTag'> = aiChatApi,
   typingIntervalMs = 8000,
 ): Promise<void> {
   if (!isAiChannel(message)) return;
@@ -127,7 +124,7 @@ export async function handleTagResponse(
 
 async function respondToTagAndReply(
   message: TagResponseMessage,
-  apiService: Pick<MarquinhosApiService, 'respondToTag'>,
+  apiService: Pick<typeof aiChatApi, 'respondToTag'>,
   botUserId: string,
 ): Promise<void> {
   if (!message.guildId) return;

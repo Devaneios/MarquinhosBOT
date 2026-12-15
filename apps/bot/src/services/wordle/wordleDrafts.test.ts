@@ -41,14 +41,13 @@ mock.module('@marquinhos/api-client/bot', () => ({
   HttpError: class extends Error {},
 }));
 
-const { MarquinhosApiService } = await import('./marquinhosApi');
+const { writeWordleDraft } = await import('./wordleDrafts');
 
 describe('Wordle bot draft revision ordering', () => {
   it('does not retry a conflict with an autocomplete edit that is no longer current', async () => {
     requests.length = 0;
     let current = true;
-    const api = MarquinhosApiService.getInstance();
-    const write = api.writeWordleDraft(
+    const write = writeWordleDraft(
       'user-1',
       'guild-1',
       {

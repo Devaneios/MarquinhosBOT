@@ -6,7 +6,8 @@ import {
   TERMO_BUTTON_IDS,
 } from '@marquinhos/commands/games/termoResponse';
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as activityApi from '@marquinhos/services/activityApi';
+import { getUserWordleSession } from '@marquinhos/services/wordle/wordleApi';
 import { formatGuessesAsText } from '@marquinhos/ui/compounds/termo/text-fallback';
 import { logger } from '@marquinhos/utils/logger';
 import {
@@ -15,15 +16,13 @@ import {
 } from '@sapphire/framework';
 import { ButtonInteraction, MessageFlags } from 'discord.js';
 
-const api = MarquinhosApiService.getInstance();
-
 // The launch is the interaction's first response, due within Discord's 3
 // seconds, so a slow API only gets this long to record the intent first.
 const RECORD_INTENT_DEADLINE_MS = 2000;
 
 export async function handleTermoPlayButton(
   btn: Pick<ButtonInteraction, 'user' | 'guildId' | 'launchActivity'>,
-  apiService: Pick<MarquinhosApiService, 'recordActivityDeepLink'> = api,
+  apiService: Pick<typeof activityApi, 'recordActivityDeepLink'> = activityApi,
 ) {
   if (!btn.guildId) return;
   // Non-fatal either way: worst case the Activity opens on the Hub instead
@@ -97,7 +96,7 @@ export class TermoButtonsHandler extends InteractionHandler {
 
     await btn.deferUpdate();
 
-    const response = await api.getUserWordleSession(btn.user.id, btn.guildId);
+    const response = await getUserWordleSession(btn.user.id, btn.guildId);
     const result = response.data;
 
     if (!result || result.guesses.length === 0) {

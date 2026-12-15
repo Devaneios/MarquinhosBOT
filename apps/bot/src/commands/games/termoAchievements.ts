@@ -7,7 +7,7 @@ import {
 } from '@marquinhos/formatters/termoAchievements';
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as wordleApi from '@marquinhos/services/wordle/wordleApi';
 import {
   buildTermoAchievementDetailImage,
   buildTermoAchievementsImage,
@@ -22,8 +22,6 @@ import {
   type ChatInputCommandInteraction,
   type EmbedBuilder,
 } from 'discord.js';
-
-const api = MarquinhosApiService.getInstance();
 
 export interface TermoAchievementsTarget {
   id: string;
@@ -40,8 +38,8 @@ export async function buildTermoAchievementsReply(
   client: BaseEmbedClient,
   guildId: string,
   target: TermoAchievementsTarget,
-  apiService: Pick<MarquinhosApiService, 'getWordleAchievements'> = api,
   selection?: string,
+  apiService: Pick<typeof wordleApi, 'getWordleAchievements'> = wordleApi,
 ): Promise<TermoAchievementsReply> {
   const response = await apiService.getWordleAchievements(target.id, guildId);
   const overview: WordleAchievementsOverview = response.data;
@@ -177,7 +175,6 @@ export class TermoAchievementsCommand extends MarquinhosCommand {
           displayName: member?.displayName ?? user.displayName,
           avatarUrl: (member ?? user).displayAvatarURL(),
         },
-        api,
         interaction.options.getString('conquista') ?? undefined,
       );
       await interaction.editReply(reply);

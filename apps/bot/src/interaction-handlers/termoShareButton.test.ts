@@ -1,7 +1,19 @@
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { expect, it, mock, spyOn } from 'bun:test';
 import { ChannelType } from 'discord.js';
-import { TermoShareButtonHandler } from './termoShareButton';
+
+const apiStub = {
+  getWordleAchievements: async () => ({ data: {} }),
+};
+
+// Module mocks snapshot their exports at import time, so the mocked module
+// exports a stable wrapper that looks the stub up on every call. Tests keep
+// spying on the stub member.
+mock.module('@marquinhos/services/wordle/wordleApi', () => ({
+  getWordleAchievements: (...args: unknown[]) =>
+    (apiStub.getWordleAchievements as (...a: unknown[]) => unknown)(...args),
+}));
+
+const { TermoShareButtonHandler } = await import('./termoShareButton');
 
 it('does not publish another player’s preview', async () => {
   const send = mock(async () => undefined);
@@ -53,10 +65,7 @@ it('does not publish where the player lacks channel permission', async () => {
 });
 
 it('publishes the unlocked achievement only after confirmation', async () => {
-  const spy = spyOn(
-    MarquinhosApiService.prototype,
-    'getWordleAchievements',
-  ).mockResolvedValue({
+  const spy = spyOn(apiStub, 'getWordleAchievements').mockResolvedValue({
     data: {
       achievements: [
         {

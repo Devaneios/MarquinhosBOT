@@ -1,12 +1,12 @@
 import type { ResearchJobView } from '@marquinhos/contracts/http/routes/aiChat';
 import type { AiThreadChannel } from '@marquinhos/services/aiChat/aiThread';
+import * as aiChatApi from '@marquinhos/services/aiChat/api';
 import {
   followResearchJob,
   formatProgress,
   formatSources,
   formatStats,
 } from '@marquinhos/services/aiChat/researchProgress';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { describe, expect, it } from 'bun:test';
 
 function makeThread() {
@@ -48,7 +48,7 @@ function makeApi(responses: ResearchJobView[]) {
     getResearchJob: async () => ({
       data: responses[Math.min(call++, responses.length - 1)],
     }),
-  } as unknown as Pick<MarquinhosApiService, 'getResearchJob'>;
+  } as unknown as Pick<typeof aiChatApi, 'getResearchJob'>;
   return api;
 }
 
@@ -203,7 +203,7 @@ describe('followResearchJob', () => {
         if (call === 1) throw new Error('502 do proxy');
         return { data: job({ status: 'done', report: 'chegou o relatorio' }) };
       },
-    } as unknown as Pick<MarquinhosApiService, 'getResearchJob'>;
+    } as unknown as Pick<typeof aiChatApi, 'getResearchJob'>;
 
     const result = await followResearchJob(thread, 'job-1', {
       apiService: api,

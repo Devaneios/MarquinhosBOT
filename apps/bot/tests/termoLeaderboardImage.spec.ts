@@ -1,9 +1,22 @@
 import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
-import {
-  buildDailyLeaderboardAttachment,
-  sendTermoStatusBroadcast,
-} from '../src/commands/games/termoLeaderboardImage';
-import { MarquinhosApiService } from '../src/services/marquinhosApi';
+
+const wordleStub = {
+  getWordleLeaderboard: async () => ({ data: [], groupStreak: 0 }),
+  getWordleStats: async () => ({ data: {} }),
+};
+
+// Module mocks snapshot their exports at import time, so the mocked module
+// exports stable wrappers that look the stub up on every call. Tests keep
+// spying on the stub members.
+mock.module('@marquinhos/services/wordle/wordleApi', () => ({
+  getWordleLeaderboard: (...args: unknown[]) =>
+    (wordleStub.getWordleLeaderboard as (...a: unknown[]) => unknown)(...args),
+  getWordleStats: (...args: unknown[]) =>
+    (wordleStub.getWordleStats as (...a: unknown[]) => unknown)(...args),
+}));
+
+const { buildDailyLeaderboardAttachment, sendTermoStatusBroadcast } =
+  await import('../src/commands/games/termoLeaderboardImage');
 
 function fakeGuild(memberIds: string[]) {
   const members = new Map(
@@ -40,7 +53,7 @@ describe('buildDailyLeaderboardAttachment', () => {
 
   it('returns null when there are no leaderboard entries for the day', async () => {
     const getLeaderboardSpy = spyOn(
-      MarquinhosApiService.prototype,
+      wordleStub,
       'getWordleLeaderboard',
     ).mockResolvedValue({ data: [], groupStreak: 0 } as any);
 
@@ -55,7 +68,7 @@ describe('buildDailyLeaderboardAttachment', () => {
 
   it('ranks the given word date', async () => {
     const getLeaderboardSpy = spyOn(
-      MarquinhosApiService.prototype,
+      wordleStub,
       'getWordleLeaderboard',
     ).mockResolvedValue({ data: [], groupStreak: 0 } as any);
 
@@ -75,7 +88,7 @@ describe('buildDailyLeaderboardAttachment', () => {
 
   it('returns null when the guild cannot be resolved', async () => {
     const getLeaderboardSpy = spyOn(
-      MarquinhosApiService.prototype,
+      wordleStub,
       'getWordleLeaderboard',
     ).mockResolvedValue({
       data: [{ userId: 'u1', attempts: 3, solved: true }],
@@ -92,10 +105,7 @@ describe('buildDailyLeaderboardAttachment', () => {
   });
 
   it('returns null when the ranked player is no longer a member', async () => {
-    const spy = spyOn(
-      MarquinhosApiService.prototype,
-      'getWordleLeaderboard',
-    ).mockResolvedValue({
+    const spy = spyOn(wordleStub, 'getWordleLeaderboard').mockResolvedValue({
       data: [{ userId: 'departed', attempts: 3, solved: true }],
       groupStreak: 0,
     } as any);
@@ -115,7 +125,7 @@ describe('buildDailyLeaderboardAttachment', () => {
       })) as unknown as typeof fetch;
 
     const getLeaderboardSpy = spyOn(
-      MarquinhosApiService.prototype,
+      wordleStub,
       'getWordleLeaderboard',
     ).mockResolvedValue({
       data: [
@@ -137,7 +147,7 @@ describe('buildDailyLeaderboardAttachment', () => {
   });
 
   it('renders selected icons for ranked community members', async () => {
-    const spy = spyOn(MarquinhosApiService.prototype, 'getWordleLeaderboard')
+    const spy = spyOn(wordleStub, 'getWordleLeaderboard')
       .mockResolvedValueOnce({
         data: [{ userId: 'u1', attempts: 3, solved: true }],
         groupStreak: 0,
@@ -170,10 +180,7 @@ describe('sendTermoStatusBroadcast', () => {
   }
 
   it('does not publish if Discord membership cannot be verified', async () => {
-    const spy = spyOn(
-      MarquinhosApiService.prototype,
-      'getWordleLeaderboard',
-    ).mockResolvedValue({
+    const spy = spyOn(wordleStub, 'getWordleLeaderboard').mockResolvedValue({
       data: [{ userId: 'u1', attempts: 3, solved: true }],
       groupStreak: 0,
     } as any);
@@ -195,7 +202,7 @@ describe('sendTermoStatusBroadcast', () => {
 
   it('does not send and returns false when there is nothing to show yet', async () => {
     const getLeaderboardSpy = spyOn(
-      MarquinhosApiService.prototype,
+      wordleStub,
       'getWordleLeaderboard',
     ).mockResolvedValue({ data: [], groupStreak: 0 } as any);
 
@@ -218,16 +225,13 @@ describe('sendTermoStatusBroadcast', () => {
       })) as unknown as typeof fetch;
 
     const getLeaderboardSpy = spyOn(
-      MarquinhosApiService.prototype,
+      wordleStub,
       'getWordleLeaderboard',
     ).mockResolvedValue({
       data: [{ userId: 'u1', attempts: 3, solved: true }],
       groupStreak: 0,
     } as any);
-    const getStatsSpy = spyOn(
-      MarquinhosApiService.prototype,
-      'getWordleStats',
-    ).mockResolvedValue({
+    const getStatsSpy = spyOn(wordleStub, 'getWordleStats').mockResolvedValue({
       data: { wordDate: '2026-09-08', word: 'segredo' },
     } as any);
 

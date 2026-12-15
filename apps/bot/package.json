@@ -8,7 +8,7 @@
     "dev": "bun --watch src/index.ts",
     "build": "bun ../activity/achievement-art/render.ts build && bun run bundle",
     "typecheck": "tsc --noEmit",
-    "test": "NODE_ENV=test LOG_LEVEL=silent bun --no-env-file test --reporter=dots",
+    "test": "NODE_ENV=test LOG_LEVEL=silent bun --no-env-file test --isolate --reporter=dots",
     "register-commands": "bun run src/register-slash-commands.ts",
     "lint": "eslint 'src/**/*.ts'",
     "lint:fix": "eslint 'src/**/*.ts' --fix",

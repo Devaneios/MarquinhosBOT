@@ -1,11 +1,9 @@
 import { buildLevelEmbed } from '@marquinhos/formatters/level';
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { getUserLevel } from '@marquinhos/services/gamificationApi';
 import { logger } from '@marquinhos/utils/logger';
 import { Command } from '@sapphire/framework';
-
-const apiService = MarquinhosApiService.getInstance();
 
 export class LevelCommand extends MarquinhosCommand {
   public constructor(context: Command.LoaderContext) {
@@ -28,7 +26,7 @@ export class LevelCommand extends MarquinhosCommand {
     }
 
     try {
-      const userLevel = await apiService.getUserLevel(targetUser.id, guildId);
+      const userLevel = await getUserLevel(targetUser.id, guildId);
       if (!userLevel?.data) {
         await interaction.editReply(
           `${targetUser.username} ainda não possui níveis registrados.`,

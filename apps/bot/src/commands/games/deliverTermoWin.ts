@@ -1,5 +1,5 @@
 import type { WordleAnnouncementDelivery } from '@marquinhos/contracts/wordle';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as wordleApi from '@marquinhos/services/wordle/wordleApi';
 import { logger } from '@marquinhos/utils/logger';
 import type {
   APIEmbed,
@@ -15,7 +15,7 @@ import {
 } from './announceTermoWin';
 
 type DeliveryApi = Pick<
-  MarquinhosApiService,
+  typeof wordleApi,
   | 'claimWordleAnnouncementDelivery'
   | 'completeWordleAnnouncementDelivery'
   | 'releaseWordleAnnouncementDelivery'

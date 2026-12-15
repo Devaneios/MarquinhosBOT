@@ -1,11 +1,9 @@
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { getLeaderboard } from '@marquinhos/services/gamificationApi';
 import { baseEmbed } from '@marquinhos/utils/discord';
 import { logger } from '@marquinhos/utils/logger';
 import { Command } from '@sapphire/framework';
-
-const apiService = MarquinhosApiService.getInstance();
 
 export class LeaderboardCommand extends MarquinhosCommand {
   public constructor(context: Command.LoaderContext) {
@@ -27,7 +25,7 @@ export class LeaderboardCommand extends MarquinhosCommand {
     }
 
     try {
-      const leaderboard = await apiService.getLeaderboard(guildId, limit);
+      const leaderboard = await getLeaderboard(guildId, limit);
       if (!leaderboard?.data || leaderboard.data.length === 0) {
         await interaction.editReply('Nenhum usuário encontrado no ranking.');
         return;

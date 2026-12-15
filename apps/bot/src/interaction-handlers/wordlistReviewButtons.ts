@@ -5,7 +5,7 @@ import {
   WORDLIST_REVIEW_BUTTON_IDS,
 } from '@marquinhos/commands/admin/wordlistReviewResponse';
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { submitWordlistReviewDecision } from '@marquinhos/services/wordle/wordleApi';
 import { logger } from '@marquinhos/utils/logger';
 import {
   InteractionHandler,
@@ -16,8 +16,6 @@ import {
   MessageFlags,
   PermissionFlagsBits,
 } from 'discord.js';
-
-const api = MarquinhosApiService.getInstance();
 
 export class WordlistReviewButtonsHandler extends InteractionHandler {
   public constructor(ctx: InteractionHandler.LoaderContext) {
@@ -52,7 +50,7 @@ export class WordlistReviewButtonsHandler extends InteractionHandler {
       btn.customId === WORDLIST_REVIEW_BUTTON_IDS.remove ? 'remove' : 'keep';
 
     try {
-      const response = await api.submitWordlistReviewDecision(word, decision);
+      const response = await submitWordlistReviewDecision(word, decision);
       await btn.editReply({
         content: buildWordlistReviewContent(response.data),
         components: response.data.done ? [] : [buildWordlistReviewActionRow()],

@@ -3,7 +3,19 @@ import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope
 import type { WordleGuessResult } from '@marquinhos/contracts/http/routes/wordle/schemas';
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import {
+  claimWordleAnnouncementDelivery,
+  completeWordleAnnouncementDelivery,
+  getUserWordleSession,
+  getWordleAnnouncementDeliveries,
+  getWordleConfig,
+  getWordleStats,
+  recordWordlePresence,
+  releaseWordleAnnouncementDelivery,
+  submitWordleGuess,
+  validateWordleGuess,
+} from '@marquinhos/services/wordle/wordleApi';
+import { writeWordleDraft } from '@marquinhos/services/wordle/wordleDrafts';
 import { requireGuildMember } from '@marquinhos/utils/discord';
 import { logger } from '@marquinhos/utils/logger';
 import { Command } from '@sapphire/framework';
@@ -15,7 +27,6 @@ import {
 import { deliverTermoWinToDiscord } from './deliverTermoWin';
 import { buildKeyboardAttachment, buildTermoActionRow } from './termoResponse';
 
-const api = MarquinhosApiService.getInstance();
 const previousErrorInteractions = new Map<
   string,
   ChatInputCommandInteraction
@@ -44,7 +55,7 @@ export class TermoCommand extends MarquinhosCommand {
 
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
-    const configResponse = await api.getWordleConfig(interaction.guildId);
+    const configResponse = await getWordleConfig(interaction.guildId);
     const channelId = configResponse.data.channelId;
     if (!channelId) {
       await interaction.editReply({
@@ -84,15 +95,15 @@ export class TermoCommand extends MarquinhosCommand {
     const guess = interaction.options.getString('palpite', false)?.trim();
 
     if (!guess) {
-      await api
-        .recordWordlePresence(userId, interaction.guildId)
-        .catch((error: unknown) => {
+      await recordWordlePresence(userId, interaction.guildId).catch(
+        (error: unknown) => {
           logger.warn(
             `Termo: failed to record presence for user ${userId}`,
             error,
           );
-        });
-      const userAttemptsResponse = await api.getUserWordleSession(
+        },
+      );
+      const userAttemptsResponse = await getUserWordleSession(
         userId,
         interaction.guildId,
       );
@@ -118,7 +129,7 @@ export class TermoCommand extends MarquinhosCommand {
 
     let result: WordleGuessResult;
     try {
-      const response = await api.submitWordleGuess(
+      const response = await submitWordleGuess(
         interaction.user.id,
         interaction.guildId,
         guess,
@@ -159,7 +170,7 @@ export class TermoCommand extends MarquinhosCommand {
       try {
         // The guess response has no word date; select this user's latest pending win.
         const pending = (
-          await api.getWordleAnnouncementDeliveries(interaction.guildId)
+          await getWordleAnnouncementDeliveries(interaction.guildId)
         ).data;
         const win = pending
           .filter((item) => item.userId === userId)
@@ -175,7 +186,11 @@ export class TermoCommand extends MarquinhosCommand {
 
         await deliverTermoWinToDiscord({
           client: this.container.client,
-          api,
+          api: {
+            claimWordleAnnouncementDelivery,
+            completeWordleAnnouncementDelivery,
+            releaseWordleAnnouncementDelivery,
+          },
           guildId: interaction.guildId,
           userId,
           wordDate: win.wordDate,
@@ -211,10 +226,7 @@ export class TermoCommand extends MarquinhosCommand {
         await interaction.respond([]);
         return;
       }
-      const response = await api.validateWordleGuess(
-        interaction.guildId,
-        guess,
-      );
+      const response = await validateWordleGuess(interaction.guildId, guess);
       const result = response.data;
       if (!result.valid) {
         await interaction.respond([]);
@@ -241,8 +253,8 @@ export class TermoCommand extends MarquinhosCommand {
       // A draft cell holds one UTF-16 unit; anything else cannot be a guess.
       if (letters.some((letter) => letter.length !== 1)) return;
       const [daily, session] = await Promise.all([
-        api.getWordleStats(guildId),
-        api.getUserWordleSession(userId, guildId),
+        getWordleStats(guildId),
+        getUserWordleSession(userId, guildId),
       ]);
       if (!isLatestRequest()) return;
       const wordLength = daily.data.wordLength;
@@ -252,7 +264,7 @@ export class TermoCommand extends MarquinhosCommand {
         (_, index) => letters[index] ?? '',
       );
       if (oversized) cells[wordLength - 1] = '';
-      await api.writeWordleDraft(
+      await writeWordleDraft(
         userId,
         guildId,
         {

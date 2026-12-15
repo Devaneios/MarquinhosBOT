@@ -3,7 +3,7 @@ import {
   isAiThread,
   type AiThreadMessage,
 } from '@marquinhos/services/aiChat/aiThreadMessage';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as aiChatApi from '@marquinhos/services/aiChat/api';
 import { describe, expect, it } from 'bun:test';
 
 const BOT_ID = 'bot-1';
@@ -58,7 +58,7 @@ function makeApi(reply = 'porque sim.') {
       calls.push(body);
       return { data: { status: 'ok', reply, format: 'text' } };
     },
-  } as unknown as Pick<MarquinhosApiService, 'askInThread'>;
+  } as unknown as Pick<typeof aiChatApi, 'askInThread'>;
   return { api, calls };
 }
 

@@ -1,5 +1,5 @@
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as threadSubscriptionsApi from '@marquinhos/services/threadSubscriptionsApi';
 import { logger } from '@marquinhos/utils/logger';
 import { Listener } from '@sapphire/framework';
 import {
@@ -14,7 +14,7 @@ import {
   type ThreadChannel,
 } from 'discord.js';
 
-type Subscribers = Pick<MarquinhosApiService, 'threadSubscribers'>;
+type Subscribers = Pick<typeof threadSubscriptionsApi, 'threadSubscribers'>;
 
 /** Only new public threads qualify. A failed lookup never authorizes a public ping. */
 export async function notifySubscribers(
@@ -98,10 +98,6 @@ export class ThreadCreateListener extends Listener<typeof Events.ThreadCreate> {
     super(context, { event: Events.ThreadCreate });
   }
   override async run(thread: ThreadChannel, newlyCreated: boolean) {
-    await notifySubscribers(
-      thread,
-      newlyCreated,
-      MarquinhosApiService.getInstance(),
-    );
+    await notifySubscribers(thread, newlyCreated, threadSubscriptionsApi);
   }
 }

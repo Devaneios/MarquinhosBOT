@@ -1,6 +1,6 @@
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
 import { alertMode } from '@marquinhos/contracts/http/routes/threadSubscriptions';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { threadSubscriptions } from '@marquinhos/services/threadSubscriptionsApi';
 import { parentTypes, showTopics, topicModal } from '@marquinhos/ui/topics';
 import { logger } from '@marquinhos/utils/logger';
 import {
@@ -37,7 +37,7 @@ export class TopicPanelHandler extends InteractionHandler {
       const [, , guildId, channelId] = i.customId.split(':');
       await i.deferUpdate();
       try {
-        await MarquinhosApiService.getInstance().threadSubscriptions({
+        await threadSubscriptions({
           guildId,
           userId: i.user.id,
           change: { channelIds: [channelId], mode: null },

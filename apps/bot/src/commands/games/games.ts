@@ -8,7 +8,10 @@ import {
 import { GameUtils } from '@marquinhos/game/core/GameUtils';
 import { commandDefinitions } from '@marquinhos/lib/commandDefinitions';
 import { MarquinhosCommand } from '@marquinhos/lib/MarquinhosCommand';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import {
+  getLeaderboard,
+  getUserGameStats,
+} from '@marquinhos/services/gamificationApi';
 import { logger } from '@marquinhos/utils/logger';
 import { Command } from '@sapphire/framework';
 import {
@@ -19,8 +22,6 @@ import {
   StringSelectMenuBuilder,
   StringSelectMenuOptionBuilder,
 } from 'discord.js';
-
-const apiService = MarquinhosApiService.getInstance();
 
 import { BlackjackGame } from '@marquinhos/game/casino/blackjack';
 import { DiceGame } from '@marquinhos/game/casino/dice';
@@ -277,7 +278,7 @@ async function showStats(interaction: ChatInputCommandInteraction) {
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
   try {
-    const response = await apiService.getUserGameStats(userId, guildId);
+    const response = await getUserGameStats(userId, guildId);
     const data = response?.data;
     if (!data) {
       await interaction.editReply('Não foi possível buscar suas estatísticas.');
@@ -334,7 +335,7 @@ async function showRanking(interaction: ChatInputCommandInteraction) {
   await interaction.deferReply();
 
   try {
-    const response = await apiService.getLeaderboard(guildId, 10);
+    const response = await getLeaderboard(guildId, 10);
     if (!response?.data || response.data.length === 0) {
       await interaction.editReply('Nenhum jogador encontrado no ranking.');
       return;

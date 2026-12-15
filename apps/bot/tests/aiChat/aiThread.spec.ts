@@ -5,7 +5,7 @@ import {
   type AiThreadChannel,
   type ThreadSendPayload,
 } from '@marquinhos/services/aiChat/aiThread';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as aiChatApi from '@marquinhos/services/aiChat/api';
 import { describe, expect, it } from 'bun:test';
 import type { EmbedBuilder } from 'discord.js';
 
@@ -38,10 +38,10 @@ function makeThread(overrides: Partial<AiThreadChannel> = {}): FakeThread {
 
 function makeApi(
   data: Record<string, unknown>,
-): Pick<MarquinhosApiService, 'askInThread'> {
+): Pick<typeof aiChatApi, 'askInThread'> {
   return {
     askInThread: async () => ({ data }),
-  } as unknown as Pick<MarquinhosApiService, 'askInThread'>;
+  } as unknown as Pick<typeof aiChatApi, 'askInThread'>;
 }
 
 function embedOf(payload: ThreadSendPayload) {
@@ -138,7 +138,7 @@ describe('runThreadTurn', () => {
         payload = body;
         return { data: okData };
       },
-    } as unknown as Pick<MarquinhosApiService, 'askInThread'>;
+    } as unknown as Pick<typeof aiChatApi, 'askInThread'>;
 
     await runThreadTurn(thread, 'user-1', 'quanto é 2+2?', api);
 
@@ -160,7 +160,7 @@ describe('runThreadTurn', () => {
         payload = body;
         return { data: okData };
       },
-    } as unknown as Pick<MarquinhosApiService, 'askInThread'>;
+    } as unknown as Pick<typeof aiChatApi, 'askInThread'>;
 
     await runThreadTurn(thread, 'user-1', 'oi', api);
 
@@ -182,7 +182,7 @@ describe('runThreadTurn', () => {
         await new Promise((resolve) => setTimeout(resolve, 40));
         return { data: okData };
       },
-    } as unknown as Pick<MarquinhosApiService, 'askInThread'>;
+    } as unknown as Pick<typeof aiChatApi, 'askInThread'>;
 
     await runThreadTurn(thread, 'user-1', 'oi', api, 10);
 
@@ -225,7 +225,7 @@ describe('runThreadTurn', () => {
       askInThread: async () => {
         throw new Error('network down');
       },
-    } as unknown as Pick<MarquinhosApiService, 'askInThread'>;
+    } as unknown as Pick<typeof aiChatApi, 'askInThread'>;
 
     await runThreadTurn(thread, 'user-1', 'oi', api);
 
@@ -241,7 +241,7 @@ describe('runThreadTurn', () => {
         called = true;
         return { data: okData };
       },
-    } as unknown as Pick<MarquinhosApiService, 'askInThread'>;
+    } as unknown as Pick<typeof aiChatApi, 'askInThread'>;
 
     await runThreadTurn(thread, 'user-1', 'oi', api);
 

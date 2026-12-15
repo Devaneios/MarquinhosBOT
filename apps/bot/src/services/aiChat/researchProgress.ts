@@ -3,11 +3,11 @@ import type {
   ResearchSource,
   ResearchStats,
 } from '@marquinhos/contracts/http/routes/aiChat';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
 import { getErrorMessage } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
 import { sleep } from '@marquinhos/utils/sleep';
 import { sendThreadReply, type AiThreadChannel } from './aiThread';
+import * as aiChatApi from './api';
 import { ERROR_FALLBACK_POOL } from './cannedPools';
 
 export const POLL_INTERVAL_MS = 5000;
@@ -59,7 +59,7 @@ export function formatStats(stats: ResearchStats): string {
 }
 
 export interface PollDeps {
-  apiService?: Pick<MarquinhosApiService, 'getResearchJob'>;
+  apiService?: Pick<typeof aiChatApi, 'getResearchJob'>;
   pollIntervalMs?: number;
   timeoutMs?: number;
   now?: () => number;
@@ -79,7 +79,7 @@ export async function followResearchJob(
   jobId: string,
   deps: PollDeps = {},
 ): Promise<ResearchJobView | null> {
-  const apiService = deps.apiService ?? MarquinhosApiService.getInstance();
+  const apiService = deps.apiService ?? aiChatApi;
   const pollIntervalMs = deps.pollIntervalMs ?? POLL_INTERVAL_MS;
   const timeoutMs = deps.timeoutMs ?? POLL_TIMEOUT_MS;
   const now = deps.now ?? Date.now;

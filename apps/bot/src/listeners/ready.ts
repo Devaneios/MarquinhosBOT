@@ -13,7 +13,21 @@ import { env } from '@marquinhos/config/environment';
 import { GuildConfig } from '@marquinhos/config/guild';
 import { getBicho } from '@marquinhos/lib/bichoStatus';
 import { TermoBroadcastTracker } from '@marquinhos/lib/termoBroadcastTracker';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { getVoicePresence } from '@marquinhos/services/activityApi';
+import {
+  claimWordleAnnouncementDelivery,
+  claimWordleNotification,
+  completeWordleAnnouncementDelivery,
+  getWordleAnnouncementDeliveries,
+  getWordleConfig,
+  getWordleDayGuesses,
+  getWordleGallery,
+  getWordleStats,
+  preloadWordleConfigs,
+  releaseWordleAnnouncementDelivery,
+  rotateDailyWord,
+  settleWordleNotification,
+} from '@marquinhos/services/wordle/wordleApi';
 import {
   buildCrosswordImage,
   buildWordHiddenPreviewImage,
@@ -39,8 +53,6 @@ import {
 } from './readySchedulers';
 import { startWednesdayImageScheduler } from './wednesdayImageScheduler';
 
-const api = MarquinhosApiService.getInstance();
-
 export { stopReadySchedulers };
 
 export class ReadyListener extends Listener<typeof Events.ClientReady> {
@@ -54,7 +66,7 @@ export class ReadyListener extends Listener<typeof Events.ClientReady> {
       logger.info(`Logged in as ${client.user.tag}`);
       logger.info('Marquinhos™ is online!');
       try {
-        await api.preloadWordleConfigs([...client.guilds.cache.keys()]);
+        await preloadWordleConfigs([...client.guilds.cache.keys()]);
       } catch (error) {
         logger.warn('Terminhos: failed preloading wordle configs', error);
         reportError(error, {
@@ -64,7 +76,7 @@ export class ReadyListener extends Listener<typeof Events.ClientReady> {
       }
       startBichoGame(client);
       if (env.NODE_ENV === 'development') return;
-      startActivityVoice(client, api);
+      startActivityVoice(client, { getVoicePresence });
       startTermoScheduler(client);
       startTermoStatsBroadcast(client);
       startTermoWinAnnouncer(client);
@@ -88,7 +100,7 @@ function startTermoCommunityNotifications(client: Client<true>): void {
           for (let i = 0; i < 5; i++) {
             const sent = await deliverWordleNotification(
               guildId,
-              api,
+              { claimWordleNotification, settleWordleNotification },
               async (channelId) => {
                 const channel = await guild.channels.fetch(channelId);
                 if (
@@ -104,7 +116,7 @@ function startTermoCommunityNotifications(client: Client<true>): void {
                   return null;
                 return channel;
               },
-              async (week) => (await api.getWordleGallery(guildId, week)).data,
+              async (week) => (await getWordleGallery(guildId, week)).data,
             );
             if (!sent) break;
           }
@@ -161,7 +173,7 @@ async function rotateTermoWord(client: Client<true>): Promise<void> {
 
     for (const [guildId] of guilds) {
       try {
-        const cfgRes = await api.getWordleConfig(guildId);
+        const cfgRes = await getWordleConfig(guildId);
         const channelId = cfgRes.data.channelId;
         if (!channelId) continue;
 
@@ -181,7 +193,7 @@ async function rotateTermoWord(client: Client<true>): Promise<void> {
             retries: 0,
           });
 
-        const result = await api.rotateDailyWord(guildId);
+        const result = await rotateDailyWord(guildId);
         const data = result.data;
 
         const shortTrashTalks = [
@@ -276,7 +288,7 @@ async function sendTermoCrossword(
   date: string,
 ): Promise<string | undefined> {
   try {
-    const response = await api.getWordleDayGuesses(guildId, date);
+    const response = await getWordleDayGuesses(guildId, date);
     const data = response.data;
     if (!data) return undefined;
 
@@ -397,11 +409,11 @@ async function broadcastTermoStats(client: Client<true>): Promise<void> {
 
   for (const [guildId] of guilds) {
     try {
-      const cfgRes = await api.getWordleConfig(guildId);
+      const cfgRes = await getWordleConfig(guildId);
       const channelId = cfgRes.data.channelId;
       if (!channelId) continue;
 
-      const statsRes = await api.getWordleStats(guildId);
+      const statsRes = await getWordleStats(guildId);
       const stats = statsRes.data;
 
       if (!stats || !broadcastTracker.hasNews(guildId, stats)) continue;
@@ -428,11 +440,11 @@ async function broadcastTermoWins(client: Client<true>): Promise<void> {
 
   for (const [guildId] of guilds) {
     try {
-      const cfgRes = await api.getWordleConfig(guildId);
+      const cfgRes = await getWordleConfig(guildId);
       const channelId = cfgRes.data.channelId;
       if (!channelId) continue;
 
-      const winsRes = await api.getWordleAnnouncementDeliveries(guildId);
+      const winsRes = await getWordleAnnouncementDeliveries(guildId);
       const wins = winsRes.data;
       if (!wins || wins.length === 0) continue;
 
@@ -447,7 +459,11 @@ async function broadcastTermoWins(client: Client<true>): Promise<void> {
 
           await deliverTermoWinToDiscord({
             client,
-            api,
+            api: {
+              claimWordleAnnouncementDelivery,
+              completeWordleAnnouncementDelivery,
+              releaseWordleAnnouncementDelivery,
+            },
             guildId,
             userId: win.userId,
             wordDate: win.wordDate,

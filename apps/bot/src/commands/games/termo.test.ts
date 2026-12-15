@@ -20,10 +20,39 @@ const apiStub = {
     return { data: { status: 'saved' } };
   },
   validateWordleGuess: async () => ({ data: { valid: true } }),
+  getWordleAnnouncementDeliveries: async () => ({ data: [] as unknown[] }),
+  submitWordleGuess: async () => ({ data: {} }),
+  claimWordleAnnouncementDelivery: async () => ({ data: null }),
+  completeWordleAnnouncementDelivery: async () => ({ data: {} }),
+  releaseWordleAnnouncementDelivery: async () => ({ data: {} }),
 };
 
-mock.module('@marquinhos/services/marquinhosApi', () => ({
-  MarquinhosApiService: { getInstance: () => apiStub },
+// Module mocks snapshot their exports at import time, so the mocked module
+// exports stable wrappers that look the stub up on every call. Tests keep
+// swapping stub members mid-test.
+const delegate =
+  <K extends keyof typeof apiStub>(name: K) =>
+  (...args: unknown[]) =>
+    (apiStub[name] as (...a: unknown[]) => unknown)(...args);
+
+mock.module('@marquinhos/services/wordle/wordleApi', () => ({
+  getWordleConfig: delegate('getWordleConfig'),
+  recordWordlePresence: delegate('recordWordlePresence'),
+  getWordleStats: delegate('getWordleStats'),
+  getUserWordleSession: delegate('getUserWordleSession'),
+  validateWordleGuess: delegate('validateWordleGuess'),
+  getWordleAnnouncementDeliveries: delegate('getWordleAnnouncementDeliveries'),
+  submitWordleGuess: delegate('submitWordleGuess'),
+  claimWordleAnnouncementDelivery: delegate('claimWordleAnnouncementDelivery'),
+  completeWordleAnnouncementDelivery: delegate(
+    'completeWordleAnnouncementDelivery',
+  ),
+  releaseWordleAnnouncementDelivery: delegate(
+    'releaseWordleAnnouncementDelivery',
+  ),
+}));
+mock.module('@marquinhos/services/wordle/wordleDrafts', () => ({
+  writeWordleDraft: delegate('writeWordleDraft'),
 }));
 mock.module('@marquinhos/config/developmentScope', () => ({
   isDevelopmentChannelAllowed: () => true,

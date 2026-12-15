@@ -1,5 +1,5 @@
 import { expireSessionMessage } from '@marquinhos/lib/gameLifecycle';
-import { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import { postGameResult } from '@marquinhos/services/gamificationApi';
 import { reportError } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
 import { randomUUID } from 'crypto';
@@ -13,8 +13,6 @@ import {
   GameState,
   GameType,
 } from './GameTypes';
-
-const apiService = MarquinhosApiService.getInstance();
 
 export interface GameDebugInfo {
   activeSessions: number;
@@ -158,7 +156,7 @@ export class GameManager {
     this.endSession(sessionId);
 
     try {
-      await apiService.postGameResult({
+      await postGameResult({
         sessionId,
         guildId: session.guildId,
         gameType: session.type,

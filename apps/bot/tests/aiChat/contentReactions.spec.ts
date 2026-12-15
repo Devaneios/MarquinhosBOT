@@ -1,6 +1,6 @@
 import { GuildConfig } from '@marquinhos/config/guild';
 import { handleContentReaction } from '@marquinhos/services/aiChat/contentReactions';
-import type { MarquinhosApiService } from '@marquinhos/services/marquinhosApi';
+import * as emojiReactionsApi from '@marquinhos/services/emojiReactionsApi';
 import { describe, expect, it } from 'bun:test';
 
 function makeMessage(
@@ -21,7 +21,7 @@ function makeMessage(
 function makeApiService(emojis: string[]) {
   return {
     chooseEmojiReactions: async () => ({ data: { emojis } }),
-  } as unknown as Pick<MarquinhosApiService, 'chooseEmojiReactions'>;
+  } as unknown as Pick<typeof emojiReactionsApi, 'chooseEmojiReactions'>;
 }
 
 describe('handleContentReaction', () => {
@@ -42,7 +42,7 @@ describe('handleContentReaction', () => {
         called = true;
         return { data: { emojis: ['😂'] } };
       },
-    } as unknown as Pick<MarquinhosApiService, 'chooseEmojiReactions'>;
+    } as unknown as Pick<typeof emojiReactionsApi, 'chooseEmojiReactions'>;
 
     await handleContentReaction(message, apiService);
 
@@ -56,7 +56,7 @@ describe('handleContentReaction', () => {
       chooseEmojiReactions: async () => {
         throw new Error('network down');
       },
-    } as unknown as Pick<MarquinhosApiService, 'chooseEmojiReactions'>;
+    } as unknown as Pick<typeof emojiReactionsApi, 'chooseEmojiReactions'>;
 
     await expect(
       handleContentReaction(message, apiService),

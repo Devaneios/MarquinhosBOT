@@ -24,6 +24,8 @@
 
 **Community participation**: a user's dated presence in a guild. It drives community rankings and features while the game answer and player session stay global.
 
+**Draft**: a player's persisted in-progress answer rows, written with optimistic revisions so a stale writer cannot silently overwrite a newer one. A draft does not reveal whether it matches the answer. It is distinct from an accepted guess.
+
 **Cutover receipt**: the verified source tag, cutoff date, and preservation digest written after the standalone cutover transaction succeeds. API startup requires the receipt before catalog writes, draft settlement, or maintenance.
 
 **Streak carryover**: the saved current/best streak and last solved date at cutover. New global sessions extend the old streak through consecutive dates; a genuine gap expires its current run while retaining its best value.
