@@ -1,8 +1,8 @@
-import { PresenceGame } from '@/platform/discord/presenceContext';
+import { PresenceGame, PublishGame } from '@/platform/discord/presenceContext';
 import { useRichPresence } from '@/platform/discord/useRichPresence';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import type { GameId } from '@marquinhos/contracts/activity/gameId';
-import { useState, type ReactNode } from 'react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Report, type BoardReport } from './useGameStatus';
 
@@ -11,7 +11,25 @@ type Props = { game: GameId; room?: boolean; children: ReactNode };
 /** Owns one presence clock per game route, including changes of game within a room. */
 export function GamePresence(props: Props) {
   const [board, report] = useState<BoardReport | null>(null);
+  const publish = useContext(PublishGame);
+  const ctx = useRoomConnectionContext();
+  const role = props.room
+    ? ctx?.connectionState === 'connected'
+      ? ctx.role
+      : null
+    : board?.offline
+      ? null
+      : board?.spectator
+        ? 'spectator'
+        : board?.capacity
+          ? 'player'
+          : 'solo';
   const game = props.game;
+  useEffect(() => {
+    if (!publish || !role) return;
+    publish({ game, role });
+    return () => publish(null);
+  }, [game, role, publish]);
   return (
     <PresenceGame.Provider
       value={{ game, occupied: board?.occupied, capacity: board?.capacity }}

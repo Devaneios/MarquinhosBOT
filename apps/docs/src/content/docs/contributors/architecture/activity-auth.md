@@ -43,11 +43,15 @@ Each game has a 1024 × 1024 PNG in `apps/activity/public/presence`. Production 
 
 Colyseus sends the optional `maxPlayers` field on the server-to-client `room_state` event. It reflects the room adapter's seat limit, including per-session overrides. Only members with role `player` count toward `party.size`. Spectators and queued users can see the same occupancy. Standalone multiplayer boards use their own seat list or Pong ruleset. Older servers without a capacity still display the game and timer. Solo games omit occupancy.
 
-### Shared presence service
+### Jogando agora
+
+Open **Jogando agora** from the hub header. Its modal shows the other participants who share their game. **Compartilhar meu jogo** is off by default. The preference is local to the device, Discord user and guild. Enabling it shares the game and role with participants of this Activity instance and contributes to anonymous player counts in the voice channel. Discord's own profile sharing settings are independent. The hub resolves names through the SDK's participant list. **Jogar** opens a fresh game view. **Ver salas** opens the room browser, where normal admission rules apply.
 
 `POST /api/activities/presence` accepts an Activity token, guild ID, instance ID and either a game and role or null to withdraw. The API verifies the token and guild membership and uses the existing Discord application ID and bot token to [check the application instance](https://docs.discord.com/developers/resources/application#get-application-activity-instance). Only Discord supplies the user and channel identifiers used for publication. Instance verification is cached for five seconds. Game and role are self-reported and never grant seats, rewards or permissions.
 
 The hub refreshes every ten seconds. Active sharing refreshes every fifteen seconds and on transitions. Entries expire after 45 seconds without a refresh. Redis shares them across API replicas. A single development process can use the in-memory cache. A failed verification hides stale entries and retries automatically. The standalone SDK mock skips this network flow. Presence has a separate rate limit so polling cannot use the game session budget.
+
+### Automatic voice channel status
 
 The production bot polls `POST /api/activities/presence/voice` every fifteen seconds with bot authentication. The response contains only channel IDs and counts by game, excluding spectators and waiting players. Restrict eligible channels using Discord permission overrides. The bot needs View Channel and Set Voice Channel Status plus Manage Channels when disconnected from voice. It never joins voice to update a status. A guild with no eligible channels is skipped.
 
