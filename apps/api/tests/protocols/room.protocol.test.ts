@@ -61,7 +61,10 @@ describe('room protocol', () => {
     const seated = await nextMessage<RoomState>(
       guest,
       'room_state',
-      (state) => (state as RoomState).members.length === 2,
+      (state) => {
+        const roomState = state as RoomState;
+        return roomState.members.length === 2 && roomState.matchInProgress;
+      },
     );
     expect(seated.matchInProgress).toBe(true);
 
