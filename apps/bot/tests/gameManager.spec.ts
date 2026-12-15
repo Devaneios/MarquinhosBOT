@@ -4,25 +4,19 @@ import {
   describe,
   expect,
   it,
-  mock,
   type Mock,
   spyOn,
 } from 'bun:test';
 import type { GameManager } from '../src/game/core/GameManager';
 import { GameState, GameType } from '../src/game/core/GameTypes';
 import * as errorHandling from '../src/utils/errorHandling';
+import { mockModuleWithStub } from './helpers/mockModuleWithStub';
 
 const gamificationStub = {
   postGameResult: async () => ({ data: {} }),
 };
 
-// Module mocks snapshot their exports at import time, so the mocked module
-// exports a stable wrapper that looks the stub up on every call. Tests keep
-// spying on the stub member.
-mock.module('@marquinhos/services/gamificationApi', () => ({
-  postGameResult: (...args: unknown[]) =>
-    (gamificationStub.postGameResult as (...a: unknown[]) => unknown)(...args),
-}));
+mockModuleWithStub('@marquinhos/services/gamificationApi', gamificationStub);
 
 const { GameManager } = await import('../src/game/core/GameManager');
 

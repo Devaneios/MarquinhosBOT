@@ -1,5 +1,6 @@
 import { describe, expect, it, mock } from 'bun:test';
 import type { AutocompleteInteraction } from 'discord.js';
+import { mockModuleWithStub } from '../../../tests/helpers/mockModuleWithStub';
 
 process.env.MARQUINHOS_TOKEN = 'test-token';
 process.env.MARQUINHOS_CLIENT_ID = 'test-client';
@@ -15,10 +16,6 @@ const apiStub = {
     data: { wordDate: '2026-10-29', wordLength: 5 },
   }),
   getUserWordleSession: async () => ({ data: null }),
-  writeWordleDraft: async (...args: unknown[]) => {
-    writes.push(args.slice(0, 3));
-    return { data: { status: 'saved' } };
-  },
   validateWordleGuess: async () => ({ data: { valid: true } }),
   getWordleAnnouncementDeliveries: async () => ({ data: [] as unknown[] }),
   submitWordleGuess: async () => ({ data: {} }),
@@ -26,34 +23,15 @@ const apiStub = {
   completeWordleAnnouncementDelivery: async () => ({ data: {} }),
   releaseWordleAnnouncementDelivery: async () => ({ data: {} }),
 };
+const draftsStub = {
+  writeWordleDraft: async (...args: unknown[]) => {
+    writes.push(args.slice(0, 3));
+    return { data: { status: 'saved' } };
+  },
+};
 
-// Module mocks snapshot their exports at import time, so the mocked module
-// exports stable wrappers that look the stub up on every call. Tests keep
-// swapping stub members mid-test.
-const delegate =
-  <K extends keyof typeof apiStub>(name: K) =>
-  (...args: unknown[]) =>
-    (apiStub[name] as (...a: unknown[]) => unknown)(...args);
-
-mock.module('@marquinhos/services/wordle/wordleApi', () => ({
-  getWordleConfig: delegate('getWordleConfig'),
-  recordWordlePresence: delegate('recordWordlePresence'),
-  getWordleStats: delegate('getWordleStats'),
-  getUserWordleSession: delegate('getUserWordleSession'),
-  validateWordleGuess: delegate('validateWordleGuess'),
-  getWordleAnnouncementDeliveries: delegate('getWordleAnnouncementDeliveries'),
-  submitWordleGuess: delegate('submitWordleGuess'),
-  claimWordleAnnouncementDelivery: delegate('claimWordleAnnouncementDelivery'),
-  completeWordleAnnouncementDelivery: delegate(
-    'completeWordleAnnouncementDelivery',
-  ),
-  releaseWordleAnnouncementDelivery: delegate(
-    'releaseWordleAnnouncementDelivery',
-  ),
-}));
-mock.module('@marquinhos/services/wordle/wordleDrafts', () => ({
-  writeWordleDraft: delegate('writeWordleDraft'),
-}));
+mockModuleWithStub('@marquinhos/services/wordle/wordleApi', apiStub);
+mockModuleWithStub('@marquinhos/services/wordle/wordleDrafts', draftsStub);
 mock.module('@marquinhos/config/developmentScope', () => ({
   isDevelopmentChannelAllowed: () => true,
 }));

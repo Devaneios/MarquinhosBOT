@@ -1,19 +1,12 @@
 import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
+import { mockModuleWithStub } from './helpers/mockModuleWithStub';
 
 const wordleStub = {
   getWordleLeaderboard: async () => ({ data: [], groupStreak: 0 }),
   getWordleStats: async () => ({ data: {} }),
 };
 
-// Module mocks snapshot their exports at import time, so the mocked module
-// exports stable wrappers that look the stub up on every call. Tests keep
-// spying on the stub members.
-mock.module('@marquinhos/services/wordle/wordleApi', () => ({
-  getWordleLeaderboard: (...args: unknown[]) =>
-    (wordleStub.getWordleLeaderboard as (...a: unknown[]) => unknown)(...args),
-  getWordleStats: (...args: unknown[]) =>
-    (wordleStub.getWordleStats as (...a: unknown[]) => unknown)(...args),
-}));
+mockModuleWithStub('@marquinhos/services/wordle/wordleApi', wordleStub);
 
 const { buildDailyLeaderboardAttachment, sendTermoStatusBroadcast } =
   await import('../src/commands/games/termoLeaderboardImage');

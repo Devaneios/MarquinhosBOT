@@ -1,17 +1,12 @@
 import { expect, it, mock, spyOn } from 'bun:test';
 import { ChannelType } from 'discord.js';
+import { mockModuleWithStub } from '../../tests/helpers/mockModuleWithStub';
 
 const apiStub = {
   getWordleAchievements: async () => ({ data: {} }),
 };
 
-// Module mocks snapshot their exports at import time, so the mocked module
-// exports a stable wrapper that looks the stub up on every call. Tests keep
-// spying on the stub member.
-mock.module('@marquinhos/services/wordle/wordleApi', () => ({
-  getWordleAchievements: (...args: unknown[]) =>
-    (apiStub.getWordleAchievements as (...a: unknown[]) => unknown)(...args),
-}));
+mockModuleWithStub('@marquinhos/services/wordle/wordleApi', apiStub);
 
 const { TermoShareButtonHandler } = await import('./termoShareButton');
 
