@@ -191,7 +191,7 @@ async function main() {
   if (action === 'test') {
     const build = await compose(['build', 'tests']);
     return (
-      // No --no-deps: the suites need the postgres service running.
+      // No --no-deps: the suites need the PostgreSQL service running.
       build.code || (await compose(['run', '--rm', 'tests'])).code
     );
   }

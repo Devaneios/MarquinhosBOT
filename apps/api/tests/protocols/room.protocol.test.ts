@@ -53,6 +53,7 @@ describe('room protocol', () => {
       hostUserId: 'user-a',
       queueEnabled: false,
       matchInProgress: false,
+      maxPlayers: 2,
       members: [{ userId: 'user-a', role: 'player' }],
     });
 

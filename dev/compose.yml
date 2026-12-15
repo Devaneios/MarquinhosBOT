@@ -142,9 +142,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     environment:
       NODE_ENV: test
       TEST_DATABASE_URL: postgres://marquinhos:marquinhos@postgres:5432/marquinhos
+      TEST_REDIS_URL: redis://redis:6379
       MARQUINHOS_TOKEN: test-token
       MARQUINHOS_CLIENT_ID: test-client
       MARQUINHOS_API_KEY: test-key
@@ -154,6 +157,15 @@ services:
       VITE_DISCORD_CLIENT_ID: test-client
     tmpfs:
       - /tmp
+
+  redis:
+    image: redis:7-alpine
+    profiles: [test]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
 volumes:
   postgres-data:

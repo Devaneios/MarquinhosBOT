@@ -112,9 +112,10 @@ Run these from the repository root.
 | Run all pipeline checks                 | `pnpm run check:pipeline` |
 | Build the apps                         | `pnpm run build`        |
 
-`dev:test` uses dummy credentials and disposable test databases, so you don't
-need a Discord login or a working tunnel to run it. Running workspace tests on
-the host needs PostgreSQL and some native bot dependencies. See
+`dev:test` runs the full Turbo test suite plus the gateway checks in Docker,
+using dummy credentials and disposable test databases. You don't need a Discord
+login or a working tunnel. Running workspace tests on the host needs PostgreSQL
+and some native bot dependencies. See
 [Run workspace checks](docs/local-development.md#run-workspace-checks) for that
 setup and the full CI command list.
 

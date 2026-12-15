@@ -2,14 +2,12 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 
-// The development image has Bun and the installed workspace, without pnpm.
-// Keep each app in its own process so database preloads never share teardown.
+// Keep the workspace and gateway suites in separate processes. The workspace
+// suite runs app and shared-package tests; the gateway suite owns its Vite app.
 const results = await Promise.all(
   [
+    [root, 'test'],
     [root, 'test:dev'],
-    [resolve(root, 'apps/api'), 'test'],
-    [resolve(root, 'apps/bot'), 'test'],
-    [resolve(root, 'apps/activity'), 'test'],
   ].map(
     ([cwd, script]) =>
       Bun.spawn(['bun', 'run', script], {

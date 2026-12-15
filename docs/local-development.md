@@ -130,6 +130,11 @@ Compose PostgreSQL service;
 Discord login and the tunnel are not needed. Gateway tests run outside the
 Activity's happy-dom browser mocks so they exercise real network sockets.
 
+`dev:test` also runs the root Turbo workspace suite, including shared-package
+tests. Compose starts PostgreSQL and Redis, supplies dummy test credentials,
+and runs the tests against isolated test databases. This gives the full suite
+without installing PostgreSQL or Redis on the host.
+
 For live acceptance, use two Discord accounts to authenticate, join the same
 game room, exchange moves, and reconnect. Test a `/dev-*` command, an AI mention,
 and an AI thread reply in the test channel. Check that the bot ignores messages

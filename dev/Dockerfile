@@ -12,6 +12,9 @@ RUN --mount=type=cache,id=marquinhos-dev-pnpm,target=/pnpm/store \
     HUSKY=0 pnpm install --frozen-lockfile --store-dir=/pnpm/store
 
 FROM oven/bun:1.4.2-debian
+COPY --from=deps /usr/local/bin/node /usr/local/bin/node
+COPY --from=deps /usr/local/lib/node_modules/pnpm /usr/local/lib/node_modules/pnpm
+RUN ln -s ../lib/node_modules/pnpm/bin/pnpm.mjs /usr/local/bin/pnpm
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 make g++ pkg-config curl ffmpeg docker-cli \
     libpixman-1-dev libcairo2-dev libpango1.0-dev libgif-dev libjpeg-dev \
