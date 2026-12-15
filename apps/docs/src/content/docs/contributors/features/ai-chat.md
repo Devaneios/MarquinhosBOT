@@ -3,6 +3,8 @@ title: AI chat and research
 description: How Discord questions get answers and how research keeps running after an interaction expires.
 ---
 
+AI features are disabled by default. The bot loads the `/ia` command and handles thread follow-ups, tag responses, and emoji reactions only when `MARQUINHOS_AI_ENABLED=true` is set in its environment; the command definition and AI services stay in the codebase and come back with the flag. Everything else in the bot is unaffected while AI is off.
+
 `/ia perguntar` sends a question in Discord thread context. The API can compact the stored conversation to preserve context as the thread grows. Requests that exceed chat quotas return `rate_limited` in the response body, which the bot can display without retrying the same question repeatedly. The service seeds a default daily limit of 100 requests per user and 2,000 globally when no configured values exist. [Discord AI command](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/bot/src/commands/ai/ia.ts) · [Thread context and compaction](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/modules/ai-chat/thread/ai-thread.service.ts) · [Chat quota defaults](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/modules/ai-chat/rate-limit.service.ts)
 
 ## Follow a research job

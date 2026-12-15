@@ -1,4 +1,7 @@
-import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
+import {
+  isAiEnabled,
+  isDevelopmentChannelAllowed,
+} from '@marquinhos/config/developmentScope';
 import { handleAiThreadMessage } from '@marquinhos/services/aiChat/aiThreadMessage';
 import { handleContentReaction } from '@marquinhos/services/aiChat/contentReactions';
 import { handleTagResponse } from '@marquinhos/services/aiChat/tagResponse';
@@ -25,6 +28,8 @@ export class MessageCreateListener extends Listener<
     } catch (error) {
       logger.error('Error in spam moderation listener:', error);
     }
+
+    if (!isAiEnabled()) return;
 
     // An /ia thread is its own conversation: a message there is a follow-up and
     // must not also go through the tag flow, which would answer it twice.

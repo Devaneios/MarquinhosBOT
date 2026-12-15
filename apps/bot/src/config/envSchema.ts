@@ -22,6 +22,10 @@ export const envSchema = z
     GUILD_NEWCOMERS_CHANNEL_ID: z.string().min(1).optional(),
     MARQUINHOS_SPREADSHEET_ID: z.string().optional(),
     MARQUINHOS_SPREADSHEET_API_KEY: z.string().optional(),
+    MARQUINHOS_AI_ENABLED: z
+      .enum(['true', 'false'])
+      .optional()
+      .default('false'),
   })
   .superRefine((value, context) => {
     if (value.NODE_ENV === 'development' && !value.DEV_TEST_CHANNEL_ID) {

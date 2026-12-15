@@ -28,6 +28,7 @@ import { ImportunateCommand } from '@marquinhos/commands/social/importunate';
 import { LeaderboardCommand } from '@marquinhos/commands/social/leaderboard';
 import { LevelCommand } from '@marquinhos/commands/social/level';
 import { TopicosCommand } from '@marquinhos/commands/social/topicos';
+import { isAiEnabled } from '@marquinhos/config/developmentScope';
 import { GameButtonsHandler } from '@marquinhos/interaction-handlers/gameButtons';
 import { GameModalsHandler } from '@marquinhos/interaction-handlers/gameModals';
 import { TermoButtonsHandler } from '@marquinhos/interaction-handlers/termoButtons';
@@ -116,6 +117,8 @@ const preconditions = [
 
 export async function registerSapphireCommands() {
   for (const [name, piece] of commands) {
+    // AI commands stay defined but are not loaded into Discord while AI is off.
+    if (name === 'ia' && !isAiEnabled()) continue;
     await container.stores.loadPiece({ name, piece, store: 'commands' });
   }
 }

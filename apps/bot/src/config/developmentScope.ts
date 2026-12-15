@@ -25,6 +25,15 @@ export function isDevelopmentChannelAllowed(
   );
 }
 
+interface AiConfig {
+  MARQUINHOS_AI_ENABLED: string;
+}
+
+/** AI features (/ia, thread replies, tag responses, emoji reactions) stay off until explicitly enabled. */
+export function isAiEnabled(config: AiConfig = env): boolean {
+  return config.MARQUINHOS_AI_ENABLED === 'true';
+}
+
 export function isAiChannel(context: ChannelContext): boolean {
   return env.NODE_ENV === 'development'
     ? isDevelopmentChannelAllowed(context)
