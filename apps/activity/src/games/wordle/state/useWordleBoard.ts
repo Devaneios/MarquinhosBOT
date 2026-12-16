@@ -153,6 +153,9 @@ export function useWordleBoard(
   const draftRequestIdRef = useRef(0);
   const draftInFlightRequestIdRef = useRef<number | null>(null);
   const draftAckTimeoutRef = useRef<number | undefined>(undefined);
+  const recoverFocusRef = useRef<(event: KeyboardEvent) => void>(
+    () => undefined,
+  );
 
   function triggerShake() {
     setShake(true);
@@ -573,28 +576,28 @@ export function useWordleBoard(
     [],
   );
 
-  function typeLetter(letter: string) {
+  function typeLetter(letter: string, targetIndex = activeIndex) {
     if (!enabled || solved || wordLength === null || revealingRow !== null)
       return;
     window.clearTimeout(errorTimeout.current);
     setError(null);
     setCurrentLetters((prev) => {
       const next = [...prev];
-      next[activeIndex] = letter;
+      next[targetIndex] = letter;
       return next;
     });
-    setActiveIndex((prev) => Math.min(prev + 1, wordLength - 1));
+    setActiveIndex(Math.min(targetIndex + 1, wordLength - 1));
   }
 
-  function backspace() {
+  function backspace(targetIndex = activeIndex) {
     if (!enabled || solved || wordLength === null || revealingRow !== null)
       return;
     window.clearTimeout(errorTimeout.current);
     setError(null);
-    const hasLetter = currentLetters[activeIndex] !== '';
+    const hasLetter = currentLetters[targetIndex] !== '';
     setCurrentLetters((prev) => {
       const next = [...prev];
-      const index = hasLetter ? activeIndex : Math.max(activeIndex - 1, 0);
+      const index = hasLetter ? targetIndex : Math.max(targetIndex - 1, 0);
       next[index] = '';
       return next;
     });
@@ -626,15 +629,8 @@ export function useWordleBoard(
     pasteLetters(index, event.clipboardData.getData('text'));
   }
 
-  function moveFocus(command: WordleFocusCommand) {
-    if (
-      !enabled ||
-      solved ||
-      wordLength === null ||
-      (command === 'space' ? !enableSpaceKey : !enableArrowKeys)
-    ) {
-      return;
-    }
+  function applyFocusCommand(command: WordleFocusCommand) {
+    if (!enabled || solved || wordLength === null) return;
     const lastIndex = wordLength - 1;
     setActiveIndex((prev) => {
       switch (command) {
@@ -653,6 +649,18 @@ export function useWordleBoard(
         }
       }
     });
+  }
+
+  function moveFocus(command: WordleFocusCommand) {
+    if (
+      !enabled ||
+      solved ||
+      wordLength === null ||
+      (command === 'space' ? !enableSpaceKey : !enableArrowKeys)
+    ) {
+      return;
+    }
+    applyFocusCommand(command);
   }
 
   function submitGuess() {
@@ -784,17 +792,17 @@ export function useWordleBoard(
     }
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      moveFocus('left');
+      applyFocusCommand('left');
       return;
     }
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      moveFocus('right');
+      applyFocusCommand('right');
       return;
     }
     if (event.key === ' ') {
       event.preventDefault();
-      moveFocus('space');
+      applyFocusCommand('space');
       return;
     }
     if (event.key.length !== 1) return;
@@ -804,6 +812,58 @@ export function useWordleBoard(
       typeLetter(key);
     }
   }
+
+  // Keeps the latest recovery state available to the window listener below,
+  // which is attached once. Assigned after every render because keyboard
+  // events only fire after commit.
+  useEffect(() => {
+    recoverFocusRef.current = (event: KeyboardEvent) => {
+      if (!enabled || solved || wordLength === null) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      // Only recover when nothing focusable holds focus, so keys keep
+      // activating buttons and links the user navigated to.
+      const active = document.activeElement;
+      if (
+        active !== null &&
+        active !== document.body &&
+        active !== document.documentElement
+      )
+        return;
+      let key: string | null = null;
+      if (event.key === 'Enter') key = 'Enter';
+      else if (event.key === 'Backspace') key = 'Backspace';
+      else if (
+        event.key === 'ArrowLeft' ||
+        event.key === 'ArrowRight' ||
+        event.key === ' '
+      )
+        key = event.key;
+      else if (event.key.length === 1) {
+        const letter = normalizeKey(event.key, KB_LETTERS);
+        key = KB_LETTERS.has(letter) ? letter : null;
+      }
+      if (key === null) return;
+      const firstEmpty = currentLetters.findIndex((letter) => letter === '');
+      const target = firstEmpty === -1 ? wordLength - 1 : firstEmpty;
+      event.preventDefault();
+      setActiveIndex(target);
+      inputRefs.current[target]?.focus();
+      if (key === 'Enter') submitGuess();
+      else if (key === 'Backspace') backspace(target);
+      else if (key === 'ArrowLeft') applyFocusCommand('left');
+      else if (key === 'ArrowRight') applyFocusCommand('right');
+      else if (key === ' ') applyFocusCommand('space');
+      else typeLetter(key, target);
+    };
+  });
+
+  useEffect(() => {
+    function onWindowKeyDown(event: KeyboardEvent) {
+      recoverFocusRef.current(event);
+    }
+    window.addEventListener('keydown', onWindowKeyDown);
+    return () => window.removeEventListener('keydown', onWindowKeyDown);
+  }, []);
 
   const dismissCurrentAchievement = useCallback(() => {
     dispatchAchievements({ type: 'dismiss_current' });

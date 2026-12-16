@@ -6,6 +6,7 @@ import type {
 } from '@marquinhos/contracts/wordle';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, jest, mock } from 'bun:test';
+import type { KeyboardEvent } from 'react';
 import { revealDurationMs } from '../constants';
 
 const originalMatchMedia = window.matchMedia;
@@ -44,7 +45,7 @@ mock.module('@/platform/realtime/colyseus/useColyseusRoom', () => ({
   },
 }));
 
-async function renderBoardHook(enableArrowKeys = false) {
+async function renderBoardHook(enableArrowKeys = false, enableSpaceKey = true) {
   const { useWordleBoard } = await import(
     `./useWordleBoard.ts?${Math.random()}`
   );
@@ -53,7 +54,7 @@ async function renderBoardHook(enableArrowKeys = false) {
       { token: 'token-1', roomKey: 'wordle-user-1' },
       {
         enabled: true,
-        enableSpaceKey: true,
+        enableSpaceKey,
         enableArrowKeys,
       },
     ),
@@ -484,6 +485,41 @@ describe('useWordleBoard focus controls', () => {
     act(() => result.current.moveFocus('right'));
 
     expect(result.current.activeIndex).toBe(0);
+  });
+
+  it('moves focus with physical arrow keys even when arrow controls are disabled', async () => {
+    const { result } = await renderBoardHook();
+
+    act(() =>
+      result.current.onKeyDownCell(0, {
+        key: 'ArrowRight',
+        preventDefault: () => {},
+      } as KeyboardEvent<HTMLInputElement>),
+    );
+
+    expect(result.current.activeIndex).toBe(1);
+
+    act(() =>
+      result.current.onKeyDownCell(1, {
+        key: 'ArrowLeft',
+        preventDefault: () => {},
+      } as KeyboardEvent<HTMLInputElement>),
+    );
+
+    expect(result.current.activeIndex).toBe(0);
+  });
+
+  it('moves focus with the physical space key even when the space key is disabled', async () => {
+    const { result } = await renderBoardHook(false, false);
+
+    act(() =>
+      result.current.onKeyDownCell(0, {
+        key: ' ',
+        preventDefault: () => {},
+      } as KeyboardEvent<HTMLInputElement>),
+    );
+
+    expect(result.current.activeIndex).toBe(1);
   });
 });
 

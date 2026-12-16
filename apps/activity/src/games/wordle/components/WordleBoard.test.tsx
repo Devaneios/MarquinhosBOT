@@ -2,7 +2,13 @@ import '@/i18n';
 import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
 import { AchievementBanners } from '@/shared/achievements/AchievementBanners';
 import type { WordleUserConfig } from '@marquinhos/contracts/wordle';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { afterEach, describe, expect, it, jest, mock, spyOn } from 'bun:test';
 import { MemoryRouter } from 'react-router-dom';
 
@@ -120,6 +126,117 @@ describe('WordleBoard focus keyboard', () => {
         .getByRole('textbox', { name: /letra 5/i })
         .getAttribute('aria-label'),
     );
+  });
+
+  it('moves focus between letters with physical arrow and space keys when the extra keycaps are hidden', async () => {
+    const { WordleBoard } = await import(`./WordleBoard.tsx?${Math.random()}`);
+    render(
+      <AchievementBanners>
+        <MemoryRouter>
+          <WordleBoard
+            session={{ token: 'token-1', roomKey: 'wordle-user-1' }}
+            config={{
+              invertActionKeys: false,
+              enableSounds: false,
+              enableSpaceKey: false,
+              enableArrowKeys: false,
+            }}
+            onSaveConfig={async () => {}}
+          />
+        </MemoryRouter>
+      </AchievementBanners>,
+    );
+    initializeBoard();
+    const input = await screen.findByRole(
+      'textbox',
+      { name: /letra 1/i },
+      { timeout: 4_000 },
+    );
+    await waitFor(() => expect(document.activeElement).toBe(input));
+    const cells = screen.getAllByRole('textbox');
+
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(cells[1]);
+
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(cells[2]);
+
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowLeft' });
+    expect(document.activeElement).toBe(cells[1]);
+
+    fireEvent.keyDown(document.activeElement!, { key: ' ' });
+    expect(document.activeElement).toBe(cells[2]);
+  });
+});
+
+describe('WordleBoard focus recovery', () => {
+  async function renderInitializedBoard() {
+    const { WordleBoard } = await import(`./WordleBoard.tsx?${Math.random()}`);
+    renderBoard(WordleBoard);
+    initializeBoard();
+    const input = await screen.findByRole(
+      'textbox',
+      { name: /letra 1/i },
+      { timeout: 4_000 },
+    );
+    await waitFor(() => expect(document.activeElement).toBe(input));
+    return screen.getAllByRole('textbox');
+  }
+
+  it('keeps typing from the first empty cell after the board loses focus', async () => {
+    const cells = await renderInitializedBoard();
+    for (const letter of ['t', 'o', 'r'])
+      fireEvent.keyDown(document.activeElement!, { key: letter });
+    (document.activeElement as HTMLElement).blur();
+    expect(document.activeElement).toBe(document.body);
+    fireEvent.keyDown(document.body, { key: 'a' });
+    expect(cells.map((cell) => (cell as HTMLInputElement).value)).toEqual([
+      'T',
+      'O',
+      'R',
+      'A',
+      '',
+    ]);
+    expect(document.activeElement).toBe(cells[4]);
+    fireEvent.keyDown(document.activeElement!, { key: 'e' });
+    expect((cells[4] as HTMLInputElement).value).toBe('E');
+  });
+
+  it('starts typing on the first cell when the empty row loses focus', async () => {
+    const cells = await renderInitializedBoard();
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.keyDown(document.body, { key: 't' });
+    expect((cells[0] as HTMLInputElement).value).toBe('T');
+    expect(document.activeElement).toBe(cells[1]);
+  });
+
+  it('deletes the last typed letter when backspace recovers focus', async () => {
+    const cells = await renderInitializedBoard();
+    for (const letter of ['t', 'o'])
+      fireEvent.keyDown(document.activeElement!, { key: letter });
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.keyDown(document.body, { key: 'Backspace' });
+    expect(cells.map((cell) => (cell as HTMLInputElement).value)).toEqual([
+      'T',
+      '',
+      '',
+      '',
+      '',
+    ]);
+    expect(document.activeElement).toBe(cells[1]);
+  });
+
+  it('does not steal typing from another focused control', async () => {
+    const cells = await renderInitializedBoard();
+    const button = screen
+      .getAllByRole('button')
+      .find((element) => !element.classList.contains('hg-button'));
+    if (!(button instanceof HTMLElement))
+      throw new Error('Expected a non-keyboard button to render');
+    act(() => button.focus());
+    fireEvent.keyDown(button, { key: 't' });
+    expect((cells[0] as HTMLInputElement).value).toBe('');
+    expect(document.activeElement).toBe(button);
   });
 });
 
