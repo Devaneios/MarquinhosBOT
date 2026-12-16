@@ -9,6 +9,7 @@ export type LeaderboardPeriod = 'daily' | 'weekly' | 'monthly' | 'all-time';
 export type DailyEntry = {
   rank: number;
   displayName: string;
+  streak?: number;
   attempts: number;
   solved: boolean;
   avatar?: Buffer;
@@ -38,33 +39,43 @@ const PERIOD_LABELS: Record<LeaderboardPeriod, string> = {
   'all-time': 'Histórico',
 };
 
-const RANK_COLORS = ['#FFD700', '#C0C0C0', '#CD7F32'] as const;
+function termoSprite(name: string) {
+  return (
+    `data:image/png;base64,${ 
+    readFileSync(resourcePath('images', `termo-${  name  }.png`)).toString(
+      'base64',
+    )}`
+  );
+}
+const crown = termoSprite('crown');
 const STREAK_COLOR = '#FFA94D';
 const RETRO_PURPLE = '#C77DFF';
 const RETRO_FONT = 'Press Start 2P';
 
 const PODIUM_STYLES = [
-  {
-    avatarSize: 56,
-    pedestalHeight: 72,
-    rankSize: 20,
-  },
-  {
-    avatarSize: 44,
-    pedestalHeight: 48,
-    rankSize: 14,
-  },
-  {
-    avatarSize: 44,
-    pedestalHeight: 34,
-    rankSize: 14,
-  },
-] as const;
+  { name: 'gold', metal: '#F6D365', frameSize: 72, height: 72, rankSize: 23 },
+  { name: 'silver', metal: '#DADFE8', frameSize: 60, height: 52, rankSize: 18 },
+  { name: 'bronze', metal: '#E69A63', frameSize: 60, height: 40, rankSize: 16 },
+].map((style) => ({
+  ...style,
+  frame: termoSprite(`${style.name  }-frame`),
+  platform: termoSprite(style.name),
+}));
 
-const LOGO_DATA_URL = `data:image/jpeg;base64,${readFileSync(
-  resourcePath('images', 'marquinhoshead.jpg'),
-).toString('base64')}`;
-
+const LOGO_DATA_URL = termoSprite('mascot');
+const leaderboardTheme: Theme = {
+  ...defaultTheme,
+  colors: {
+    ...defaultTheme.colors,
+    bg: '#14141E',
+    surface: '#202033',
+    card: '#202033',
+    border: '#443756',
+    textPrimary: '#F0EBE5',
+    textMuted: '#A39BAD',
+    accent: '#91CE87',
+  },
+};
 const FIRE_SVG_DATA_URL = `data:image/svg+xml;base64,${readFileSync(
   resourcePath('images', 'Fogo.svg'),
 ).toString('base64')}`;
@@ -77,38 +88,8 @@ function hexToRgba(hex: string, alpha: number): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-function hexChannels(hex: string): [number, number, number] {
-  const cleanHex = hex.replace('#', '');
-  return [
-    parseInt(cleanHex.slice(0, 2), 16),
-    parseInt(cleanHex.slice(2, 4), 16),
-    parseInt(cleanHex.slice(4, 6), 16),
-  ];
-}
-
-function shade(hex: string, factor: number): string {
-  const [r, g, b] = hexChannels(hex).map((v) =>
-    Math.round(Math.min(v * factor, 255)),
-  );
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
-function tint(hex: string, factor: number): string {
-  const [r, g, b] = hexChannels(hex).map((v) =>
-    Math.round(v + (255 - v) * factor),
-  );
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
 function isDailyEntry(e: Entry): e is DailyEntry {
   return 'solved' in e;
-}
-
-function entryValue(entry: Entry): { value: string; days?: string } {
-  if (isDailyEntry(entry)) {
-    return { value: entry.solved ? String(entry.attempts) : '—' };
-  }
-  return { value: String(entry.avgScore), days: `${entry.totalDays}d` };
 }
 
 function truncateName(name: string, max: number = 12): string {
@@ -175,12 +156,12 @@ function avatarSquare(
     size: number;
     ringWidth: number;
     ringColor: string;
-    glow?: boolean;
+
     label?: string;
   },
   theme: Theme,
 ): CanvasNode {
-  const { size, ringWidth, ringColor, glow, label } = options;
+  const { size, ringWidth, ringColor, label } = options;
   const outer = size + ringWidth * 2;
   const fallback = label ?? (name.charAt(0).toUpperCase() || '?');
 
@@ -191,9 +172,6 @@ function avatarSquare(
     backgroundColor: theme.colors.card,
     border: ringWidth,
     borderColor: ringColor,
-    ...(glow
-      ? { boxShadow: { blur: 14, color: hexToRgba(ringColor, 0.45) } }
-      : {}),
     justifyContent: Style.Justify.Center,
     alignItems: Style.Align.Center,
     children: [
@@ -210,41 +188,41 @@ function avatarSquare(
   });
 }
 
-type AvatarStack = { node: CanvasNode; width: number; height: number };
-
 const TIE_BADGE_SIZE = 20;
-const TIE_BADGE_HEADROOM = 8;
-
 function groupAvatars(
   members: Entry[],
-  metal: string,
-  baseSize: number,
+  position: number,
   theme: Theme,
-): AvatarStack {
-  const frame = baseSize + 6;
-  const width = frame + TIE_BADGE_HEADROOM;
-  const height = frame + TIE_BADGE_HEADROOM;
-
+): CanvasNode {
+  const { frame, frameSize, metal } = PODIUM_STYLES[position];
   const children: CanvasNode[] = [
+    avatarSquare(
+      members[0].displayName,
+      members[0].avatar,
+      { size: frameSize - 12, ringWidth: 0, ringColor: metal },
+      theme,
+    ),
     Box({
       positionType: Style.PositionType.Absolute,
-      position: { Bottom: 0, Left: 0 },
-      children: [
-        avatarSquare(
-          members[0].displayName,
-          members[0].avatar,
-          { size: baseSize, ringWidth: 3, ringColor: metal, glow: true },
-          theme,
-        ),
-      ],
+      position: { Top: 0, Left: 0 },
+      children: [Image({ src: frame, width: frameSize, height: frameSize })],
     }),
   ];
-
+  if (position === 0) {
+    children.push(
+      Box({
+        positionType: Style.PositionType.Absolute,
+        position: { Top: -22, Left: -21 },
+        zIndex: 1,
+        children: [Image({ src: crown, width: 40, height: 40 })],
+      }),
+    );
+  }
   if (members.length > 1) {
     children.push(
       Box({
         positionType: Style.PositionType.Absolute,
-        position: { Top: 0, Right: 0 },
+        position: { Top: -4, Right: -10 },
         minWidth: TIE_BADGE_SIZE,
         height: TIE_BADGE_SIZE,
         borderRadius: TIE_BADGE_SIZE / 2,
@@ -260,14 +238,20 @@ function groupAvatars(
     );
   }
 
-  return { node: Box({ width, height, children }), width, height };
+  return Box({
+    width: frameSize,
+    height: frameSize,
+    justifyContent: Style.Justify.Center,
+    alignItems: Style.Align.Center,
+    children,
+  });
 }
 
 function retroDivider(): CanvasNode {
   return Box({
     width: '100%',
     border: { Top: 2 },
-    borderColor: hexToRgba(RETRO_PURPLE, 0.25),
+    borderColor: '#443756',
     borderStyle: Style.Border.Dashed,
   });
 }
@@ -302,6 +286,29 @@ function retroHeader(period: LeaderboardPeriod, theme: Theme): CanvasNode {
   });
 }
 
+// Compensate for the empty space above the visible flame in Fogo.svg.
+function streakFlame(size: number): CanvasNode {
+  return Box({
+    width: size,
+    height: size,
+    children: [
+      Box({
+        positionType: Style.PositionType.Absolute,
+        position: { Top: -2, Left: 0 },
+        children: [
+          Image({ src: FIRE_SVG_DATA_URL, width: size, height: size }),
+        ],
+      }),
+    ],
+  });
+}
+
+function streakNodes(streak?: number): CanvasNode[] {
+  return streak
+    ? [streakFlame(16), pixelText(String(streak), 9, STREAK_COLOR)]
+    : [];
+}
+
 function nameText(name: string, muted: boolean, theme: Theme): CanvasNode {
   return Text(name, {
     fontFamily: theme.fontFamilies.body,
@@ -312,8 +319,8 @@ function nameText(name: string, muted: boolean, theme: Theme): CanvasNode {
 }
 
 function listRow(entry: Entry, theme: Theme): CanvasNode {
-  const { value, days } = entryValue(entry);
   const muted = isDailyEntry(entry) && !entry.solved;
+  const streak = isDailyEntry(entry) ? entry.streak : undefined;
 
   return Row({
     width: '100%',
@@ -323,18 +330,27 @@ function listRow(entry: Entry, theme: Theme): CanvasNode {
     children: [
       Box({
         width: 32,
-        children: [pixelText(`#${entry.rank}`, 9, theme.colors.textMuted)],
+        children: [pixelText(`#${entry.rank}`, 9, theme.colors.textPrimary)],
       }),
       avatarSquare(
         entry.displayName,
         entry.avatar,
-        { size: 22, ringWidth: 1, ringColor: theme.colors.border },
+        { size: 22, ringWidth: 1, ringColor: theme.colors.textMuted },
         theme,
       ),
-      Box({
+      Row({
         flexGrow: 1,
+        alignItems: Style.Align.Center,
+        gap: 3,
         marginLeft: theme.spacing.xs,
-        children: [nameText(truncateName(entry.displayName, 18), muted, theme)],
+        children: [
+          nameText(
+            truncateName(entry.displayName, entry.showcase?.length ? 12 : 18),
+            muted,
+            theme,
+          ),
+          ...streakNodes(streak),
+        ],
       }),
       ...(entry.showcase?.length
         ? [
@@ -345,22 +361,20 @@ function listRow(entry: Entry, theme: Theme): CanvasNode {
             }),
           ]
         : []),
-      Row({
-        gap: theme.spacing.sm,
-        alignItems: Style.Align.Center,
-        children: [
-          pixelText(value, 10, theme.colors.accent),
-          ...(days !== undefined
-            ? [
-                Text(days, {
-                  fontFamily: theme.fontFamilies.body,
-                  fontSize: theme.fontSizes.sm,
-                  color: theme.colors.textMuted,
-                }),
-              ]
-            : []),
-        ],
-      }),
+      isDailyEntry(entry)
+        ? dailyResult(entry, theme)
+        : Row({
+            gap: theme.spacing.sm,
+            alignItems: Style.Align.Center,
+            children: [
+              pixelText(String(entry.avgScore), 10, theme.colors.accent),
+              Text(`${entry.totalDays  }d`, {
+                fontFamily: theme.fontFamilies.body,
+                fontSize: theme.fontSizes.sm,
+                color: theme.colors.textMuted,
+              }),
+            ],
+          }),
     ],
   });
 }
@@ -370,18 +384,28 @@ function streakBanner(streak: number, theme: Theme): CanvasNode {
 
   return Row({
     width: '100%',
-    gradient: {
-      type: 'linear',
-      colors: [hexToRgba(STREAK_COLOR, 0.16), hexToRgba(STREAK_COLOR, 0.02)],
-      direction: 'to-right',
-    },
+    backgroundColor: '#30211E',
     border: 2,
-    borderColor: hexToRgba(STREAK_COLOR, 0.45),
-    boxShadow: { offsetX: 3, offsetY: 3, blur: 0, color: 'rgba(0,0,0,0.45)' },
+    borderColor: '#9B5B32',
+    borderRadius: 3,
     padding: { Horizontal: theme.spacing.lg, Vertical: theme.spacing.md },
     justifyContent: Style.Justify.SpaceBetween,
     alignItems: Style.Align.Center,
     children: [
+      Box({
+        positionType: Style.PositionType.Absolute,
+        position: { Top: 0, Left: 2 },
+        width: '99%',
+        height: 2,
+        backgroundColor: '#DA904B',
+      }),
+      Box({
+        positionType: Style.PositionType.Absolute,
+        position: { Bottom: 0, Left: 2 },
+        width: '99%',
+        height: 2,
+        backgroundColor: '#543025',
+      }),
       Column({
         alignItems: Style.Align.FlexStart,
         gap: 4,
@@ -391,14 +415,10 @@ function streakBanner(streak: number, theme: Theme): CanvasNode {
         ],
       }),
       Row({
-        alignItems: Style.Align.FlexStart,
+        alignItems: Style.Align.Center,
         gap: theme.spacing.sm,
         children: [
-          Image({
-            src: FIRE_SVG_DATA_URL,
-            width: 26,
-            height: 26,
-          }),
+          streakFlame(26),
           pixelText(`${streak}`, 26, STREAK_COLOR),
           pixelText(`${daysText}`, 12, theme.colors.textMuted),
         ],
@@ -407,17 +427,56 @@ function streakBanner(streak: number, theme: Theme): CanvasNode {
   });
 }
 
-function valuePill(entry: Entry, metal: string, theme: Theme): CanvasNode {
+function dailyResult(entry: DailyEntry, theme: Theme): CanvasNode {
   const muted = theme.colors.textMuted;
-  let content: string;
-  if (isDailyEntry(entry)) {
-    content = entry.solved
-      ? `<size="7"><color="${muted}">EM </color></size>${entry.attempts}`
-      : `<color="${muted}">ERROU</color>`;
-  } else {
-    content = `${entry.avgScore}<size="7"><color="${muted}"> · ${entry.totalDays}D</color></size>`;
+  const n = entry.attempts;
+  const accent = theme.colors.accent;
+  const tiles: CanvasNode[] = [];
+  if (!entry.solved) tiles.push(pixelText('TENTANDO...', 9, muted));
+  else if (n === 1 || n === 2)
+    tiles.push(
+      Text(n === 1 ? 'NA MOSCA!' : 'QUASE', {
+        fontFamily: RETRO_FONT,
+        fontSize: 9,
+        color: accent,
+      }),
+    );
+  else {
+    const compact = n >= 7;
+    const misses = compact ? 5 : n - 1;
+    const step = compact ? 4 : 9;
+    tiles.push(
+      Box({
+        width: 7 + step * misses,
+        height: 7,
+        children: Array.from({ length: misses + 1 }, (_, i) =>
+          Box({
+            positionType: Style.PositionType.Absolute,
+            position: { Left: i * step, Top: 0 },
+            width: 7,
+            height: 7,
+            backgroundColor: i === misses ? accent : '#756B8A',
+            border: { Bottom: 2, Left: compact ? 1 : 0 },
+            borderColor: i === misses ? '#50815A' : '#443756',
+          }),
+        ),
+      }),
+      Box({ width: 2 }),
+      pixelText(String(n), 11, accent),
+    );
   }
+  return Row({
+    height: 18,
+    gap: 2,
+    alignItems: Style.Align.Center,
+    children: tiles,
+  });
+}
 
+function podiumResult(entry: Entry, metal: string, theme: Theme): CanvasNode {
+  if (isDailyEntry(entry)) return dailyResult(entry, theme);
+  const muted = theme.colors.textMuted;
+  const content = `${entry.avgScore}<size="7"><color="${muted}"> · ${entry.totalDays}D</color></size>`;
   return Box({
     backgroundColor: theme.colors.surface,
     border: 1,
@@ -427,204 +486,85 @@ function valuePill(entry: Entry, metal: string, theme: Theme): CanvasNode {
   });
 }
 
-const PEDESTAL_WIDTH = 140;
-const PEDESTAL_SHADOW = 4;
-
-function pedestalSvg(extrudeHeight: number, metal: string): string {
-  const w = PEDESTAL_WIDTH;
-  const half = w / 2;
-  const quarter = w / 4;
-  const sh = PEDESTAL_SHADOW;
-  const h = extrudeHeight;
-
-  const point = (x: number, y: number) => `${x},${y}`;
-  const drop = (x: number, y: number) => point(x, y + h);
-
-  const topDiamond = [
-    point(half, 0),
-    point(w, quarter),
-    point(half, half),
-    point(0, quarter),
-  ].join(' ');
-  const leftFace = [
-    point(0, quarter),
-    point(half, half),
-    drop(half, half),
-    drop(0, quarter),
-  ].join(' ');
-  const rightFace = [
-    point(half, half),
-    point(w, quarter),
-    drop(w, quarter),
-    drop(half, half),
-  ].join(' ');
-  const silhouette = [
-    point(half, 0),
-    point(w, quarter),
-    drop(w, quarter),
-    drop(half, half),
-    drop(0, quarter),
-    point(0, quarter),
-  ].join(' ');
-
-  const totalW = w + sh;
-  const totalH = half + h + sh;
-
-  const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}">`,
-    `<polygon points="${silhouette}" transform="translate(${sh},${sh})" fill="rgba(0,0,0,0.45)"/>`,
-    `<polygon points="${leftFace}" fill="${shade(metal, 0.55)}" stroke="#0a0a0b" stroke-width="2"/>`,
-    `<polygon points="${rightFace}" fill="${shade(metal, 0.35)}" stroke="#0a0a0b" stroke-width="2"/>`,
-    `<polygon points="${topDiamond}" fill="${tint(metal, 0.4)}" stroke="#0a0a0b" stroke-width="2"/>`,
-    '</svg>',
-  ].join('');
-  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
-}
-
-function pedestal(
-  rank: number,
+const PODIUM_WIDTH = 144;
+function podiumColumn(
+  group: PodiumGroup,
   position: number,
-  avatars: AvatarStack,
   theme: Theme,
 ): CanvasNode {
-  const metal = RANK_COLORS[position];
-  const style = PODIUM_STYLES[position];
-  const w = PEDESTAL_WIDTH;
-  const half = w / 2;
-  const sh = PEDESTAL_SHADOW;
-  const blockWidth = w + sh;
-  const blockHeight = half + style.pedestalHeight + sh;
-  const labelHeight = style.rankSize + 4;
-
-  const lift = Math.max(0, avatars.height - w / 4);
-  const containerHeight = lift + blockHeight;
-
-  // The rank number goes on whichever front face stays clear of the gold
-  // block: the right block (bronze) tucks behind on its left, so use its right
-  // face; the others use the lighter left face.
-  const labelOnRight = position === 2;
-
-  return Box({
-    width: blockWidth,
-    height: containerHeight,
-    marginTop: theme.spacing.sm,
+  const entry = group.members[0];
+  const streak =
+    group.members.length === 1 && isDailyEntry(entry)
+      ? entry.streak
+      : undefined;
+  const streakWidth = streak ? 22 + String(streak).length * 9 : 0;
+  const { metal, height, platform, rankSize } = PODIUM_STYLES[position];
+  return Column({
+    width: PODIUM_WIDTH,
+    margin: { Horizontal: -4 },
+    alignItems: Style.Align.Center,
+    gap: theme.spacing.xs,
     children: [
-      Box({
-        positionType: Style.PositionType.Absolute,
-        position: { Top: lift, Left: 0 },
-        width: blockWidth,
-        height: blockHeight,
-        zIndex: 0,
+      groupAvatars(group.members, position, theme),
+      Row({
+        alignItems: Style.Align.Center,
+        gap: 3,
         children: [
-          Image({
-            src: pedestalSvg(style.pedestalHeight, metal),
-            width: blockWidth,
-            height: blockHeight,
+          Text(groupLabel(group.members), {
+            fontFamily: theme.fontFamilies.body,
+            fontWeight: '600',
+            fontSize: theme.fontSizes.md,
+            color: theme.colors.textPrimary,
+            maxWidth: PODIUM_WIDTH - 8 - streakWidth,
+            maxLines: 1,
+            ellipsis: true,
           }),
-          Box({
-            positionType: Style.PositionType.Absolute,
-            position: {
-              Top: Math.round(
-                (3 * w) / 8 + style.pedestalHeight / 2 - labelHeight / 2,
-              ),
-              Left: labelOnRight ? half : 0,
-            },
-            width: half,
-            height: labelHeight,
-            justifyContent: Style.Justify.Center,
-            alignItems: Style.Align.Center,
-          }),
+          ...streakNodes(streak),
         ],
       }),
+      podiumResult(entry, metal, theme),
       Box({
-        positionType: Style.PositionType.Absolute,
-        position: {
-          Top: 0,
-          Left: Math.round((w - (avatars.width - TIE_BADGE_HEADROOM)) / 2),
-        },
-        zIndex: 1,
-        children: [avatars.node],
+        width: PODIUM_WIDTH,
+        height,
+        children: [
+          Image({ src: platform, width: PODIUM_WIDTH, height }),
+          Box({
+            positionType: Style.PositionType.Absolute,
+            position: { Top: 12, Left: 0 },
+            width: PODIUM_WIDTH,
+            height: height - 18,
+            alignItems: Style.Align.Center,
+            justifyContent: Style.Justify.Center,
+            children: [
+              Box({
+                children: [
+                  Box({
+                    positionType: Style.PositionType.Absolute,
+                    position: { Top: 2, Left: 2 },
+                    children: [
+                      pixelText(String(group.rank), rankSize, '#171529'),
+                    ],
+                  }),
+                  pixelText(String(group.rank), rankSize, metal),
+                ],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   });
 }
 
-const PODIUM_COL_WIDTH = PEDESTAL_WIDTH + PEDESTAL_SHADOW;
-const PODIUM_OVERLAP = 32;
-const PODIUM_ADVANCE = PODIUM_COL_WIDTH - PODIUM_OVERLAP;
-const PODIUM_DEPTH_OFFSET = 32;
-
-function podiumColumnChildren(
-  group: PodiumGroup,
-  position: number,
-  theme: Theme,
-): CanvasNode[] {
-  const metal = RANK_COLORS[position];
-  const style = PODIUM_STYLES[position];
-  const avatars = groupAvatars(group.members, metal, style.avatarSize, theme);
-
-  return [
-    pedestal(group.rank, position, avatars, theme),
-    Column({
-      alignSelf: Style.Align.FlexStart,
-      width: PEDESTAL_WIDTH,
-      alignItems: Style.Align.Center,
-      gap: theme.spacing.xs,
-      children: [
-        Text(groupLabel(group.members), {
-          fontFamily: theme.fontFamilies.body,
-          fontWeight: '600',
-          fontSize: theme.fontSizes.md,
-          color: theme.colors.textPrimary,
-          marginTop: 2,
-          maxWidth: PODIUM_ADVANCE - PEDESTAL_SHADOW,
-          maxLines: 1,
-          ellipsis: true,
-        }),
-        valuePill(group.members[0], metal, theme),
-      ],
-    }),
-  ];
-}
-
-function sidePodiumColumn(
-  group: PodiumGroup | undefined,
-  position: number,
-  theme: Theme,
-  leftOffset: number,
-): CanvasNode | null {
-  if (!group) {
-    return null;
-  }
-  return Column({
-    positionType: Style.PositionType.Absolute,
-    position: { Left: leftOffset, Bottom: PODIUM_DEPTH_OFFSET },
-    zIndex: -1,
-    width: PODIUM_COL_WIDTH,
-    alignItems: Style.Align.Center,
-    gap: theme.spacing.xs,
-    children: podiumColumnChildren(group, position, theme),
-  });
-}
-
 function podium(groups: PodiumGroup[], theme: Theme): CanvasNode {
-  const sides: CanvasNode[] = [];
-  const silver = sidePodiumColumn(groups[1], 1, theme, -PODIUM_ADVANCE);
-  const bronze = sidePodiumColumn(groups[2], 2, theme, PODIUM_ADVANCE);
-  if (silver) sides.push(silver);
-  if (bronze) sides.push(bronze);
-
-  const goldColumn = Column({
-    width: PODIUM_COL_WIDTH,
-    alignItems: Style.Align.Center,
-    gap: theme.spacing.xs,
-    children: [...sides, ...podiumColumnChildren(groups[0], 0, theme)],
-  });
-
   return Row({
     width: '100%',
     justifyContent: Style.Justify.Center,
-    children: [goldColumn],
+    padding: { Top: 24 },
+    alignItems: Style.Align.FlexEnd,
+    children: [1, 0, 2].flatMap((i) =>
+      groups[i] ? [podiumColumn(groups[i], i, theme)] : [],
+    ),
   });
 }
 
@@ -637,10 +577,8 @@ function footer(theme: Theme): CanvasNode {
     children: [
       Image({
         src: LOGO_DATA_URL,
-        width: 18,
-        height: 18,
-        borderRadius: theme.radii.sm,
-        objectFit: 'cover',
+        width: 36,
+        height: 32,
       }),
       pixelText('MARQUINHOS BOT', 8, hexToRgba(RETRO_PURPLE, 0.7)),
     ],
@@ -651,7 +589,7 @@ export function termoLeaderboardCard(
   entries: Entry[],
   period: LeaderboardPeriod,
   groupStreak: number,
-  theme: Theme = defaultTheme,
+  theme: Theme = leaderboardTheme,
 ): CanvasNode {
   const showPodium = entries.length >= 2;
   let podiumGroups: PodiumGroup[] = [];
@@ -691,8 +629,15 @@ export function termoLeaderboardCard(
     rows.push(
       Row({
         width: '100%',
-        justifyContent: Style.Justify.FlexEnd,
-        children: [pixelText(legend, 7, theme.colors.textMuted)],
+        justifyContent: Style.Justify.SpaceBetween,
+        children: [
+          Text('CLASSIFICAÇÃO', {
+            fontFamily: RETRO_FONT,
+            fontSize: 7,
+            color: theme.colors.textMuted,
+          }),
+          pixelText(legend, 7, theme.colors.textMuted),
+        ],
       }),
     );
   }

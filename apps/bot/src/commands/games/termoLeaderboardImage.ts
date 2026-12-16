@@ -1,4 +1,5 @@
 import {
+  getCurrentWordleStreak,
   getWordleLeaderboard,
   getWordleStats,
 } from '@marquinhos/services/wordle/wordleApi';
@@ -11,10 +12,38 @@ import {
   AttachmentBuilder,
   EmbedBuilder,
   type Client,
+  type GuildMember,
   type TextChannel,
 } from 'discord.js';
+import { wordleTimeZone } from './termoDate';
 import { collectVerifiedLeaderboard } from './termoLeaderboardMembers';
 import { buildTermoWinActionRow } from './termoResponse';
+
+/** Builds a verified daily row. Missing streaks never block the ranking. */
+export async function dailyLeaderboardRow(
+  entry: Pick<DailyEntry, 'attempts' | 'solved' | 'showcase'>,
+  member: GuildMember,
+  rank: number,
+  showStreak: boolean,
+): Promise<DailyEntry> {
+  const [avatar, streak] = await Promise.all([
+    fetchAvatarBuffer(member),
+    showStreak && entry.solved
+      ? getCurrentWordleStreak(member.id, member.guild.id).catch(
+          () => undefined,
+        )
+      : undefined,
+  ]);
+  return {
+    rank,
+    displayName: member.displayName,
+    attempts: entry.attempts,
+    solved: entry.solved,
+    showcase: entry.showcase,
+    avatar,
+    streak,
+  };
+}
 
 export interface DailyLeaderboardImage {
   buffer: Buffer;
@@ -41,18 +70,16 @@ export async function buildDailyLeaderboardAttachment(
   );
   if (verified.length === 0) return null;
 
-  const entries: DailyEntry[] = await Promise.all(
-    verified.map(async ({ entry: e, member }, i) => {
-      const avatar = await fetchAvatarBuffer(member);
-      return {
-        rank: i + 1,
-        displayName: member.displayName,
-        attempts: e.attempts,
-        solved: e.solved,
-        showcase: e.showcase,
-        avatar,
-      };
-    }),
+  const currentDay =
+    !wordDate ||
+    wordDate ===
+      new Intl.DateTimeFormat('sv-SE', { timeZone: wordleTimeZone() }).format(
+        new Date(),
+      );
+  const entries = await Promise.all(
+    verified.map(({ entry, member }, i) =>
+      dailyLeaderboardRow(entry, member, i + 1, currentDay),
+    ),
   );
 
   const buffer = await buildTermoLeaderboardImage(

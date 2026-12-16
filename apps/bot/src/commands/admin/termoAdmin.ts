@@ -1,7 +1,10 @@
 import { HttpError } from '@marquinhos/api-client/bot';
 import { buildWordleConversation } from '@marquinhos/commands/games/termoConversation';
 import { previousRecifeDate } from '@marquinhos/commands/games/termoDate';
-import { sendTermoStatusBroadcast } from '@marquinhos/commands/games/termoLeaderboardImage';
+import {
+  dailyLeaderboardRow,
+  sendTermoStatusBroadcast,
+} from '@marquinhos/commands/games/termoLeaderboardImage';
 import { collectVerifiedLeaderboard } from '@marquinhos/commands/games/termoLeaderboardMembers';
 import { GuildConfig } from '@marquinhos/config/guild';
 import {
@@ -470,17 +473,9 @@ export async function handleTermoAdmin(
         );
         groupStreak = response.groupStreak;
         entries = await Promise.all(
-          response.entries.map(async ({ entry: e, member }, i) => {
-            const avatar = await fetchAvatarBuffer(member);
-            return {
-              rank: i + 1,
-              displayName: member.displayName,
-              attempts: e.attempts,
-              solved: e.solved,
-              showcase: e.showcase,
-              avatar,
-            };
-          }),
+          response.entries.map(({ entry, member }, i) =>
+            dailyLeaderboardRow(entry, member, i + 1, true),
+          ),
         );
       } else {
         const response = await collectVerifiedLeaderboard(

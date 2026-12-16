@@ -59,6 +59,14 @@ export async function submitWordleGuess(
   );
 }
 
+/** Reads the current streak with bot credentials. The API settles past drafts first. */
+export async function getCurrentWordleStreak(userId: string, guildId: string) {
+  const { data } = await callContract(apiClient(), admin.getStreak, {
+    params: { userId, guildId },
+  });
+  return data.currentStreak;
+}
+
 export async function getWordleStats(guildId: string) {
   return callContract(apiClient(), gameplay.getStats, { params: { guildId } });
 }
