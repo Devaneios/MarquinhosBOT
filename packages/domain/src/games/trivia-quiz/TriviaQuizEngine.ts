@@ -58,6 +58,14 @@ export class TriviaQuizEngine {
     answerIndex: number,
     submittedAtMs: number,
   ): boolean {
+    if (
+      this.state.finished ||
+      this.state.currentQuestionIndex < 0 ||
+      this.state.currentQuestionIndex >= this.state.questions.length
+    ) {
+      return false;
+    }
+
     const question = this.state.questions[this.state.currentQuestionIndex]!;
     const questionId = question.id;
 
@@ -78,7 +86,10 @@ export class TriviaQuizEngine {
     });
 
     const isCorrect = answerIndex === question.correctIndex;
-    const timeElapsedMs = submittedAtMs - this.state.questionStartedAtMs;
+    const timeElapsedMs = Math.max(
+      0,
+      submittedAtMs - this.state.questionStartedAtMs,
+    );
     const points = isCorrect
       ? Math.max(
           500,

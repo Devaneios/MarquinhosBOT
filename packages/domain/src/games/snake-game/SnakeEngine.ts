@@ -96,7 +96,21 @@ export class SnakeEngine {
 
     for (const playerId in this.state.snakes) {
       this.moveSnake(playerId);
-      this.checkCollisions(playerId);
+    }
+
+    const diedThisTick: string[] = [];
+    for (const playerId in this.state.snakes) {
+      if (this.hasCollision(playerId)) {
+        diedThisTick.push(playerId);
+      }
+    }
+
+    for (const playerId of diedThisTick) {
+      const snake = this.state.snakes[playerId];
+      if (snake) snake.alive = false;
+    }
+    if (diedThisTick.length > 0) {
+      this.checkGameEnd();
     }
 
     this.checkFoodCollisions();
@@ -132,9 +146,9 @@ export class SnakeEngine {
     };
   }
 
-  private checkCollisions(playerId: string): void {
+  private hasCollision(playerId: string): boolean {
     const snake = this.state.snakes[playerId];
-    if (!snake || !snake.alive) return;
+    if (!snake || !snake.alive) return false;
 
     const head = snake.segments[0]!;
 
@@ -144,31 +158,28 @@ export class SnakeEngine {
       head.y < 0 ||
       head.y >= this.config.height
     ) {
-      snake.alive = false;
-      this.checkGameEnd();
-      return;
+      return true;
     }
 
     for (let i = 1; i < snake.segments.length; i++) {
       const segment = snake.segments[i]!;
       if (head.x === segment.x && head.y === segment.y) {
-        snake.alive = false;
-        this.checkGameEnd();
-        return;
+        return true;
       }
     }
 
     for (const otherId in this.state.snakes) {
       if (otherId === playerId) continue;
       const otherSnake = this.state.snakes[otherId]!;
+      if (!otherSnake.alive) continue;
       for (const segment of otherSnake.segments) {
         if (head.x === segment.x && head.y === segment.y) {
-          snake.alive = false;
-          this.checkGameEnd();
-          return;
+          return true;
         }
       }
     }
+
+    return false;
   }
 
   private checkGameEnd(): void {
@@ -265,11 +276,20 @@ export class SnakeEngine {
 
     const segments: SnakeSegment[] = [];
     const midX = Math.floor(this.config.width / 2);
-    const offsetY = Object.keys(this.state.snakes).length * 3;
-    const midY = Math.floor(this.config.height / 2) + offsetY;
+    const index = Object.keys(this.state.snakes).length;
+    const minY = 1;
+    const maxY = Math.max(minY, this.config.height - 2);
+    const span = maxY - minY + 1;
+    const signedStep =
+      index === 0 ? 0 : (index % 2 === 1 ? 1 : -1) * Math.ceil(index / 2) * 3;
+    const rawY = Math.floor(this.config.height / 2) + signedStep;
+    const clampedY =
+      rawY >= minY && rawY <= maxY
+        ? rawY
+        : minY + ((((rawY - minY) % span) + span) % span);
 
     for (let i = 0; i < this.config.initialSnakeLength; i++) {
-      segments.push({ x: midX - i, y: midY });
+      segments.push({ x: midX - i, y: clampedY });
     }
 
     this.state.snakes[playerId] = {

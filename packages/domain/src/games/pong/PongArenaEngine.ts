@@ -187,6 +187,12 @@ export class PongArenaEngine {
 
   tick(dtMs: number): void {
     if (dtMs <= 0 || !Number.isFinite(dtMs)) return;
+    if (
+      this.state.phase === 'series-over' ||
+      this.state.phase === 'no-contest'
+    ) {
+      return;
+    }
     this.state.elapsedMs += dtMs;
     this.updateEffects();
     this.movePaddles(dtMs);
@@ -446,12 +452,17 @@ export class PongArenaEngine {
       if (paddle.orientation === 'radial') {
         const desired = target === null ? null : target * Math.PI * 2 - Math.PI;
         const delta =
-          desired === null ? axis * speed * 0.003 : desired - paddle.angle;
-        paddle.angle += clamp(
-          delta,
-          -speed * (dtMs / 1000) * 0.01,
-          speed * (dtMs / 1000) * 0.01,
-        );
+          desired === null
+            ? axis * speed * 0.003
+            : this.angleDelta(desired, paddle.angle);
+        const nextAngle =
+          paddle.angle +
+          clamp(
+            delta,
+            -speed * (dtMs / 1000) * 0.01,
+            speed * (dtMs / 1000) * 0.01,
+          );
+        paddle.angle = Math.atan2(Math.sin(nextAngle), Math.cos(nextAngle));
         paddle.axisPosition = paddle.angle;
       } else {
         const vertical = paddle.orientation === 'vertical';
@@ -473,6 +484,25 @@ export class PongArenaEngine {
         );
         if (vertical) paddle.y = paddle.axisPosition;
         else paddle.x = paddle.axisPosition;
+        const delta = paddle.axisPosition - previous;
+        if (delta !== 0) {
+          for (const ball of this.state.balls) {
+            if (ball.stickyPaddleId !== paddle.id) continue;
+            if (vertical) {
+              ball.y = clamp(
+                ball.y + delta,
+                ball.radius,
+                this.height - ball.radius,
+              );
+            } else {
+              ball.x = clamp(
+                ball.x + delta,
+                ball.radius,
+                this.width - ball.radius,
+              );
+            }
+          }
+        }
       }
       paddle.velocity = (paddle.axisPosition - previous) / (dtMs / 1000);
     }
@@ -576,6 +606,7 @@ export class PongArenaEngine {
     const nx = dx / Math.max(distance, 1);
     const ny = dy / Math.max(distance, 1);
     const dot = ball.vx * nx + ball.vy * ny;
+    if (dot <= 0) return;
     ball.vx -= 2 * dot * nx;
     ball.vy -= 2 * dot * ny;
     ball.x = cx + nx * (radius - ball.radius);
@@ -751,7 +782,8 @@ export class PongArenaEngine {
     if (
       paddle &&
       !paddle.active &&
-      this.matchConfig.ruleset === 'quad-elimination'
+      (this.matchConfig.ruleset === 'quad-elimination' ||
+        this.matchConfig.ruleset === 'air-hockey')
     ) {
       if (side === 'left' || side === 'right') ball.vx *= -1;
       else ball.vy *= -1;
@@ -768,8 +800,26 @@ export class PongArenaEngine {
       return;
     }
     if (this.matchConfig.ruleset === 'air-hockey') {
-      const team = paddle ? (paddle.team + 1) % 4 : 0;
-      this.scoreTeam(team);
+      const concedingTeam = paddle?.team;
+      const toucher =
+        ball.lastTouchSlot !== null
+          ? this.state.paddles.find(
+              (item) =>
+                item.active &&
+                item.slot === ball.lastTouchSlot &&
+                item.team !== concedingTeam,
+            )
+          : undefined;
+      const opponent =
+        toucher ??
+        this.state.paddles.find(
+          (item) => item.active && item.team !== concedingTeam,
+        );
+      if (opponent) {
+        this.scoreTeam(opponent.team);
+      } else {
+        this.centerBalls();
+      }
       return;
     }
     const team = side === 'left' ? 1 : 0;
@@ -875,6 +925,18 @@ export class PongArenaEngine {
     if (this.state.phase === 'game-over') {
       this.state.score.fill(0);
       this.state.gameIndex += 1;
+      this.effects = [];
+      this.state.powerUps = [];
+      this.state.paddles = this.state.paddles.filter(
+        (paddle) => paddle.id < 1000,
+      );
+      for (const paddle of this.state.paddles) {
+        paddle.shield = 0;
+        paddle.stickyUntilMs = 0;
+        paddle.reversedUntilMs = 0;
+        paddle.sizeMultiplier = 1;
+        paddle.speedMultiplier = 1;
+      }
     }
     if (
       this.state.phase === 'countdown' ||
@@ -968,6 +1030,28 @@ export class PongArenaEngine {
     this.state.powerUps = this.state.powerUps.filter(
       (powerUp) => powerUp.active && powerUp.expiresAtMs > this.state.elapsedMs,
     );
+    for (const ball of this.state.balls) {
+      if (ball.stickyPaddleId === null) continue;
+      const holder = this.state.paddles.find(
+        (paddle) => paddle.id === ball.stickyPaddleId,
+      );
+      if (
+        !holder ||
+        !holder.active ||
+        holder.stickyUntilMs <= this.state.elapsedMs
+      ) {
+        if (holder) {
+          this.releaseSticky(holder);
+        } else {
+          ball.stickyPaddleId = null;
+          if (Math.hypot(ball.vx, ball.vy) === 0) {
+            ball.vx =
+              ball.x <= this.width / 2 ? this.ballSpeed : -this.ballSpeed;
+            ball.vy = 0;
+          }
+        }
+      }
+    }
   }
 
   private releaseSticky(paddle: PongPaddleState): void {

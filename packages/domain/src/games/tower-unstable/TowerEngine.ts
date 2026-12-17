@@ -86,10 +86,14 @@ export class TowerEngine {
     if (userId !== this.players[this.currentIndex]) {
       return { success: false, error: `It's not ${userId}'s turn` };
     }
-    if (level < 0 || level >= this.levels.length) {
+    if (!Number.isInteger(level) || level < 0 || level >= this.levels.length) {
       return { success: false, error: 'Invalid level' };
     }
-    if (position < 0 || position >= this.blocksPerLevel) {
+    if (
+      !Number.isInteger(position) ||
+      position < 0 ||
+      position >= this.blocksPerLevel
+    ) {
       return { success: false, error: 'Invalid position' };
     }
     if (!this.isEligibleLevel(level)) {

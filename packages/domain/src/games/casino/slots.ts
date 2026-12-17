@@ -1,4 +1,4 @@
-const PAYOUTS = {
+const THREE_OF_A_KIND_PAYOUTS: Record<string, number> = {
   '💎💎💎': 60,
   '7️⃣7️⃣7️⃣': 30,
   '⭐⭐⭐': 20,
@@ -7,19 +7,22 @@ const PAYOUTS = {
   '🍊🍊🍊': 8,
   '🍋🍋🍋': 6,
   '🍒🍒🍒': 4,
-  ANY_TWO: 2,
 };
+
+const ANY_TWO_MULTIPLIER = 2;
 
 export function calculatePayout(result: string[]): {
   multiplier: number;
   winType: string;
 } {
-  const resultString = result.join('');
+  if (result.length !== 3) {
+    return { multiplier: 0, winType: 'Sem prêmio' };
+  }
 
-  for (const [combination, payout] of Object.entries(PAYOUTS)) {
-    if (combination === resultString) {
-      return { multiplier: payout, winType: combination };
-    }
+  const resultString = result.join('');
+  const threePayout = THREE_OF_A_KIND_PAYOUTS[resultString];
+  if (threePayout !== undefined) {
+    return { multiplier: threePayout, winType: resultString };
   }
 
   if (
@@ -27,7 +30,7 @@ export function calculatePayout(result: string[]): {
     result[1] === result[2] ||
     result[0] === result[2]
   ) {
-    return { multiplier: PAYOUTS.ANY_TWO, winType: 'Dois iguais' };
+    return { multiplier: ANY_TWO_MULTIPLIER, winType: 'Dois iguais' };
   }
 
   return { multiplier: 0, winType: 'Sem prêmio' };

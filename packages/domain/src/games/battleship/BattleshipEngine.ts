@@ -95,6 +95,10 @@ function validatePlacements(
       return { ok: false, error: 'Invalid orientation' };
     }
 
+    if (!Number.isInteger(placement.x) || !Number.isInteger(placement.y)) {
+      return { ok: false, error: `${placement.type} has invalid coordinates` };
+    }
+
     const cells = cellsFor(placement, size);
     for (const cell of cells) {
       if (

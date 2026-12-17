@@ -61,6 +61,14 @@ function union(
 // --- Maze generation ---
 
 export function generateWallGrid(width: number, height: number): number[][] {
+  if (
+    !Number.isInteger(width) ||
+    !Number.isInteger(height) ||
+    width < 3 ||
+    height < 3
+  ) {
+    throw new RangeError('Maze dimensions must be integers >= 3');
+  }
   // Ensure odd dimensions so navigable cells land on odd indices
   if (width % 2 === 0) width++;
   if (height % 2 === 0) height++;

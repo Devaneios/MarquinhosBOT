@@ -171,7 +171,12 @@ export class CheckersEngine {
       if (!piece) continue;
       captureMoves.push(...this.capturesFor(pos, piece));
     }
-    if (captureMoves.length > 0 || this.mustContinueFrom) return captureMoves;
+    if (
+      captureMoves.length > 0 ||
+      (this.mustContinueFrom && color === this.turn)
+    ) {
+      return captureMoves;
+    }
 
     const simpleMoves: CheckersMove[] = [];
     for (const pos of origins) {

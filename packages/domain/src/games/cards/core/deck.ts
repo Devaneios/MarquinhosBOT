@@ -71,7 +71,10 @@ export class Deck<TProps = Record<string, unknown>> {
     const removed: Card<TProps>[] = [];
     for (const id of cardIds) {
       const card = byId.get(id);
-      if (card) removed.push(card);
+      if (card) {
+        removed.push(card);
+        byId.delete(id);
+      }
     }
     if (removed.length > 0) {
       const removedIds = new Set(removed.map((c) => c.id));

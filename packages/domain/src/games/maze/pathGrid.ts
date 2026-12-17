@@ -6,6 +6,9 @@ import { shuffle } from '@marquinhos/domain/shared/random/shuffle';
  * Returns a 2D boolean array: true = walkable, false = wall.
  */
 export function generatePathGrid(size: number): boolean[][] {
+  if (!Number.isInteger(size) || size < 3 || size % 2 === 0) {
+    throw new RangeError('Maze path grid size must be an odd integer >= 3');
+  }
   const grid: boolean[][] = Array.from({ length: size }, () =>
     new Array(size).fill(false),
   );

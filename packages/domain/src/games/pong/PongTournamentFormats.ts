@@ -50,6 +50,15 @@ export function roundRobin(
   return pairings;
 }
 
+function foldedSeeds(size: number): number[] {
+  let order = [1];
+  for (let roundSize = 2; roundSize <= size; roundSize *= 2) {
+    const sum = roundSize + 1;
+    order = order.flatMap((seed) => [seed, sum - seed]);
+  }
+  return order;
+}
+
 export function doubleElimination(
   players: PongTournamentPlayer[],
 ): PongTournamentPairing[] {
@@ -57,9 +66,10 @@ export function doubleElimination(
   const size = 2 ** Math.ceil(Math.log2(Math.max(2, seeded.length)));
   const upperRounds = Math.log2(size);
   const pairings: PongTournamentPairing[] = [];
+  const seedOrder = foldedSeeds(size);
   for (let position = 0; position < size / 2; position += 1) {
-    const leftSeed = position + 1;
-    const rightSeed = size - position;
+    const leftSeed = seedOrder[position * 2]!;
+    const rightSeed = seedOrder[position * 2 + 1]!;
     pairings.push({
       round: 1,
       position,
@@ -67,6 +77,9 @@ export function doubleElimination(
       playerB: seeded[rightSeed - 1]?.userId ?? null,
       bracket: 'upper',
     });
+  }
+  if (upperRounds <= 1) {
+    return pairings;
   }
   for (let round = 2; round <= upperRounds; round += 1) {
     const count = size / 2 ** round;

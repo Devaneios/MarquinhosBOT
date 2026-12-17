@@ -56,6 +56,23 @@ export class MinesweeperEngine {
     this.width = config.width ?? 16;
     this.height = config.height ?? 16;
     this.mineCount = config.mineCount ?? 40;
+    if (
+      !Number.isInteger(this.width) ||
+      this.width <= 0 ||
+      !Number.isInteger(this.height) ||
+      this.height <= 0
+    ) {
+      throw new RangeError('Minesweeper dimensions must be positive integers');
+    }
+    if (
+      !Number.isInteger(this.mineCount) ||
+      this.mineCount < 0 ||
+      this.mineCount >= this.width * this.height
+    ) {
+      throw new RangeError(
+        'Minesweeper mineCount must be an integer in [0, width * height)',
+      );
+    }
     this.grid = this.buildGrid();
     this.safeTilesRemaining = this.width * this.height - this.mineCount;
   }
@@ -104,7 +121,14 @@ export class MinesweeperEngine {
   }
 
   private inBounds(x: number, y: number): boolean {
-    return x >= 0 && x < this.width && y >= 0 && y < this.height;
+    return (
+      Number.isInteger(x) &&
+      Number.isInteger(y) &&
+      x >= 0 &&
+      x < this.width &&
+      y >= 0 &&
+      y < this.height
+    );
   }
 
   // Every call site has already bounds-checked (x, y) via inBounds(), so the

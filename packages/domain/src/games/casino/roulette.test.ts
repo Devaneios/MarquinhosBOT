@@ -92,4 +92,73 @@ describe('Russian roulette rules', () => {
     expect(result.state.chambers[0]).toBe(true);
     expect(getRouletteScores(result.state)).toEqual({ one: 10 });
   });
+
+  it('prevents infinite solo spin_chamber farming and wrong-user actions', () => {
+    const solo = createState({
+      mode: 'solo',
+      players: [{ userId: 'one', username: 'One', alive: true, survived: 4 }],
+      survived: 4,
+      currentChamber: 4,
+    });
+    const wrongUser = applyRouletteAction(solo, 'intruder', {
+      type: 'pull_trigger',
+    });
+    expect(wrongUser.error).toBe('not-your-turn');
+
+    const safe = [false, false, false, false, false, true];
+    const spin1 = applyRouletteAction(
+      solo,
+      'one',
+      { type: 'spin_chamber' },
+      safe,
+    );
+    expect(spin1.state.survived).toBe(3);
+    expect(spin1.state.players[0]?.survived).toBe(3);
+
+    const spin2 = applyRouletteAction(
+      spin1.state,
+      'one',
+      { type: 'spin_chamber' },
+      safe,
+    );
+    expect(spin2.state.survived).toBe(3);
+    expect(spin2.state).toEqual(spin1.state);
+  });
+
+  it('continues multiplayer with 3+ players after a death until one survivor remains', () => {
+    const state = createState({
+      chambers: [true, false, false, false, true, false],
+      currentChamber: 0,
+      bullets: 2,
+      players: [
+        { userId: 'one', username: 'One', alive: true, survived: 0 },
+        { userId: 'two', username: 'Two', alive: true, survived: 0 },
+        { userId: 'three', username: 'Three', alive: true, survived: 0 },
+      ],
+    });
+
+    // Player 1 hits bullet -> eliminated, match continues to player 2.
+    const hit1 = applyRouletteAction(state, 'one', { type: 'pull_trigger' });
+    expect(hit1.state.gameOver).toBe(false);
+    expect(hit1.state.players[0]?.alive).toBe(false);
+    expect(hit1.state.currentPlayerIndex).toBe(1);
+
+    // Player 2 & 3 survive empty chambers and skip eliminated player 1.
+    const s2 = applyRouletteAction(hit1.state, 'two', { type: 'pull_trigger' });
+    expect(s2.state.currentPlayerIndex).toBe(2);
+    const s3 = applyRouletteAction(s2.state, 'three', { type: 'pull_trigger' });
+    expect(s3.state.currentPlayerIndex).toBe(1);
+
+    // Advance to chamber 4 where player 2 hits bullet -> player 3 is last survivor -> gameOver!
+    const s4 = applyRouletteAction(s3.state, 'two', { type: 'pull_trigger' });
+    const hit2 = applyRouletteAction(s4.state, 'three', {
+      type: 'pull_trigger',
+    });
+    expect(hit2.state.gameOver).toBe(true);
+    const bonuses = getRouletteRewardBonuses(hit2.state);
+    expect(bonuses['two']?.won).toBe(true);
+    expect(bonuses['two']?.rank).toBe(1);
+    expect(bonuses['three']?.rank).toBe(2);
+    expect(bonuses['one']?.rank).toBe(3);
+  });
 });

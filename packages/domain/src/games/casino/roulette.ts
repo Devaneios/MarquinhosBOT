@@ -11,6 +11,7 @@ export interface RouletteState {
   totalChambers: number;
   bullets: number;
   survived: number;
+  spinsUsed?: number;
   gameOver: boolean;
   result: 'survived' | 'dead' | null;
   players: RoulettePlayer[];
@@ -58,9 +59,21 @@ export function createRouletteState(
     gameOver: false,
     result: null,
     players: players.map((player) => ({ ...player, alive: true, survived: 0 })),
+    spinsUsed: 0,
     currentPlayerIndex: 0,
     mode: players.length > 1 ? 'multiplayer' : 'solo',
   };
+}
+
+function nextAlivePlayerIndex(
+  players: readonly RoulettePlayer[],
+  fromIndex: number,
+): number {
+  for (let offset = 1; offset <= players.length; offset += 1) {
+    const idx = (fromIndex + offset) % players.length;
+    if (players[idx]?.alive) return idx;
+  }
+  return fromIndex;
 }
 
 export function applyRouletteAction(
@@ -70,10 +83,11 @@ export function applyRouletteAction(
   spunChambers?: boolean[],
 ): { state: RouletteState; error?: 'not-your-turn' } {
   if (state.gameOver) return { state };
-  if (
-    state.mode === 'multiplayer' &&
-    state.players[state.currentPlayerIndex]?.userId !== userId
-  ) {
+  if (state.mode === 'solo') {
+    if (state.players[0]?.userId !== userId) {
+      return { state, error: 'not-your-turn' };
+    }
+  } else if (state.players[state.currentPlayerIndex]?.userId !== userId) {
     return { state, error: 'not-your-turn' };
   }
 
@@ -81,16 +95,32 @@ export function applyRouletteAction(
     if (!spunChambers || spunChambers.length !== state.totalChambers) {
       return { state };
     }
+    if (state.mode === 'solo') {
+      const spinsUsed = state.spinsUsed ?? 0;
+      if (spinsUsed >= 1) {
+        return { state };
+      }
+      const nextSurvived = Math.max(0, state.survived - 1);
+      const players = state.players.map((player, index) =>
+        index === 0 ? { ...player, survived: nextSurvived } : { ...player },
+      );
+      return {
+        state: {
+          ...state,
+          chambers: [...spunChambers],
+          currentChamber: 0,
+          survived: nextSurvived,
+          spinsUsed: spinsUsed + 1,
+          players,
+        },
+      };
+    }
 
     return {
       state: {
         ...state,
         chambers: [...spunChambers],
         currentChamber: 0,
-        survived:
-          state.mode === 'solo'
-            ? Math.max(0, state.survived - 1)
-            : state.survived,
       },
     };
   }
@@ -102,12 +132,29 @@ export function applyRouletteAction(
 
   if (state.chambers[state.currentChamber]) {
     player.alive = false;
+    if (state.mode === 'solo') {
+      return {
+        state: {
+          ...state,
+          players,
+          gameOver: true,
+          result: 'dead',
+        },
+      };
+    }
+    const aliveCount = players.filter((candidate) => candidate.alive).length;
+    const gameOver = aliveCount <= 1;
+    const currentChamber = (state.currentChamber + 1) % state.totalChambers;
     return {
       state: {
         ...state,
         players,
-        gameOver: true,
-        result: state.mode === 'solo' ? 'dead' : null,
+        currentChamber: gameOver ? state.currentChamber : currentChamber,
+        currentPlayerIndex: gameOver
+          ? state.currentPlayerIndex
+          : nextAlivePlayerIndex(players, state.currentPlayerIndex),
+        gameOver,
+        result: null,
       },
     };
   }
@@ -125,7 +172,7 @@ export function applyRouletteAction(
       currentChamber,
       currentPlayerIndex:
         state.mode === 'multiplayer'
-          ? (state.currentPlayerIndex + 1) % state.players.length
+          ? nextAlivePlayerIndex(players, state.currentPlayerIndex)
           : state.currentPlayerIndex,
       gameOver,
       result: gameOver ? 'survived' : null,
@@ -168,21 +215,25 @@ export function getRouletteRewardBonuses(
       : {};
   }
 
+  const ranked = [...state.players].sort((a, b) => {
+    if (a.alive !== b.alive) return a.alive ? -1 : 1;
+    return b.survived - a.survived;
+  });
+  const rankByUserId = new Map(
+    ranked.map((player, index) => [player.userId, index + 1]),
+  );
   const survivors = state.players.filter((player) => player.alive);
   return Object.fromEntries(
     state.players.map((player) => [
       player.userId,
       player.alive
         ? {
-            rank:
-              survivors.findIndex(
-                (survivor) => survivor.userId === player.userId,
-              ) + 1,
+            rank: rankByUserId.get(player.userId) ?? 1,
             xpBonus: player.survived * 5 + (survivors.length === 1 ? 40 : 0),
             won: true,
           }
         : {
-            rank: state.players.length,
+            rank: rankByUserId.get(player.userId) ?? state.players.length,
             xpBonus: player.survived * 2,
             won: false,
           },

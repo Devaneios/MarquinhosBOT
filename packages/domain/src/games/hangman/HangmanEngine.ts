@@ -24,7 +24,11 @@ export class HangmanEngine {
   guessLetter(letter: string): boolean {
     const normalizedLetter = letter.toLowerCase();
 
-    if (this.gameOver || this.guessedLetters.has(normalizedLetter)) {
+    if (
+      this.gameOver ||
+      [...normalizedLetter].length !== 1 ||
+      this.guessedLetters.has(normalizedLetter)
+    ) {
       return false;
     }
 

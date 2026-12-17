@@ -164,4 +164,13 @@ describe('DEVANEIOS across independently tracked guess rows', () => {
       ]),
     ).toMatchObject({ met: false, progress: { current: 0, target: 9 } });
   });
+
+  it('normalizes accented green letters like É to E when tracking DEVANEIOS', () => {
+    expect(
+      result([
+        day('2026-10-26', [row('Dxxxxxxxx', [0])]),
+        day('2026-10-28', [row('CAFÉxxxxx', [3])]),
+      ]),
+    ).toMatchObject({ met: false, progress: { current: 2, target: 9 } });
+  });
 });

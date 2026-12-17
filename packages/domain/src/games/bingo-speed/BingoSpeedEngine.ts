@@ -117,70 +117,40 @@ export class BingoSpeedEngine {
   }
 
   verifyBingoClaim(card: BingoCard, rowOrColOrDiag: number): boolean {
-    // Verify that all numbers in the claimed line were actually drawn
-    // This is a placeholder - would verify the specific line based on type
     void rowOrColOrDiag;
+
+    const lineDrawn = (cells: readonly number[]): boolean =>
+      cells.every((num) => num === 0 || this.drawnNumbers.has(num));
 
     // Check rows
     for (let row = 0; row < 5; row++) {
-      if (card.marked[row]!.every((m) => m)) {
-        for (let col = 0; col < 5; col++) {
-          const num = card.board[row]![col];
-          if (num !== 0 && !this.drawnNumbers.has(num!)) {
-            return false;
-          }
-        }
+      if (card.marked[row]!.every((m) => m) && lineDrawn(card.board[row]!)) {
         return true;
       }
     }
 
     // Check columns
     for (let col = 0; col < 5; col++) {
-      if (card.marked.every((row) => row[col])) {
-        for (let row = 0; row < 5; row++) {
-          const num = card.board[row]![col];
-          if (num !== 0 && !this.drawnNumbers.has(num!)) {
-            return false;
-          }
-        }
+      if (
+        card.marked.every((row) => row[col]) &&
+        lineDrawn(card.board.map((row) => row[col]!))
+      ) {
         return true;
       }
     }
 
     // Check diagonals
-    let topLeftDiag = true;
-    for (let i = 0; i < 5; i++) {
-      if (!card.marked[i]![i]) {
-        topLeftDiag = false;
-        break;
-      }
-    }
-
-    if (topLeftDiag) {
-      for (let i = 0; i < 5; i++) {
-        const num = card.board[i]![i];
-        if (num !== 0 && !this.drawnNumbers.has(num!)) {
-          return false;
-        }
-      }
+    if (
+      [0, 1, 2, 3, 4].every((i) => card.marked[i]![i]) &&
+      lineDrawn([0, 1, 2, 3, 4].map((i) => card.board[i]![i]!))
+    ) {
       return true;
     }
 
-    let topRightDiag = true;
-    for (let i = 0; i < 5; i++) {
-      if (!card.marked[i]![4 - i]) {
-        topRightDiag = false;
-        break;
-      }
-    }
-
-    if (topRightDiag) {
-      for (let i = 0; i < 5; i++) {
-        const num = card.board[i]![4 - i];
-        if (num !== 0 && !this.drawnNumbers.has(num!)) {
-          return false;
-        }
-      }
+    if (
+      [0, 1, 2, 3, 4].every((i) => card.marked[i]![4 - i]) &&
+      lineDrawn([0, 1, 2, 3, 4].map((i) => card.board[i]![4 - i]!))
+    ) {
       return true;
     }
 

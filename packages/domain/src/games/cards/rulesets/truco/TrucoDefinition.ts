@@ -323,6 +323,9 @@ function openCall(
 }
 
 function respondentGuard(state: TrucoState, playerId: string) {
+  if (state.handOver || matchIsOver(state)) {
+    return moveRejected('A partida já terminou');
+  }
   const seat = seatFor(state, playerId);
   if (!seat) return moveRejected('Jogador não está na mesa');
   if (!state.pending) return moveRejected('Não há pedido de truco pendente');
@@ -386,6 +389,9 @@ function buildTrucoDefinition(
       play_card: {
         argsSchema: playCardArgsSchema,
         validate(state, playerId, args: PlayCardArgs) {
+          if (state.handOver || matchIsOver(state)) {
+            return moveRejected('A partida já terminou');
+          }
           if (state.pending)
             return moveRejected('Aguardando resposta ao truco');
           const seat = seatFor(state, playerId);
@@ -413,6 +419,9 @@ function buildTrucoDefinition(
 
       call_truco: {
         validate(state, playerId) {
+          if (state.handOver || matchIsOver(state)) {
+            return moveRejected('A partida já terminou');
+          }
           if (state.pending) {
             return moveRejected('Já há um pedido de truco pendente');
           }

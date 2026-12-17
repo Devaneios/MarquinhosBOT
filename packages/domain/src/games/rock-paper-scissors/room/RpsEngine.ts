@@ -34,6 +34,7 @@ export class RpsEngine {
   }
 
   submitPick(playerId: RpsPlayerId, pick: unknown): boolean {
+    if (this.getMatchWinner() !== null) return false;
     if (!isValidPick(pick)) return false;
 
     if (playerId === 'player1') {

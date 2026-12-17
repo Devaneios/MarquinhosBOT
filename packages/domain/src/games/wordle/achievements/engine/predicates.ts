@@ -1,3 +1,4 @@
+import { stripDiacritics } from '@marquinhos/domain/shared/text/stripDiacritics';
 import type { WordlePatternFamily } from '../families';
 import type {
   DrawingDefinition,
@@ -296,7 +297,7 @@ export function devaneiosRows(
 
       const greenLetters = [...guess.guess]
         .filter((_, column) => rowFeedback[column] === 'correct')
-        .map((letter) => letter.toUpperCase());
+        .map((letter) => stripDiacritics(letter).toUpperCase());
       const currentPrefix = prefixes.get(rowIndex) ?? '';
       const continued = consumeDevaneiosLetters(currentPrefix, greenLetters);
       const nextPrefix =

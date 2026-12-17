@@ -202,6 +202,8 @@ export class WordSearchRaceEngine {
 
   private inBounds(cell: Cell): boolean {
     return (
+      Number.isInteger(cell.row) &&
+      Number.isInteger(cell.col) &&
       cell.row >= 0 &&
       cell.row < this.size &&
       cell.col >= 0 &&
