@@ -33,19 +33,30 @@ const wsSessionPayloadSchema = z
     // Set only on a room creator's token; read once when the room is made.
     queueEnabled: z.boolean().optional(),
   })
-  .refine((payload) => payload.mode !== 'multi' || payload.roomId)
-  .refine((payload) => {
-    if (payload.game === 'cards') {
-      return (
-        payload.ruleset !== undefined &&
-        cardGameRegistry.isKnownRuleset(payload.ruleset)
-      );
-    }
-    if (payload.game === 'pong') {
-      return payload.ruleset === undefined || isPongRulesetId(payload.ruleset);
-    }
-    return payload.ruleset === undefined;
-  });
+  .refine((payload) => payload.mode !== 'multi' || payload.roomId, {
+    path: ['roomId'],
+    message: 'roomId is required for mode "multi"',
+  })
+  .refine(
+    (payload) => {
+      if (payload.game === 'cards') {
+        return (
+          payload.ruleset !== undefined &&
+          cardGameRegistry.isKnownRuleset(payload.ruleset)
+        );
+      }
+      if (payload.game === 'pong') {
+        return (
+          payload.ruleset === undefined || isPongRulesetId(payload.ruleset)
+        );
+      }
+      return payload.ruleset === undefined;
+    },
+    {
+      path: ['ruleset'],
+      message: 'ruleset does not match the selected game',
+    },
+  );
 
 export type WsSessionPayload = z.infer<typeof wsSessionPayloadSchema>;
 
