@@ -8,6 +8,7 @@ import { ConnectFourBot } from '@marquinhos/domain/games/connect-four/ConnectFou
 import { ConnectFourEngine } from '@marquinhos/domain/games/connect-four/ConnectFourEngine';
 import type { ActivityBroadcaster } from 'modules/activity/shared/activity-broadcaster';
 import { DisconnectGraceTimer } from 'modules/activity/shared/disconnect-grace-timer';
+import { firstFreeSeat } from 'modules/activity/shared/first-free-seat';
 import { recordMatchResult } from 'modules/activity/shared/record-match-result';
 import { GamificationService } from 'modules/gamification/index';
 
@@ -75,7 +76,10 @@ export class ConnectFourSession {
       return existing.disc;
     }
     if (this.players.length >= 2) return null;
-    const disc: Disc = this.players.some((p) => p.disc === 'p1') ? 'p2' : 'p1';
+    const disc: Disc = firstFreeSeat(
+      this.players.map((p) => p.disc),
+      ['p1', 'p2'],
+    );
     this.players.push({
       userId,
       disc,

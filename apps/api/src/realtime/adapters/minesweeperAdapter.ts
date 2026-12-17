@@ -14,6 +14,7 @@ export const minesweeperAdapter: GameRoomAdapter<MinesweeperSession> = {
   maxPlayers: 2,
   supportsBot: false,
   supportsQueue: false,
+  reconnectOnDrop: 'none',
 
   setup(ctx: AdapterContext, dependencies: RoomDependencies) {
     const session = new MinesweeperSession(

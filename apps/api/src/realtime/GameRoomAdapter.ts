@@ -42,6 +42,8 @@ export interface GameRoomAdapter<TSession> {
   maxPlayers: number;
   supportsBot: boolean;
   supportsQueue: boolean;
+  /** Controls MatchRoom.onDrop reconnection policy; defaults to 'active-multi'. */
+  reconnectOnDrop?: 'always' | 'active-multi' | 'none';
 
   setup(
     ctx: AdapterContext,

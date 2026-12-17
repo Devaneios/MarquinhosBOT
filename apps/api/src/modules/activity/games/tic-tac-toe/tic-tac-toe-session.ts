@@ -8,6 +8,7 @@ import { TicTacToeEngine } from '@marquinhos/domain/games/tic-tac-toe/room/TicTa
 import type { ActionResult } from 'modules/activity/shared/action-result';
 import type { ActivityBroadcaster } from 'modules/activity/shared/activity-broadcaster';
 import { DisconnectGraceTimer } from 'modules/activity/shared/disconnect-grace-timer';
+import { firstFreeSeat } from 'modules/activity/shared/first-free-seat';
 import { recordMatchResult } from 'modules/activity/shared/record-match-result';
 import { GamificationService } from 'modules/gamification/index';
 
@@ -125,9 +126,10 @@ export class TicTacToeSession {
       return existing.player;
     }
     if (this.players.length >= 2) return null;
-    const player: Player = this.players.some((p) => p.player === 'X')
-      ? 'O'
-      : 'X';
+    const player: Player = firstFreeSeat(
+      this.players.map((p) => p.player),
+      ['X', 'O'],
+    );
     this.players.push({
       userId,
       player,

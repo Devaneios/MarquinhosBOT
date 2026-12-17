@@ -12,6 +12,7 @@ import {
 } from '@marquinhos/domain/games/battleship/masking';
 import type { PerClientBroadcaster } from 'modules/activity/games/cards/per-client-broadcaster';
 import { DisconnectGraceTimer } from 'modules/activity/shared/disconnect-grace-timer';
+import { firstFreeSeat } from 'modules/activity/shared/first-free-seat';
 import { recordMatchResult } from 'modules/activity/shared/record-match-result';
 import { GamificationService } from 'modules/gamification/index';
 
@@ -157,9 +158,10 @@ export class BattleshipSession {
       return existing.side;
     }
     if (this.players.length >= 2) return null;
-    const side: BattleshipSide = this.players.some((p) => p.side === 'p1')
-      ? 'p2'
-      : 'p1';
+    const side: BattleshipSide = firstFreeSeat(
+      this.players.map((p) => p.side),
+      ['p1', 'p2'],
+    );
     this.players.push({
       userId,
       side,

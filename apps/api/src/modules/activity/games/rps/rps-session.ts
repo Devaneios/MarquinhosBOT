@@ -9,6 +9,7 @@ import {
 } from '@marquinhos/domain/games/rock-paper-scissors/room/RpsEngine';
 import type { ActivityBroadcaster } from 'modules/activity/shared/activity-broadcaster';
 import { DisconnectGraceTimer } from 'modules/activity/shared/disconnect-grace-timer';
+import { firstFreeSeat } from 'modules/activity/shared/first-free-seat';
 import { recordMatchResult } from 'modules/activity/shared/record-match-result';
 import { GamificationService } from 'modules/gamification/index';
 
@@ -104,11 +105,10 @@ export class RpsSession {
     }
     if (this.players.length >= 2) return null;
 
-    const playerId: 'player1' | 'player2' = this.players.some(
-      (p) => p.playerId === 'player1',
-    )
-      ? 'player2'
-      : 'player1';
+    const playerId: 'player1' | 'player2' = firstFreeSeat(
+      this.players.map((p) => p.playerId),
+      ['player1', 'player2'],
+    );
     this.players.push({
       userId,
       playerId,

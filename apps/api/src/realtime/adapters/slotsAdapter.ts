@@ -25,6 +25,7 @@ export const slotsAdapter: GameRoomAdapter<SlotsSession> = {
   maxPlayers: 1,
   supportsBot: false,
   supportsQueue: false,
+  reconnectOnDrop: 'always',
   setup(ctx, deps) {
     const session = new SlotsSession(
       async (userId) =>

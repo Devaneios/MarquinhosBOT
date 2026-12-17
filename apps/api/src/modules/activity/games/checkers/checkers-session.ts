@@ -10,6 +10,7 @@ import { CheckersEngine } from '@marquinhos/domain/games/checkers/CheckersEngine
 import type { ActionResult } from 'modules/activity/shared/action-result';
 import type { ActivityBroadcaster } from 'modules/activity/shared/activity-broadcaster';
 import { DisconnectGraceTimer } from 'modules/activity/shared/disconnect-grace-timer';
+import { firstFreeSeat } from 'modules/activity/shared/first-free-seat';
 import { recordMatchResult } from 'modules/activity/shared/record-match-result';
 import { GamificationService } from 'modules/gamification/index';
 
@@ -76,9 +77,10 @@ export class CheckersSession {
       return existing.color;
     }
     if (this.players.length >= 2) return null;
-    const color: Color = this.players.some((p) => p.color === 'black')
-      ? 'red'
-      : 'black';
+    const color: Color = firstFreeSeat(
+      this.players.map((p) => p.color),
+      ['black', 'red'],
+    );
     this.players.push({
       userId,
       color,

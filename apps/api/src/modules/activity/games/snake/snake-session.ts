@@ -17,6 +17,7 @@ import {
 } from '@marquinhos/domain/games/snake-game/SnakeEngine';
 import type { ActivityBroadcaster } from 'modules/activity/shared/activity-broadcaster';
 import { DisconnectGraceTimer } from 'modules/activity/shared/disconnect-grace-timer';
+import { firstFreeSeat } from 'modules/activity/shared/first-free-seat';
 import { recordMatchResult } from 'modules/activity/shared/record-match-result';
 
 interface SnakePlayer {
@@ -86,9 +87,10 @@ export class SnakeSession {
     }
     if (this.players.length >= 2) return null;
 
-    const playerId = this.players.some((p) => p.playerId === 'player1')
-      ? 'player2'
-      : 'player1';
+    const playerId = firstFreeSeat(
+      this.players.map((p) => p.playerId),
+      ['player1', 'player2'],
+    );
     this.players.push({
       userId,
       playerId,

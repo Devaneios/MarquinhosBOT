@@ -18,6 +18,7 @@ export const blackjackAdapter: GameRoomAdapter<Session> = {
   maxPlayers: 1,
   supportsBot: false,
   supportsQueue: false,
+  reconnectOnDrop: 'always',
   setup(ctx, deps) {
     const session: Session = {
       async sync(user, client, action) {

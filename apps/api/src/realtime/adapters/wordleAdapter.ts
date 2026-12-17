@@ -121,6 +121,7 @@ export const wordleAdapter: GameRoomAdapter<WordleService> = {
   maxPlayers: 64,
   supportsBot: false,
   supportsQueue: false,
+  reconnectOnDrop: 'always',
 
   setup(_ctx: AdapterContext, dependencies: RoomDependencies) {
     const service = dependencies.wordle;

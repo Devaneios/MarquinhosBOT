@@ -590,7 +590,8 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     }
 
     override async onDrop(client: AuthedClient) {
-      if (this.game === 'wordle' || isPrivateCasino(this.game)) {
+      const policy = this.adapter.reconnectOnDrop ?? 'active-multi';
+      if (policy === 'always') {
         for (const limiter of this.rateLimiters.values()) limiter.clear(client);
         this.reconnectDrops.set(client.sessionId, this.sessionGeneration);
         try {
@@ -601,11 +602,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
         return;
       }
 
-      if (
-        this.game === 'minesweeper-versus' ||
-        this.game === 'word-search-race' ||
-        this.game === 'wordle-race'
-      ) {
+      if (policy === 'none') {
         return;
       }
 
