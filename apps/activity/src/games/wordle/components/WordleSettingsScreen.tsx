@@ -66,7 +66,6 @@ export function WordleSettingsScreen({
       <ViewTransition name="game-panel">
         <MenuPanel className="p-5 sm:p-6 max-w-md">
           <div className="flex flex-col gap-4">
-            {themeAccess && <WordleThemeSettings {...themeAccess} />}
             {/*<div className={settingRow}>*/}
             {/*  <div className="min-w-0">*/}
             {/*    <label htmlFor="wordle-sounds-toggle" className={fieldLabel}>*/}
@@ -167,6 +166,7 @@ export function WordleSettingsScreen({
                 {t(saving ? 'wordle:savingSettings' : 'wordle:saveSettings')}
               </button>
             </div>
+            {themeAccess && <WordleThemeSettings {...themeAccess} />}
           </div>
         </MenuPanel>
       </ViewTransition>

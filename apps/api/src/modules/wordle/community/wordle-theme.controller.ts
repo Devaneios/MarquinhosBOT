@@ -16,8 +16,10 @@ import {
   ContractInput,
   type ContractInputValue,
 } from 'common/decorators/contract-input.decorator';
+import { logger } from 'common/logging/logger';
 import type { Request } from 'express';
 import {
+  DiscordGuildPermissionsError,
   DiscordService,
   type DiscordUser,
 } from 'integrations/discord/discord.service';
@@ -42,7 +44,15 @@ export class WordleThemeController {
         guildId,
         req.user.id,
       );
-    } catch {
+    } catch (error) {
+      logger.warn('wordle.theme_permission_verification_failed', {
+        guildId,
+        errorType: error instanceof Error ? error.name : 'Unknown',
+        ...(error instanceof DiscordGuildPermissionsError && {
+          memberStatus: error.memberStatus,
+          guildStatus: error.guildStatus,
+        }),
+      });
       throw new ServiceUnavailableException('Discord permissions unavailable');
     }
     if (!admin)

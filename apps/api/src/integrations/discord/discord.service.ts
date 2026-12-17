@@ -38,6 +38,18 @@ export class DiscordGuildMembershipError extends Error {
   }
 }
 
+export class DiscordGuildPermissionsError extends Error {
+  constructor(
+    readonly memberStatus: number,
+    readonly guildStatus: number,
+  ) {
+    super(
+      `Discord permissions unavailable (member ${memberStatus}, guild ${guildStatus})`,
+    );
+    this.name = 'DiscordGuildPermissionsError';
+  }
+}
+
 const activityTokenExchangeResultSchema = z.object({
   access_token: z.string(),
   token_type: z.string(),
@@ -229,7 +241,11 @@ export class DiscordService {
     }
   };
 
-  /** Checks the authenticated member's current guild owner/administrator permissions. */
+  /**
+   * Checks the authenticated user's current guild permissions using the bot.
+   * The caller must authenticate the user and verify guild membership first.
+   * Returns false for a missing member and throws when Discord cannot verify access.
+   */
   async isGuildAdministrator(
     token: string,
     guildId: string,
@@ -239,19 +255,23 @@ export class DiscordService {
       return guildId === '123456789012345678' && userId === 'mock_user_id';
     }
     const encoded = encodeURIComponent(guildId);
+    const headers = { Authorization: `Bot ${this.config.discordBotToken}` };
     const [member, guild] = await Promise.all([
-      fetch(`https://discord.com/api/users/@me/guilds/${encoded}/member`, {
-        headers: { Authorization: `Bearer ${token}` },
-        signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS),
-      }),
-      fetch(`https://discord.com/api/guilds/${encoded}`, {
-        headers: { Authorization: `Bot ${this.config.discordBotToken}` },
+      fetch(
+        `https://discord.com/api/v10/guilds/${encoded}/members/${encodeURIComponent(userId)}`,
+        {
+          headers,
+          signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS),
+        },
+      ),
+      fetch(`https://discord.com/api/v10/guilds/${encoded}`, {
+        headers,
         signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS),
       }),
     ]);
     if (member.status === 404) return false;
     if (!member.ok || !guild.ok)
-      throw new Error('Discord permissions unavailable');
+      throw new DiscordGuildPermissionsError(member.status, guild.status);
     const memberData = discordGuildMemberSchema.parse(await member.json());
     const guildData = z
       .object({

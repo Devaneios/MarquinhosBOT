@@ -15,7 +15,9 @@ choice on focus and every 30 seconds. Existing Discord messages retain their
 rendered appearance.
 
 The Activity verifies guild membership and Discord administrator permissions
-on the API before accepting a change. The bot checks the interaction's
+on the API before accepting a change. The API uses the bot credential to read
+the authenticated member's roles and the guild's permissions. The settings
+control appears after verification succeeds. The bot checks the interaction's
 administrator permission before using its authenticated endpoint. The
 `wordle_guild_themes` table stores the choice independently of announcement
 channel configuration. Apply database migrations before deploying the API.

@@ -1,6 +1,5 @@
-import { HttpError } from '@marquinhos/api-client/browser';
 import type { WordleTheme } from '@marquinhos/contracts/wordle';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getWordleTheme } from '../api/wordleThemeApi';
 
@@ -16,35 +15,31 @@ export function WordleThemeSettings({
   onSave: (theme: WordleTheme) => Promise<void>;
 }) {
   const { t } = useTranslation('wordle');
-  const [access, setAccess] = useState<
-    'loading' | 'admin' | 'member' | 'error'
-  >('loading');
+  const [verified, setVerified] = useState<{
+    token: string;
+    guildId: string;
+  } | null>(null);
+  const labelId = useId();
   const [draft, setDraft] = useState(theme);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     void getWordleTheme(token, guildId, true)
       .then((value) => {
         if (active) {
           setDraft(value);
-          setAccess('admin');
+          setVerified({ token, guildId });
         }
       })
-      .catch((reason: unknown) => {
-        if (active)
-          setAccess(
-            reason instanceof HttpError && reason.status === 403
-              ? 'member'
-              : 'error',
-          );
+      .catch(() => {
+        if (active) setVerified(null);
       });
     return () => {
       active = false;
     };
-  }, [token, guildId, attempt]);
+  }, [token, guildId]);
   async function save() {
     setSaving(true);
     setError(false);
@@ -58,31 +53,24 @@ export function WordleThemeSettings({
       setSaving(false);
     }
   }
-  if (access === 'member') return null;
+  if (verified?.token !== token || verified.guildId !== guildId) return null;
   return (
-    <fieldset className="notch-6 border border-marquinhos-border bg-white/5 px-4 py-3">
-      <legend className="font-pixel text-sm text-marquinhos-text">
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      className="relative isolate min-w-0 px-4 py-3"
+    >
+      <div
+        aria-hidden="true"
+        className="notch-6 pointer-events-none absolute inset-0 -z-10 border border-marquinhos-border bg-white/5"
+      />
+      <p id={labelId} className="font-pixel text-sm text-marquinhos-text">
         {t('guildThemeLabel')}
-      </legend>
+      </p>
       <p className="mb-3 text-sm text-marquinhos-text-dim">
         {t('guildThemeDescription')}
       </p>
-      {access === 'loading' && <p role="status">{t('guildThemeLoading')}</p>}
-      {access === 'error' && (
-        <div>
-          <p role="alert">{t('guildThemeUnavailable')}</p>
-          <button
-            type="button"
-            onClick={() => {
-              setAccess('loading');
-              setAttempt((n) => n + 1);
-            }}
-          >
-            {t('guildThemeRetry')}
-          </button>
-        </div>
-      )}
-      {access === 'admin' && (
+      {verified && (
         <>
           <label className="flex flex-col gap-2 text-sm">
             {t('guildThemeLabel')}
@@ -115,6 +103,6 @@ export function WordleThemeSettings({
           {saved && <p role="status">{t('guildThemeSaved')}</p>}
         </>
       )}
-    </fieldset>
+    </div>
   );
 }

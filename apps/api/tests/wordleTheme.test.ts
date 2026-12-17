@@ -23,7 +23,7 @@ describe('Terminhos guild theme permissions', () => {
         async (url: Parameters<typeof fetch>[0]) => {
           const path = new URL(url.toString()).pathname;
           return Response.json(
-            path.includes('/@me/')
+            path.includes('/members/')
               ? { roles }
               : {
                   owner_id: owner,
@@ -54,7 +54,7 @@ describe('Terminhos guild theme permissions', () => {
     globalThis.fetch = Object.assign(
       async (url: Parameters<typeof fetch>[0]) =>
         Response.json(
-          new URL(url.toString()).pathname.includes('/@me/')
+          new URL(url.toString()).pathname.includes('/members/')
             ? { roles: ['admin-role'] }
             : {
                 owner_id: 'owner',

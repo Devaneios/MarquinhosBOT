@@ -13,6 +13,37 @@ beforeEach(() => {
 });
 
 describe('WordleThemeSettings', () => {
+  it('keeps the option hidden until permission is confirmed', async () => {
+    let confirm!: (value: 'default') => void;
+    getTheme.mockReturnValueOnce(
+      new Promise<'default'>((resolve) => {
+        confirm = resolve;
+      }),
+    );
+    const view = render(
+      <WordleThemeSettings
+        token="token"
+        guildId="123"
+        theme="default"
+        onSave={async () => {}}
+      />,
+    );
+    expect(view.container.querySelector('[role="group"]')).toBeNull();
+    confirm('default');
+    await screen.findByRole('combobox');
+    getTheme.mockRejectedValueOnce(new Error('Discord unavailable'));
+    view.rerender(
+      <WordleThemeSettings
+        token="token"
+        guildId="456"
+        theme="default"
+        onSave={async () => {}}
+      />,
+    );
+    expect(view.container.querySelector('[role="group"]')).toBeNull();
+    await waitFor(() => expect(getTheme).toHaveBeenCalledTimes(2));
+  });
+
   it('lets an administrator apply a server theme', async () => {
     const save = mock(async () => {});
     render(
@@ -48,7 +79,7 @@ describe('WordleThemeSettings', () => {
       />,
     );
     await waitFor(() =>
-      expect(view.container.querySelector('fieldset')).toBeNull(),
+      expect(view.container.querySelector('[role="group"]')).toBeNull(),
     );
     view.unmount();
     const save = mock(async () => {
