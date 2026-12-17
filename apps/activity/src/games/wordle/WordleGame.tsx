@@ -5,6 +5,7 @@ import {} from 'react-router-dom';
 import { WordleBoard } from './components/WordleBoard';
 import { WordleConnectingAnimation } from './components/WordleConnectingAnimation';
 import { useWordleSession } from './session/useWordleSession';
+import { useWordleGuildTheme } from './state/useWordleGuildTheme';
 import { useWordleUserConfig } from './state/useWordleUserConfig';
 
 export function WordleGame({
@@ -17,6 +18,10 @@ export function WordleGame({
   const navigateHome = useNavigateHome();
   const session = useWordleSession(identity, onAuthInvalid);
   const userConfig = useWordleUserConfig(identity.accessToken, onAuthInvalid);
+  const guildTheme = useWordleGuildTheme(
+    identity.accessToken,
+    identity.guildId,
+  );
 
   if (session.status === 'connecting' || userConfig.status === 'loading') {
     return (
@@ -49,6 +54,8 @@ export function WordleGame({
   return (
     <WordleBoard
       session={session.session}
+      appearance={guildTheme.theme}
+      onSaveTheme={guildTheme.save}
       config={userConfig.config}
       onSaveConfig={userConfig.save}
       accessToken={identity.accessToken}

@@ -1,7 +1,11 @@
 import { MenuPanel, MenuScreen, menuButtonPrimary } from '@/games/shared/shell';
-import type { WordleUserConfig } from '@marquinhos/contracts/wordle';
+import type {
+  WordleTheme,
+  WordleUserConfig,
+} from '@marquinhos/contracts/wordle';
 import { ViewTransition, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { WordleThemeSettings } from './WordleThemeSettings';
 import { WordleToggleTile } from './WordleToggleTile';
 
 const fieldLabel = 'font-pixel text-sm text-marquinhos-text';
@@ -12,10 +16,17 @@ export function WordleSettingsScreen({
   config,
   onSave,
   onBack,
+  themeAccess,
 }: {
   config: WordleUserConfig;
   onSave: (config: WordleUserConfig) => Promise<void>;
   onBack: () => void;
+  themeAccess?: {
+    token: string;
+    guildId: string;
+    theme: WordleTheme;
+    onSave: (theme: WordleTheme) => Promise<void>;
+  };
 }) {
   const { t } = useTranslation(['wordle', 'common']);
   const [draft, setDraft] = useState(config);
@@ -55,6 +66,7 @@ export function WordleSettingsScreen({
       <ViewTransition name="game-panel">
         <MenuPanel className="p-5 sm:p-6 max-w-md">
           <div className="flex flex-col gap-4">
+            {themeAccess && <WordleThemeSettings {...themeAccess} />}
             {/*<div className={settingRow}>*/}
             {/*  <div className="min-w-0">*/}
             {/*    <label htmlFor="wordle-sounds-toggle" className={fieldLabel}>*/}

@@ -1,0 +1,186 @@
+.wordle-christmas-stage img,
+.wordle-christmas-pocket,
+.wordle-christmas-trim {
+  image-rendering: pixelated;
+}
+
+.wordle-christmas {
+  background: #202238 !important;
+}
+
+.wordle-christmas-stage {
+  position: absolute;
+  inset: 60px 0 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  display: none;
+}
+
+.wordle-christmas-stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 11%;
+  background: #191a2b;
+  border-top: 4px solid #443452;
+  z-index: -1;
+}
+
+.wordle-christmas-desk,
+.wordle-christmas-tree {
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.wordle-christmas-desk {
+  left: max(0px, calc(50% - 640px));
+  height: min(75vh, 660px);
+  max-width: calc((100% - 570px) / 2);
+}
+
+.wordle-christmas-tree {
+  right: max(0px, calc(50% - 590px));
+  height: min(60vh, 540px);
+  max-width: calc((100% - 570px) / 2);
+}
+
+.wordle-christmas > main,
+.wordle-christmas > header {
+  position: relative;
+  z-index: 1;
+}
+
+.wordle-christmas-panel {
+  position: relative;
+  padding-top: 36px;
+  background: #191929 !important;
+  border-color: #675373 !important;
+  box-shadow:
+    inset 0 0 0 2px #342942,
+    0 12px 28px #11121c66;
+}
+
+.wordle-christmas-trim {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 44px;
+  pointer-events: none;
+}
+.wordle-christmas-lights {
+  position: absolute;
+  inset: 7px 32px auto;
+  display: flex;
+  justify-content: space-around;
+}
+
+.wordle-christmas-lights > svg {
+  position: absolute;
+  width: 100%;
+  height: 14px;
+  inset: 0;
+}
+
+.wordle-christmas-lights > span {
+  position: relative;
+  flex: 0 0 16px;
+  height: 16px;
+  background: url('/termo/christmas/bulbs.png') 0 -16px / 64px 48px no-repeat;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordle-christmas-lights > span {
+    animation: wordle-bulb 19.2s steps(1, end) infinite;
+  }
+}
+
+/* Six alternating pairs per loop, with one 192ms highlight while lit. */
+@keyframes wordle-bulb {
+  0%,
+  16.6667%,
+  33.3333%,
+  50%,
+  66.6667%,
+  83.3333%,
+  100% {
+    background-position-y: 0;
+  }
+  8.3333%,
+  13%,
+  25%,
+  41.6667%,
+  58.3333%,
+  75%,
+  91.6667% {
+    background-position-y: -16px;
+  }
+  12% {
+    background-position-y: -32px;
+  }
+}
+
+.wordle-christmas-corner {
+  position: absolute;
+  top: 0;
+  width: 42px;
+}
+.wordle-christmas-corner-left {
+  left: 0;
+}
+.wordle-christmas-corner-right {
+  right: 0;
+}
+
+.wordle-christmas-pocket {
+  display: none;
+}
+
+@media (min-width: 840px) and (min-height: 540px) {
+  .wordle-christmas-stage {
+    display: block;
+  }
+}
+@media (max-width: 839px) {
+  .wordle-christmas-pocket {
+    display: block;
+    flex: none;
+    aspect-ratio: 40 / 9;
+    width: min(100%, 420px, max(200px, 100dvh - 320px));
+    margin: 0 auto;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 839px) {
+  .wordle-christmas-panel:has(.wordle-christmas-pocket) .scrollbar-hide {
+    max-height: clamp(56px, 100dvh - 540px, 42vh);
+  }
+}
+
+@media (max-width: 480px) {
+  .wordle-christmas > header {
+    gap: 6px;
+    padding-inline: 8px;
+    flex-wrap: wrap;
+  }
+
+  .wordle-christmas > header > div:last-child {
+    gap: 4px;
+  }
+
+  .wordle-christmas > header button {
+    padding-inline: 6px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .wordle-christmas > header .font-pixel {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}

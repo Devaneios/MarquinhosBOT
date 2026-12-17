@@ -10,7 +10,10 @@ import {
 import { useAchievementBanners } from '@/shared/achievements/hooks/useAchievementBanners';
 import { useAchievementBannersPaused } from '@/shared/achievements/hooks/useAchievementBannersPaused';
 import { transitionTo, useNavigateHome } from '@/shared/motion/transitions';
-import type { WordleUserConfig } from '@marquinhos/contracts/wordle';
+import type {
+  WordleTheme,
+  WordleUserConfig,
+} from '@marquinhos/contracts/wordle';
 import {
   useCallback,
   useEffect,
@@ -48,6 +51,11 @@ import { GuessRow } from './GuessRow';
 import { WordleAchievementDetail } from './WordleAchievementDetail';
 import { WordleAchievementsScreen } from './WordleAchievementsScreen';
 import { WordleAlbumScreen } from './WordleAlbumScreen';
+import {
+  WordleChristmasDecor,
+  WordleChristmasPocket,
+  WordleChristmasTrim,
+} from './WordleChristmasDecor';
 import { WordleConnectingAnimation } from './WordleConnectingAnimation';
 import { WordleSettingsScreen } from './WordleSettingsScreen';
 import { WordleStatsPanel } from './WordleStatsPanel';
@@ -65,6 +73,8 @@ export function WordleBoard({
   session,
   config,
   onSaveConfig,
+  appearance = 'default',
+  onSaveTheme,
   accessToken,
   guildId,
   userId,
@@ -72,6 +82,8 @@ export function WordleBoard({
   session: WsSession;
   config: WordleUserConfig;
   onSaveConfig: (config: WordleUserConfig) => Promise<void>;
+  appearance?: WordleTheme;
+  onSaveTheme?: (theme: WordleTheme) => Promise<void>;
   accessToken?: string;
   guildId?: string;
   userId?: string;
@@ -284,6 +296,16 @@ export function WordleBoard({
       <WordleSettingsScreen
         config={config}
         onSave={onSaveConfig}
+        themeAccess={
+          accessToken && guildId && onSaveTheme
+            ? {
+                token: accessToken,
+                guildId,
+                theme: appearance,
+                onSave: onSaveTheme,
+              }
+            : undefined
+        }
         onBack={() => transitionTo('nav-back', () => setSubScreen('playing'))}
       />
     );
@@ -359,8 +381,9 @@ export function WordleBoard({
 
   return (
     <div
-      className={`relative flex flex-1 flex-col overflow-hidden bg-[radial-gradient(circle_at_top,rgba(255,176,0,0.12),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent_20%),var(--color-marquinhos-bg)] ${!entered ? 'wordle-entering' : ''}`}
+      className={`${appearance === 'christmas' ? 'wordle-christmas' : ''} relative flex flex-1 flex-col overflow-hidden bg-[radial-gradient(circle_at_top,rgba(255,176,0,0.12),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent_20%),var(--color-marquinhos-bg)] ${!entered ? 'wordle-entering' : ''}`}
     >
+      {appearance === 'christmas' && <WordleChristmasDecor />}
       <GameHeader
         titleKey="wordle.name"
         titleNs="games"
@@ -470,8 +493,9 @@ export function WordleBoard({
       >
         <ViewTransition name="game-panel">
           <div
-            className={`notch-8 flex w-full flex-col gap-3 ${showPostWinStats ? 'h-fit shrink-0 pb-20' : 'flex-1'} border border-marquinhos-border bg-[#1c1b1c] px-2 py-3 shadow-[0_20px_40px_rgba(0,0,0,0.35)] sm:w-fit sm:min-w-135 sm:flex-none sm:gap-4 sm:px-6 sm:py-6`}
+            className={`${appearance === 'christmas' ? 'wordle-christmas-panel' : ''} notch-8 flex w-full flex-col gap-3 ${showPostWinStats ? 'h-fit shrink-0 pb-20' : 'flex-1'} border border-marquinhos-border bg-[#1c1b1c] px-2 py-3 shadow-[0_20px_40px_rgba(0,0,0,0.35)] sm:w-fit sm:min-w-135 sm:flex-none sm:gap-4 sm:px-6 sm:py-6`}
           >
+            {appearance === 'christmas' && <WordleChristmasTrim />}
             {solved && revealingRow === null && (
               <div className="notch-6 animate-termo-toast-in flex flex-wrap items-center justify-between gap-3 border border-marquinhos-border bg-black/25 px-4 py-3">
                 <div className="text-sm font-semibold text-marquinhos-text">
@@ -552,6 +576,9 @@ export function WordleBoard({
               )}
             </div>
 
+            {appearance === 'christmas' && !showPostWinStats && (
+              <WordleChristmasPocket />
+            )}
             {showPostWinStats ? (
               <WordleStatsPanel stats={stats} />
             ) : (
