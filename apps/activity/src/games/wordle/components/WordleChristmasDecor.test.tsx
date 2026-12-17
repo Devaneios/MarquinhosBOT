@@ -31,6 +31,17 @@ describe('Christmas window snow', () => {
           window.querySelectorAll(`[data-snow-depth="${depth}"]`),
         ).toHaveLength(index === 0 ? 2 : 4);
       }
+      const distances = [0, 1, 2].map((depth) => {
+        const layer = window.querySelector<SVGGElement>(
+          `[data-snow-depth="${depth}"]`,
+        );
+        expect(layer?.classList.contains('wordle-snow-gust')).toBe(true);
+        return parseFloat(
+          layer!.style.getPropertyValue('--snow-gust-distance'),
+        );
+      });
+      expect(distances[0]).toBeLessThan(distances[1]);
+      expect(distances[1]).toBeLessThan(distances[2]);
       expect(window.getAttribute('aria-hidden')).toBe('true');
       return id;
     });

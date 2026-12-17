@@ -168,6 +168,27 @@
     animation-timing-function: linear;
     animation-iteration-count: infinite;
   }
+  .wordle-snow-gust {
+    animation: wordle-snow-gust 16s ease-in-out infinite;
+  }
+}
+
+/* A shared wind cycle moves nearby snow farther than distant snow. */
+@keyframes wordle-snow-gust {
+  0%,
+  52%,
+  100% {
+    transform: translateX(0);
+  }
+  61% {
+    transform: translateX(calc(var(--snow-gust-distance) * -0.12));
+  }
+  72% {
+    transform: translateX(var(--snow-gust-distance));
+  }
+  82% {
+    transform: translateX(calc(var(--snow-gust-distance) * 0.85));
+  }
 }
 
 @keyframes wordle-window-fall {

@@ -44,12 +44,22 @@ function WindowSnow({ window }: { window: typeof deskWindow }) {
       <g clipPath={`url(#${clipId})`}>
         {window.panes.flatMap((pane, paneIndex) =>
           window.flakeSizes.map((size, depth) => (
-            <g key={`${paneIndex}-${depth}`} data-snow-depth={depth}>
+            <g
+              key={`${paneIndex}-${depth}`}
+              className="wordle-snow-gust"
+              data-snow-depth={depth}
+              style={
+                {
+                  '--snow-gust-distance': `${pane.width * 0.09 * [0.35, 0.65, 1][depth]}px`,
+                } as CSSProperties
+              }
+            >
               {Array.from({ length: window.flakeCounts[depth] }, (_, index) => {
                 const seed = index + depth * 7 + paneIndex * 23;
                 const phase = (seed * 0.61803398875 + 0.17) % 1;
                 const direction = seed % 2 === 0 ? 1 : -1;
-                const drift = Math.round(pane.width * 0.07);
+                const drift = Math.round(pane.width * 0.035);
+                const margin = Math.round(pane.width * 0.14);
                 const duration = [7, 4.8, 3.2][depth] * (0.9 + phase * 0.2);
                 const style = {
                   '--snow-travel': `${pane.height + size}px`,
@@ -66,8 +76,8 @@ function WindowSnow({ window }: { window: typeof deskWindow }) {
                     className="wordle-window-flake"
                     x={
                       pane.x +
-                      drift +
-                      ((phase * 13.7) % 1) * (pane.width - 2 * drift - size)
+                      margin +
+                      ((phase * 13.7) % 1) * (pane.width - 2 * margin - size)
                     }
                     y={pane.y - size}
                     width={size}
