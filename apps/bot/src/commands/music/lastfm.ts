@@ -13,6 +13,9 @@ export class LastfmCommand extends MarquinhosCommand {
     interaction: Command.ChatInputCommandInteraction,
   ) {
     const lastfmEmbed = baseEmbed(this.container.client);
+    const webLink = env.MARQUINHOS_WEB_URL
+      ? `[Marquinhos Web](${env.MARQUINHOS_WEB_URL})`
+      : 'Marquinhos Web';
     await interaction.reply({
       embeds: [
         lastfmEmbed
@@ -22,7 +25,7 @@ export class LastfmCommand extends MarquinhosCommand {
           .setDescription(
             `
         O marquinhos agora é integrado com o last.fm, para que seja possível registrar as músicas que você escuta nos bots de música.\n\n
-        Entre em [Marquinhos Web](${env.MARQUINHOS_WEB_URL}) para configurar a sua conta!
+        Entre em ${webLink} para configurar a sua conta!
         `,
           )
           .setTitle('Integração com o last.fm'),

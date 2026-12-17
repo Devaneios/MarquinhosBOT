@@ -59,9 +59,12 @@ export class TermoShareButtonHandler extends InteractionHandler {
       );
       if (!channel || channel.type !== ChannelType.GuildText)
         throw new Error('Destination unavailable');
+      const member = await interaction.guild.members
+        ?.fetch(interaction.user.id)
+        .catch(() => null);
       if (
         !channel
-          .permissionsFor(interaction.user.id)
+          .permissionsFor(member ?? interaction.user.id)
           ?.has([
             PermissionFlagsBits.ViewChannel,
             PermissionFlagsBits.SendMessages,
@@ -79,9 +82,6 @@ export class TermoShareButtonHandler extends InteractionHandler {
         )
       )
         throw new Error('Achievement not unlocked');
-      const member = await interaction.guild.members
-        .fetch(interaction.user.id)
-        .catch(() => null);
       const user = member ?? interaction.user;
       const reply = await buildTermoAchievementsReply(
         interaction.client,

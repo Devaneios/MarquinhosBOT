@@ -96,6 +96,7 @@ interface QueuedError {
 const ERROR_FLUSH_INTERVAL_MS = 5000;
 let pendingErrors: QueuedError[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
+let flushInFlight: Promise<void> | null = null;
 let discordClient: Client | null = null;
 
 export function setDiscordClient(client: Client | null): void {
@@ -127,13 +128,14 @@ function scheduleFlush(): void {
  * etc.) the batch is left queued so the next flush retries it, and the
  * failure is logged to console instead.
  */
-export async function flushPendingErrors(): Promise<void> {
-  if (pendingErrors.length === 0) return;
+export function flushPendingErrors(): Promise<void> {
+  if (flushInFlight) return flushInFlight;
+  if (pendingErrors.length === 0) return Promise.resolve();
 
   const userId = env.MARQUINHOS_ERROR_DM_USER_ID;
   if (!userId) {
     pendingErrors = [];
-    return;
+    return Promise.resolve();
   }
 
   if (!discordClient) {
@@ -141,21 +143,29 @@ export async function flushPendingErrors(): Promise<void> {
       `Cannot deliver ${pendingErrors.length} queued error(s): Discord client not ready yet. Will retry.`,
     );
     scheduleFlush();
-    return;
+    return Promise.resolve();
   }
 
+  const client = discordClient;
   const covered = new Set(pendingErrors);
   const embeds = batchEmbeds(pendingErrors);
 
-  try {
-    const user = await discordClient.users.fetch(userId);
-    await user.send({ embeds });
-    // Errors reported while the DM was in flight wait for the next flush.
-    pendingErrors = pendingErrors.filter((error) => !covered.has(error));
-  } catch (error) {
-    logger.error(`Failed to DM error batch: ${error}`);
-    scheduleFlush();
-  }
+  flushInFlight = (async () => {
+    try {
+      const user = await client.users.fetch(userId);
+      await user.send({ embeds });
+      // Errors reported while the DM was in flight wait for the next flush.
+      pendingErrors = pendingErrors.filter((error) => !covered.has(error));
+    } catch (error) {
+      logger.error(`Failed to DM error batch: ${error}`);
+      scheduleFlush();
+    } finally {
+      flushInFlight = null;
+      if (pendingErrors.length > 0) scheduleFlush();
+    }
+  })();
+
+  return flushInFlight;
 }
 
 // Discord rejects a message with more than 10 embeds or 6000 characters
@@ -173,12 +183,16 @@ interface ErrorEmbed {
 
 function toEmbed(error: QueuedError): ErrorEmbed {
   return {
-    title: error.message.slice(0, 256),
+    title: (error.message.trim() || 'Unknown error').slice(0, 256),
     description: `\`\`\`${(error.stack ?? 'No stack trace').slice(0, 1024)}\`\`\``,
     color: 0xff0000,
     fields: [
       { name: 'Level', value: error.logLevel, inline: true },
-      { name: 'Origin', value: error.origin.slice(0, 1024), inline: true },
+      {
+        name: 'Origin',
+        value: (error.origin.trim() || 'Unknown').slice(0, 1024),
+        inline: true,
+      },
     ],
   };
 }
@@ -222,5 +236,6 @@ export function _resetErrorHandlingForTests(): void {
     clearTimeout(flushTimer);
     flushTimer = null;
   }
+  flushInFlight = null;
   discordClient = null;
 }

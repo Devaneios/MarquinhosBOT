@@ -28,7 +28,7 @@ export function buildLevelEmbed(
 }
 
 export function createProgressBar(percentage: number): string {
-  const filled = Math.floor(percentage / 10);
+  const filled = Math.max(0, Math.min(10, Math.floor(percentage / 10)));
   const empty = 10 - filled;
   return '🟩'.repeat(filled) + '⬛'.repeat(empty);
 }

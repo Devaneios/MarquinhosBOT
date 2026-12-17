@@ -27,10 +27,33 @@ import {
 import { deliverTermoWinToDiscord } from './deliverTermoWin';
 import { buildKeyboardAttachment, buildTermoActionRow } from './termoResponse';
 
+const ERROR_INTERACTION_TTL_MS = 15 * 60 * 1000;
+const MAX_ERROR_INTERACTIONS = 500;
 const previousErrorInteractions = new Map<
   string,
-  ChatInputCommandInteraction
+  { interaction: ChatInputCommandInteraction; expiresAt: number }
 >();
+
+function recordErrorInteraction(
+  userId: string,
+  interaction: ChatInputCommandInteraction,
+): void {
+  const now = Date.now();
+  for (const [key, entry] of previousErrorInteractions) {
+    if (entry.expiresAt <= now) {
+      previousErrorInteractions.delete(key);
+    }
+  }
+  while (previousErrorInteractions.size >= MAX_ERROR_INTERACTIONS) {
+    const oldestKey = previousErrorInteractions.keys().next().value;
+    if (oldestKey === undefined) break;
+    previousErrorInteractions.delete(oldestKey);
+  }
+  previousErrorInteractions.set(userId, {
+    interaction,
+    expiresAt: now + ERROR_INTERACTION_TTL_MS,
+  });
+}
 const latestAutocompleteDraft = new Map<string, symbol>();
 
 export class TermoCommand extends MarquinhosCommand {
@@ -82,14 +105,16 @@ export class TermoCommand extends MarquinhosCommand {
     }
 
     const userId = interaction.user.id;
-    const prevError = previousErrorInteractions.get(userId);
-    if (prevError) {
-      prevError.deleteReply().catch(() => {
-        logger.warn(
-          `Termo: failed to delete previous error message for user ${userId}`,
-        );
-      });
+    const prevEntry = previousErrorInteractions.get(userId);
+    if (prevEntry) {
       previousErrorInteractions.delete(userId);
+      if (prevEntry.expiresAt > Date.now()) {
+        prevEntry.interaction.deleteReply().catch(() => {
+          logger.warn(
+            `Termo: failed to delete previous error message for user ${userId}`,
+          );
+        });
+      }
     }
 
     const guess = interaction.options.getString('palpite', false)?.trim();
@@ -147,7 +172,7 @@ export class TermoCommand extends MarquinhosCommand {
         message = errData.message;
       }
       await interaction.editReply({ content: `❌ ${message}` });
-      previousErrorInteractions.set(userId, interaction);
+      recordErrorInteraction(userId, interaction);
       return;
     }
 

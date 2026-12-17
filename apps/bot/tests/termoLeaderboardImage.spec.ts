@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { mockModuleWithStub } from './helpers/mockModuleWithStub';
 
 const wordleStub = {
+  getCurrentWordleStreak: async () => 0,
   getWordleLeaderboard: async () => ({ data: [], groupStreak: 0 }),
   getWordleStats: async () => ({ data: {} }),
 };
@@ -16,6 +17,8 @@ function fakeGuild(memberIds: string[]) {
     memberIds.map((id) => [
       id,
       {
+        id,
+        guild: { id: 'guild-1' },
         displayName: `Member-${id}`,
         displayAvatarURL: () => `https://example.com/${id}.png`,
       },
@@ -169,7 +172,7 @@ describe('sendTermoStatusBroadcast', () => {
   });
 
   function fakeChannel() {
-    return { send: mock(async () => {}) };
+    return { send: mock(async (_payload: unknown) => {}) };
   }
 
   it('does not publish if Discord membership cannot be verified', async () => {
@@ -237,7 +240,7 @@ describe('sendTermoStatusBroadcast', () => {
 
     expect(sent).toBe(true);
     expect(channel.send).toHaveBeenCalledTimes(1);
-    const call = channel.send.mock.calls[0][0] as {
+    const call = channel.send.mock.calls[0]?.[0] as {
       embeds: { data: { title?: string; footer?: { text: string } } }[];
       files: unknown[];
       components: unknown[];

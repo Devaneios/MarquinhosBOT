@@ -517,10 +517,10 @@ export const commandDefinitions = {
     source: 'commands/music/clearQueue.ts',
     options: {
       name: 'limpar-fila',
-      preconditions: ['UserInVoiceChannel'],
+      preconditions: ['UserInVoiceChannel', 'BotNotInOtherChannel'],
     },
     build: (builder, name) =>
-      builder.setName(name).setDescription('Mostra a fila de músicas'),
+      builder.setName(name).setDescription('Limpa a fila de músicas'),
   },
   desconectar: {
     source: 'commands/music/disconnect.ts',

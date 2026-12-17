@@ -435,60 +435,71 @@ async function broadcastTermoStats(client: Client<true>): Promise<void> {
   }
 }
 
+let announcingWins = false;
+
 async function broadcastTermoWins(client: Client<true>): Promise<void> {
-  const guilds = client.guilds.cache;
+  if (announcingWins) return;
+  announcingWins = true;
+  try {
+    const guilds = client.guilds.cache;
 
-  for (const [guildId] of guilds) {
-    try {
-      const cfgRes = await getWordleConfig(guildId);
-      const channelId = cfgRes.data.channelId;
-      if (!channelId) continue;
+    for (const [guildId] of guilds) {
+      try {
+        const cfgRes = await getWordleConfig(guildId);
+        const channelId = cfgRes.data.channelId;
+        if (!channelId) continue;
 
-      const winsRes = await getWordleAnnouncementDeliveries(guildId);
-      const wins = winsRes.data;
-      if (!wins || wins.length === 0) continue;
+        const winsRes = await getWordleAnnouncementDeliveries(guildId);
+        const wins = winsRes.data;
+        if (!wins || wins.length === 0) continue;
 
-      const guild = client.guilds.cache.get(guildId);
+        const guild = client.guilds.cache.get(guildId);
 
-      for (const win of wins) {
-        try {
-          const member = await guild?.members
-            .fetch(win.userId)
-            .catch(() => null);
-          const name = member?.nickname || member?.displayName || 'Alguém';
+        for (const win of wins) {
+          try {
+            const member = await guild?.members
+              .fetch(win.userId)
+              .catch(() => null);
+            const name = member?.nickname || member?.displayName || 'Alguém';
 
-          await deliverTermoWinToDiscord({
-            client,
-            api: {
-              claimWordleAnnouncementDelivery,
-              completeWordleAnnouncementDelivery,
-              releaseWordleAnnouncementDelivery,
-            },
-            guildId,
-            userId: win.userId,
-            wordDate: win.wordDate,
-            channelId,
-            name,
-            showPlayButton: true,
-          });
-        } catch (err) {
-          logger.warn(
-            `Terminhos win announcer: failed for user ${win.userId} in guild ${guildId}:`,
-            err,
-          );
-          reportError(err, {
-            origin: `ready.broadcastTermoWins:${guildId}:${win.userId}`,
-            logLevel: 'error',
-          });
+            await deliverTermoWinToDiscord({
+              client,
+              api: {
+                claimWordleAnnouncementDelivery,
+                completeWordleAnnouncementDelivery,
+                releaseWordleAnnouncementDelivery,
+              },
+              guildId,
+              userId: win.userId,
+              wordDate: win.wordDate,
+              channelId,
+              name,
+              showPlayButton: true,
+            });
+          } catch (err) {
+            logger.warn(
+              `Terminhos win announcer: failed for user ${win.userId} in guild ${guildId}:`,
+              err,
+            );
+            reportError(err, {
+              origin: `ready.broadcastTermoWins:${guildId}:${win.userId}`,
+              logLevel: 'error',
+            });
+          }
         }
+      } catch (err) {
+        logger.warn(
+          `Terminhos win announcer: failed for guild ${guildId}:`,
+          err,
+        );
+        reportError(err, {
+          origin: `ready.broadcastTermoWins:${guildId}`,
+          logLevel: 'error',
+        });
       }
-    } catch (err) {
-      logger.warn(`Terminhos win announcer: failed for guild ${guildId}:`, err);
-      reportError(err, {
-        origin: `ready.broadcastTermoWins:${guildId}`,
-        logLevel: 'error',
-      });
     }
+  } finally {
+    announcingWins = false;
   }
 }
 

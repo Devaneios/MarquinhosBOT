@@ -53,8 +53,12 @@ export class TicTacToeGame extends BaseGame<TicTacToeState, TicTacToeAction> {
   private resetTurnTimer(): void {
     this.clearTurnTimer();
     this.turnTimer = setTimeout(() => {
+      if (!gameManager.acquireSessionLock(this.session.id)) return;
       const data = this.data;
-      if (data.gameOver) return;
+      if (data.gameOver) {
+        gameManager.releaseSessionLock(this.session.id);
+        return;
+      }
 
       // The current player timed out — other player wins
       this.data = forfeitTicTacToeTurn(data, data.currentPlayer);
@@ -67,7 +71,8 @@ export class TicTacToeGame extends BaseGame<TicTacToeState, TicTacToeAction> {
         .then(() => updateSessionMessage(this.session, this.getGameEmbed(), []))
         .catch((err) =>
           logger.error('TicTacToe turn timeout finish flow failed:', err),
-        );
+        )
+        .finally(() => gameManager.releaseSessionLock(this.session.id));
     }, TicTacToeGame.TURN_TIMEOUT_MS);
   }
 
@@ -76,6 +81,10 @@ export class TicTacToeGame extends BaseGame<TicTacToeState, TicTacToeAction> {
       clearTimeout(this.turnTimer);
       this.turnTimer = null;
     }
+  }
+
+  override dispose(): void {
+    this.clearTurnTimer();
   }
 
   async handlePlayerAction(

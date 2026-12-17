@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, mock } from 'bun:test';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  mock,
+  spyOn,
+} from 'bun:test';
 import type { Client } from 'discord.js';
 import {
   _resetErrorHandlingForTests,
@@ -221,5 +229,99 @@ describe('reportError', () => {
     expect(embeds.at(-1)?.title).toBe(
       `... and ${100 - (embeds.length - 1)} more errors`,
     );
+  });
+
+  it('coalesces concurrent flushPendingErrors calls and normalizes empty fields', async () => {
+    let releaseSend!: () => void;
+    let markSendStarted!: () => void;
+    const sendStarted = new Promise<void>((resolve) => {
+      markSendStarted = resolve;
+    });
+    const { client, send } = fakeClient(() => {
+      markSendStarted();
+      return new Promise<void>((resolve) => {
+        releaseSend = resolve;
+      });
+    });
+    setDiscordClient(client);
+
+    reportError(new Error(''), { origin: '' });
+    const first = flushPendingErrors();
+    const second = flushPendingErrors();
+    expect(first).toBe(second);
+
+    await sendStarted;
+    releaseSend();
+    await Promise.all([first, second]);
+
+    expect(send).toHaveBeenCalledTimes(1);
+    const embed = sentEmbeds(send)[0];
+    expect(embed?.title).toBe('Unknown error');
+    expect(embed?.fields?.find((f) => f.name === 'Origin')?.value).toBe(
+      'Unknown',
+    );
+  });
+
+  it('reschedules queued errors if a scheduled flush fires while a slow send is in flight', async () => {
+    const scheduled: (() => void)[] = [];
+    const setTimeoutSpy = spyOn(globalThis, 'setTimeout').mockImplementation(((
+      handler: (...args: unknown[]) => void,
+    ) => {
+      scheduled.push(() => handler());
+      return scheduled.length as unknown as ReturnType<typeof setTimeout>;
+    }) as typeof setTimeout);
+    const clearTimeoutSpy = spyOn(
+      globalThis,
+      'clearTimeout',
+    ).mockImplementation(() => {});
+
+    try {
+      let releaseFirstSend!: () => void;
+      let markFirstSendStarted!: () => void;
+      const firstSendStarted = new Promise<void>((resolve) => {
+        markFirstSendStarted = resolve;
+      });
+      let calls = 0;
+      const { client, send } = fakeClient(() => {
+        calls++;
+        if (calls === 1) {
+          markFirstSendStarted();
+          return new Promise<void>((resolve) => {
+            releaseFirstSend = resolve;
+          });
+        }
+        return Promise.resolve();
+      });
+      setDiscordClient(client);
+
+      reportError(new Error('first'), { origin: 'test-origin' });
+      expect(scheduled).toHaveLength(1);
+
+      // Initial timer fires and starts slow DM send #1.
+      scheduled.shift()!();
+      await firstSendStarted;
+
+      // New error arrives mid-send and its follow-up timer fires before send #1 finishes.
+      reportError(new Error('during slow send'), { origin: 'test-origin' });
+      expect(scheduled).toHaveLength(1);
+      scheduled.shift()!();
+      expect(send).toHaveBeenCalledTimes(1);
+
+      // Send #1 finishes; finally must reschedule a flush for 'during slow send'.
+      releaseFirstSend();
+      await flushPendingErrors();
+      await Promise.resolve();
+
+      expect(scheduled).toHaveLength(1);
+      scheduled.shift()!();
+      await flushPendingErrors();
+
+      expect(send).toHaveBeenCalledTimes(2);
+      expect(sentEmbeds(send)[0]?.title).toBe('during slow send');
+    } finally {
+      _resetErrorHandlingForTests();
+      setTimeoutSpy.mockRestore();
+      clearTimeoutSpy.mockRestore();
+    }
   });
 });

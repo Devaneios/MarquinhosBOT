@@ -26,7 +26,7 @@ export class TimeCommand extends MarquinhosCommand {
       locationTimeEmbed
         .setTitle('O MACACO ESTÁ DE FÉRIAS')
         .setThumbnail('attachment://oleodemacaco.png');
-      interaction.reply({
+      await interaction.reply({
         files: [attachment],
         embeds: [locationTimeEmbed],
       });

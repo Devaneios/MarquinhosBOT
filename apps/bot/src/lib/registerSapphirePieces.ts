@@ -5,6 +5,7 @@ import { ApiStatusCommand } from '@marquinhos/commands/dev/apistatus';
 import { GamesCommand } from '@marquinhos/commands/games/games';
 import { TermoCommand } from '@marquinhos/commands/games/termo';
 import { TermoAchievementsCommand } from '@marquinhos/commands/games/termoAchievements';
+import { TermoCompartilharCommand } from '@marquinhos/commands/games/termoCompartilhar';
 import { AnomCommand } from '@marquinhos/commands/general/anom';
 import { AvatarCommand } from '@marquinhos/commands/general/avatar';
 import { CatCommand } from '@marquinhos/commands/general/cat';
@@ -30,8 +31,10 @@ import { LevelCommand } from '@marquinhos/commands/social/level';
 import { TopicosCommand } from '@marquinhos/commands/social/topicos';
 import { isAiEnabled } from '@marquinhos/config/developmentScope';
 import { GameButtonsHandler } from '@marquinhos/interaction-handlers/gameButtons';
+import { GameCategorySelectHandler } from '@marquinhos/interaction-handlers/gameCategorySelect';
 import { GameModalsHandler } from '@marquinhos/interaction-handlers/gameModals';
 import { TermoButtonsHandler } from '@marquinhos/interaction-handlers/termoButtons';
+import { TermoShareButtonHandler } from '@marquinhos/interaction-handlers/termoShareButton';
 import {
   TopicModalHandler,
   TopicPanelHandler,
@@ -63,6 +66,7 @@ const commands = [
   ['games', GamesCommand],
   ['termo', TermoCommand],
   ['termo-conquistas', TermoAchievementsCommand],
+  ['termo-compartilhar', TermoCompartilharCommand],
   ['anom', AnomCommand],
   ['avatar', AvatarCommand],
   ['gato', CatCommand],
@@ -91,8 +95,10 @@ const interactionHandlers = [
   ['topicPanel', TopicPanelHandler],
   ['topicModal', TopicModalHandler],
   ['gameButtons', GameButtonsHandler],
+  ['gameCategorySelect', GameCategorySelectHandler],
   ['gameModals', GameModalsHandler],
   ['termoButtons', TermoButtonsHandler],
+  ['termoShareButton', TermoShareButtonHandler],
   ['wordlistReviewButtons', WordlistReviewButtonsHandler],
 ] as const;
 

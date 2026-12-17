@@ -9,6 +9,7 @@ import {
   PlayerStatus,
 } from '../core/GameTypes';
 import { GameUtils } from '../core/GameUtils';
+import { UserFacingError } from '../core/UserFacingError';
 
 type DiceData = {
   diceCount: number;
@@ -98,6 +99,7 @@ export class DiceGame extends BaseGame<DiceData, DiceAction> {
         this.changeBetAmount(parsed.amount);
         break;
       case 'cancel_bet':
+        this.setBet({ betType: null, betValue: null });
         break;
       case 'finish_session':
         this.data.finished = true;
@@ -143,6 +145,27 @@ export class DiceGame extends BaseGame<DiceData, DiceAction> {
   }
 
   private setBet(bet: DiceBet): void {
+    if (bet.betType === 'sum') {
+      const min = this.data.diceCount;
+      const max = this.data.diceCount * 6;
+      if (
+        !Number.isInteger(bet.betValue) ||
+        bet.betValue < min ||
+        bet.betValue > max
+      ) {
+        throw new UserFacingError(
+          `A soma alvo deve estar entre ${min} e ${max} para ${this.data.diceCount} dados.`,
+        );
+      }
+    } else if (bet.betType === 'exact') {
+      if (
+        !Number.isInteger(bet.betValue) ||
+        bet.betValue < 1 ||
+        bet.betValue > 6
+      ) {
+        throw new UserFacingError('O número exato deve estar entre 1 e 6.');
+      }
+    }
     this.data = { ...this.data, ...bet };
   }
 

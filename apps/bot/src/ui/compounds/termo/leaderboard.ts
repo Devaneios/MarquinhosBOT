@@ -40,12 +40,9 @@ const PERIOD_LABELS: Record<LeaderboardPeriod, string> = {
 };
 
 function termoSprite(name: string) {
-  return (
-    `data:image/png;base64,${ 
-    readFileSync(resourcePath('images', `termo-${  name  }.png`)).toString(
-      'base64',
-    )}`
-  );
+  return `data:image/png;base64,${readFileSync(
+    resourcePath('images', `termo-${name}.png`),
+  ).toString('base64')}`;
 }
 const crown = termoSprite('crown');
 const STREAK_COLOR = '#FFA94D';
@@ -58,7 +55,7 @@ const PODIUM_STYLES = [
   { name: 'bronze', metal: '#E69A63', frameSize: 60, height: 40, rankSize: 16 },
 ].map((style) => ({
   ...style,
-  frame: termoSprite(`${style.name  }-frame`),
+  frame: termoSprite(`${style.name}-frame`),
   platform: termoSprite(style.name),
 }));
 
@@ -368,7 +365,7 @@ function listRow(entry: Entry, theme: Theme): CanvasNode {
             alignItems: Style.Align.Center,
             children: [
               pixelText(String(entry.avgScore), 10, theme.colors.accent),
-              Text(`${entry.totalDays  }d`, {
+              Text(`${entry.totalDays}d`, {
                 fontFamily: theme.fontFamilies.body,
                 fontSize: theme.fontSizes.sm,
                 color: theme.colors.textMuted,

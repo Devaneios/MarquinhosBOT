@@ -7,7 +7,7 @@ import {
   type Mock,
   spyOn,
 } from 'bun:test';
-import type { GameManager } from '../src/game/core/GameManager';
+import type { GameManager as GameManagerType } from '../src/game/core/GameManager';
 import { GameState, GameType } from '../src/game/core/GameTypes';
 import * as errorHandling from '../src/utils/errorHandling';
 import { mockModuleWithStub } from './helpers/mockModuleWithStub';
@@ -20,7 +20,7 @@ mockModuleWithStub('@marquinhos/services/gamificationApi', gamificationStub);
 
 const { GameManager } = await import('../src/game/core/GameManager');
 
-let manager: GameManager;
+let manager: GameManagerType;
 let reportErrorSpy: Mock<typeof errorHandling.reportError>;
 
 beforeEach(() => {

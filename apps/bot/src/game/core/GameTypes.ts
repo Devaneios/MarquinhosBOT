@@ -146,6 +146,7 @@ export abstract class BaseGame<
   abstract handlePlayerAction(userId: string, action: TAction): Promise<void>;
   abstract getGameEmbed(): EmbedBuilder;
   abstract finish(): Promise<GameResult>;
+  dispose?(): void;
 
   protected getActionButtons?(): ActionRowBuilder<MessageActionRowComponentBuilder>[];
   protected getAnswerButtons?(): ActionRowBuilder<MessageActionRowComponentBuilder>[];

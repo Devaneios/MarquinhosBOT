@@ -44,7 +44,14 @@ export class GuildMemberAddListener extends Listener<
       logger.warn(`guildMemberAdd: Role ${externalRoleId} not found`);
       return;
     }
-    await member.roles.add(role);
+    try {
+      await member.roles.add(role);
+    } catch (error) {
+      logger.warn(
+        `guildMemberAdd: Could not assign role ${externalRoleId} to ${member.user.username}`,
+        error,
+      );
+    }
 
     try {
       await member.send(
@@ -59,11 +66,7 @@ export class GuildMemberAddListener extends Listener<
       );
     }
 
-    const guildMembers = await member.guild.members.fetch();
-
-    const admin = guildMembers
-      .filter((user) => user.id === member.guild.ownerId)
-      .first();
+    const admin = await member.guild.fetchOwner().catch(() => null);
 
     if (admin) {
       try {

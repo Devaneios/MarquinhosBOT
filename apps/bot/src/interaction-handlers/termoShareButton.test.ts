@@ -124,3 +124,38 @@ it('publishes the unlocked achievement only after confirmation', async () => {
   expect(spy).toHaveBeenCalledTimes(2);
   spy.mockRestore();
 });
+
+it('fetches an uncached member before checking channel permissions', async () => {
+  const fetchedMember = {
+    id: 'owner',
+    displayName: 'Ana',
+    displayAvatarURL: () => 'https://cdn/ana.png',
+  };
+  const permissionsFor = mock(() => ({ has: () => false }));
+  const fetchMember = mock(async () => fetchedMember);
+  const editReply = mock(async () => undefined);
+  const interaction = {
+    guildId: 'g',
+    guild: {
+      channels: {
+        fetch: async () => ({
+          type: ChannelType.GuildText,
+          permissionsFor,
+          send: async () => undefined,
+        }),
+      },
+      members: { fetch: fetchMember },
+    },
+    user: { id: 'owner' },
+    message: { id: 'message-uncached' },
+    deferUpdate: async () => undefined,
+    editReply,
+  };
+  await TermoShareButtonHandler.prototype.run.call({}, interaction as never, {
+    userId: 'owner',
+    channelId: 'channel',
+    achievementId: 'one',
+  });
+  expect(fetchMember).toHaveBeenCalledWith('owner');
+  expect(permissionsFor).toHaveBeenCalledWith(fetchedMember);
+});

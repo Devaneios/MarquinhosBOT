@@ -35,6 +35,10 @@ function makeMessage(
       },
     },
     mentions: { has: () => overrides.mentionsBot ?? true },
+    reference: null,
+    fetchReference: async () => {
+      throw new Error('No reference');
+    },
     channel: {
       sendTyping: async () => {
         typingCalls.push(1);

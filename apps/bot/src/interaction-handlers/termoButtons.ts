@@ -9,6 +9,7 @@ import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope
 import * as activityApi from '@marquinhos/services/activityApi';
 import { getUserWordleSession } from '@marquinhos/services/wordle/wordleApi';
 import { formatGuessesAsText } from '@marquinhos/ui/compounds/termo/text-fallback';
+import { reportError } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
 import {
   InteractionHandler,
@@ -96,33 +97,48 @@ export class TermoButtonsHandler extends InteractionHandler {
 
     await btn.deferUpdate();
 
-    const response = await getUserWordleSession(btn.user.id, btn.guildId);
-    const result = response.data;
+    try {
+      const response = await getUserWordleSession(btn.user.id, btn.guildId);
+      const result = response.data;
 
-    if (!result || result.guesses.length === 0) {
-      await btn.editReply({ content: '❌ Você ainda não tentou nenhuma vez.' });
-      return;
-    }
+      if (!result || result.guesses.length === 0) {
+        await btn.editReply({
+          content: '❌ Você ainda não tentou nenhuma vez.',
+        });
+        return;
+      }
 
-    if (btn.customId === TERMO_BUTTON_IDS.text) {
-      const text = formatGuessesAsText(result.guesses);
-      await btn.editReply({ content: `**Suas tentativas:**\n${text}` });
-      return;
-    }
+      if (btn.customId === TERMO_BUTTON_IDS.text) {
+        const text = formatGuessesAsText(result.guesses);
+        await btn.editReply({ content: `**Suas tentativas:**\n${text}` });
+        return;
+      }
 
-    if (btn.customId === TERMO_BUTTON_IDS.retry) {
-      const wordLength = result.guesses[0].guess.length;
-      const attachment = await buildKeyboardAttachment(
-        result.guesses,
-        wordLength,
-        { maxAttempts: result.attempts },
-      );
-      await btn.editReply({
-        content: '',
-        files: [attachment],
-        attachments: [],
-        components: [buildTermoActionRow()],
+      if (btn.customId === TERMO_BUTTON_IDS.retry) {
+        const wordLength = result.guesses[0].guess.length;
+        const attachment = await buildKeyboardAttachment(
+          result.guesses,
+          wordLength,
+          { maxAttempts: result.attempts },
+        );
+        await btn.editReply({
+          content: '',
+          files: [attachment],
+          attachments: [],
+          components: [buildTermoActionRow()],
+        });
+      }
+    } catch (error) {
+      logger.error('Termo: failed to handle button interaction:', error);
+      reportError(error, {
+        origin: 'TermoButtonsHandler',
+        logLevel: 'error',
       });
+      await btn
+        .editReply({
+          content: '❌ Não foi possível carregar seus dados do Terminhos.',
+        })
+        .catch(() => {});
     }
   }
 }

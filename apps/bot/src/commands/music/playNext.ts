@@ -25,6 +25,7 @@ export class PlayNextCommand extends MarquinhosCommand {
     }
 
     const musicQuery = interaction.options.getString('musica', true);
+    const position = interaction.options.getNumber('posicao') ?? undefined;
     const response = await handlePlay(
       musicQuery,
       guildId,
@@ -32,6 +33,7 @@ export class PlayNextCommand extends MarquinhosCommand {
       voiceChannel,
       memberId,
       true,
+      position,
     );
 
     await interaction.editReply(response);

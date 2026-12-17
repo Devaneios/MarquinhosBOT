@@ -18,6 +18,11 @@ describe('createProgressBar', () => {
   test('returns 0 filled at 0%', () => {
     expect(createProgressBar(0)).toBe('⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛');
   });
+
+  test('clamps out-of-range percentages to [0, 10]', () => {
+    expect(createProgressBar(120)).toBe('🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩');
+    expect(createProgressBar(-10)).toBe('⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛');
+  });
 });
 
 describe('getBadgeForLevel', () => {
@@ -62,6 +67,7 @@ describe('buildLevelEmbed', () => {
       xp: 450,
       totalXp: 1850,
       lastXpGain: null,
+      coins: 0,
     });
 
     expect(embed.data.description).toContain('`450 / 900 XP`');

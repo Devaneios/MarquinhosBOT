@@ -11,7 +11,7 @@ export class EsrohCommand extends MarquinhosCommand {
   override async chatInputRun(
     interaction: Command.ChatInputCommandInteraction,
   ) {
-    interaction.reply({
+    await interaction.reply({
       files: [
         {
           attachment: resourcePath('animations', 'olavac.gif'),

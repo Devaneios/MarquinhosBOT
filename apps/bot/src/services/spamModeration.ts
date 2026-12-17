@@ -182,10 +182,9 @@ export class SpamModerationService {
 
       await message.member?.timeout?.(this.timeoutMs, 'Spam detected');
       logger.warn(`Deleted spam messages from ${message.author.tag ?? userId}`);
+      await this.notifyModeratorAboutSpam(message, userId);
     } catch (error) {
       logger.error('Failed to handle spam message:', error);
-    } finally {
-      await this.notifyModeratorAboutSpam(message, userId);
     }
   }
 
@@ -200,16 +199,7 @@ export class SpamModerationService {
       const modRole = await guild.roles?.fetch(this.modRoleId);
       if (!modRole || modRole.members.size === 0) return;
 
-      const availableMods = modRole.members.filter(
-        (member) =>
-          Boolean(member.presence?.status) &&
-          member.presence?.status !== 'offline',
-      );
-
-      const modToNotify =
-        availableMods.size > 0
-          ? availableMods.random()
-          : modRole.members.random();
+      const modToNotify = modRole.members.random();
 
       if (!modToNotify) return;
 

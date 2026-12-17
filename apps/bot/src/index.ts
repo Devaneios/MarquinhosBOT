@@ -3,6 +3,7 @@ import '@sapphire/plugin-logger/register';
 import { GatewayIntentBits, Partials } from 'discord.js';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { activeChaosTimers } from './commands/admin/chaos';
 import { env } from './config/environment';
 import { GameManager } from './game/core/GameManager';
 import { initializePlayer } from './lib/player';
@@ -92,6 +93,8 @@ function registerShutdownHooks() {
     shuttingDown = true;
     logger.info('Shutting down gracefully...');
     stopReadySchedulers();
+    for (const timer of activeChaosTimers) clearTimeout(timer);
+    activeChaosTimers.clear();
     healthServer.stop(true);
     GameManager.getInstance().destroy();
     flushWithTimeout()

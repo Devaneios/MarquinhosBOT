@@ -13,12 +13,12 @@ export class ClearQueueCommand extends MarquinhosCommand {
     const queue = useQueue(interaction.guildId!);
 
     if (!queue) {
-      interaction.reply('Não existem músicas na fila.');
+      await interaction.reply('Não existem músicas na fila.');
       return;
     }
 
     queue.clear();
 
-    interaction.reply('A fila de músicas foi limpa.');
+    await interaction.reply('A fila de músicas foi limpa.');
   }
 }

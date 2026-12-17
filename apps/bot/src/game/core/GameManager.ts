@@ -54,8 +54,11 @@ export class GameManager {
     return GameManager.instance;
   }
 
-  /** Clears cleanup interval. Call from shutdown hook. */
+  /** Clears cleanup interval and disposes active game instances. Call from shutdown hook. */
   public destroy(): void {
+    for (const instance of this.gameInstances.values()) {
+      instance.dispose?.();
+    }
     clearInterval(this.cleanupInterval);
   }
 
@@ -129,6 +132,7 @@ export class GameManager {
     if (!session) return false;
 
     session.state = GameState.FINISHED;
+    this.gameInstances.get(sessionId)?.dispose?.();
     this.activeSessions.delete(sessionId);
     this.gameInstances.delete(sessionId);
     this.processingSessionIds.delete(sessionId);

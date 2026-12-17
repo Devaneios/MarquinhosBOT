@@ -20,6 +20,7 @@ export const handlePlay = async (
   voiceChannel: GuildVoiceChannelResolvable,
   addedBy: string,
   playOnTop = false,
+  position?: number,
 ): Promise<string | MessagePayload | InteractionEditReplyOptions> => {
   try {
     const player = useMainPlayer();
@@ -34,9 +35,15 @@ export const handlePlay = async (
 
     if (queue && playOnTop) {
       const track = searchResult.tracks[0];
-      queue.insertTrack(track, 0);
+      const targetIndex =
+        position !== undefined && Number.isFinite(position)
+          ? Math.min(Math.max(0, Math.floor(position) - 1), queue.size)
+          : 0;
+      queue.insertTrack(track, targetIndex);
 
-      return 'Música adicionada ao topo da fila';
+      return targetIndex === 0
+        ? 'Música adicionada ao topo da fila'
+        : `Música adicionada na posição ${targetIndex + 1} da fila`;
     } else {
       await player.play<PlayQueueMetadata>(voiceChannel, searchResult, {
         nodeOptions: {
