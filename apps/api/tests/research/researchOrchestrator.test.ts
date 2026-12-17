@@ -284,6 +284,26 @@ describe('ResearchOrchestrator.get', () => {
   it('returns null for an unknown job id', async () => {
     expect(await orchestrator().get('nao-existe')).toBeNull();
   });
+
+  it('marks the job failed if thread registration throws before dispatch', async () => {
+    const failingThreadStore = {
+      register: async () => {
+        throw new Error('db down');
+      },
+    } as unknown as ThreadSessionStore;
+    const orch = new ResearchOrchestrator(
+      jobStore,
+      fakeResearch(),
+      limiter(true),
+      new GuardrailService(),
+      failingThreadStore,
+      fakeTraceRecorder(),
+    );
+
+    await expect(orch.start(input)).rejects.toThrow('db down');
+    const [stale] = await jobStore.findStale();
+    expect(stale).toBeUndefined();
+  });
 });
 
 describe('ResearchOrchestrator.reapStaleJobs', () => {

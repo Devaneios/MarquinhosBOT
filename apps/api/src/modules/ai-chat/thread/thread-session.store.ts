@@ -170,11 +170,14 @@ export class ThreadSessionStore {
     }
   }
 
-  private async resolveCompactionSplit(threadId: string): Promise<{
+  private async resolveCompactionSplit(
+    threadId: string,
+    exec: DbExecutor = this.db,
+  ): Promise<{
     ascRows: { seq: number; item_json: string }[];
     splitIndex: number;
   } | null> {
-    const descRows = await this.db
+    const descRows = await exec
       .select({ seq: aiThreadItems.seq, item_json: aiThreadItems.item_json })
       .from(aiThreadItems)
       .where(eq(aiThreadItems.thread_id, threadId))
@@ -195,17 +198,25 @@ export class ThreadSessionStore {
   }
 
   async compact(threadId: string, summary: string): Promise<void> {
-    const plan = await this.resolveCompactionSplit(threadId);
-    if (!plan) return;
+    const compacted = await this.db.transaction(async (tx) => {
+      // Lock the parent session row so concurrent compactions serialize before
+      // choosing a cutoff sequence and inserting the replacement summary item.
+      await tx
+        .select({ thread_id: aiThreadSessions.thread_id })
+        .from(aiThreadSessions)
+        .where(eq(aiThreadSessions.thread_id, threadId))
+        .for('update');
 
-    const { ascRows, splitIndex } = plan;
-    const cutoffSeq = ascRows[splitIndex - 1]!.seq;
-    const summaryItem: ConversationItem = {
-      role: 'user',
-      content: `<conversa_anterior_resumida>\n${summary}\n</conversa_anterior_resumida>`,
-    };
+      const plan = await this.resolveCompactionSplit(threadId, tx);
+      if (!plan) return null;
 
-    await this.db.transaction(async (tx) => {
+      const { ascRows, splitIndex } = plan;
+      const cutoffSeq = ascRows[splitIndex - 1]!.seq;
+      const summaryItem: ConversationItem = {
+        role: 'user',
+        content: `<conversa_anterior_resumida>\n${summary}\n</conversa_anterior_resumida>`,
+      };
+
       await tx
         .delete(aiThreadItems)
         .where(
@@ -220,12 +231,19 @@ export class ThreadSessionStore {
         item_json: JSON.stringify(summaryItem),
         created_at: Date.now(),
       });
+
+      return {
+        removedItems: splitIndex,
+        keptItems: ascRows.length - splitIndex,
+      };
     });
+
+    if (!compacted) return;
 
     logger.info('ai.thread.compacted', {
       threadId,
-      removedItems: splitIndex,
-      keptItems: ascRows.length - splitIndex,
+      removedItems: compacted.removedItems,
+      keptItems: compacted.keptItems,
     });
   }
 

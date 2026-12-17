@@ -64,7 +64,7 @@ export class ParserService {
     ];
     const removeChars = ['-', '&', ',', '(', ')', '"', "'"];
     const spotifyTrackIdRegExp =
-      /(?<=spotify:track:|open\.spotify\.com\/track\/|)[a-zA-Z0-9]{22}/;
+      /(?<=spotify:track:|open\.spotify\.com\/track\/)[a-zA-Z0-9]{22}(?![a-zA-Z0-9])/;
     const youtubeTitleRegExps = [
       // Artist "Track", Artist: "Track", Artist - "Track", etc.
       {

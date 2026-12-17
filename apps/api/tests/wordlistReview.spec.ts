@@ -55,7 +55,7 @@ describe('WordleWordlistReviewService', () => {
 
     const result = await service.getNextReviewWord();
     expect(result).toEqual({
-      word: words[0],
+      word: words[0] ?? null,
       index: 0,
       total: words.length,
       done: false,

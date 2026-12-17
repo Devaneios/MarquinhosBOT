@@ -88,16 +88,23 @@ export class ResearchOrchestrator {
       return { status: 'rate_limited' };
     }
 
-    await this.threadStore.register({
-      threadId: input.threadId,
-      guildId: input.guildId,
-      channelId: input.channelId,
-      ownerUserId: input.userId,
-      mode: 'research',
-    });
+    try {
+      await this.threadStore.register({
+        threadId: input.threadId,
+        guildId: input.guildId,
+        channelId: input.channelId,
+        ownerUserId: input.userId,
+        mode: 'research',
+      });
 
-    // Marked before responding so the first poll already sees 'running'.
-    await this.jobStore.markRunning(existing.job.jobId);
+      // Marked before responding so the first poll already sees 'running'.
+      await this.jobStore.markRunning(existing.job.jobId);
+    } catch (error) {
+      await this.jobStore
+        .fail(existing.job.jobId, 'startup_failed')
+        .catch(() => {});
+      throw error;
+    }
     void this.execute(existing.job);
 
     return { status: 'accepted', jobId: existing.job.jobId, created: true };

@@ -40,6 +40,7 @@ import crypto from 'crypto';
 import { DB } from 'database/database.tokens';
 import { getUnixTime, parseISO } from 'date-fns';
 import { and, asc, eq, gt, or } from 'drizzle-orm';
+import { RedisService } from 'redis/redis.service';
 import type { LastfmSessionResponse } from 'types';
 import { URLSearchParams } from 'url';
 import { z } from 'zod';
@@ -115,12 +116,31 @@ async function findUser(db: Db, userId: string) {
 export class LastfmService {
   readonly apiRootUrl = 'https://ws.audioscrobbler.com/2.0';
   readonly userAgent = 'cordscrobbler/1.0.0';
+  private readonly inFlightDispatches = new Map<string, Promise<unknown>>();
 
   constructor(
     @Inject(DB) private readonly db: Db,
     private readonly config: AppConfig,
     @Optional() private readonly tokenCipher?: TokenCipherService,
+    @Optional() private readonly redis?: RedisService,
   ) {}
+
+  private withLocalScrobbleLock<T>(
+    scrobbleId: string,
+    fn: () => Promise<T>,
+  ): Promise<T> {
+    const previous = this.inFlightDispatches.get(scrobbleId);
+    const run = (previous ? previous.catch(() => {}) : Promise.resolve()).then(
+      fn,
+    );
+    this.inFlightDispatches.set(scrobbleId, run);
+    run.finally(() => {
+      if (this.inFlightDispatches.get(scrobbleId) === run) {
+        this.inFlightDispatches.delete(scrobbleId);
+      }
+    });
+    return run;
+  }
 
   private resolveSessionToken(
     stored: string | null | undefined,
@@ -225,45 +245,98 @@ export class LastfmService {
   }
 
   async dispatchScrobbleFromQueue(scrobbleId: string) {
-    const row = await findScrobble(this.db, scrobbleId);
+    return this.withLocalScrobbleLock(scrobbleId, async () => {
+      const execute = async () => {
+        const row = await findScrobble(this.db, scrobbleId);
 
-    if (!row) {
-      throw new Error('ScrobbleNotFound');
-    }
+        if (!row) {
+          throw new Error('ScrobbleNotFound');
+        }
 
-    const track = trackSchema.parse(JSON.parse(row.track));
-    const playbackData = playbackDataSchema.parse(
-      JSON.parse(row.playback_data),
-    );
-
-    const failedUserIds = await this.dispatchScrobble(track, playbackData);
-
-    // If completely successful (or non-transient failures), delete the queue item.
-    // If transient failures occurred, schedule exponential backoff retries or drop after max attempts.
-    if (failedUserIds.length === 0) {
-      await this.db
-        .delete(scrobblesQueue)
-        .where(eq(scrobblesQueue.id, scrobbleId));
-    } else {
-      const nextRetryCount = (playbackData.retryCount ?? 0) + 1;
-      if (nextRetryCount > SCROBBLE_RETRY_MAX_ATTEMPTS) {
-        logger.warn(
-          `Dropping queued scrobble ${scrobbleId} after ${SCROBBLE_RETRY_MAX_ATTEMPTS} retry attempts`,
+        const track = trackSchema.parse(JSON.parse(row.track));
+        const playbackData = playbackDataSchema.parse(
+          JSON.parse(row.playback_data),
         );
-        await this.db
-          .delete(scrobblesQueue)
-          .where(eq(scrobblesQueue.id, scrobbleId));
-      } else {
-        const backoffMs =
-          SCROBBLE_RETRY_BASE_MS * Math.pow(2, nextRetryCount - 1);
-        playbackData.listeningUsersId = failedUserIds;
-        playbackData.retryCount = nextRetryCount;
-        playbackData.nextRetryAt = Date.now() + backoffMs;
-        await setPlaybackData(this.db, scrobbleId, playbackData);
-      }
-    }
+        const dispatchedUsers = new Set(playbackData.listeningUsersId);
+        const failedUserIds = await this.dispatchScrobble(track, playbackData);
 
-    return scrobbleId;
+        await this.db.transaction(async (tx) => {
+          const latest = await findScrobble(tx, scrobbleId, RowLock.ForUpdate);
+          if (!latest) return;
+
+          const latestPlayback = playbackDataSchema.parse(
+            JSON.parse(latest.playback_data),
+          );
+          const concurrentAddedUsers = latestPlayback.listeningUsersId.filter(
+            (id) => !dispatchedUsers.has(id),
+          );
+          const stillFailedUsers = failedUserIds.filter((id) =>
+            latestPlayback.listeningUsersId.includes(id),
+          );
+          const remainingUsers = [
+            ...new Set([...stillFailedUsers, ...concurrentAddedUsers]),
+          ];
+
+          if (remainingUsers.length === 0) {
+            await tx
+              .delete(scrobblesQueue)
+              .where(eq(scrobblesQueue.id, scrobbleId));
+            return;
+          }
+
+          if (stillFailedUsers.length === 0) {
+            await setPlaybackData(tx, scrobbleId, {
+              ...latestPlayback,
+              listeningUsersId: remainingUsers,
+            });
+            return;
+          }
+
+          const nextRetryCount = (latestPlayback.retryCount ?? 0) + 1;
+          if (nextRetryCount > SCROBBLE_RETRY_MAX_ATTEMPTS) {
+            logger.warn(
+              `Dropping queued scrobble ${scrobbleId} after ${SCROBBLE_RETRY_MAX_ATTEMPTS} retry attempts`,
+            );
+            if (concurrentAddedUsers.length === 0) {
+              await tx
+                .delete(scrobblesQueue)
+                .where(eq(scrobblesQueue.id, scrobbleId));
+            } else {
+              await setPlaybackData(tx, scrobbleId, {
+                ...latestPlayback,
+                listeningUsersId: concurrentAddedUsers,
+              });
+            }
+            return;
+          }
+
+          const backoffMs =
+            SCROBBLE_RETRY_BASE_MS * Math.pow(2, nextRetryCount - 1);
+          await setPlaybackData(tx, scrobbleId, {
+            ...latestPlayback,
+            listeningUsersId: remainingUsers,
+            retryCount: nextRetryCount,
+            nextRetryAt: Date.now() + backoffMs,
+          });
+        });
+
+        return scrobbleId;
+      };
+
+      if (this.redis) {
+        const result = await this.redis.withLock(
+          `lastfm:scrobble:${scrobbleId}`,
+          30_000,
+          execute,
+        );
+        if (!result.acquired) {
+          return scrobbleId;
+        }
+        return result.value;
+      }
+
+      return execute();
+    });
   }
 
   /**

@@ -297,15 +297,17 @@ export class DeepResearchService {
               : `${rawHitCount} resultado(s) encontrado(s) para triagem.`;
       report('sift', siftMessage);
 
-      const candidates = rankHits(hitsByQuery, {
+      // Dropped before ranking rather than post-ranking, because a model or
+      // domain quota spent on a PDF/binary or an already-visited URL would
+      // crowd out unread HTML candidates on the same domain.
+      const readableHitsByQuery = hitsByQuery.map((hits) =>
+        hits.filter((hit) => !UNREADABLE_EXTENSIONS.test(hit.url)),
+      );
+      const candidates = rankHits(readableHitsByQuery, {
         maxPerDomain: MAX_PER_DOMAIN,
-        limit: TRIAGE_POOL + visited.size,
-      })
-        .filter((hit) => !visited.has(normalizeUrl(hit.url)))
-        // Dropped before triage rather than inside its prompt, because a model
-        // told to prefer official sources will pick the PDF every time.
-        .filter((hit) => !UNREADABLE_EXTENSIONS.test(hit.url))
-        .slice(0, TRIAGE_POOL);
+        limit: TRIAGE_POOL,
+        exclude: visited,
+      });
 
       const selected = candidates.length
         ? await this.triage(

@@ -5,8 +5,11 @@ import {
   aiResearchJobs,
   aiThreadSessions,
   aiTraces,
+  blackjackTables,
   mazeSessions,
   pongRatings,
+  slotsStats,
+  threadSubscriptions,
   userAchievements,
   userGameResults,
   userLevels,
@@ -86,6 +89,9 @@ const USER_OWNED_TABLES: readonly (readonly [
   [wordleStreaks, wordleStreaks.user_id],
   [wordleUserConfig, wordleUserConfig.user_id],
   [pongRatings, pongRatings.user_id],
+  [threadSubscriptions, threadSubscriptions.userId],
+  [slotsStats, slotsStats.user_id],
+  [blackjackTables, blackjackTables.user_id],
   [users, users.id],
 ];
 
@@ -213,7 +219,18 @@ export class UserService {
       return null;
     }
 
-    const lastfmUser = await this.lastfmService.getUserInfo(sessionKey);
+    let lastfmUser: Awaited<ReturnType<LastfmService['getUserInfo']>>;
+    try {
+      lastfmUser = await this.lastfmService.getUserInfo(sessionKey);
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message === 'LastfmInvalidSessionKey'
+      ) {
+        return null;
+      }
+      throw error;
+    }
 
     if (!lastfmUser) {
       return null;

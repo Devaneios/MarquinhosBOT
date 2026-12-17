@@ -104,6 +104,64 @@ describe('ParserService non-Spotify policy', () => {
     ).resolves.toMatchObject({ artist: 'A', name: 'B' });
     expect(searchTrack).toHaveBeenCalledTimes(1);
   });
+
+  it('only extracts Spotify track IDs from track URLs or URIs and ignores other 22-char substrings', async () => {
+    const searchTrack = mock(async () => ({
+      artist: 'A',
+      name: 'B',
+      durationInMillis: 180_000,
+    }));
+    const getTrack = mock(async (id: string) => ({
+      artist: 'SpotifyArtist',
+      name: `Track-${id}`,
+      durationInMillis: 200_000,
+    }));
+    const spotify = { searchTrack, getTrack } as unknown as SpotifyService;
+
+    const restricted = new ParserService(
+      spotify,
+      createTestAppConfig({ ALLOW_NON_SPOTIFY_SCROBBLES: 'false' }),
+    );
+    await expect(
+      restricted.parseTrack({
+        ...basePlayback,
+        providerName: 'youtube',
+        url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL1234567890123456789012',
+      }),
+    ).resolves.toBeNull();
+    await expect(
+      restricted.parseTrack({
+        ...basePlayback,
+        providerName: 'youtube',
+        url: 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M',
+      }),
+    ).resolves.toBeNull();
+    expect(getTrack).not.toHaveBeenCalled();
+    expect(searchTrack).not.toHaveBeenCalled();
+
+    const permissive = new ParserService(spotify, createTestAppConfig());
+    await expect(
+      permissive.parseTrack({
+        ...basePlayback,
+        providerName: 'youtube',
+        url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL1234567890123456789012',
+      }),
+    ).resolves.toMatchObject({ artist: 'A', name: 'B' });
+    expect(getTrack).not.toHaveBeenCalled();
+    expect(searchTrack).toHaveBeenCalledTimes(1);
+
+    await expect(
+      restricted.parseTrack({
+        ...basePlayback,
+        providerName: 'spotify',
+        url: 'https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC?si=abcdef',
+      }),
+    ).resolves.toMatchObject({
+      artist: 'SpotifyArtist',
+      name: 'Track-4uLU6hMCjMI75M1A2tKUQC',
+    });
+    expect(getTrack).toHaveBeenCalledWith('4uLU6hMCjMI75M1A2tKUQC');
+  });
 });
 
 describe('UserService top-items Spotify miss fallback', () => {
@@ -356,5 +414,39 @@ describe('LastfmService queue retry and backoff', () => {
       .from(scrobblesQueue)
       .where(eq(scrobblesQueue.id, exhaustId));
     expect(afterExhaust).toHaveLength(0);
+  });
+});
+
+describe('UserService.hasValidLastfmSessionToken', () => {
+  it('returns null instead of throwing when Last.fm rejects the session key', async () => {
+    const uid = `u-lastfm-${randomUUID()}`;
+    const cipher = new TokenCipherService(
+      createTestAppConfig({
+        MARQUINHOS_SECRET_KEY: 'test-secret-key-at-least-16-chars',
+        MARQUINHOS_CRYPTO_SALT: 'test-salt-at-least-16-chars',
+      }),
+    );
+    await db.insert(users).values({
+      id: uid,
+      lastfm_session_token: cipher.encryptToken('expired-sk'),
+      scrobbles_on: true,
+    });
+    try {
+      const fakeLastfm = {
+        getUserInfo: async () => {
+          throw new Error('LastfmInvalidSessionKey');
+        },
+      } as unknown as LastfmService;
+      const service = new UserService(
+        db,
+        {} as unknown as DiscordService,
+        fakeLastfm,
+        {} as unknown as SpotifyService,
+        cipher,
+      );
+      expect(await service.hasValidLastfmSessionToken(uid)).toBeNull();
+    } finally {
+      await db.delete(users).where(eq(users.id, uid));
+    }
   });
 });

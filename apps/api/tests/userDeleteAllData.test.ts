@@ -150,6 +150,18 @@ async function seed(userId: string) {
     sql`INSERT INTO ai_thread_items (thread_id, seq, item_json, created_at)
         VALUES (${`thread-${userId}`}, 1, '{}', ${now})`,
   );
+  await db.execute(
+    sql`INSERT INTO thread_subscriptions (guild_id, user_id, mode, channel_id)
+        VALUES ('g', ${userId}, 'dm', 'c')`,
+  );
+  await db.execute(
+    sql`INSERT INTO slots_stats (guild_id, user_id, spins, wins, wagered, prizes, best, multiplier)
+        VALUES ('g', ${userId}, 5, 2, 100, 200, 100, 2)`,
+  );
+  await db.execute(
+    sql`INSERT INTO blackjack_tables (guild_id, user_id, snapshot)
+        VALUES ('g', ${userId}, '{}'::jsonb)`,
+  );
 }
 
 // The test database is shared with other files: remove what the test leaves
@@ -202,6 +214,9 @@ describe('UserService.deleteAllData', () => {
       ['wordle_showcase', 'user_id'],
       ['ai_traces', 'user_id'],
       ['ai_thread_sessions', 'owner_user_id'],
+      ['thread_subscriptions', 'user_id'],
+      ['slots_stats', 'user_id'],
+      ['blackjack_tables', 'user_id'],
     ] as const) {
       expect({
         table,

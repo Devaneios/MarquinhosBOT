@@ -23,5 +23,5 @@
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"],
-  "exclude": ["typings/*", "node_modules", "tests/**/*.spec.ts"]
+  "exclude": ["typings/*", "node_modules"]
 }

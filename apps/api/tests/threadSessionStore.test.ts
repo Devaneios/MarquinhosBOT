@@ -235,4 +235,16 @@ describe('ThreadSessionStore compaction', () => {
     expect(String(items[0]!.content)).toContain('resumo 2');
     expect(items.at(-1)).toEqual({ role: 'user', content: 'second-24' });
   });
+
+  it('serializes concurrent compact calls under the session row lock', async () => {
+    await appendItems(30, 'parallel');
+
+    await Promise.all([
+      store.compact('thread-1', 'resumo A'),
+      store.compact('thread-1', 'resumo B'),
+    ]);
+
+    const items = await store.loadTranscript('thread-1');
+    expect(items).toHaveLength(21);
+  });
 });
