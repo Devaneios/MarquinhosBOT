@@ -836,3 +836,19 @@ export const wordleAnnouncementDeliveries = pgTable(
   },
   (t) => [primaryKey({ columns: [t.guild_id, t.user_id, t.word_date] })],
 );
+
+export const wordleGuildThemes = pgTable(
+  'wordle_guild_themes',
+  {
+    guild_id: text('guild_id').primaryKey(),
+    theme: text('theme', { enum: ['default', 'christmas'] })
+      .notNull()
+      .default('default'),
+  },
+  (t) => [
+    check(
+      'wordle_guild_themes_valid',
+      sql`${t.theme} IN ('default', 'christmas')`,
+    ),
+  ],
+);

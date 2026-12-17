@@ -49,6 +49,8 @@ import {
 import { WordBankService } from 'modules/wordle/words/word-bank.service';
 import { WordleWordlistReviewController } from 'modules/wordle/words/wordle-wordlist-review.controller';
 import { WordleWordlistReviewService } from 'modules/wordle/words/wordle-wordlist-review.service';
+import { WordleThemeController } from './community/wordle-theme.controller';
+import { WordleThemeService } from './community/wordle-theme.service';
 
 @Module({
   imports: [DatabaseModule, DiscordModule, GamificationModule],
@@ -64,6 +66,7 @@ import { WordleWordlistReviewService } from 'modules/wordle/words/wordle-wordlis
     WordleRewardsController,
     WordleShowcaseController,
     WordleUserConfigController,
+    WordleThemeController,
   ],
   providers: [
     ActivityAuthGuard,
@@ -90,6 +93,7 @@ import { WordleWordlistReviewService } from 'modules/wordle/words/wordle-wordlis
     WordleRewardsService,
     WordleShowcaseService,
     WordleUserConfigService,
+    WordleThemeService,
     WordleWordlistReviewService,
     WordleService,
     { provide: WORDLE_NOW, useValue: Date.now },

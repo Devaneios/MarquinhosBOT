@@ -250,17 +250,26 @@ describe('HTTP parity safety net', () => {
       'POST /api/wordle/announcement-deliveries/claim',
       'POST /api/wordle/announcement-deliveries/complete',
       'POST /api/wordle/announcement-deliveries/release',
+      'GET /api/wordle/theme/:guildId',
+      'GET /api/wordle/theme/:guildId/manage',
+      'PUT /api/wordle/theme/:guildId',
+      'GET /api/wordle/admin/theme/:guildId',
+      'PUT /api/wordle/admin/theme/:guildId',
     ];
     expect(actual).toHaveLength(manifest.routeCount + newRoutes.length);
     for (const id of newRoutes) {
       expect(actual.find((route) => route.id === id)).toEqual({
         id,
         status: 200,
-        guards: [
-          id === 'POST /api/activities/presence'
-            ? 'ThrottlerGuard'
-            : 'BotAuthGuard',
-        ],
+        guards:
+          id.startsWith('GET /api/wordle/theme/') ||
+          id.startsWith('PUT /api/wordle/theme/')
+            ? ['ActivityAuthGuard', 'GuildMemberGuard']
+            : [
+                id === 'POST /api/activities/presence'
+                  ? 'ThrottlerGuard'
+                  : 'BotAuthGuard',
+              ],
       });
     }
     expect(new Set(actual.map((route) => route.id)).size).toBe(actual.length);

@@ -295,6 +295,13 @@
       "when": 1797454977360,
       "tag": "0041_fluffy_ghost_rider",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1797470036327,
+      "tag": "0042_military_vance_astro",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,24 @@ description: How Terminhos shares rounds, accepted guesses, draft revisions, and
 
 The daily answer and each player's accepted rows belong to the global Wordle date. A player can start with `/termo` in Discord and continue the same board in the Activity. Guild presence records where the player joined the round. That context supports community statistics and announcements. [Global game coordinator](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/modules/wordle/gameplay/wordle-global-game-coordinator.ts) · [Discord command](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/bot/src/commands/games/termo.ts) · [Activity room adapter](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/realtime/adapters/wordleAdapter.ts)
 
+## Server appearance
+
+Each Discord server uses the default Terminhos appearance until an administrator
+selects Christmas. Administrators can apply either theme in Activity settings
+or with `/admin termo tema`. The choice is available year-round and applies to
+the Activity and the bot's rankings in that server. Activity clients refresh the
+choice on focus and every 30 seconds. Existing Discord messages retain their
+rendered appearance.
+
+The Activity verifies guild membership and Discord administrator permissions
+on the API before accepting a change. The bot checks the interaction's
+administrator permission before using its authenticated endpoint. The
+`wordle_guild_themes` table stores the choice independently of announcement
+channel configuration. Apply database migrations before deploying the API.
+The bot also applies the theme to attempt, result, daily preview and crossword
+images. The Christmas artwork is packaged with the bot and Activity. The game rules,
+letter feedback, controls and player preferences remain unchanged.
+
 ## Submit, retry, and restore
 
 The API normalizes guesses and checks them against the word bank and round rules. Accepted guesses are serialized for each player and stored with their scored feedback. When resending the same action, keep its request ID and guess so the API can replay the receipt. The date identifies the intended round. After a connection drop, reload the current snapshot before submitting new input. The Activity sends `wordle_sync` at join and after reconnect. A dropped Wordle client has a 30-second room reconnection window. [Guess persistence and receipts](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/modules/wordle/gameplay/wordle-global-gameplay.service.ts) · [Activity client sync](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/activity/src/platform/realtime/colyseus/connection.ts) · [Room reconnection](https://github.com/Devaneios/MarquinhosBOT/blob/main/apps/api/src/realtime/MatchRoom.ts)

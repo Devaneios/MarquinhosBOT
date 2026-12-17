@@ -229,6 +229,63 @@ export class DiscordService {
     }
   };
 
+  /** Checks the authenticated member's current guild owner/administrator permissions. */
+  async isGuildAdministrator(
+    token: string,
+    guildId: string,
+    userId: string,
+  ): Promise<boolean> {
+    if (!this.config.isProduction && token === 'mock-access-token') {
+      return guildId === '123456789012345678' && userId === 'mock_user_id';
+    }
+    const encoded = encodeURIComponent(guildId);
+    const [member, guild] = await Promise.all([
+      fetch(`https://discord.com/api/users/@me/guilds/${encoded}/member`, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS),
+      }),
+      fetch(`https://discord.com/api/guilds/${encoded}`, {
+        headers: { Authorization: `Bot ${this.config.discordBotToken}` },
+        signal: AbortSignal.timeout(DISCORD_TIMEOUT_MS),
+      }),
+    ]);
+    if (member.status === 404) return false;
+    if (!member.ok || !guild.ok)
+      throw new Error('Discord permissions unavailable');
+    const memberData = discordGuildMemberSchema.parse(await member.json());
+    const guildData = z
+      .object({
+        owner_id: z.string(),
+        roles: z.array(
+          z.object({
+            id: z.string(),
+            permissions_new: z.string().regex(/^\d+$/).optional(),
+            permissions: z
+              .union([z.string().regex(/^\d+$/), z.number().nonnegative()])
+              .optional(),
+          }),
+        ),
+      })
+      .parse(await guild.json());
+    return (
+      guildData.owner_id === userId ||
+      guildData.roles.some((role) => {
+        if (role.id !== guildId && !memberData.roles.includes(role.id))
+          return false;
+        // Get Guild may return a legacy number alongside the full bitfield string.
+        const permissions = role.permissions_new ?? role.permissions;
+        if (
+          permissions === undefined ||
+          (typeof permissions === 'number' &&
+            !Number.isSafeInteger(permissions))
+        ) {
+          throw new Error('Discord role permissions unavailable');
+        }
+        return (BigInt(permissions) & 8n) !== 0n;
+      })
+    );
+  }
+
   getDiscordGuildUserHighestRole = async (token: string) => {
     const guildId = this.config.discordMainGuildId;
     const guildUserResponse = await fetch(

@@ -240,3 +240,7 @@ export const wordleUserConfigSchema = z.discriminatedUnion('enableSpaceKey', [
   }),
 ]);
 export type WordleUserConfig = z.infer<typeof wordleUserConfigSchema>;
+
+/** Server-wide appearance for the Terminhos Activity and bot leaderboard. */
+export const wordleThemeSchema = z.enum(['default', 'christmas']);
+export type WordleTheme = z.infer<typeof wordleThemeSchema>;
