@@ -1,3 +1,8 @@
+/**
+ * Merge HTTP header sources case-insensitively into a plain object record.
+ * Later sources override earlier keys regardless of letter casing while preserving
+ * the winning key's casing; `undefined` sources and entries are ignored.
+ */
 export function mergeHeaders(
   ...sources: (RequestInit['headers'] | undefined)[]
 ): Record<string, string> {

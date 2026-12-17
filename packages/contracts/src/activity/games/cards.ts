@@ -5,6 +5,13 @@ import {
   restartStatusMessageSchema,
 } from '../protocol';
 
+/** Supported card ruleset identifiers shared by contracts and the Activity UI. */
+export const CARD_RULESETS = ['truco', 'truco-1v1'] as const;
+export const cardRulesetIdSchema = z.enum(CARD_RULESETS);
+export type CardRulesetId = z.output<typeof cardRulesetIdSchema>;
+/** Default ruleset preselected when creating a cards room. */
+export const DEFAULT_CARD_RULESET: CardRulesetId = 'truco';
+
 export const trucoSessionOptionsSchema = z.object({
   winningScore: z.number().int().min(1).max(24),
 });

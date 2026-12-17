@@ -13,8 +13,10 @@ import {
   type PongRulesetId,
 } from './types';
 
+/** Wire protocol version 3: widens paddle ids to uint16 and sticky references with 0xffff null sentinel. */
 export const PONG_PROTOCOL_VERSION = 3;
 export const PONG_SNAPSHOT_HEADER_BYTES = 32;
+/** Serialized paddle stride in bytes: uint16 id at +52, reserved bytes at +0 and +54. */
 export const PONG_PADDLE_BYTES = 56;
 export const PONG_BALL_BYTES = 32;
 export const PONG_BRICK_BYTES = 20;
@@ -54,6 +56,12 @@ function assertCount(name: string, count: number): void {
   }
 }
 
+/**
+ * Encode an authoritative Pong snapshot into the binary v3 wire frame.
+ * Stores `paddle.id` as uint16 at paddle offset +52 (bytes +0 and +54 reserved)
+ * and encodes `ball.stickyPaddleId === null` as `0xffff`.
+ * Throws if any entity count exceeds 255 or an enum value is unrecognized.
+ */
 export function encodeStateSnapshot(snapshot: PongSnapshot): ArrayBuffer {
   const counts = [
     snapshot.acks.length,
@@ -187,6 +195,11 @@ function readEnum<T>(values: readonly T[], index: number, name: string): T {
   return value;
 }
 
+/**
+ * Decode a binary v3 Pong snapshot emitted by `encodeStateSnapshot`.
+ * Maps `0xffff` in `ball.stickyPaddleId` back to `null` and rejects truncated
+ * headers, version mismatches, unexpected buffer sizes, or invalid enum tags.
+ */
 export function decodeStateSnapshot(buffer: ArrayBuffer): PongSnapshot {
   if (buffer.byteLength < PONG_SNAPSHOT_HEADER_BYTES) {
     throw new Error('Truncated Pong snapshot header');
