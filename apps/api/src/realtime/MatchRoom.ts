@@ -82,6 +82,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     private members: Member[] = [];
     private sessionGeneration = 0;
     private readonly reconnectDrops = new Map<string, number>();
+    private readonly dropNotifiedSessions = new Set<string>();
     private hostUserId: string | null = null;
     private mode: ActivityMode = 'multi';
     private queueEnabled = false;
@@ -237,6 +238,9 @@ export function createMatchRoom(dependencies: RoomDependencies) {
         instanceId: this.identity.instanceId,
         roomId: this.roomIdValue,
         game: this.game,
+        ...(this.identity.ruleset !== undefined
+          ? { ruleset: this.identity.ruleset }
+          : {}),
         hostUserId: this.hostUserId,
         playerCount: this.members.filter((m) => m.role === 'player').length,
         spectatorCount: this.members.filter((m) => m.role === 'spectator')
@@ -338,6 +342,10 @@ export function createMatchRoom(dependencies: RoomDependencies) {
           const limiter = this.rateLimiters.get(type);
           if (limiter?.isOverLimit(client)) return;
           const auth = requireAuth(client);
+          const leaveMember =
+            type === 'leave'
+              ? this.members.find((m) => m.userId === auth.userId)
+              : undefined;
           // For a deliberate quit, try handing this seat straight to the
           // queue head BEFORE the adapter's own handler runs. `substitutePlayer`
           // requires the outgoing party to still be present in the session —
@@ -347,7 +355,11 @@ export function createMatchRoom(dependencies: RoomDependencies) {
           // always runs, forfeit-and-remove, even when the match had already
           // concluded), so attempting the hand-off *after* `handle()` runs is
           // too late — there's no marker left to hand off by then.
-          if (type === 'leave') this.tryHandoffDepartingPlayer(auth.userId);
+          // Only attempt when this is the user's last tracked connection so a
+          // second tab sending 'leave' doesn't hand away or evict the open tab.
+          if (type === 'leave' && leaveMember && leaveMember.connections <= 1) {
+            this.tryHandoffDepartingPlayer(auth.userId);
+          }
           this.settle(handle(auth, client, payload), type);
           // A deliberate quit ('leave' — the same literal message name every
           // adapter uses for it) detaches the player inside the adapter's
@@ -356,7 +368,9 @@ export function createMatchRoom(dependencies: RoomDependencies) {
           // normally follows right away, but isn't guaranteed. Special-cased
           // here so playerCount/isMatchInProgress/queue rotation stay in sync
           // without waiting for the socket to actually close.
-          if (type === 'leave') this.handleMemberDeparture(auth.userId);
+          if (type === 'leave' && leaveMember && leaveMember.connections <= 1) {
+            this.handleMemberDeparture(auth.userId);
+          }
         });
         this.messageUnsubscribers.push(unsubscribe);
       }
@@ -576,11 +590,48 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     }
 
     override async onDrop(client: AuthedClient) {
-      if (this.game !== 'wordle' && !isPrivateCasino(this.game)) return;
+      if (this.game === 'wordle' || isPrivateCasino(this.game)) {
+        for (const limiter of this.rateLimiters.values()) limiter.clear(client);
+        this.reconnectDrops.set(client.sessionId, this.sessionGeneration);
+        try {
+          await this.allowReconnection(client, 30);
+        } catch {
+          // The framework calls onLeave if the reservation expires.
+        }
+        return;
+      }
+
+      if (
+        this.game === 'minesweeper-versus' ||
+        this.game === 'word-search-race' ||
+        this.game === 'wordle-race'
+      ) {
+        return;
+      }
+
+      const auth = requireAuth(client);
+      const member = this.members.find((m) => m.userId === auth.userId);
+      const matchEnded =
+        Boolean(this.adapter.isMatchEnded?.(this.session)) ||
+        Boolean(this.adapter.getWinnerUserId?.(this.session));
+      if (
+        this.mode !== 'multi' ||
+        !member ||
+        member.role !== 'player' ||
+        member.connections > 1 ||
+        matchEnded
+      ) {
+        return;
+      }
+
       for (const limiter of this.rateLimiters.values()) limiter.clear(client);
+      this.adapter.onLeave(this.session, auth, client);
+      this.dropNotifiedSessions.add(client.sessionId);
       this.reconnectDrops.set(client.sessionId, this.sessionGeneration);
       try {
-        await this.allowReconnection(client, 30);
+        // Slightly longer than the 30s session disconnect-grace timer so any
+        // grace-expiry forfeit/detach completes before onLeave promotes queued players.
+        await this.allowReconnection(client, 31);
       } catch {
         // The framework calls onLeave if the reservation expires.
       }
@@ -589,6 +640,7 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     override onReconnect(client: AuthedClient) {
       const previousGeneration = this.reconnectDrops.get(client.sessionId);
       this.reconnectDrops.delete(client.sessionId);
+      this.dropNotifiedSessions.delete(client.sessionId);
       if (previousGeneration === undefined) return;
       const auth = requireAuth(client);
       const member = this.members.find((item) => item.userId === auth.userId);
@@ -610,6 +662,9 @@ export function createMatchRoom(dependencies: RoomDependencies) {
     override onLeave(client: AuthedClient) {
       const droppedGeneration = this.reconnectDrops.get(client.sessionId);
       this.reconnectDrops.delete(client.sessionId);
+      const alreadyNotified = this.dropNotifiedSessions.delete(
+        client.sessionId,
+      );
       if (
         droppedGeneration !== undefined &&
         droppedGeneration !== this.sessionGeneration
@@ -629,10 +684,12 @@ export function createMatchRoom(dependencies: RoomDependencies) {
       // tab closing while the first stays open must not hand the seat away out
       // from under the tab that's still connected.
       const member = this.members.find((m) => m.userId === auth.userId);
-      if (member && member.connections <= 1) {
-        this.tryHandoffDepartingPlayer(auth.userId);
+      if (!alreadyNotified) {
+        if (member && member.connections <= 1) {
+          this.tryHandoffDepartingPlayer(auth.userId);
+        }
+        this.adapter.onLeave(this.session, auth, client);
       }
-      this.adapter.onLeave(this.session, auth, client);
 
       if (!member) return;
       member.connections -= 1;
@@ -692,6 +749,40 @@ export function createMatchRoom(dependencies: RoomDependencies) {
       return true;
     }
 
+    private promoteQueuedIntoOpenSeats() {
+      if (
+        this.mode !== 'multi' ||
+        !this.queueEnabled ||
+        !this.adapter.supportsQueue
+      ) {
+        return;
+      }
+      while (
+        this.members.filter((m) => m.role === 'player').length < this.maxPlayers
+      ) {
+        const queueHead = this.members.find((m) => m.role === 'queued');
+        if (!queueHead) break;
+        const queueHeadClients = this.clients.filter(
+          (c) => c.auth?.userId === queueHead.userId,
+        );
+        if (queueHeadClients.length === 0) break;
+        queueHead.role = 'player';
+        this.syncMetadata();
+        for (const queueHeadClient of queueHeadClients) {
+          this.settle(
+            this.adapter.onJoin(
+              this.session,
+              requireAuth(queueHeadClient),
+              queueHeadClient,
+              'player',
+              this.ctx,
+            ),
+            'promote',
+          );
+        }
+      }
+    }
+
     // Shared by the real socket-close `onLeave` and the `'leave'`-message
     // special case in `loadSession()`'s dispatch loop — whichever one notices
     // the departure first does the actual work; the other finds `userId`
@@ -701,10 +792,14 @@ export function createMatchRoom(dependencies: RoomDependencies) {
       const member = this.members.find((m) => m.userId === userId);
       if (!member) return;
 
+      const wasPlayer = member.role === 'player';
       const wasHost = userId === this.hostUserId;
       this.members = this.members.filter((m) => m.userId !== userId);
       if (wasHost && this.members.length > 0) {
         this.hostUserId = this.members[0]!.userId;
+      }
+      if (wasPlayer) {
+        this.promoteQueuedIntoOpenSeats();
       }
       this.syncMetadata();
     }

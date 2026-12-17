@@ -125,7 +125,9 @@ export class TicTacToeSession {
       return existing.player;
     }
     if (this.players.length >= 2) return null;
-    const player: Player = this.players.length === 0 ? 'X' : 'O';
+    const player: Player = this.players.some((p) => p.player === 'X')
+      ? 'O'
+      : 'X';
     this.players.push({
       userId,
       player,

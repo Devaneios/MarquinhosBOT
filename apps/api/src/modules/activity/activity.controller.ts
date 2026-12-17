@@ -279,6 +279,9 @@ export class ActivityController {
       return { data: this.sessions.createRoom(user, request) };
     } catch (error) {
       if (error instanceof HttpException) throw error;
+      if (error instanceof InvalidActivitySessionError) {
+        throw this.httpError(HttpStatus.BAD_REQUEST, error.message);
+      }
       logger.error('activity.controller.create_room_failed', { error });
       if (error instanceof DiscordGuildMembershipError) {
         throw this.httpError(

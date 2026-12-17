@@ -82,6 +82,7 @@ export const roomListingSchema = z.object({
   instanceId: z.string(),
   roomId: z.string(),
   game: gameIdSchema,
+  ruleset: z.string().min(1).optional(),
   hostUserId: z.string(),
   playerCount: z.number(),
   spectatorCount: z.number(),
@@ -491,11 +492,12 @@ export const createRoom = defineContract({
     guildId: requiredString,
     game: gameIdSchema.exclude(privateCasinoGames),
     queueEnabled: z.boolean(),
+    ruleset: z.string().min(1).optional(),
   }),
   response: envelope(createdRoomSchema),
   docs: {
     description:
-      'Allocate a multiplayer room ID and issue a credential for its creator in the specified Discord Activity instance. Slots and Blackjack are single-player only. The creator chooses whether to enable the player queue.',
+      'Allocate a multiplayer room ID and issue a credential for its creator in the specified Discord Activity instance. Slots and Blackjack are single-player only. Card rooms require a known ruleset, and Pong rooms accept an optional ruleset. The creator chooses whether to enable the player queue.',
     tags: activityTags,
     security: activitySecurity,
     examples: {

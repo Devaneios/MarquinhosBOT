@@ -73,6 +73,10 @@ export class CardTableSession<TState> {
     this.seed = options.seed ?? SeededRng.randomSeed();
   }
 
+  get rulesetId(): string {
+    return this.definition.id;
+  }
+
   get playerCount(): number {
     return this.players.length;
   }

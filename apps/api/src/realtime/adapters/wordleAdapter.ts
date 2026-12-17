@@ -227,6 +227,7 @@ export const wordleAdapter: GameRoomAdapter<WordleService> = {
               parsed.data.guess,
               parsed.data.captureAchievementBaseline,
               parsed.data.requestId,
+              parsed.data.date,
             );
             if ('error' in result) {
               sendMessage<WordleServerMessage>(client, {

@@ -76,7 +76,9 @@ export class CheckersSession {
       return existing.color;
     }
     if (this.players.length >= 2) return null;
-    const color: Color = this.players.length === 0 ? 'black' : 'red';
+    const color: Color = this.players.some((p) => p.color === 'black')
+      ? 'red'
+      : 'black';
     this.players.push({
       userId,
       color,

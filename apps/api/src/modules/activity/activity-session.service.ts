@@ -9,6 +9,7 @@ import { Injectable } from '@nestjs/common';
 import type { ContractInputValue } from 'common/decorators/contract-input.decorator';
 import type { DiscordUser } from 'integrations/discord/discord.service';
 import { discordDisplayName } from 'modules/activity/activity-access.service';
+import { cardGameRegistry } from 'modules/activity/games/cards/card-game-registry';
 import { roomKey } from 'modules/activity/room-key';
 import { WsSessionTokenService } from 'modules/activity/ws-session-token';
 import { customAlphabet } from 'nanoid';
@@ -67,6 +68,14 @@ export class ActivitySessionService {
           error instanceof Error ? error.message : 'Invalid Pong configuration',
         );
       }
+    } else if (game === 'cards') {
+      if (!ruleset || !cardGameRegistry.isKnownRuleset(ruleset)) {
+        throw new InvalidActivitySessionError('Invalid card ruleset');
+      }
+    } else if (ruleset !== undefined) {
+      throw new InvalidActivitySessionError(
+        'Ruleset is not supported for this game',
+      );
     }
 
     const displayName = discordDisplayName(user);
@@ -101,7 +110,20 @@ export class ActivitySessionService {
     user: DiscordUser,
     request: RoomRequest,
   ): { roomId: string; token: string; roomKey: string } {
-    const { instanceId, guildId, game, queueEnabled } = request;
+    const { instanceId, guildId, game, queueEnabled, ruleset } = request;
+    if (game === 'cards') {
+      if (!ruleset || !cardGameRegistry.isKnownRuleset(ruleset)) {
+        throw new InvalidActivitySessionError('Invalid card ruleset');
+      }
+    } else if (game === 'pong') {
+      if (ruleset !== undefined && !isPongRulesetId(ruleset)) {
+        throw new InvalidActivitySessionError('Invalid Pong ruleset');
+      }
+    } else if (ruleset !== undefined) {
+      throw new InvalidActivitySessionError(
+        'Ruleset is not supported for this game',
+      );
+    }
     const roomId = generateRoomId();
     const displayName = discordDisplayName(user);
     const token = this.wsSessionTokens.mint({
@@ -112,6 +134,7 @@ export class ActivitySessionService {
       mode: 'multi',
       game,
       roomId,
+      ...(ruleset !== undefined ? { ruleset } : {}),
       queueEnabled,
     });
     const key = roomKey({
@@ -120,6 +143,7 @@ export class ActivitySessionService {
       mode: 'multi',
       userId: user.id,
       roomId,
+      ...(ruleset !== undefined ? { ruleset } : {}),
     });
     return { roomId, token, roomKey: key };
   }

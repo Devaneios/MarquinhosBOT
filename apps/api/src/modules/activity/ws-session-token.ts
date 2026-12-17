@@ -56,11 +56,9 @@ export class WsSessionTokenService {
   constructor(private readonly cipher: TokenCipherService) {}
 
   mint(payload: WsSessionPayload): string {
-    if (payload.mode === 'multi' && !payload.roomId) {
-      throw new Error('roomId is required for mode "multi"');
-    }
+    const parsed = wsSessionPayloadSchema.parse(payload);
     const token = this.cipher.encryptToken(
-      JSON.stringify(payload),
+      JSON.stringify(parsed),
       Date.now() + WS_SESSION_TTL_MS,
     );
     if (!token) throw new Error('Failed to mint WS session token');

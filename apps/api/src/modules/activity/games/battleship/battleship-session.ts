@@ -157,7 +157,9 @@ export class BattleshipSession {
       return existing.side;
     }
     if (this.players.length >= 2) return null;
-    const side: BattleshipSide = this.players.length === 0 ? 'p1' : 'p2';
+    const side: BattleshipSide = this.players.some((p) => p.side === 'p1')
+      ? 'p2'
+      : 'p1';
     this.players.push({
       userId,
       side,

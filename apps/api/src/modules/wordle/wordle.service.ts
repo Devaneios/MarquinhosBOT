@@ -226,13 +226,14 @@ export class WordleService {
     guess: string,
     requestId: string,
   ): Promise<GuessResult | { error: string } | null> {
-    return this.coordinator.replayGuess(
+    const replay = await this.coordinator.replayGuess(
       userId,
       guildId,
       date,
       guess,
       requestId,
     );
+    return replay ? this.withWinStreak(replay, userId, guildId) : null;
   }
 
   async getUserSession(

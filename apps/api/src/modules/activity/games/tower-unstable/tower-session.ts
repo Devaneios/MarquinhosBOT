@@ -105,6 +105,8 @@ export class TowerSession {
     });
 
     if (this.players.length === MAX_PLAYERS) {
+      this.resultRecorded = false;
+      this.restartVotes.clear();
       this.engine = new TowerEngine(
         this.players.map((p) => p.userId),
         this.seed ?? SeededRng.randomSeed(),

@@ -73,7 +73,7 @@ export const cardTableAdapter: GameRoomAdapter<CardTableSession<unknown>> = {
     if (seat !== 'player') {
       sendMessage<CardsServerMessage>(client, {
         type: 'init',
-        payload: { seatIndex: null },
+        payload: { seatIndex: null, ruleset: session.rulesetId },
       });
       // Still routes through addPlayer: CardTableSession itself resolves
       // seatIndexFor() -> null for a non-seated joiner and internally hands
@@ -87,7 +87,7 @@ export const cardTableAdapter: GameRoomAdapter<CardTableSession<unknown>> = {
     const seatIndex = session.seatIndexFor(auth.userId);
     sendMessage<CardsServerMessage>(client, {
       type: 'init',
-      payload: { seatIndex },
+      payload: { seatIndex, ruleset: session.rulesetId },
     });
     session.addPlayer(auth.userId, client);
   },

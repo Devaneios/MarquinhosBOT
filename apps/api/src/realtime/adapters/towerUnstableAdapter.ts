@@ -93,6 +93,7 @@ export const towerUnstableAdapter: GameRoomAdapter<TowerSession> = {
     // onJoin fires here, TowerSession.players is already full and
     // addPlayer() returns false without pushing an entry or starting the
     // engine — safe to call unconditionally.
+    const wasReady = session.playerCount === 2;
     const joined = session.addPlayer(auth.userId, client);
     if (seat === 'player' && auth.mode === 'single') session.enableBot();
     const state = session.getPublicState();
@@ -100,7 +101,7 @@ export const towerUnstableAdapter: GameRoomAdapter<TowerSession> = {
       type: 'init',
       payload: { joined, state },
     });
-    if (session.playerCount === 2 && state) {
+    if (!wasReady && session.playerCount === 2 && state) {
       broadcastMessage<TowerServerMessage>(ctx, {
         type: 'game_ready',
         payload: { state },

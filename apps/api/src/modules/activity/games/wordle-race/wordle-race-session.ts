@@ -100,7 +100,7 @@ export class WordleRaceSession {
 
     if (!this.releaseConnection(player, connection)) return;
 
-    player.connected = false;
+    this.players = this.players.filter((p) => p.userId !== userId);
     this.engine.removePlayer(userId);
     this.broadcastPlayerLeft(userId);
 

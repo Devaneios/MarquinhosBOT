@@ -107,7 +107,10 @@ export type CardsClientMessage = z.output<typeof clientMessageSchema>;
 export const serverMessageSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('init'),
-    payload: z.object({ seatIndex: z.number().nullable() }),
+    payload: z.object({
+      seatIndex: z.number().nullable(),
+      ruleset: z.string().optional(),
+    }),
   }),
   z.object({ type: z.literal('state'), payload: tableViewSchema.loose() }),
   z.object({

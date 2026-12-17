@@ -75,4 +75,61 @@ describe('ActivitySessionService', () => {
     expect(room.roomId).toMatch(/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/);
     expect(testWsSessionTokens.verify(room.token)?.queueEnabled).toBe(true);
   });
+
+  it('requires a known ruleset for cards in both issueSession and createRoom', () => {
+    expect(() =>
+      service().issueSession(user, {
+        instanceId: 'inst-1',
+        guildId: 'guild-1',
+        mode: 'multi',
+        game: 'cards',
+        roomId: 'ROOM01',
+      }),
+    ).toThrow(new InvalidActivitySessionError('Invalid card ruleset'));
+
+    expect(() =>
+      service().createRoom(user, {
+        instanceId: 'inst-1',
+        guildId: 'guild-1',
+        game: 'cards',
+        queueEnabled: false,
+        ruleset: 'not-a-ruleset',
+      }),
+    ).toThrow(new InvalidActivitySessionError('Invalid card ruleset'));
+
+    const room = service().createRoom(user, {
+      instanceId: 'inst-1',
+      guildId: 'guild-1',
+      game: 'cards',
+      queueEnabled: false,
+      ruleset: 'truco-1v1',
+    });
+
+    expect(testWsSessionTokens.verify(room.token)?.ruleset).toBe('truco-1v1');
+    expect(room.roomKey).toContain(':cards:multi:truco-1v1');
+  });
+
+  it('validates optional ruleset in createRoom for pong and rejects rulesets on other games', () => {
+    expect(() =>
+      service().createRoom(user, {
+        instanceId: 'inst-1',
+        guildId: 'guild-1',
+        game: 'pong',
+        queueEnabled: false,
+        ruleset: 'unknown-pong',
+      }),
+    ).toThrow(new InvalidActivitySessionError('Invalid Pong ruleset'));
+
+    expect(() =>
+      service().createRoom(user, {
+        instanceId: 'inst-1',
+        guildId: 'guild-1',
+        game: 'tic-tac-toe',
+        queueEnabled: false,
+        ruleset: 'truco',
+      }),
+    ).toThrow(
+      new InvalidActivitySessionError('Ruleset is not supported for this game'),
+    );
+  });
 });

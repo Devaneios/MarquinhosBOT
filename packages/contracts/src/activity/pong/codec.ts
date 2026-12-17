@@ -13,9 +13,9 @@ import {
   type PongRulesetId,
 } from './types';
 
-export const PONG_PROTOCOL_VERSION = 2;
+export const PONG_PROTOCOL_VERSION = 3;
 export const PONG_SNAPSHOT_HEADER_BYTES = 32;
-export const PONG_PADDLE_BYTES = 52;
+export const PONG_PADDLE_BYTES = 56;
 export const PONG_BALL_BYTES = 32;
 export const PONG_BRICK_BYTES = 20;
 export const PONG_POWERUP_BYTES = 20;
@@ -113,7 +113,7 @@ export function encodeStateSnapshot(snapshot: PongSnapshot): ArrayBuffer {
   for (const lives of snapshot.lives) view.setUint8(offset++, lives);
 
   for (const paddle of snapshot.paddles) {
-    view.setUint8(offset, paddle.id);
+    view.setUint8(offset, 0);
     view.setUint8(offset + 1, paddle.slot);
     view.setUint8(offset + 2, paddle.team);
     view.setUint8(offset + 3, enumIndex(PONG_SIDES, paddle.side));
@@ -136,6 +136,8 @@ export function encodeStateSnapshot(snapshot: PongSnapshot): ArrayBuffer {
     view.setFloat32(offset + 40, paddle.speedMultiplier);
     view.setUint32(offset + 44, paddle.reversedUntilMs >>> 0);
     view.setUint32(offset + 48, paddle.stickyUntilMs >>> 0);
+    view.setUint16(offset + 52, paddle.id);
+    view.setUint16(offset + 54, 0);
     offset += PONG_PADDLE_BYTES;
   }
 
@@ -150,8 +152,8 @@ export function encodeStateSnapshot(snapshot: PongSnapshot): ArrayBuffer {
     view.setFloat32(offset + 20, ball.radius);
     view.setFloat32(offset + 24, ball.spin);
     view.setInt8(offset + 28, ball.lastTouchSlot ?? -1);
-    view.setInt8(offset + 29, ball.stickyPaddleId ?? -1);
-    view.setUint16(offset + 30, 0);
+    view.setUint8(offset + 29, 0);
+    view.setUint16(offset + 30, ball.stickyPaddleId ?? 0xffff);
     offset += PONG_BALL_BYTES;
   }
 
@@ -238,7 +240,7 @@ export function decodeStateSnapshot(buffer: ArrayBuffer): PongSnapshot {
     const side = readEnum(PONG_SIDES, view.getUint8(offset + 3), 'paddle side');
     const flags = view.getUint16(offset + 36);
     const paddle: PongPaddleState = {
-      id: view.getUint8(offset),
+      id: view.getUint16(offset + 52),
       slot: view.getUint8(offset + 1),
       team: view.getUint8(offset + 2),
       side,
@@ -269,7 +271,7 @@ export function decodeStateSnapshot(buffer: ArrayBuffer): PongSnapshot {
 
   const balls = Array.from({ length: ballCount }, (): PongBallState => {
     const lastTouchSlot = view.getInt8(offset + 28);
-    const stickyPaddleId = view.getInt8(offset + 29);
+    const stickyPaddleRaw = view.getUint16(offset + 30);
     const ball: PongBallState = {
       id: view.getUint16(offset),
       active: view.getUint8(offset + 2) !== 0,
@@ -280,7 +282,7 @@ export function decodeStateSnapshot(buffer: ArrayBuffer): PongSnapshot {
       radius: view.getFloat32(offset + 20),
       spin: view.getFloat32(offset + 24),
       lastTouchSlot: lastTouchSlot < 0 ? null : lastTouchSlot,
-      stickyPaddleId: stickyPaddleId < 0 ? null : stickyPaddleId,
+      stickyPaddleId: stickyPaddleRaw === 0xffff ? null : stickyPaddleRaw,
     };
     offset += PONG_BALL_BYTES;
     return ball;

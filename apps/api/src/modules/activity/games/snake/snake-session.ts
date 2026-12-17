@@ -86,7 +86,9 @@ export class SnakeSession {
     }
     if (this.players.length >= 2) return null;
 
-    const playerId = `player${this.players.length + 1}`;
+    const playerId = this.players.some((p) => p.playerId === 'player1')
+      ? 'player2'
+      : 'player1';
     this.players.push({
       userId,
       playerId,

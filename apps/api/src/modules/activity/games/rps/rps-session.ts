@@ -104,8 +104,11 @@ export class RpsSession {
     }
     if (this.players.length >= 2) return null;
 
-    const playerId: 'player1' | 'player2' =
-      this.players.length === 0 ? 'player1' : 'player2';
+    const playerId: 'player1' | 'player2' = this.players.some(
+      (p) => p.playerId === 'player1',
+    )
+      ? 'player2'
+      : 'player1';
     this.players.push({
       userId,
       playerId,
@@ -123,6 +126,7 @@ export class RpsSession {
   }
 
   submitPick(userId: string, pick: unknown): boolean {
+    if (this.engine.getMatchWinner() !== null) return false;
     const player = this.players.find((p) => p.userId === userId);
     if (!player) return false;
 

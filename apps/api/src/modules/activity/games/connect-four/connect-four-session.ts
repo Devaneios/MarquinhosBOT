@@ -75,7 +75,7 @@ export class ConnectFourSession {
       return existing.disc;
     }
     if (this.players.length >= 2) return null;
-    const disc: Disc = this.players.length === 0 ? 'p1' : 'p2';
+    const disc: Disc = this.players.some((p) => p.disc === 'p1') ? 'p2' : 'p1';
     this.players.push({
       userId,
       disc,

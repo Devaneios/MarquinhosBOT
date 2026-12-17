@@ -196,7 +196,9 @@ export class BingoSpeedSession {
   }
 
   start(): void {
-    if (this.drawInterval) return;
+    if (this.drawInterval || this.pausedForDisconnect.size > 0 || this.winner) {
+      return;
+    }
 
     this.drawInterval = setInterval(() => this.tick(), this.drawIntervalMs);
     // Only the very first start announces `game_started` — resuming after a
@@ -256,6 +258,10 @@ export class BingoSpeedSession {
   }
 
   claimBingo(userId: string): BingoClaimResult {
+    if (this.winner !== null) {
+      return { error: 'Game has already ended' };
+    }
+
     const player = this.players.get(userId);
     if (!player) {
       return { error: 'Player not found' };

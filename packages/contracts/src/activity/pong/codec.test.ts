@@ -183,4 +183,15 @@ describe('pong protocol v2', () => {
     expect(view.classicScore).toEqual({ left: 3, right: 2 });
     expect(view.winner).toBe('right');
   });
+
+  it('round-trips extra-paddle ids >= 1000 and stickyPaddleId without truncation', () => {
+    const state = snapshot();
+    state.paddles[0]!.id = 1000;
+    state.balls[0]!.stickyPaddleId = 1000;
+
+    const decoded = decodeStateSnapshot(encodeStateSnapshot(state));
+
+    expect(decoded.paddles[0]!.id).toBe(1000);
+    expect(decoded.balls[0]!.stickyPaddleId).toBe(1000);
+  });
 });
