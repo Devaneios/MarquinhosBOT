@@ -12,6 +12,8 @@ import type {
   WordleLeaderboardPeriod,
 } from '@marquinhos/contracts/http/routes/wordle/schemas';
 import * as schemas from '@marquinhos/contracts/http/routes/wordle/schemas';
+import * as themes from '@marquinhos/contracts/http/routes/wordle/theme';
+import type { WordleTheme } from '@marquinhos/contracts/wordle';
 import { logger } from '@marquinhos/utils/logger';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -331,4 +333,31 @@ export async function submitWordlistReviewDecision(
   return callContract(apiClient(), admin.submitReviewDecision, {
     body: { word, decision },
   });
+}
+
+/** Reads the current guild theme without caching so changes from Activity take effect. */
+export async function getWordleTheme(guildId: string) {
+  try {
+    return (
+      await callContract(apiClient(), themes.getBotTheme, {
+        params: { guildId },
+      })
+    ).data.theme;
+  } catch (error) {
+    logger.warn('Terminhos: theme unavailable, using default', {
+      guildId,
+      error,
+    });
+    return 'default' as const;
+  }
+}
+
+/** Save the guild theme after the bot has verified administrator permissions. */
+export async function setWordleTheme(guildId: string, theme: WordleTheme) {
+  return (
+    await callContract(apiClient(), themes.updateBotTheme, {
+      params: { guildId },
+      body: { theme },
+    })
+  ).data.theme;
 }

@@ -10,6 +10,7 @@ import {
   getWordleAnnouncementDeliveries,
   getWordleConfig,
   getWordleStats,
+  getWordleTheme,
   recordWordlePresence,
   releaseWordleAnnouncementDelivery,
   submitWordleGuess,
@@ -143,7 +144,10 @@ export class TermoCommand extends MarquinhosCommand {
       const attachment = await buildKeyboardAttachment(
         result.guesses,
         wordLength,
-        { maxAttempts: result.attempts },
+        {
+          maxAttempts: result.attempts,
+          appearance: await getWordleTheme(interaction.guildId),
+        },
       );
       await interaction.editReply({
         files: [attachment],
@@ -182,6 +186,7 @@ export class TermoCommand extends MarquinhosCommand {
       result.wordLength,
       {
         maxAttempts: result.attempts,
+        appearance: await getWordleTheme(interaction.guildId),
         status: result.solved ? { attempts: result.attempts } : undefined,
       },
     );

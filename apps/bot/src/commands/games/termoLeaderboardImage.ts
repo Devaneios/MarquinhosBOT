@@ -2,6 +2,7 @@ import {
   getCurrentWordleStreak,
   getWordleLeaderboard,
   getWordleStats,
+  getWordleTheme,
 } from '@marquinhos/services/wordle/wordleApi';
 import {
   buildTermoLeaderboardImage,
@@ -82,10 +83,12 @@ export async function buildDailyLeaderboardAttachment(
     ),
   );
 
+  const appearance = await getWordleTheme(guildId);
   const buffer = await buildTermoLeaderboardImage(
     entries,
     'daily',
     groupStreak,
+    { appearance },
   );
   return { buffer, groupStreak };
 }

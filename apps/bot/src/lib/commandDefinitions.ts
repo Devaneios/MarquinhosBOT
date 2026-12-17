@@ -77,6 +77,21 @@ export const commandDefinitions = {
             )
             .addSubcommand((sub) =>
               sub
+                .setName('tema')
+                .setDescription('Altera o tema do Terminhos neste servidor')
+                .addStringOption((opt) =>
+                  opt
+                    .setName('tema')
+                    .setDescription('Tema do servidor')
+                    .setRequired(true)
+                    .addChoices(
+                      { name: 'Padrão', value: 'default' },
+                      { name: 'Natal', value: 'christmas' },
+                    ),
+                ),
+            )
+            .addSubcommand((sub) =>
+              sub
                 .setName('status')
                 .setDescription(
                   'Envia o status de hoje no canal do Termo (sem revelar a palavra)',

@@ -14,10 +14,12 @@ import {
   getWordleConfig,
   getWordleDayGuesses,
   getWordleLeaderboard,
+  getWordleTheme,
   listUncertainWordleNotifications,
   resolveWordleNotification,
   setWordleConfig,
   setWordleNotificationConfig,
+  setWordleTheme,
 } from '@marquinhos/services/wordle/wordleApi';
 import {
   buildTermoLeaderboardImage,
@@ -48,20 +50,6 @@ const LeaderboardPeriodSchema = z.enum([
   'all-time',
 ]);
 
-function denseRanks(keys: string[]): number[] {
-  const ranks: number[] = [];
-  keys.forEach((key, index) => {
-    if (index === 0) {
-      ranks.push(1);
-    } else {
-      ranks.push(
-        key === keys[index - 1] ? ranks[index - 1] : ranks[index - 1] + 1,
-      );
-    }
-  });
-  return ranks;
-}
-
 export async function handleTermoAdmin(
   interaction: Command.ChatInputCommandInteraction,
 ): Promise<void> {
@@ -75,6 +63,34 @@ export async function handleTermoAdmin(
         '❌ Somente administradores neste servidor podem gerenciar o Terminhos.',
       flags: MessageFlags.Ephemeral,
     });
+    return;
+  }
+  if (sub === 'tema') {
+    const parsed = z
+      .enum(['default', 'christmas'])
+      .safeParse(interaction.options.getString('tema', true));
+    if (!parsed.success) {
+      await interaction.reply({
+        content: 'Tema inválido.',
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+    try {
+      await setWordleTheme(interaction.guildId, parsed.data);
+      await interaction.editReply({
+        content:
+          parsed.data === 'christmas'
+            ? '🎄 Tema de Natal ativado neste servidor.'
+            : 'Tema padrão ativado neste servidor.',
+      });
+    } catch (error) {
+      logger.warn('admin termo theme failed', error);
+      await interaction.editReply({
+        content: 'Não foi possível salvar o tema.',
+      });
+    }
     return;
   }
   if (sub === 'conversa') {
@@ -324,6 +340,7 @@ export async function handleTermoAdmin(
 
       const previewBuffer = await buildWordHiddenPreviewImage(
         result.wordLength,
+        { appearance: await getWordleTheme(interaction.guildId) },
       );
       const previewAttachment = new AttachmentBuilder(previewBuffer, {
         name: 'nova-palavra-admin.png',
@@ -489,16 +506,11 @@ export async function handleTermoAdmin(
           (user) => guild.members.fetch({ user }),
         );
         groupStreak = response.groupStreak;
-        const ranks = denseRanks(
-          response.entries.map(
-            ({ entry: e }) => `${e.avgScore}:${e.totalDays}`,
-          ),
-        );
         entries = await Promise.all(
           response.entries.map(async ({ entry: e, member }, i) => {
             const avatar = await fetchAvatarBuffer(member);
             return {
-              rank: ranks[i],
+              rank: i + 1,
               displayName: member.displayName,
               avgScore: e.avgScore,
               totalDays: e.totalDays,
@@ -513,6 +525,7 @@ export async function handleTermoAdmin(
         entries,
         period,
         groupStreak,
+        { appearance: await getWordleTheme(interaction.guildId) },
       );
       const attachment = new AttachmentBuilder(buffer, {
         name: 'terminhos-ranking.png',

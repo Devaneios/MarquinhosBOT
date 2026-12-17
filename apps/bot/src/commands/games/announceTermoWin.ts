@@ -2,6 +2,7 @@ import type {
   GuessRow,
   WordleAnnouncementDelivery,
 } from '@marquinhos/contracts/wordle';
+import { getWordleTheme } from '@marquinhos/services/wordle/wordleApi';
 import { buildResultImage } from '@marquinhos/ui/screens/termo';
 import { buildTermoAchievementCollage } from '@marquinhos/ui/screens/termoAchievementCollage';
 import { baseEmbed } from '@marquinhos/utils/discord';
@@ -68,7 +69,9 @@ export async function announceTermoWin(
   result: TermoWinResult,
   { showPlayButton, achievements = [], nonce }: AnnounceTermoWinOptions = {},
 ): Promise<Message> {
-  const imageBuffer = await buildResultImage(result.guesses);
+  const imageBuffer = await buildResultImage(result.guesses, {
+    appearance: await getWordleTheme(channel.guildId),
+  });
   const attachment = new AttachmentBuilder(imageBuffer, {
     name: 'resultado.png',
   });

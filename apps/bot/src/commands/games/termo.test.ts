@@ -8,6 +8,7 @@ process.env.MARQUINHOS_CLIENT_ID = 'test-client';
 const writes: unknown[][] = [];
 const visits: unknown[][] = [];
 const apiStub = {
+  getWordleTheme: async () => 'default' as const,
   getWordleConfig: async () => ({ data: { channelId: 'channel-1' } }),
   recordWordlePresence: async (...args: unknown[]) => {
     visits.push(args);

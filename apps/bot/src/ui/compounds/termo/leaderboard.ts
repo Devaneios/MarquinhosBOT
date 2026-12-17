@@ -1,8 +1,10 @@
+import type { WordleTheme } from '@marquinhos/contracts/wordle';
 import { resourcePath } from '@marquinhos/utils/resources';
 import { Box, Column, Image, Row, Style, Text } from '@meonode/canvas';
 import { readFileSync } from 'fs';
 import { defaultTheme, type Theme } from '../../theme';
 import type { CanvasNode } from '../../types';
+import { christmasTheme } from './christmas';
 
 export type LeaderboardPeriod = 'daily' | 'weekly' | 'monthly' | 'all-time';
 
@@ -27,11 +29,6 @@ export type RankedEntry = {
 
 type Entry = DailyEntry | RankedEntry;
 
-type PodiumGroup = {
-  rank: number;
-  members: Entry[];
-};
-
 const PERIOD_LABELS: Record<LeaderboardPeriod, string> = {
   daily: 'Hoje',
   weekly: 'Esta Semana',
@@ -45,6 +42,11 @@ function termoSprite(name: string) {
   ).toString('base64')}`;
 }
 const crown = termoSprite('crown');
+const christmasCrown = `data:image/svg+xml;base64,${Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48">
+    <image x="4" y="10" width="40" height="27" transform="rotate(40 24 24)" xlink:href="${termoSprite('christmas-crown')}"/>
+  </svg>`,
+).toString('base64')}`;
 const STREAK_COLOR = '#FFA94D';
 const RETRO_PURPLE = '#C77DFF';
 const RETRO_FONT = 'Press Start 2P';
@@ -91,38 +93,6 @@ function isDailyEntry(e: Entry): e is DailyEntry {
 
 function truncateName(name: string, max: number = 12): string {
   return name.length > max ? `${name.slice(0, max - 1)}…` : name;
-}
-
-function groupLabel(members: Entry[]): string {
-  if (members.length === 1) {
-    return truncateName(members[0].displayName);
-  }
-  if (members.length === 2) {
-    return `${truncateName(members[0].displayName, 7)} & ${truncateName(
-      members[1].displayName,
-      7,
-    )}`;
-  }
-  return `${truncateName(members[0].displayName, 9)} +${members.length - 1}`;
-}
-
-function splitPodium(entries: Entry[]): {
-  groups: PodiumGroup[];
-  rest: Entry[];
-} {
-  const groups: PodiumGroup[] = [];
-  const rest: Entry[] = [];
-  for (const entry of entries) {
-    const group = groups.find((g) => g.rank === entry.rank);
-    if (group) {
-      group.members.push(entry);
-    } else if (groups.length < 3) {
-      groups.push({ rank: entry.rank, members: [entry] });
-    } else {
-      rest.push(entry);
-    }
-  }
-  return { groups, rest };
 }
 
 function pixelSafe(text: string): string {
@@ -185,56 +155,49 @@ function avatarSquare(
   });
 }
 
-const TIE_BADGE_SIZE = 20;
-function groupAvatars(
-  members: Entry[],
+function podiumAvatar(
+  entry: Entry,
   position: number,
   theme: Theme,
+  appearance: WordleTheme,
 ): CanvasNode {
-  const { frame, frameSize, metal } = PODIUM_STYLES[position];
+  const { frame, frameSize, metal, name } = PODIUM_STYLES[position];
+  const festive = appearance === 'christmas';
   const children: CanvasNode[] = [
     avatarSquare(
-      members[0].displayName,
-      members[0].avatar,
+      entry.displayName,
+      entry.avatar,
       { size: frameSize - 12, ringWidth: 0, ringColor: metal },
       theme,
     ),
     Box({
       positionType: Style.PositionType.Absolute,
       position: { Top: 0, Left: 0 },
-      children: [Image({ src: frame, width: frameSize, height: frameSize })],
+      children: [
+        Image({
+          src: festive ? termoSprite(`christmas-${name}-frame`) : frame,
+          width: frameSize,
+          height: frameSize,
+        }),
+      ],
     }),
   ];
   if (position === 0) {
     children.push(
       Box({
         positionType: Style.PositionType.Absolute,
-        position: { Top: -22, Left: -21 },
+        position: festive ? { Top: -25, Right: -23 } : { Top: -22, Left: -21 },
         zIndex: 1,
-        children: [Image({ src: crown, width: 40, height: 40 })],
+        children: [
+          Image({
+            src: festive ? christmasCrown : crown,
+            width: festive ? 48 : 40,
+            height: festive ? 48 : 40,
+          }),
+        ],
       }),
     );
   }
-  if (members.length > 1) {
-    children.push(
-      Box({
-        positionType: Style.PositionType.Absolute,
-        position: { Top: -4, Right: -10 },
-        minWidth: TIE_BADGE_SIZE,
-        height: TIE_BADGE_SIZE,
-        borderRadius: TIE_BADGE_SIZE / 2,
-        backgroundColor: metal,
-        border: 2,
-        borderColor: '#0a0a0b',
-        padding: { Horizontal: 4 },
-        justifyContent: Style.Justify.Center,
-        alignItems: Style.Align.Center,
-        zIndex: 1,
-        children: [pixelText(`+${members.length - 1}`, 7, '#0a0a0b')],
-      }),
-    );
-  }
-
   return Box({
     width: frameSize,
     height: frameSize,
@@ -485,29 +448,28 @@ function podiumResult(entry: Entry, metal: string, theme: Theme): CanvasNode {
 
 const PODIUM_WIDTH = 144;
 function podiumColumn(
-  group: PodiumGroup,
+  entry: Entry,
   position: number,
   theme: Theme,
+  appearance: WordleTheme,
 ): CanvasNode {
-  const entry = group.members[0];
-  const streak =
-    group.members.length === 1 && isDailyEntry(entry)
-      ? entry.streak
-      : undefined;
+  const streak = isDailyEntry(entry) ? entry.streak : undefined;
   const streakWidth = streak ? 22 + String(streak).length * 9 : 0;
-  const { metal, height, platform, rankSize } = PODIUM_STYLES[position];
+  const { metal, height, platform, rankSize, name } = PODIUM_STYLES[position];
+  const platformImage =
+    appearance === 'christmas' ? termoSprite(`christmas-${name}`) : platform;
   return Column({
     width: PODIUM_WIDTH,
     margin: { Horizontal: -4 },
     alignItems: Style.Align.Center,
     gap: theme.spacing.xs,
     children: [
-      groupAvatars(group.members, position, theme),
+      podiumAvatar(entry, position, theme, appearance),
       Row({
         alignItems: Style.Align.Center,
         gap: 3,
         children: [
-          Text(groupLabel(group.members), {
+          Text(truncateName(entry.displayName), {
             fontFamily: theme.fontFamilies.body,
             fontWeight: '600',
             fontSize: theme.fontSizes.md,
@@ -524,7 +486,7 @@ function podiumColumn(
         width: PODIUM_WIDTH,
         height,
         children: [
-          Image({ src: platform, width: PODIUM_WIDTH, height }),
+          Image({ src: platformImage, width: PODIUM_WIDTH, height }),
           Box({
             positionType: Style.PositionType.Absolute,
             position: { Top: 12, Left: 0 },
@@ -539,10 +501,10 @@ function podiumColumn(
                     positionType: Style.PositionType.Absolute,
                     position: { Top: 2, Left: 2 },
                     children: [
-                      pixelText(String(group.rank), rankSize, '#171529'),
+                      pixelText(String(entry.rank), rankSize, '#171529'),
                     ],
                   }),
-                  pixelText(String(group.rank), rankSize, metal),
+                  pixelText(String(entry.rank), rankSize, metal),
                 ],
               }),
             ],
@@ -553,14 +515,18 @@ function podiumColumn(
   });
 }
 
-function podium(groups: PodiumGroup[], theme: Theme): CanvasNode {
+function podium(
+  entries: Entry[],
+  theme: Theme,
+  appearance: WordleTheme,
+): CanvasNode {
   return Row({
     width: '100%',
     justifyContent: Style.Justify.Center,
     padding: { Top: 24 },
     alignItems: Style.Align.FlexEnd,
     children: [1, 0, 2].flatMap((i) =>
-      groups[i] ? [podiumColumn(groups[i], i, theme)] : [],
+      entries[i] ? [podiumColumn(entries[i], i, theme, appearance)] : [],
     ),
   });
 }
@@ -587,23 +553,29 @@ export function termoLeaderboardCard(
   period: LeaderboardPeriod,
   groupStreak: number,
   theme: Theme = leaderboardTheme,
+  appearance: WordleTheme = 'default',
 ): CanvasNode {
+  if (appearance === 'christmas') {
+    theme = christmasTheme(theme);
+  }
   const showPodium = entries.length >= 2;
-  let podiumGroups: PodiumGroup[] = [];
+  const podiumEntries = entries.slice(0, 3);
   let listEntries: Entry[] = entries;
   if (showPodium) {
-    ({ groups: podiumGroups, rest: listEntries } = splitPodium(entries));
+    listEntries = entries.slice(3);
     if (entries.some((entry) => entry.showcase?.length)) listEntries = entries;
   }
 
-  const headerChildren: CanvasNode[] = [retroHeader(period, theme)];
+  const headerChildren: CanvasNode[] = [];
+
+  headerChildren.push(retroHeader(period, theme));
 
   if (groupStreak > 0) {
     headerChildren.push(streakBanner(groupStreak, theme));
   }
 
   if (showPodium) {
-    headerChildren.push(podium(podiumGroups, theme));
+    headerChildren.push(podium(podiumEntries, theme, appearance));
   }
 
   if (entries.length === 0) {
@@ -671,13 +643,40 @@ export function termoLeaderboardCard(
     );
   }
   cardContent.push(footer(theme));
+  if (appearance === 'christmas') {
+    cardContent.push(
+      Box({
+        positionType: Style.PositionType.Absolute,
+        position: { Top: 0, Left: 0, Right: 0 },
+        children: [
+          Row({
+            width: '100%',
+            justifyContent: Style.Justify.SpaceBetween,
+            children: [
+              Image({
+                src: termoSprite('christmas-bough-left'),
+                width: 40,
+                height: 40,
+              }),
+              Image({
+                src: termoSprite('christmas-bough-right'),
+                width: 40,
+                height: 40,
+              }),
+            ],
+          }),
+        ],
+      }),
+    );
+  }
 
   return Column({
     width: '100%',
     backgroundColor: theme.colors.bg,
     borderRadius: theme.radii.sm,
     border: 2,
-    borderColor: hexToRgba(RETRO_PURPLE, 0.35),
+    borderColor:
+      appearance === 'christmas' ? '#675373' : hexToRgba(RETRO_PURPLE, 0.35),
     boxShadow: { offsetX: 5, offsetY: 5, blur: 0, color: 'rgba(0,0,0,0.55)' },
     padding: theme.spacing.lg,
     gap: theme.spacing.lg,

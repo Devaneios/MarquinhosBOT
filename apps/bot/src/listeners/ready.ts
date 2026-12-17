@@ -23,6 +23,7 @@ import {
   getWordleDayGuesses,
   getWordleGallery,
   getWordleStats,
+  getWordleTheme,
   preloadWordleConfigs,
   releaseWordleAnnouncementDelivery,
   rotateDailyWord,
@@ -239,6 +240,7 @@ async function rotateTermoWord(client: Client<true>): Promise<void> {
 
         const previewBuffer = await buildWordHiddenPreviewImage(
           data.wordLength,
+          { appearance: await getWordleTheme(guildId) },
         );
         const previewAttachment = new AttachmentBuilder(previewBuffer, {
           name: 'nova-palavra.png',
@@ -292,7 +294,9 @@ async function sendTermoCrossword(
     const data = response.data;
     if (!data) return undefined;
 
-    const crosswordBuffer = await buildCrosswordImage(data.guesses, data.word);
+    const crosswordBuffer = await buildCrosswordImage(data.guesses, data.word, {
+      appearance: await getWordleTheme(guildId),
+    });
     const crosswordAttachment = new AttachmentBuilder(crosswordBuffer, {
       name: 'terminhos-cruzados.png',
     });

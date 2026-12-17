@@ -7,7 +7,10 @@ import {
 } from '@marquinhos/commands/games/termoResponse';
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
 import * as activityApi from '@marquinhos/services/activityApi';
-import { getUserWordleSession } from '@marquinhos/services/wordle/wordleApi';
+import {
+  getUserWordleSession,
+  getWordleTheme,
+} from '@marquinhos/services/wordle/wordleApi';
 import { formatGuessesAsText } from '@marquinhos/ui/compounds/termo/text-fallback';
 import { reportError } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
@@ -119,7 +122,10 @@ export class TermoButtonsHandler extends InteractionHandler {
         const attachment = await buildKeyboardAttachment(
           result.guesses,
           wordLength,
-          { maxAttempts: result.attempts },
+          {
+            maxAttempts: result.attempts,
+            appearance: await getWordleTheme(btn.guildId),
+          },
         );
         await btn.editReply({
           content: '',

@@ -764,23 +764,23 @@ const dailyEntries: DailyEntry[] = [
     solved: true,
     avatar: avatarAlice,
   },
-  { rank: 1, displayName: 'Bob', attempts: 2, solved: true, avatar: avatarBob },
+  { rank: 2, displayName: 'Bob', attempts: 2, solved: true, avatar: avatarBob },
   {
-    rank: 2,
+    rank: 3,
     displayName: 'Charlie',
     attempts: 4,
     solved: true,
     avatar: avatarCharlie,
   },
   {
-    rank: 3,
+    rank: 4,
     displayName: 'Diana',
     attempts: 5,
     solved: true,
     avatar: avatarDiana,
   },
-  { rank: 4, displayName: 'Eve', attempts: 6, solved: false },
-  { rank: 4, displayName: 'Frank', attempts: 6, solved: false },
+  { rank: 5, displayName: 'Eve', attempts: 6, solved: false },
+  { rank: 6, displayName: 'Frank', attempts: 6, solved: false },
 ];
 
 const rankedEntries: RankedEntry[] = [
@@ -799,30 +799,30 @@ const rankedEntries: RankedEntry[] = [
     avatar: avatarBob,
   },
   {
-    rank: 2,
+    rank: 3,
     displayName: 'Charlie',
     avgScore: 3.1,
     totalDays: 5,
     avatar: avatarCharlie,
   },
   {
-    rank: 3,
+    rank: 4,
     displayName: 'Diana',
     avgScore: 4.0,
     totalDays: 2,
     avatar: avatarDiana,
   },
   {
-    rank: 4,
+    rank: 5,
     displayName: 'Eve',
     avgScore: 4.2,
     totalDays: 1,
     avatar: avatarEve,
   },
-  { rank: 5, displayName: 'Frank', avgScore: 4.8, totalDays: 1 },
+  { rank: 6, displayName: 'Frank', avgScore: 4.8, totalDays: 1 },
 ];
 
-const bigTieEntries: DailyEntry[] = [
+const sameAttemptsEntries: DailyEntry[] = [
   {
     rank: 1,
     displayName: 'Alice',
@@ -830,29 +830,29 @@ const bigTieEntries: DailyEntry[] = [
     solved: true,
     avatar: avatarAlice,
   },
-  { rank: 1, displayName: 'Bob', attempts: 3, solved: true, avatar: avatarBob },
+  { rank: 2, displayName: 'Bob', attempts: 3, solved: true, avatar: avatarBob },
   {
-    rank: 1,
+    rank: 3,
     displayName: 'Gabi',
     attempts: 3,
     solved: true,
     avatar: avatarGabi,
   },
   {
-    rank: 1,
+    rank: 4,
     displayName: 'Hugo',
     attempts: 3,
     solved: true,
     avatar: avatarHugo,
   },
   {
-    rank: 2,
+    rank: 5,
     displayName: 'Charlie',
     attempts: 5,
     solved: true,
     avatar: avatarCharlie,
   },
-  { rank: 3, displayName: 'Eve', attempts: 6, solved: false },
+  { rank: 6, displayName: 'Eve', attempts: 6, solved: false },
 ];
 
 writeFileSync(
@@ -868,8 +868,8 @@ writeFileSync(
   await buildTermoLeaderboardImage([], 'all-time', 0),
 );
 writeFileSync(
-  join(OUT_DIR, 'leaderboard-daily-tie.png'),
-  await buildTermoLeaderboardImage(bigTieEntries, 'daily', 30),
+  join(OUT_DIR, 'leaderboard-daily-same-attempts.png'),
+  await buildTermoLeaderboardImage(sameAttemptsEntries, 'daily', 30),
 );
 
 console.log('done');

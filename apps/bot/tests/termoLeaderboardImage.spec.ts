@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { mockModuleWithStub } from './helpers/mockModuleWithStub';
 
 const wordleStub = {
+  getWordleTheme: async () => 'default' as const,
   getCurrentWordleStreak: async () => 0,
   getWordleLeaderboard: async () => ({ data: [], groupStreak: 0 }),
   getWordleStats: async () => ({ data: {} }),
