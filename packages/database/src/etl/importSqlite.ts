@@ -13,6 +13,7 @@ import { Database } from 'bun:sqlite';
 import { is, sql } from 'drizzle-orm';
 import { getTableConfig, PgTable, type PgColumn } from 'drizzle-orm/pg-core';
 import { existsSync, rmSync } from 'fs';
+import postgres from 'postgres';
 import { closeDefaultDb, db as defaultDb, type Db, type Tx } from '../client';
 import { runMigrations } from '../migrate';
 import * as schema from '../schema';
@@ -82,10 +83,13 @@ function sqliteColumns(sqlite: Database, table: string): Set<string> {
   return new Set(rows.map((row) => row.name));
 }
 
-/** SQLite stored booleans as 0/1; Postgres wants real booleans. */
-function convert(column: PgColumn, value: unknown): unknown {
+/** SQLite stored booleans as 0/1 and JSON as text; Postgres wants native types. */
+export function convert(column: PgColumn, value: unknown): unknown {
   if (value === null || value === undefined) return null;
   if (column.dataType === 'boolean') return value === 1 || value === true;
+  if (column.dataType === 'json' && typeof value === 'string') {
+    return JSON.parse(value);
+  }
   return value;
 }
 
@@ -260,12 +264,19 @@ async function deriveWordleDayStats(tx: Tx): Promise<void> {
     WHERE d.guild_id = ss.guild_id AND d.word_date = ss.word_date AND d.word IS NULL`);
 }
 
+const SERIAL_COLUMN_TYPES = new Set([
+  'PgSerial',
+  'PgSmallSerial',
+  'PgBigSerial53',
+  'PgBigSerial64',
+]);
+
 /** Explicit ids were copied, so each serial sequence must resume after them. */
 async function resetSequences(tx: Tx, tables: PgTable[]): Promise<void> {
   for (const table of tables) {
     const { name, columns } = getTableConfig(table);
     for (const column of columns) {
-      if (column.columnType !== 'PgBigSerial53') continue;
+      if (!SERIAL_COLUMN_TYPES.has(column.columnType)) continue;
       await tx.execute(sql`
         SELECT setval(
           pg_get_serial_sequence(${name}, ${column.name}),
@@ -346,6 +357,8 @@ export type LegacyImportOutcome =
   | { status: 'already-imported'; importedAt: number; snapshotPath: string }
   | { status: 'imported'; snapshotPath: string; reports: TableReport[] };
 
+const LEGACY_IMPORT_ADVISORY_LOCK_KEY = 815_224_003;
+
 /**
  * Runs the SQLite import unless it already ran. Snapshots the source first and
  * imports from the snapshot, which is kept as the rollback point. On failure
@@ -358,24 +371,50 @@ export async function importLegacySqliteOnce(
 ): Promise<LegacyImportOutcome> {
   if (!existsSync(sqlitePath)) return { status: 'no-source' };
 
-  await runMigrations(db);
-  const [done] = await db.select().from(legacySqliteImport);
-  if (done) {
-    return {
-      status: 'already-imported',
-      importedAt: done.imported_at,
-      snapshotPath: done.snapshot_path,
-    };
+  const run = async (): Promise<LegacyImportOutcome> => {
+    await runMigrations(db);
+    const [done] = await db.select().from(legacySqliteImport);
+    if (done) {
+      return {
+        status: 'already-imported',
+        importedAt: done.imported_at,
+        snapshotPath: done.snapshot_path,
+      };
+    }
+
+    const snapshotPath = backupSqlite(sqlitePath);
+    try {
+      const reports = await importSqlite(snapshotPath, db);
+      return { status: 'imported', snapshotPath, reports };
+    } catch (error) {
+      rmSync(snapshotPath, { force: true });
+      throw error;
+    }
+  };
+
+  if (db === defaultDb && process.env.DATABASE_URL) {
+    const lockClient = postgres(process.env.DATABASE_URL, {
+      max: 1,
+      connect_timeout: 10,
+      onnotice: () => undefined,
+    });
+    try {
+      await lockClient`SELECT pg_advisory_lock(${LEGACY_IMPORT_ADVISORY_LOCK_KEY})`;
+      try {
+        return await run();
+      } finally {
+        try {
+          await lockClient`SELECT pg_advisory_unlock(${LEGACY_IMPORT_ADVISORY_LOCK_KEY})`;
+        } catch {
+          // Preserve import outcome/error; closing lockClient releases the session lock.
+        }
+      }
+    } finally {
+      await lockClient.end({ timeout: 5 });
+    }
   }
 
-  const snapshotPath = backupSqlite(sqlitePath);
-  try {
-    const reports = await importSqlite(snapshotPath, db);
-    return { status: 'imported', snapshotPath, reports };
-  } catch (error) {
-    rmSync(snapshotPath, { force: true });
-    throw error;
-  }
+  return await run();
 }
 
 if (import.meta.main) {

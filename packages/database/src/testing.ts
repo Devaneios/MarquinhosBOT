@@ -57,9 +57,12 @@ async function ensureTemplate(
   const handle = createDb(withDatabase(adminUrl(), template), 1);
   try {
     await runMigrations(handle.db);
-  } finally {
-    await handle.close();
+  } catch (error) {
+    await handle.close().catch(() => {});
+    await admin.unsafe(`DROP DATABASE IF EXISTS "${template}"`).catch(() => {});
+    throw error;
   }
+  await handle.close();
 }
 
 /** Creates an isolated, fully migrated database for one test scope. */

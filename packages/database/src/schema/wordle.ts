@@ -424,7 +424,12 @@ export const wordleGlobalAchievements = pgTable(
       { onDelete: 'set null' },
     ),
   },
-  (t) => [primaryKey({ columns: [t.user_id, t.achievement_id] })],
+  (t) => [
+    primaryKey({ columns: [t.user_id, t.achievement_id] }),
+    index('wordle_global_achievements_source_session_idx').on(
+      t.source_session_id,
+    ),
+  ],
 );
 
 export const wordleGlobalDiscoveries = pgTable(
@@ -487,6 +492,11 @@ export const wordleAlbumContributions = pgTable(
       t.guild_id,
       t.pattern_id,
       t.occurred_at,
+    ),
+    index('wordle_album_contributions_occurrence_idx').on(
+      t.user_id,
+      t.word_date,
+      t.pattern_id,
     ),
   ],
 );
@@ -623,6 +633,12 @@ export const wordleGoalContributions = pgTable(
         wordleCommunityDailyPresence.word_date,
       ],
     }).onDelete('cascade'),
+    index('wordle_goal_contributions_guess_idx').on(t.session_id, t.attempt),
+    index('wordle_goal_contributions_presence_idx').on(
+      t.guild_id,
+      t.user_id,
+      t.word_date,
+    ),
   ],
 );
 

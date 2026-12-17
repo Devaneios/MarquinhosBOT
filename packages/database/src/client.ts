@@ -12,9 +12,20 @@ export interface DbHandle {
   close(): Promise<void>;
 }
 
-const POOL_MAX = Number(process.env.DATABASE_POOL_MAX ?? 10);
-const STATEMENT_TIMEOUT_MS = Number(
-  process.env.DATABASE_STATEMENT_TIMEOUT_MS ?? 30_000,
+export function parsePositiveIntEnv(
+  raw: string | undefined,
+  fallback: number,
+): number {
+  if (raw === undefined || raw.trim() === '') return fallback;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) return fallback;
+  return Math.floor(parsed);
+}
+
+const POOL_MAX = parsePositiveIntEnv(process.env.DATABASE_POOL_MAX, 10);
+const STATEMENT_TIMEOUT_MS = parsePositiveIntEnv(
+  process.env.DATABASE_STATEMENT_TIMEOUT_MS,
+  30_000,
 );
 
 export function createDb(url: string, poolMax: number = POOL_MAX): DbHandle {
@@ -25,9 +36,7 @@ export function createDb(url: string, poolMax: number = POOL_MAX): DbHandle {
     max_lifetime: 1800,
     keep_alive: 60,
     connection: {
-      statement_timeout: Number.isFinite(STATEMENT_TIMEOUT_MS)
-        ? STATEMENT_TIMEOUT_MS
-        : 30_000,
+      statement_timeout: STATEMENT_TIMEOUT_MS,
     },
     onnotice: () => undefined,
   });

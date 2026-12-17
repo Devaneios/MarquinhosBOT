@@ -288,6 +288,13 @@
       "when": 1797211747196,
       "tag": "0040_thread_subscriptions",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797454977360,
+      "tag": "0041_fluffy_ghost_rider",
+      "breakpoints": true
     }
   ]
 }

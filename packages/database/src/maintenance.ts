@@ -1,5 +1,5 @@
 import { and, eq, lt, sql } from 'drizzle-orm';
-import type { Db } from './client';
+import { parsePositiveIntEnv, type Db } from './client';
 import {
   aiResearchJobs,
   aiThreadSessions,
@@ -14,11 +14,18 @@ const AI_RETENTION_CLEANUP_INTERVAL_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAZE_ABANDON_AFTER_SECONDS = 7 * 24 * 60 * 60;
 
-const traceRetentionDays = Number(process.env.AI_TRACE_RETENTION_DAYS ?? 14);
-const researchRetentionDays = Number(
-  process.env.AI_RESEARCH_RETENTION_DAYS ?? 14,
+const traceRetentionDays = parsePositiveIntEnv(
+  process.env.AI_TRACE_RETENTION_DAYS,
+  14,
 );
-const threadRetentionDays = Number(process.env.AI_THREAD_RETENTION_DAYS ?? 30);
+const researchRetentionDays = parsePositiveIntEnv(
+  process.env.AI_RESEARCH_RETENTION_DAYS,
+  14,
+);
+const threadRetentionDays = parsePositiveIntEnv(
+  process.env.AI_THREAD_RETENTION_DAYS,
+  30,
+);
 
 export async function cleanupScrobbleQueue(db: Db): Promise<void> {
   await db

@@ -1,8 +1,10 @@
+import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import * as fs from 'fs';
 import * as path from 'path';
 import postgres from 'postgres';
-import { createDb, db as defaultDb, type Db } from './client';
+import { db as defaultDb, type Db } from './client';
+import * as schema from './schema';
 
 function resolveMigrationsFolder(): string {
   const candidates = [
@@ -45,18 +47,28 @@ export async function runMigrations(database: Db = defaultDb): Promise<void> {
       connect_timeout: 10,
       onnotice: () => undefined,
     });
-    const migrationHandle = createDb(process.env.DATABASE_URL, 1);
+    const migrationClient = postgres(process.env.DATABASE_URL, {
+      max: 1,
+      connect_timeout: 10,
+      connection: { statement_timeout: 0 },
+      onnotice: () => undefined,
+    });
+    const migrationDb = drizzle(migrationClient, { schema });
     try {
       await lockClient`SELECT pg_advisory_lock(${MIGRATION_ADVISORY_LOCK_KEY})`;
       try {
-        await migrate(migrationHandle.db, {
+        await migrate(migrationDb, {
           migrationsFolder: MIGRATIONS_FOLDER,
         });
       } finally {
-        await lockClient`SELECT pg_advisory_unlock(${MIGRATION_ADVISORY_LOCK_KEY})`;
+        try {
+          await lockClient`SELECT pg_advisory_unlock(${MIGRATION_ADVISORY_LOCK_KEY})`;
+        } catch {
+          // Preserve any migration failure; closing lockClient releases the session lock.
+        }
       }
     } finally {
-      await migrationHandle.close();
+      await migrationClient.end({ timeout: 5 });
       await lockClient.end({ timeout: 5 });
     }
     return;
