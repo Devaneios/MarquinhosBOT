@@ -13,6 +13,7 @@ import type {
   ColyseusConnectionState,
 } from '@/platform/realtime/colyseus/connection';
 import { useColyseusRoom } from '@/platform/realtime/colyseus/useColyseusRoom';
+import { useMessageChannel } from '@/platform/realtime/colyseus/useMessageChannel';
 import { devinfo, devlog, devwarn } from '@/shared/logging/devlog';
 import { cn } from '@/shared/utils/cn';
 import type { Room } from '@colyseus/sdk';
@@ -69,19 +70,7 @@ export function PongBoard({
   sound: boolean;
   onMainMenu: () => void;
 }) {
-  const listenersRef = useRef(new Set<(message: ActivityMessage) => void>());
-  const subscribe = useCallback(
-    (listener: (message: ActivityMessage) => void) => {
-      listenersRef.current.add(listener);
-      return () => {
-        listenersRef.current.delete(listener);
-      };
-    },
-    [],
-  );
-  const handleMessage = useCallback((message: ActivityMessage) => {
-    listenersRef.current.forEach((listener) => listener(message));
-  }, []);
+  const { subscribe, dispatch } = useMessageChannel();
 
   // Sending 'leave' before the room disconnects (rather than a bare close)
   // is what tells the server to forfeit the match immediately instead of
@@ -94,7 +83,7 @@ export function PongBoard({
     'pong',
     session,
     colyseusUrl(),
-    handleMessage,
+    dispatch,
     sendLeaveOnDisconnect,
   );
 
@@ -172,8 +161,8 @@ export function PongArenaView({
   const spectatingRef = useRef(false);
 
   // eslint-disable react-hooks/exhaustive-deps -- intentional [resetKey]-only
-  // deps per §6.2; mode/sound/onMainMenu/roomSend are fixed for the
-  // session's lifetime and MUST NOT retrigger this effect.
+  // deps: mode/sound/onMainMenu/roomSend/subscribe are tied to the active
+  // session and must not tear down the Pixi scene mid-match.
   useEffect(() => {
     devlog('[pong-canvas] mounting');
     const sfx = new PongSfx(sound);

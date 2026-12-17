@@ -29,6 +29,10 @@ export type ColyseusConnectionState =
 // own connection) and RoomConnectionProvider (room-based multi mode, owns
 // one shared connection for the whole room) without either importing from
 // the other.
+/**
+ * Request an initial or resynchronized state snapshot from the room server after join
+ * or reconnect for adapters that do not push full state on bare connection events.
+ */
 export function sendGameSync(room: Room, game: GameId): void {
   if (game === 'pong') room.send('sync');
   if (game === 'blackjack') room.send('blackjack_sync');

@@ -1,5 +1,6 @@
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import { useNavigateHome } from '@/shared/motion/transitions';
+import { DEFAULT_CARD_RULESET } from '@marquinhos/contracts/activity/games/cards';
 import { CardTableView } from './CardTable';
 
 // Renders the Cards table inside a multiplayer Room view — driven by
@@ -11,11 +12,11 @@ export function CardTableRoomBoard() {
 
   return (
     <CardTableView
-      ruleset="truco"
+      ruleset={DEFAULT_CARD_RULESET}
       connectionState={ctx.connectionState}
       send={ctx.send}
       subscribe={ctx.subscribe}
-      resetKey={ctx}
+      resetKey={ctx.subscribe}
       onBack={() => navigateHome()}
     />
   );

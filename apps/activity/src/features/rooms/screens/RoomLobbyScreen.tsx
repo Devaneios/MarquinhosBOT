@@ -13,6 +13,11 @@ import {
   isPrivateCasino,
   type GameId,
 } from '@marquinhos/contracts/activity/gameId';
+import {
+  CARD_RULESETS,
+  DEFAULT_CARD_RULESET,
+  type CardRulesetId,
+} from '@marquinhos/contracts/activity/games/cards';
 import { isQueueEligible } from '@marquinhos/contracts/activity/room';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +26,11 @@ import {
   getAvailableRooms,
   type RoomListing,
 } from '../api/roomApi';
+
+const CARD_RULESET_LABEL_KEYS: Record<CardRulesetId, string> = {
+  truco: 'cards:modeTrucoLabel',
+  'truco-1v1': 'cards:modeTruco1v1Label',
+};
 
 export interface RoomReadyInfo {
   roomId: string;
@@ -56,7 +66,8 @@ export function RoomLobbyScreen({
     preselectedGame ?? null,
   );
   const [selectedRuleset, setSelectedRuleset] = useState<string | undefined>(
-    preselectedRuleset ?? (preselectedGame === 'cards' ? 'truco' : undefined),
+    preselectedRuleset ??
+      (preselectedGame === 'cards' ? DEFAULT_CARD_RULESET : undefined),
   );
   const [queueEnabled, setQueueEnabled] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -132,7 +143,7 @@ export function RoomLobbyScreen({
     const effectiveQueue = isQueueEligible(selectedGame) ? queueEnabled : false;
     const effectiveRuleset =
       selectedGame === 'cards'
-        ? (selectedRuleset ?? 'truco')
+        ? (selectedRuleset ?? DEFAULT_CARD_RULESET)
         : selectedGame === 'pong'
           ? selectedRuleset
           : undefined;
@@ -250,13 +261,9 @@ export function RoomLobbyScreen({
               </span>
               {selectedGame === 'cards' && (
                 <div className="flex gap-2">
-                  {(
-                    [
-                      ['truco', 'cards:modeTrucoLabel'],
-                      ['truco-1v1', 'cards:modeTruco1v1Label'],
-                    ] as const
-                  ).map(([rulesetId, labelKey]) => {
-                    const active = (selectedRuleset ?? 'truco') === rulesetId;
+                  {CARD_RULESETS.map((rulesetId) => {
+                    const active =
+                      (selectedRuleset ?? DEFAULT_CARD_RULESET) === rulesetId;
                     return (
                       <button
                         key={rulesetId}
@@ -268,7 +275,7 @@ export function RoomLobbyScreen({
                             : 'border-marquinhos-border text-marquinhos-text-dim'
                         }`}
                       >
-                        {t(labelKey)}
+                        {t(CARD_RULESET_LABEL_KEYS[rulesetId])}
                       </button>
                     );
                   })}
@@ -302,7 +309,9 @@ export function RoomLobbyScreen({
                   onSelect={() => {
                     setSelectedGame(g.id);
                     setPickerOpen(false);
-                    setSelectedRuleset(g.id === 'cards' ? 'truco' : undefined);
+                    setSelectedRuleset(
+                      g.id === 'cards' ? DEFAULT_CARD_RULESET : undefined,
+                    );
                     if (!isQueueEligible(g.id)) setQueueEnabled(false);
                   }}
                 />

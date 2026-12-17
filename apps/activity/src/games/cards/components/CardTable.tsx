@@ -17,6 +17,7 @@ import type {
   ColyseusConnectionState,
 } from '@/platform/realtime/colyseus/connection';
 import { useColyseusRoom } from '@/platform/realtime/colyseus/useColyseusRoom';
+import { useMessageChannel } from '@/platform/realtime/colyseus/useMessageChannel';
 import { useNavigateHome } from '@/shared/motion/transitions';
 import {
   isHiddenCard,
@@ -26,7 +27,7 @@ import {
   type TableView,
 } from '@marquinhos/contracts/activity/games/cards';
 import type { RestartStatus } from '@marquinhos/contracts/activity/protocol';
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   moveLabel,
@@ -339,24 +340,12 @@ function CardTableBoard({
   ruleset: string;
 }) {
   const navigateHome = useNavigateHome();
-  const listenersRef = useRef(new Set<(message: ActivityMessage) => void>());
-  const subscribe = useCallback(
-    (listener: (message: ActivityMessage) => void) => {
-      listenersRef.current.add(listener);
-      return () => {
-        listenersRef.current.delete(listener);
-      };
-    },
-    [],
-  );
-  const handleMessage = useCallback((message: ActivityMessage) => {
-    listenersRef.current.forEach((listener) => listener(message));
-  }, []);
+  const { subscribe, dispatch } = useMessageChannel();
   const { send, connectionState } = useColyseusRoom(
     'cards',
     session,
     colyseusUrl(),
-    handleMessage,
+    dispatch,
   );
 
   return (

@@ -11,7 +11,7 @@ export function PongRoomBoard() {
 
   return (
     <PongArenaView
-      resetKey={ctx}
+      resetKey={ctx.subscribe}
       mode="multi"
       sound
       connectionState={ctx.connectionState}
