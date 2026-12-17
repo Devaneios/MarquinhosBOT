@@ -55,6 +55,47 @@ describe('fetchContract', () => {
       fetchContract('https://api.test/api', probe, { body: { foo: 'bar' } }),
     ).rejects.toMatchObject({ status: 401 });
   });
+
+  it('preserves Headers instances and tuple-array headers when sending a JSON body', async () => {
+    const seen: Headers[] = [];
+    globalThis.fetch = (async (_input: unknown, init?: RequestInit) => {
+      seen.push(new Headers(init?.headers));
+      return new Response(JSON.stringify({ data: { token: 'ok' } }), {
+        status: 200,
+      });
+    }) as unknown as typeof fetch;
+
+    await fetchContract(
+      'https://api.test/api',
+      probe,
+      { body: { foo: 'bar' } },
+      { headers: new Headers({ Authorization: 'Bearer hdr' }) },
+    );
+    await fetchContract(
+      'https://api.test/api',
+      probe,
+      { body: { foo: 'baz' } },
+      { headers: [['Authorization', 'Bearer tup']] },
+    );
+
+    expect(seen[0]!.get('authorization')).toBe('Bearer hdr');
+    expect(seen[0]!.get('content-type')).toBe('application/json');
+    expect(seen[1]!.get('authorization')).toBe('Bearer tup');
+    expect(seen[1]!.get('content-type')).toBe('application/json');
+  });
+
+  it('handles 204 No Content without parsing an empty body as JSON', async () => {
+    const noContent = defineContract({
+      method: 'DELETE',
+      path: '/api/probe',
+      response: z.undefined(),
+    });
+    globalThis.fetch = (async () =>
+      new Response(null, { status: 204 })) as unknown as typeof fetch;
+
+    const result = await fetchContract('https://api.test/api', noContent, {});
+    expect(result).toBeUndefined();
+  });
 });
 
 describe('isAuthError', () => {

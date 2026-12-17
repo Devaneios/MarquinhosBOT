@@ -5,6 +5,7 @@ import {
   type ContractResponse,
   type EndpointContract,
 } from '@marquinhos/contracts/http/contract';
+import { mergeHeaders } from './headers';
 
 export interface HttpClientOptions {
   baseURL?: string;
@@ -53,6 +54,13 @@ function isIdempotent(method: string | undefined): boolean {
   return IDEMPOTENT_METHODS.has((method ?? 'GET').toUpperCase());
 }
 
+class BodyReadTimeoutError extends Error {
+  constructor(ms: number) {
+    super(`Body read timed out after ${ms}ms`);
+    this.name = 'BodyReadTimeoutError';
+  }
+}
+
 export class HttpClient {
   private baseURL: string;
   private defaultHeaders: Record<string, string>;
@@ -71,7 +79,8 @@ export class HttpClient {
   constructor(options: HttpClientOptions = {}) {
     this.baseURL = options.baseURL || '';
     this.defaultHeaders = options.headers || {};
-    this.defaultTimeout = options.timeout || 15000;
+    this.defaultTimeout =
+      typeof options.timeout === 'number' ? options.timeout : 15000;
     this.onRetry = options.onRetry;
     this.defaultRetries =
       typeof options.retries === 'number' ? options.retries : 3;
@@ -133,16 +142,13 @@ export class HttpClient {
     throw finalError;
   }
 
-  /** Races a promise against a timeout. Rejects with an Error if the timeout fires first. */
+  /** Races a promise against a timeout. Rejects with BodyReadTimeoutError if the timeout fires first. */
   private withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     return Promise.race([
       promise,
       new Promise<never>((_, reject) => {
-        timer = setTimeout(
-          () => reject(new Error(`Body read timed out after ${ms}ms`)),
-          ms,
-        );
+        timer = setTimeout(() => reject(new BodyReadTimeoutError(ms)), ms);
       }),
     ]).finally(() => clearTimeout(timer));
   }
@@ -152,15 +158,22 @@ export class HttpClient {
     return new Promise((resolve) => setTimeout(resolve, delay));
   }
 
-  private async fetchWithRetry(
+  private async executeWithRetry(
     url: string,
     config: RequestConfig,
     attempt: number = 0,
-  ): Promise<Response> {
+  ): Promise<unknown> {
+    const callerSignal = config.signal;
+    if (callerSignal?.aborted) {
+      throw new HttpError('Request aborted', { config: { url } });
+    }
+
     const timeout = config.timeout ?? this.defaultTimeout;
     const retries =
       config.retries ?? (isIdempotent(config.method) ? this.defaultRetries : 0);
     const abortController = new AbortController();
+    const onCallerAbort = () => abortController.abort(callerSignal?.reason);
+    callerSignal?.addEventListener('abort', onCallerAbort, { once: true });
     const timeoutId = setTimeout(() => abortController.abort(), timeout);
 
     const fetchConfig: RequestInit = {
@@ -169,17 +182,20 @@ export class HttpClient {
     };
 
     try {
-      const response = await fetch(url, fetchConfig);
+      const rawResponse = await fetch(url, fetchConfig);
       clearTimeout(timeoutId);
 
-      // Retry on 5xx server errors
-      if (response.status >= 500 && attempt < retries) {
+      // Retry on 5xx server errors before buffering body; cancel stream first so connections return cleanly.
+      if (rawResponse.status >= 500 && attempt < retries) {
+        await rawResponse.body?.cancel().catch(() => {});
         this.onRetry?.(
-          `Received ${response.status} from ${url}. Retrying... (${attempt + 1}/${retries})`,
+          `Received ${rawResponse.status} from ${url}. Retrying... (${attempt + 1}/${retries})`,
         );
         await this.exponentialBackoff(attempt);
-        return this.fetchWithRetry(url, config, attempt + 1);
+        return this.executeWithRetry(url, config, attempt + 1);
       }
+
+      const response = await this.applyResponseInterceptors(rawResponse);
 
       // Check if response is not ok
       if (!response.ok) {
@@ -199,21 +215,32 @@ export class HttpClient {
         );
       }
 
-      return response;
+      if (response.status === 204) {
+        return undefined;
+      }
+
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/json')) {
+        return await this.withTimeout(response.json(), timeout);
+      }
+      return await this.withTimeout(response.text(), timeout);
     } catch (error: unknown) {
       clearTimeout(timeoutId);
 
-      // Retry on network errors or timeouts
+      // Caller-initiated aborts must never trigger retries.
+      const callerAborted = Boolean(callerSignal?.aborted);
       const isRetryable =
-        error instanceof TypeError || // Network errors often throw TypeError in fetch
-        (error instanceof Error && error.name === 'AbortError');
+        !callerAborted &&
+        (error instanceof TypeError || // Network errors often throw TypeError in fetch
+          error instanceof BodyReadTimeoutError ||
+          (error instanceof Error && error.name === 'AbortError'));
 
       if (isRetryable && attempt < retries) {
         this.onRetry?.(
           `Network error or timeout on ${url}. Retrying... (${attempt + 1}/${retries})`,
         );
         await this.exponentialBackoff(attempt);
-        return this.fetchWithRetry(url, config, attempt + 1);
+        return this.executeWithRetry(url, config, attempt + 1);
       }
 
       if (error instanceof HttpError) {
@@ -226,6 +253,8 @@ export class HttpClient {
       }
 
       throw error;
+    } finally {
+      callerSignal?.removeEventListener('abort', onCallerAbort);
     }
   }
 
@@ -239,29 +268,14 @@ export class HttpClient {
 
     let config: RequestConfig = {
       ...options,
-      headers: {
-        ...this.defaultHeaders,
-        ...options.headers,
-      },
+      headers: mergeHeaders(this.defaultHeaders, options.headers),
       url,
     };
 
     config = await this.applyRequestInterceptors(config);
 
     try {
-      let response = await this.fetchWithRetry(config.url || url, config);
-      response = await this.applyResponseInterceptors(response);
-
-      if (response.status === 204) {
-        return undefined;
-      }
-
-      const bodyTimeout = config.timeout ?? this.defaultTimeout;
-      const contentType = response.headers.get('content-type');
-      if (contentType && contentType.includes('application/json')) {
-        return await this.withTimeout(response.json(), bodyTimeout);
-      }
-      return await this.withTimeout(response.text(), bodyTimeout);
+      return await this.executeWithRetry(config.url || url, config);
     } catch (error) {
       return this.applyResponseErrorInterceptors(error);
     }
@@ -285,7 +299,7 @@ export class HttpClient {
       method: 'POST',
       body: hasBody ? JSON.stringify(data) : undefined,
       headers: hasBody
-        ? { 'Content-Type': 'application/json', ...options?.headers }
+        ? mergeHeaders({ 'Content-Type': 'application/json' }, options?.headers)
         : options?.headers,
     });
   }
@@ -301,7 +315,7 @@ export class HttpClient {
       method: 'PUT',
       body: hasBody ? JSON.stringify(data) : undefined,
       headers: hasBody
-        ? { 'Content-Type': 'application/json', ...options?.headers }
+        ? mergeHeaders({ 'Content-Type': 'application/json' }, options?.headers)
         : options?.headers,
     });
   }
@@ -345,7 +359,7 @@ export async function callContract(
     method: contract.method,
     body: hasBody ? JSON.stringify(request.body) : undefined,
     headers: hasBody
-      ? { 'Content-Type': 'application/json', ...options?.headers }
+      ? mergeHeaders({ 'Content-Type': 'application/json' }, options?.headers)
       : options?.headers,
   });
   return contract.response.parse(raw);

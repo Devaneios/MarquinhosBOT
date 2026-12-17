@@ -5,6 +5,7 @@ import {
   type ContractResponse,
   type EndpointContract,
 } from '@marquinhos/contracts/http/contract';
+import { mergeHeaders } from './headers';
 
 export class HttpError extends Error {
   readonly status: number;
@@ -43,16 +44,18 @@ export async function fetchContract(
     ...init,
     method: contract.method,
     headers: hasBody
-      ? { 'Content-Type': 'application/json', ...init.headers }
+      ? mergeHeaders({ 'Content-Type': 'application/json' }, init.headers)
       : init.headers,
     body: hasBody ? JSON.stringify(request.body) : undefined,
   });
   if (!response.ok) throw new HttpError(response.status, url);
   let raw: unknown;
-  try {
-    raw = await response.json();
-  } catch {
-    throw new Error(`Invalid response from ${url}`);
+  if (response.status !== 204) {
+    try {
+      raw = await response.json();
+    } catch {
+      throw new Error(`Invalid response from ${url}`);
+    }
   }
   const parsed = contract.response.safeParse(raw);
   if (!parsed.success) throw new Error(`Invalid response from ${url}`);

@@ -80,10 +80,9 @@ export function apiClient(): HttpClient {
     });
 
     client.interceptors.request.use((config) => {
-      config.headers = {
-        ...config.headers,
-        Authorization: `Bearer ${env.MARQUINHOS_API_KEY}`,
-      };
+      const headers = new Headers(config.headers);
+      headers.set('Authorization', `Bearer ${env.MARQUINHOS_API_KEY}`);
+      config.headers = headers;
       return config;
     });
 
