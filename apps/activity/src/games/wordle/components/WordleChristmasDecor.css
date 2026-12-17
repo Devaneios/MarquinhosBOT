@@ -60,6 +60,54 @@
   pointer-events: none;
 }
 
+.wordle-mug-steam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wordle-mug-steam-wisp {
+  fill: #eee5db;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordle-mug-steam-wisp {
+    animation: wordle-steam-rise 3.6s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordle-mug-steam > g > g:first-child > path {
+    opacity: 0.45;
+    transform: translate(-4px, -40px);
+  }
+}
+
+@keyframes wordle-steam-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  35% {
+    transform: translate(-10px, -38px);
+  }
+  65% {
+    transform: translate(9px, -72px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-5px, -110px);
+    opacity: 0;
+  }
+}
+
 .wordle-window-flake {
   fill: #e9e5e1;
   transform: translateY(var(--snow-still-y));

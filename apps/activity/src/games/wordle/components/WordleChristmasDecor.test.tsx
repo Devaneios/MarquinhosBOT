@@ -37,3 +37,25 @@ describe('Christmas window snow', () => {
     expect(new Set(ids).size).toBe(2);
   });
 });
+
+it('adds decorative steam to both mug layouts and replaces the painted desktop steam', () => {
+  const { container } = render(
+    <>
+      <WordleChristmasDecor />
+      <WordleChristmasPocket />
+    </>,
+  );
+  const steam = container.querySelectorAll('.wordle-mug-steam');
+  expect(steam).toHaveLength(2);
+  for (const overlay of steam) {
+    expect(overlay.getAttribute('aria-hidden')).toBe('true');
+    expect(overlay.querySelectorAll('.wordle-mug-steam-wisp')).toHaveLength(3);
+  }
+  const clip = steam[0].querySelector('clipPath')?.id;
+  expect(clip).toBeTruthy();
+  expect(
+    container
+      .querySelector('.wordle-christmas-desk img')
+      ?.getAttribute('style'),
+  ).toContain(clip!);
+});

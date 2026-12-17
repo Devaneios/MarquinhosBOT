@@ -85,13 +85,62 @@ function WindowSnow({ window }: { window: typeof deskWindow }) {
   );
 }
 
+function MugSteam({
+  compact = false,
+  clipId,
+}: {
+  compact?: boolean;
+  clipId?: string;
+}) {
+  return (
+    <svg
+      className="wordle-mug-steam"
+      viewBox={compact ? '0 0 1200 270' : '0 0 848 1440'}
+      aria-hidden="true"
+    >
+      {clipId && (
+        <defs>
+          {/* Hide the steam painted into the desk so the animated wisps replace it. */}
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            <path
+              clipRule="evenodd"
+              d="M0 0 H1 V1 H0 Z M0.29717 0.64236 H0.3467 V0.71111 H0.29717 Z"
+            />
+          </clipPath>
+        </defs>
+      )}
+      <g
+        transform={
+          compact ? 'translate(332 184) scale(.52)' : 'translate(280 1024)'
+        }
+      >
+        {[0, 1, 2].map((index) => (
+          <g key={index} transform={index === 1 ? 'scale(-1 1)' : undefined}>
+            <path
+              className="wordle-mug-steam-wisp"
+              d="M-8 0 H0 V-8 H8 V-24 H0 V-16 H-8 Z"
+              style={{ animationDelay: `${-index * 1.2}s` }}
+            />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 /** The scenery is decorative and never captures game input. */
 export function WordleChristmasDecor() {
+  const steamClipId = `steam-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
     <div className="wordle-christmas-stage" aria-hidden="true">
       <div className="wordle-christmas-desk">
-        <img src={asset('desk')} alt="" />
+        <img
+          src={asset('desk')}
+          alt=""
+          style={{ clipPath: `url(#${steamClipId})` }}
+        />
         <WindowSnow window={deskWindow} />
+        <MugSteam clipId={steamClipId} />
       </div>
       <img className="wordle-christmas-tree" src={asset('tree')} alt="" />
     </div>
@@ -140,6 +189,7 @@ export function WordleChristmasPocket() {
     <div className="wordle-christmas-pocket" aria-hidden="true">
       <img src={asset('pocket')} alt="" />
       <WindowSnow window={pocketWindow} />
+      <MugSteam compact />
     </div>
   );
 }
