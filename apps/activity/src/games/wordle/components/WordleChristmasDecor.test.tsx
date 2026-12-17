@@ -59,3 +59,22 @@ it('adds decorative steam to both mug layouts and replaces the painted desktop s
       ?.getAttribute('style'),
   ).toContain(clip!);
 });
+
+it('places colored light strands on both tree illustrations', () => {
+  const { container } = render(
+    <>
+      <WordleChristmasDecor />
+      <WordleChristmasPocket />
+    </>,
+  );
+  const trees = container.querySelectorAll('.wordle-tree-lights');
+  expect(trees).toHaveLength(2);
+  expect(trees[0].querySelectorAll('.wordle-tree-bulb-lit')).toHaveLength(21);
+  expect(trees[1].querySelectorAll('.wordle-tree-bulb-lit')).toHaveLength(12);
+  for (const tree of trees) {
+    expect(tree.getAttribute('aria-hidden')).toBe('true');
+    expect(
+      tree.querySelectorAll('.wordle-tree-light-wire').length,
+    ).toBeGreaterThan(0);
+  }
+});

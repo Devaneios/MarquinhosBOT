@@ -128,6 +128,111 @@ function MugSteam({
   );
 }
 
+// Bulb centers follow the branches in each illustration.
+const treeLightRows = [
+  [
+    [274, 220],
+    [312, 237],
+    [355, 221],
+  ],
+  [
+    [199, 370],
+    [255, 397],
+    [320, 410],
+    [390, 399],
+    [454, 373],
+  ],
+  [
+    [111, 550],
+    [184, 581],
+    [260, 605],
+    [340, 613],
+    [425, 601],
+    [515, 575],
+  ],
+  [
+    [64, 722],
+    [142, 752],
+    [220, 781],
+    [306, 791],
+    [392, 782],
+    [485, 756],
+    [573, 723],
+  ],
+];
+const pocketLightRows = [
+  [
+    [1006, 62],
+    [1027, 70],
+    [1048, 62],
+  ],
+  [
+    [984, 103],
+    [1012, 113],
+    [1042, 114],
+    [1070, 102],
+  ],
+  [
+    [953, 146],
+    [989, 155],
+    [1026, 160],
+    [1063, 155],
+    [1098, 145],
+  ],
+];
+const bulbColors = ['#ff666b', '#ffd45e', '#62caff', '#f68ce4'];
+
+function ChristmasTreeLights({ compact = false }: { compact?: boolean }) {
+  const rows = compact ? pocketLightRows : treeLightRows;
+  return (
+    <svg
+      className="wordle-tree-lights"
+      viewBox={compact ? '0 0 1200 270' : '0 0 640 1120'}
+      aria-hidden="true"
+    >
+      {rows.map((row, rowIndex) => (
+        <g key={rowIndex}>
+          <polyline
+            className="wordle-tree-light-wire"
+            points={row.map(([x, y]) => `${x},${y}`).join(' ')}
+            strokeWidth={compact ? 1.5 : 3}
+          />
+          {row.map(([x, y], index) => {
+            const group = (index + rowIndex * 2) % 3;
+            const color = bulbColors[(index + rowIndex) % bulbColors.length];
+            return (
+              <g
+                key={index}
+                transform={`translate(${x} ${y}) scale(${compact ? 0.55 : 1})`}
+                fill={color}
+              >
+                <rect
+                  className="wordle-tree-bulb-base"
+                  x="-6"
+                  y="-6"
+                  width="12"
+                  height="12"
+                />
+                <g
+                  className="wordle-tree-bulb-lit"
+                  style={{ animationDelay: `${-group * 1.2}s` }}
+                >
+                  <path
+                    opacity=".23"
+                    d="M-5 -10 H5 V-7 H10 V-3 H12 V3 H10 V7 H5 V10 H-5 V7 H-10 V3 H-12 V-3 H-10 V-7 H-5 Z"
+                  />
+                  <rect x="-6" y="-6" width="12" height="12" />
+                  <rect x="-4" y="-4" width="4" height="4" fill="#fff6d9" />
+                </g>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** The scenery is decorative and never captures game input. */
 export function WordleChristmasDecor() {
   const steamClipId = `steam-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -142,7 +247,10 @@ export function WordleChristmasDecor() {
         <WindowSnow window={deskWindow} />
         <MugSteam clipId={steamClipId} />
       </div>
-      <img className="wordle-christmas-tree" src={asset('tree')} alt="" />
+      <div className="wordle-christmas-tree">
+        <img src={asset('tree')} alt="" />
+        <ChristmasTreeLights />
+      </div>
     </div>
   );
 }
@@ -190,6 +298,7 @@ export function WordleChristmasPocket() {
       <img src={asset('pocket')} alt="" />
       <WindowSnow window={pocketWindow} />
       <MugSteam compact />
+      <ChristmasTreeLights compact />
     </div>
   );
 }

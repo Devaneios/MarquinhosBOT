@@ -31,9 +31,58 @@
 .wordle-christmas-tree {
   position: absolute;
   bottom: 0;
-  width: auto;
-  object-fit: contain;
-  object-position: bottom;
+  right: max(0px, calc(50% - 590px));
+  width: min(34.2857vh, 308.571px, calc((100% - 570px) / 2));
+  aspect-ratio: 640 / 1120;
+}
+
+.wordle-christmas-tree > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wordle-tree-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wordle-tree-light-wire {
+  fill: none;
+  stroke: #31564b;
+  opacity: 0.8;
+}
+
+.wordle-tree-bulb-base {
+  opacity: 0.55;
+}
+
+.wordle-tree-bulb-lit {
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordle-tree-bulb-lit {
+    animation: wordle-tree-blink 3.6s steps(1, end) infinite;
+  }
+}
+
+/* Three groups take turns lighting up along the branches. */
+@keyframes wordle-tree-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  33.333% {
+    opacity: 0.18;
+  }
+  66.667% {
+    opacity: 0.45;
+  }
 }
 
 .wordle-christmas-desk {
@@ -131,12 +180,6 @@
   to {
     transform: translate(var(--snow-drift), var(--snow-travel));
   }
-}
-
-.wordle-christmas-tree {
-  right: max(0px, calc(50% - 590px));
-  height: min(60vh, 540px);
-  max-width: calc((100% - 570px) / 2);
 }
 
 .wordle-christmas > main,
