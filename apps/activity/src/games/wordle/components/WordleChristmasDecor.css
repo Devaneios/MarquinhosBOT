@@ -28,7 +28,6 @@
   z-index: -1;
 }
 
-.wordle-christmas-desk,
 .wordle-christmas-tree {
   position: absolute;
   bottom: 0;
@@ -38,9 +37,52 @@
 }
 
 .wordle-christmas-desk {
+  position: absolute;
+  bottom: 0;
   left: max(0px, calc(50% - 640px));
-  height: min(75vh, 660px);
-  max-width: calc((100% - 570px) / 2);
+  width: min(44.1667vh, 388.667px, calc((100% - 570px) / 2));
+  aspect-ratio: 848 / 1440;
+}
+
+.wordle-christmas-desk > img,
+.wordle-christmas-pocket > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wordle-window-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wordle-window-flake {
+  fill: #e9e5e1;
+  transform: translateY(var(--snow-still-y));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordle-window-flake {
+    animation-name: wordle-window-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes wordle-window-fall {
+  from {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--snow-sway), var(--snow-half-travel));
+  }
+  to {
+    transform: translate(var(--snow-drift), var(--snow-travel));
+  }
 }
 
 .wordle-christmas-tree {
@@ -138,6 +180,8 @@
 
 .wordle-christmas-pocket {
   display: none;
+  position: relative;
+  image-rendering: pixelated;
 }
 
 @media (min-width: 840px) and (min-height: 540px) {

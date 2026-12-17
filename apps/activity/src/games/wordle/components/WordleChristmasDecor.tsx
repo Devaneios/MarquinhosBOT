@@ -1,12 +1,98 @@
+import { useId, type CSSProperties } from 'react';
 import './WordleChristmasDecor.css';
 
-const asset = (name: string) => `/termo/christmas/${name}.png?rev=2`;
+const asset = (name: string) => `/termo/christmas/${name}.png?rev=3`;
+
+// Coordinates follow the source artwork so the snow scales with the window.
+const deskWindow = {
+  viewBox: '0 0 848 1440',
+  flakeSizes: [7, 11, 17],
+  flakeCounts: [5, 4, 2],
+  clip: 'M224 112 H448 V304 H144 V272 H176 V208 H208 V160 H224 Z M144 384 H448 V448 H416 V416 H384 V448 H336 V480 H304 V512 H240 V464 H144 Z',
+  panes: [
+    { x: 144, y: 112, width: 304, height: 192 },
+    { x: 144, y: 384, width: 304, height: 144 },
+  ],
+};
+
+const pocketWindow = {
+  viewBox: '0 0 1200 270',
+  flakeSizes: [3, 5, 8],
+  flakeCounts: [3, 2, 1],
+  clip: 'M432 25 H610 V92 H432 Z M620 25 H800 V92 H620 Z M432 102 H610 V170 H432 Z M620 102 H800 V170 H620 Z',
+  panes: [
+    { x: 432, y: 25, width: 178, height: 67 },
+    { x: 620, y: 25, width: 180, height: 67 },
+    { x: 432, y: 102, width: 178, height: 68 },
+    { x: 620, y: 102, width: 180, height: 68 },
+  ],
+};
+
+function WindowSnow({ window }: { window: typeof deskWindow }) {
+  const clipId = `snow-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  return (
+    <svg
+      className="wordle-window-snow"
+      viewBox={window.viewBox}
+      aria-hidden="true"
+    >
+      <defs>
+        <clipPath id={clipId}>
+          <path d={window.clip} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${clipId})`}>
+        {window.panes.flatMap((pane, paneIndex) =>
+          window.flakeSizes.map((size, depth) => (
+            <g key={`${paneIndex}-${depth}`} data-snow-depth={depth}>
+              {Array.from({ length: window.flakeCounts[depth] }, (_, index) => {
+                const seed = index + depth * 7 + paneIndex * 23;
+                const phase = (seed * 0.61803398875 + 0.17) % 1;
+                const direction = seed % 2 === 0 ? 1 : -1;
+                const drift = Math.round(pane.width * 0.07);
+                const duration = [7, 4.8, 3.2][depth] * (0.9 + phase * 0.2);
+                const style = {
+                  '--snow-travel': `${pane.height + size}px`,
+                  '--snow-half-travel': `${(pane.height + size) / 2}px`,
+                  '--snow-drift': `${direction * drift}px`,
+                  '--snow-sway': `${direction * -drift * 0.3}px`,
+                  '--snow-still-y': `${phase * (pane.height + size)}px`,
+                  animationDuration: `${duration}s`,
+                  animationDelay: `${-phase * duration}s`,
+                } as CSSProperties;
+                return (
+                  <rect
+                    key={seed}
+                    className="wordle-window-flake"
+                    x={
+                      pane.x +
+                      drift +
+                      ((phase * 13.7) % 1) * (pane.width - 2 * drift - size)
+                    }
+                    y={pane.y - size}
+                    width={size}
+                    height={size}
+                    opacity={[0.48, 0.72, 0.95][depth]}
+                    style={style}
+                  />
+                );
+              })}
+            </g>
+          )),
+        )}
+      </g>
+    </svg>
+  );
+}
 
 /** The scenery is decorative and never captures game input. */
 export function WordleChristmasDecor() {
   return (
     <div className="wordle-christmas-stage" aria-hidden="true">
-      <img className="wordle-christmas-desk" src={asset('desk')} alt="" />
+      <div className="wordle-christmas-desk">
+        <img src={asset('desk')} alt="" />
+        <WindowSnow window={deskWindow} />
+      </div>
       <img className="wordle-christmas-tree" src={asset('tree')} alt="" />
     </div>
   );
@@ -51,6 +137,9 @@ export function WordleChristmasTrim() {
 
 export function WordleChristmasPocket() {
   return (
-    <img className="wordle-christmas-pocket" src={asset('pocket')} alt="" />
+    <div className="wordle-christmas-pocket" aria-hidden="true">
+      <img src={asset('pocket')} alt="" />
+      <WindowSnow window={pocketWindow} />
+    </div>
   );
 }
