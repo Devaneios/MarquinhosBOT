@@ -12,6 +12,20 @@ source "$root_dir/deploy/lib/postgres-backup.sh"
 env_file="$root_dir/deploy/.env"
 
 [[ -f "$env_file" ]] || { echo "missing deployment environment file" >&2; exit 1; }
+if [[ -z "${BACKUP_DIR-}" ]]; then
+  backup_dir_line=$(grep -E '^BACKUP_DIR=' "$env_file" | tail -n 1 || true)
+  if [[ -n "$backup_dir_line" ]]; then
+    BACKUP_DIR=${backup_dir_line#BACKUP_DIR=}
+    if [[ "$BACKUP_DIR" == \'*\' ]]; then
+      BACKUP_DIR=${BACKUP_DIR#\'}
+      BACKUP_DIR=${BACKUP_DIR%\'}
+      BACKUP_DIR=${BACKUP_DIR//\\\'/\'}
+    elif [[ "$BACKUP_DIR" == \"*\" ]]; then
+      BACKUP_DIR=${BACKUP_DIR#\"}
+      BACKUP_DIR=${BACKUP_DIR%\"}
+    fi
+  fi
+fi
 [[ -n "${BACKUP_DIR-}" ]] || { echo "BACKUP_DIR is required" >&2; exit 1; }
 
 # MIGRATION_BREAKING marks a release whose migration cannot be undone by
@@ -65,6 +79,9 @@ backup_api_data() {
     tar -C /data -czf "/backup/marquinhos-api-$timestamp.tar.gz" .
   # Absent on the first Postgres deploy; nothing to dump yet.
   if docker inspect marquinhos-postgres >/dev/null 2>&1; then
+    if [[ "$(docker inspect --format '{{.State.Running}}' marquinhos-postgres 2>/dev/null || true)" != "true" ]]; then
+      compose up --detach --wait --wait-timeout 90 postgres
+    fi
     local dump="$BACKUP_DIR/marquinhos-postgres-$timestamp.dump"
     # Only a dump that pg_restore can read becomes a backup; otherwise stop
     # before the API (and its migrations) is touched.

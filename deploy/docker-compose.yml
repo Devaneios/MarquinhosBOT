@@ -70,7 +70,8 @@ services:
     image: marquinhos-api:${DEPLOY_IMAGE_TAG}
     container_name: marquinhos-api
     env_file:
-      - ./api.env
+      - path: ./api.env
+        required: false
     depends_on:
       postgres:
         condition: service_healthy
@@ -140,7 +141,8 @@ services:
     image: marquinhos-bot:${DEPLOY_IMAGE_TAG}
     container_name: marquinhos-bot
     env_file:
-      - ./bot.env
+      - path: ./bot.env
+        required: false
     depends_on:
       api:
         condition: service_healthy

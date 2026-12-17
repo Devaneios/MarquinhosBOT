@@ -31,6 +31,7 @@ test('accepts matching development settings and rejects malformed public origins
     DEV_PUBLIC_ORIGIN: 'https://dev.example.com',
     DEV_TEST_CHANNEL_ID: '123456789012345678',
     SANDBOX_MIRROR_PATH: '/tmp/mirror',
+    CLOUDFLARE_TOKEN: 'cf-dev-token',
   };
   const input = {
     settings,
@@ -59,9 +60,15 @@ test('accepts matching development settings and rejects malformed public origins
       DEV_PUBLIC_ORIGIN: 'http://dev.example.com/api',
       DEV_API_PORT: 'abc',
       DEV_ACTIVITY_PORT: '70000',
+      CLOUDFLARE_TOKEN: '   ',
     },
   });
   expect(
     invalid.filter((check) => !check.ok).map((check) => check.name),
-  ).toEqual(['Public origin', 'DEV_API_PORT', 'DEV_ACTIVITY_PORT']);
+  ).toEqual([
+    'Public origin',
+    'DEV_API_PORT',
+    'DEV_ACTIVITY_PORT',
+    'Cloudflare tunnel token',
+  ]);
 });

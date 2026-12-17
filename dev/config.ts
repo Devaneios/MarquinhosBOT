@@ -128,5 +128,10 @@ export function validateDevelopmentConfig(input: {
     detail:
       'Set SANDBOX_MIRROR_PATH to an existing absolute host mirror path in dev/.env',
   });
+  checks.push({
+    name: 'Cloudflare tunnel token',
+    ok: Boolean(settings.CLOUDFLARE_TOKEN?.trim()),
+    detail: 'Set CLOUDFLARE_TOKEN in dev/.env',
+  });
   return checks;
 }
