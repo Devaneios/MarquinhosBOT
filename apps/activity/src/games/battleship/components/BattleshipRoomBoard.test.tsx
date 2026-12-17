@@ -61,8 +61,9 @@ async function renderRoomBoard(
   const { BattleshipRoomBoard } = await import(
     `./BattleshipRoomBoard.tsx?${Math.random()}`
   );
+  let view!: ReturnType<typeof render>;
   await act(async () => {
-    render(
+    view = render(
       <RoomConnectionContext.Provider value={finalValue}>
         <BattleshipRoomBoard />
       </RoomConnectionContext.Provider>,
@@ -72,6 +73,15 @@ async function renderRoomBoard(
     deliver: async (message: { type: string; payload?: unknown }) => {
       await act(async () => {
         deliver?.(message);
+      });
+    },
+    setRole: async (role: 'player' | 'queued' | 'spectator') => {
+      await act(async () => {
+        view.rerender(
+          <RoomConnectionContext.Provider value={{ ...finalValue, role }}>
+            <BattleshipRoomBoard />
+          </RoomConnectionContext.Provider>,
+        );
       });
     },
   };
@@ -168,5 +178,28 @@ describe('BattleshipRoomBoard', () => {
 
     const battleCanvas = captured.find((c) => c.mode === 'battle');
     expect(battleCanvas?.canFire).toBe(false);
+  });
+
+  it('preserves init and state received just before role updates from queued to player', async () => {
+    const { deliver, setRole } = await renderRoomBoard(
+      baseValue({ role: 'queued' }),
+    );
+
+    await deliver({ type: 'init', payload: { side: 'p1' } });
+    await deliver({
+      type: 'state',
+      payload: {
+        phase: 'battle',
+        turn: 'p1',
+        winner: null,
+        own: emptyBoard,
+        opponent: emptyBoard,
+        placementReady: { p1: true, p2: true },
+      },
+    });
+    await setRole('player');
+
+    const battleCanvas = captured.find((c) => c.mode === 'battle');
+    expect(battleCanvas?.canFire).toBe(true);
   });
 });

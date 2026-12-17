@@ -39,8 +39,7 @@ export function RoomHeader({ onLeave }: RoomHeaderProps) {
 
   useEffect(() => {
     if (!ctx) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const unsubscribe = ctx.subscribe((message) => {
+    return ctx.subscribe((message) => {
       if (message.type !== ACTION_REJECTED) return;
       const parsed = parseMessage(roomServerMessageSchema, message);
       setRejection(
@@ -48,14 +47,14 @@ export function RoomHeader({ onLeave }: RoomHeaderProps) {
           ? parsed.payload.error
           : t('rooms:actionRejected'),
       );
-      clearTimeout(timer);
-      timer = setTimeout(() => setRejection(null), 3000);
     });
-    return () => {
-      clearTimeout(timer);
-      unsubscribe();
-    };
   }, [ctx, t]);
+
+  useEffect(() => {
+    if (!rejection) return;
+    const timer = setTimeout(() => setRejection(null), 3000);
+    return () => clearTimeout(timer);
+  }, [rejection]);
 
   const roomState = ctx?.roomState ?? null;
   const isHost = ctx?.isHost ?? false;

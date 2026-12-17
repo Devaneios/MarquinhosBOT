@@ -14,10 +14,7 @@ export function BingoSpeedGame({
 }) {
   const navigate = useNavigate();
   const navigateHome = useNavigateHome();
-  const { session, selectMode, backToMenu } = useBingoSpeedSession(
-    identity,
-    onAuthInvalid,
-  );
+  const { session, backToMenu } = useBingoSpeedSession(identity, onAuthInvalid);
 
   function toMainMenu() {
     backToMenu();
@@ -30,13 +27,6 @@ export function BingoSpeedGame({
         gameId="bingo-speed"
         onBack={() => navigateHome()}
         actions={[
-          {
-            key: 'single',
-            labelKey: 'vsBot',
-            labelNs: 'common',
-            descriptionKey: 'vsBotDescription',
-            onSelect: () => selectMode('single'),
-          },
           {
             key: 'multi',
             labelKey: 'vsPlayer',

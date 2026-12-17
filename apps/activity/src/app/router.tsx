@@ -26,7 +26,12 @@ export function AppRoutes({
     >
       <Routes>
         <Route index element={<HubScreen />} />
-        <Route path="rooms" element={<RoomRoute identity={identity} />} />
+        <Route
+          path="rooms"
+          element={
+            <RoomRoute identity={identity} onAuthInvalid={onAuthInvalid} />
+          }
+        />
         <Route path="games">
           {GAME_REGISTRY.map((game) => (
             <Route

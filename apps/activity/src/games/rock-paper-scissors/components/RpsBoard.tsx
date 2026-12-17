@@ -103,12 +103,17 @@ export function RpsBoard({
 
   useGameStatus(boardStatus(view), connectionState);
   const isPlayerWinning = useMemo(() => {
+    if (view.finalScore) {
+      return playerId === 'player1'
+        ? view.finalScore.player1 > view.finalScore.player2
+        : view.finalScore.player2 > view.finalScore.player1;
+    }
     if (!roundState) return false;
     const winsNeeded = Math.floor(roundState.bestOf / 2) + 1;
     return playerId === 'player1'
       ? roundState.scores.player1 >= winsNeeded
       : roundState.scores.player2 >= winsNeeded;
-  }, [roundState, playerId]);
+  }, [view.finalScore, roundState, playerId]);
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(255,176,0,0.12),_transparent_30%),linear-gradient(180deg,_rgba(255,255,255,0.02),_transparent_20%),var(--color-marquinhos-bg)]">

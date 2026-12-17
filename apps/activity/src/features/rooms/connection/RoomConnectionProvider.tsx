@@ -17,7 +17,14 @@ import {
   roomServerMessageSchema,
   type RoomState,
 } from '@marquinhos/contracts/activity/room';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 
 type Listener = (message: ActivityMessage) => void;
 
@@ -96,10 +103,22 @@ export function RoomConnectionProvider({
   const [connectionState, setConnectionState] =
     useState<ColyseusConnectionState>('connecting');
   const [roomState, setRoomState] = useState<RoomState | null>(null);
+  const currentGameRef = useRef<GameId>(game);
+  const connectionStateRef = useRef<ColyseusConnectionState>('connecting');
+  const roomStateRef = useRef<RoomState | null>(null);
+
+  useEffect(() => {
+    currentGameRef.current = roomState?.game ?? game;
+    connectionStateRef.current = connectionState;
+    roomStateRef.current = roomState;
+  }, [connectionState, game, roomState]);
 
   useEffect(() => {
     let cancelled = false;
     backlogRef.current = openBacklog();
+    currentGameRef.current = game;
+    connectionStateRef.current = 'connecting';
+    roomStateRef.current = null;
     setConnectionState('connecting');
 
     connectToRoom(game, session, colyseusUrl(), (message) => {
@@ -107,6 +126,8 @@ export function RoomConnectionProvider({
         const parsed = parseMessage(roomServerMessageSchema, message);
         if (parsed?.type === ROOM_STATE) {
           reopenBacklogOnGameChange(backlogRef.current, parsed.payload.game);
+          currentGameRef.current = parsed.payload.game;
+          roomStateRef.current = parsed.payload;
           setRoomState(parsed.payload);
         } else devwarn('[room] ignoring malformed room state', message.payload);
         return;
@@ -123,10 +144,18 @@ export function RoomConnectionProvider({
           return;
         }
         roomRef.current = room;
+        connectionStateRef.current = 'connected';
         setConnectionState('connected');
-        wireRoomLifecycle(room, game, (state) => {
-          if (!cancelled) setConnectionState(state);
-        });
+        wireRoomLifecycle(
+          room,
+          () => currentGameRef.current,
+          (state) => {
+            if (!cancelled) {
+              connectionStateRef.current = state;
+              setConnectionState(state);
+            }
+          },
+        );
       })
       .catch((err) => {
         if (cancelled) return;
@@ -163,11 +192,11 @@ export function RoomConnectionProvider({
     }
   }, [connectionState, roomState]);
 
-  const send = (message: ActivityMessage) => {
+  const send = useCallback((message: ActivityMessage) => {
     roomRef.current?.send(message.type, message.payload);
-  };
+  }, []);
 
-  const subscribe = (onMessage: Listener) => {
+  const subscribe = useCallback((onMessage: Listener) => {
     listenersRef.current.add(onMessage);
     const backlog = backlogRef.current;
     if (backlog.messages) {
@@ -176,7 +205,8 @@ export function RoomConnectionProvider({
       // game's board is mounted; every listener joining in this same effect
       // flush gets the backlog, then it closes.
       const boardMounted =
-        connectionState === 'connected' && roomState?.game === backlog.game;
+        connectionStateRef.current === 'connected' &&
+        roomStateRef.current?.game === backlog.game;
       if (boardMounted && !backlog.flushScheduled) {
         backlog.flushScheduled = true;
         queueMicrotask(() => flushBacklog(backlog, listenersRef.current));
@@ -186,24 +216,35 @@ export function RoomConnectionProvider({
       listenersRef.current.delete(onMessage);
       backlog.lateListeners.delete(onMessage);
     };
-  };
+  }, []);
 
   const role =
     roomState?.members.find((m) => m.userId === identity.userId)?.role ?? null;
   const isHost = roomState?.hostUserId === identity.userId;
 
+  const value = useMemo(
+    () => ({
+      send,
+      connectionState,
+      roomState,
+      role,
+      currentUserId: identity.userId,
+      isHost,
+      subscribe,
+    }),
+    [
+      send,
+      connectionState,
+      roomState,
+      role,
+      identity.userId,
+      isHost,
+      subscribe,
+    ],
+  );
+
   return (
-    <RoomConnectionContext.Provider
-      value={{
-        send,
-        connectionState,
-        roomState,
-        role,
-        currentUserId: identity.userId,
-        isHost,
-        subscribe,
-      }}
-    >
+    <RoomConnectionContext.Provider value={value}>
       {children}
     </RoomConnectionContext.Provider>
   );

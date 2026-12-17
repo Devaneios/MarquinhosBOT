@@ -10,7 +10,7 @@ interface FakeContainer {
   eventMode: string;
   cursor: string;
   visible: boolean;
-  position: { set: () => void };
+  position: { x: number; y: number; set: (x: number, y: number) => void };
   on(event: string, cb: () => void): void;
   addChild(): void;
 }
@@ -48,7 +48,14 @@ function installPixiMock() {
       eventMode = '';
       cursor = '';
       visible = false;
-      position = { set: () => {} };
+      position = {
+        x: 0,
+        y: 0,
+        set(x: number, y: number) {
+          this.x = x;
+          this.y = y;
+        },
+      };
       on(event: string, cb: () => void) {
         this.handlers[event] = cb;
       }
@@ -158,5 +165,42 @@ describe('DominoesBlockCanvas move gating', () => {
       ?.handlers.pointertap?.();
 
     expect(onTileClick).toHaveBeenCalledWith(HAND[0]);
+  });
+
+  it('wraps a 28-tile chain into 2 rows within the 900px canvas bounds', async () => {
+    installPixiMock();
+    const { DominoesBlockCanvas } = await import(
+      `./DominoesBlockCanvas.tsx?${Math.random()}`
+    );
+    const fullChain: Tile[] = Array.from({ length: 28 }, (_, i) => ({
+      a: i % 7,
+      b: (i + 1) % 7,
+    }));
+
+    await act(async () => {
+      render(
+        <DominoesBlockCanvas
+          state={{ ...stateWithHand('user-a'), hand: [], chain: fullChain }}
+          selfId="user-a"
+          selectedTile={null}
+          role="player"
+          onTileClick={() => {}}
+        />,
+      );
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    const chainEntries = createdContainers.filter(
+      (c) => c.visible && !c.handlers.pointertap,
+    );
+    expect(chainEntries).toHaveLength(28);
+    const ys = new Set(chainEntries.map((c) => c.position.y));
+    expect(ys.size).toBe(2);
+    for (const entry of chainEntries) {
+      expect(entry.position.x).toBeGreaterThanOrEqual(0);
+      expect(entry.position.x + 56).toBeLessThanOrEqual(900);
+      expect(entry.position.y).toBeLessThan(220);
+    }
   });
 });

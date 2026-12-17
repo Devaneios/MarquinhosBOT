@@ -65,6 +65,7 @@ export function WordChainRoomBoard() {
     } satisfies WordChainClientMessage);
     setInputValue('');
 
+    if (submitTimeoutRef.current) clearTimeout(submitTimeoutRef.current);
     submitTimeoutRef.current = setTimeout(() => {
       setView((current) => ({
         ...current,

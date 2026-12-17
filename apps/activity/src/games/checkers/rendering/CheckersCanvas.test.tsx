@@ -2,7 +2,11 @@ import type { CheckersState } from '@marquinhos/contracts/activity/games/checker
 import { act, render } from '@testing-library/react';
 import { describe, expect, it, mock } from 'bun:test';
 
-function installPixiMock() {
+function installPixiMock(counts?: {
+  destroyed: number;
+  activeChildren: () => number;
+}) {
+  let children: unknown[] = [];
   mock.module('pixi.js', () => {
     class Graphics {
       rect() {
@@ -17,16 +21,28 @@ function installPixiMock() {
       circle() {
         return this;
       }
+      destroy() {
+        if (counts) counts.destroyed += 1;
+      }
     }
     class Container {
-      removeChildren() {}
-      addChild() {}
+      removeChildren() {
+        const removed = children;
+        children = [];
+        return removed;
+      }
+      addChild(child: unknown) {
+        children.push(child);
+      }
     }
     class Application {
       stage = { addChild: () => {} };
       ticker = { start() {}, stop() {} };
       async init() {}
       destroy() {}
+    }
+    if (counts) {
+      counts.activeChildren = () => children.length;
     }
     return { Application, Container, Graphics };
   });
@@ -141,5 +157,49 @@ describe('CheckersCanvas move gating (forced-continuation click)', () => {
     );
 
     expect(onMove).toHaveBeenCalledWith({ row: 2, col: 2 }, { row: 3, col: 3 });
+  });
+
+  it('destroys prior Graphics children on redraw so child count stays bounded', async () => {
+    const counts = { destroyed: 0, activeChildren: () => 0 };
+    installPixiMock(counts);
+    const { CheckersCanvas } = await import(
+      `./CheckersCanvas.tsx?${Math.random()}`
+    );
+
+    let view!: ReturnType<typeof render>;
+    await act(async () => {
+      view = render(
+        <CheckersCanvas
+          state={stateWithForcedContinuation}
+          myColor="black"
+          role="player"
+          onMove={() => {}}
+        />,
+      );
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    const baselineChildren = counts.activeChildren();
+    expect(baselineChildren).toBe(2);
+
+    for (let i = 0; i < 10; i++) {
+      await act(async () => {
+        view.rerender(
+          <CheckersCanvas
+            state={{
+              ...stateWithForcedContinuation,
+              turn: i % 2 === 0 ? 'red' : 'black',
+            }}
+            myColor="black"
+            role="player"
+            onMove={() => {}}
+          />,
+        );
+      });
+    }
+
+    expect(counts.activeChildren()).toBe(baselineChildren);
+    expect(counts.destroyed).toBeGreaterThanOrEqual(20);
   });
 });

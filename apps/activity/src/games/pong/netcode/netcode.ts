@@ -161,10 +161,18 @@ export class PongSnapshotBuffer {
   push(state: DecodedSnapshot, receivedAt: number): void {
     if (this.snapshots.some((item) => item.state.seq === state.seq)) return;
     const offsetSample = receivedAt - state.serverTimeMs;
-    this.clockOffsetMs =
-      this.clockOffsetMs === null
-        ? offsetSample
-        : Math.min(this.clockOffsetMs + 2, offsetSample);
+    if (
+      this.clockOffsetMs !== null &&
+      Math.abs(offsetSample - this.clockOffsetMs) > 500
+    ) {
+      this.clockOffsetMs = offsetSample;
+      this.snapshots = [];
+    } else {
+      this.clockOffsetMs =
+        this.clockOffsetMs === null
+          ? offsetSample
+          : Math.min(this.clockOffsetMs + 2, offsetSample);
+    }
     this.snapshots.push({ state, receivedAt });
     this.snapshots.sort((a, b) => a.state.serverTimeMs - b.state.serverTimeMs);
     if (this.snapshots.length > 64) {

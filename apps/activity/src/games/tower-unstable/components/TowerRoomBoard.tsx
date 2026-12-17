@@ -1,4 +1,5 @@
 import { useGameStatus } from '@/games/shared/presence/useGameStatus';
+import { menuButtonPrimary } from '@/games/shared/shell/menu/menuButtons';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -18,7 +19,7 @@ export function TowerRoomBoard() {
   const ctx = useRoomConnectionContext();
   const { t } = useTranslation(['tower-unstable', 'common']);
   const [view, setView] = useState(initialTowerView);
-  const { state, error } = view;
+  const { state, error, restartStatus, restartRequested } = view;
 
   useEffect(() => {
     if (!ctx) return;
@@ -29,6 +30,7 @@ export function TowerRoomBoard() {
   }, [ctx]);
 
   const userId = ctx?.currentUserId ?? '';
+  const winnerIsMe = state?.status === 'ended' && state.winner === userId;
 
   useGameStatus(boardStatus(view, userId));
   return (
@@ -61,6 +63,34 @@ export function TowerRoomBoard() {
       )}
 
       {error && <div className="text-sm text-marquinhos-danger">{error}</div>}
+
+      {state?.status === 'ended' && (
+        <div className="flex flex-col items-center gap-3">
+          <div className="font-pixel text-xl text-marquinhos-text">
+            {winnerIsMe
+              ? t('tower-unstable:youWin')
+              : t('tower-unstable:towerToppled')}
+          </div>
+          {ctx?.role === 'player' && (
+            <button
+              type="button"
+              className={menuButtonPrimary}
+              disabled={restartRequested}
+              onClick={() => {
+                ctx.send({ type: 'restart' } satisfies TowerClientMessage);
+                setView((current) => ({ ...current, restartRequested: true }));
+              }}
+            >
+              {restartRequested
+                ? t('tower-unstable:waitingRematch', {
+                    votes: restartStatus?.votes ?? 1,
+                    required: restartStatus?.required ?? 2,
+                  })
+                : t('tower-unstable:rematch')}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

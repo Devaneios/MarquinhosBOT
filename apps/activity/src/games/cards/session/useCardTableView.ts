@@ -16,6 +16,7 @@ import { useCallback, useReducer } from 'react';
 export interface CardTableViewState {
   view: TableView | null;
   mySeatIndex: number | null;
+  ruleset: string | null;
   rejection: string | null;
   selectedCardId: string | null;
   scoreboard: ScoreboardEntry[] | null;
@@ -28,6 +29,7 @@ export interface CardTableViewState {
 const initialState: CardTableViewState = {
   view: null,
   mySeatIndex: null,
+  ruleset: null,
   rejection: null,
   selectedCardId: null,
   scoreboard: null,
@@ -54,13 +56,20 @@ export function reduceCardTableView(
   const message = action.message;
   switch (message.type) {
     case 'init':
-      return { ...state, mySeatIndex: message.payload.seatIndex };
+      return {
+        ...state,
+        mySeatIndex: message.payload.seatIndex,
+        ruleset: message.payload.ruleset ?? state.ruleset,
+      };
     case 'state':
       return {
         ...state,
         view: message.payload,
         rejection: null,
         timedOut: null,
+        scoreboard: null,
+        restartStatus: null,
+        restartRequested: false,
         // Preserve a selection across broadcasts only while it remains legal.
         selectedCardId:
           state.selectedCardId &&

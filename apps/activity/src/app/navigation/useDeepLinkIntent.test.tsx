@@ -1,14 +1,17 @@
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { act, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, jest } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, it, jest } from 'bun:test';
+import { StrictMode } from 'react';
 import { useDeepLinkIntent } from './useDeepLinkIntent';
 
-const identity: DiscordIdentity = {
-  userId: 'user-1',
-  guildId: 'guild-1',
-  instanceId: 'inst-1',
-  accessToken: 'acc-1',
-};
+function makeIdentity(): DiscordIdentity {
+  return {
+    userId: 'user-1',
+    guildId: 'guild-1',
+    instanceId: 'inst-1',
+    accessToken: 'acc-1',
+  };
+}
 
 function Probe({ identity }: { identity: DiscordIdentity | null }) {
   const path = useDeepLinkIntent(identity);
@@ -40,6 +43,11 @@ function mockPendingClaim() {
 
 describe('useDeepLinkIntent', () => {
   const originalFetch = globalThis.fetch;
+  let identity: DiscordIdentity;
+
+  beforeEach(() => {
+    identity = makeIdentity();
+  });
 
   afterEach(() => {
     globalThis.fetch = originalFetch;
@@ -128,5 +136,23 @@ describe('useDeepLinkIntent', () => {
     expect(renderedPath()).toBe('null');
 
     await waitFor(() => expect(renderedPath()).toBe('/'));
+  });
+
+  it('deduplicates one-shot claims under React StrictMode double-mount', async () => {
+    let fetchCount = 0;
+    globalThis.fetch = (async () => {
+      fetchCount += 1;
+      const game = fetchCount === 1 ? 'wordle' : null;
+      return new Response(JSON.stringify({ data: { game } }), { status: 200 });
+    }) as unknown as typeof fetch;
+
+    render(
+      <StrictMode>
+        <Probe identity={identity} />
+      </StrictMode>,
+    );
+
+    await waitFor(() => expect(renderedPath()).toBe('/games/wordle'));
+    expect(fetchCount).toBe(1);
   });
 });

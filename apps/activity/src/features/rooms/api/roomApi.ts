@@ -17,10 +17,12 @@ export function createRoom({
   game,
   identity,
   queueEnabled,
+  ruleset,
 }: {
   game: GameId;
   identity: DiscordIdentity;
   queueEnabled: boolean;
+  ruleset?: string;
 }): Promise<CreatedRoom> {
   if (isPrivateCasino(game))
     return Promise.reject(new Error('Este jogo é individual.'));
@@ -31,6 +33,7 @@ export function createRoom({
       guildId: identity.guildId,
       game,
       queueEnabled,
+      ...(ruleset !== undefined ? { ruleset } : {}),
     },
   }).then((response) => response.data);
 }

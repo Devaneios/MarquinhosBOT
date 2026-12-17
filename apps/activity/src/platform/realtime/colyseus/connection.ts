@@ -29,6 +29,13 @@ export type ColyseusConnectionState =
 // own connection) and RoomConnectionProvider (room-based multi mode, owns
 // one shared connection for the whole room) without either importing from
 // the other.
+export function sendGameSync(room: Room, game: GameId): void {
+  if (game === 'pong') room.send('sync');
+  if (game === 'blackjack') room.send('blackjack_sync');
+  if (game === 'slots') room.send('slots_sync');
+  if (game === 'wordle') room.send('wordle_sync');
+}
+
 export function connectToRoom(
   game: GameId,
   session: WsSession,
@@ -48,10 +55,7 @@ export function connectToRoom(
       room.onMessage('*', (type, payload) =>
         onMessage({ type: String(type), payload }),
       );
-      if (game === 'pong') room.send('sync');
-      if (game === 'blackjack') room.send('blackjack_sync');
-      if (game === 'slots') room.send('slots_sync');
-      if (game === 'wordle') room.send('wordle_sync');
+      sendGameSync(room, game);
       return room;
     });
 }
@@ -62,10 +66,11 @@ export function connectToRoom(
 // value (including guarding against a stale/cancelled effect).
 export function wireRoomLifecycle(
   room: Room,
-  game: GameId,
+  game: GameId | (() => GameId),
   onConnectionStateChange: (state: ColyseusConnectionState) => void,
 ): void {
-  devinfo('[colyseus] joined room', game, room.roomId);
+  const resolveGame = typeof game === 'function' ? game : () => game;
+  devinfo('[colyseus] joined room', resolveGame(), room.roomId);
 
   // Transient drop: @colyseus/sdk is retrying the connection on its own
   // (exponential backoff, see Room.retryReconnection). We stay 'connected'
@@ -77,9 +82,7 @@ export function wireRoomLifecycle(
   room.onReconnect(() => {
     devinfo('[colyseus] reconnected');
     onConnectionStateChange('connected');
-    if (game === 'blackjack') room.send('blackjack_sync');
-    if (game === 'slots') room.send('slots_sync');
-    if (game === 'wordle') room.send('wordle_sync');
+    sendGameSync(room, resolveGame());
   });
   // onLeave only fires for a genuinely terminal disconnect: consented
   // leave, reconnection disabled, room uptime too short to retry, or the

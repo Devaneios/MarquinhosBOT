@@ -4,6 +4,7 @@ import { GameEmblem } from '@/games/shared/shell/GameEmblem';
 import { MenuAction } from '@/games/shared/shell/menu/MenuAction';
 import { MenuPanel } from '@/games/shared/shell/menu/MenuPanel';
 import { MenuScreen } from '@/games/shared/shell/menu/MenuScreen';
+import { isAuthError } from '@/platform/api/http';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { getParticipantDisplayNames } from '@/platform/discord/participants';
 import { useRichPresence } from '@/platform/discord/useRichPresence';
@@ -32,23 +33,30 @@ export interface RoomReadyInfo {
 export interface RoomLobbyScreenProps {
   identity: DiscordIdentity;
   preselectedGame?: GameId;
+  preselectedRuleset?: string;
   onRoomReady: (room: RoomReadyInfo) => void;
+  onAuthInvalid?: () => void;
   onBack: () => void;
 }
 
 export function RoomLobbyScreen({
   identity,
   preselectedGame,
+  preselectedRuleset,
   onRoomReady,
+  onAuthInvalid,
   onBack,
 }: RoomLobbyScreenProps) {
-  const { t } = useTranslation(['common', 'games', 'rooms']);
+  const { t } = useTranslation(['common', 'games', 'rooms', 'cards']);
   const [rooms, setRooms] = useState<RoomListing[] | null>(null);
   const [roomsFailed, setRoomsFailed] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
   const [pickerOpen, setPickerOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<GameId | null>(
     preselectedGame ?? null,
+  );
+  const [selectedRuleset, setSelectedRuleset] = useState<string | undefined>(
+    preselectedRuleset ?? (preselectedGame === 'cards' ? 'truco' : undefined),
   );
   const [queueEnabled, setQueueEnabled] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -74,13 +82,17 @@ export function RoomLobbyScreen({
       })
       .catch((error) => {
         if (cancelled) return;
+        if (isAuthError(error)) {
+          onAuthInvalid?.();
+          return;
+        }
         devwarn('[rooms] listing failed', error);
         setRoomsFailed(true);
       });
     return () => {
       cancelled = true;
     };
-  }, [identity]);
+  }, [identity, onAuthInvalid]);
 
   async function handleJoin(room: RoomListing) {
     setBusy(true);
@@ -90,7 +102,10 @@ export function RoomLobbyScreen({
         game: room.game,
         mode: 'multi',
         identity,
-        extra: { roomId: room.roomId },
+        extra: {
+          roomId: room.roomId,
+          ...(room.ruleset ? { ruleset: room.ruleset } : {}),
+        },
       });
       onRoomReady({
         roomId: room.roomId,
@@ -99,8 +114,12 @@ export function RoomLobbyScreen({
         game: room.game,
         queueEnabled: room.queueEnabled,
       });
-    } catch {
-      setActionRejected(true);
+    } catch (error) {
+      if (isAuthError(error)) {
+        onAuthInvalid?.();
+      } else {
+        setActionRejected(true);
+      }
     } finally {
       setBusy(false);
     }
@@ -111,11 +130,18 @@ export function RoomLobbyScreen({
     setBusy(true);
     setActionRejected(false);
     const effectiveQueue = isQueueEligible(selectedGame) ? queueEnabled : false;
+    const effectiveRuleset =
+      selectedGame === 'cards'
+        ? (selectedRuleset ?? 'truco')
+        : selectedGame === 'pong'
+          ? selectedRuleset
+          : undefined;
     try {
       const room = await createRoom({
         game: selectedGame,
         identity,
         queueEnabled: effectiveQueue,
+        ...(effectiveRuleset ? { ruleset: effectiveRuleset } : {}),
       });
       onRoomReady({
         roomId: room.roomId,
@@ -124,8 +150,12 @@ export function RoomLobbyScreen({
         game: selectedGame,
         queueEnabled: effectiveQueue,
       });
-    } catch {
-      setActionRejected(true);
+    } catch (error) {
+      if (isAuthError(error)) {
+        onAuthInvalid?.();
+      } else {
+        setActionRejected(true);
+      }
     } finally {
       setBusy(false);
     }
@@ -218,6 +248,32 @@ export function RoomLobbyScreen({
               <span className="min-w-0 font-pixel text-sm leading-relaxed break-words">
                 {t(`games:${selectedGame}.name`)}
               </span>
+              {selectedGame === 'cards' && (
+                <div className="flex gap-2">
+                  {(
+                    [
+                      ['truco', 'cards:modeTrucoLabel'],
+                      ['truco-1v1', 'cards:modeTruco1v1Label'],
+                    ] as const
+                  ).map(([rulesetId, labelKey]) => {
+                    const active = (selectedRuleset ?? 'truco') === rulesetId;
+                    return (
+                      <button
+                        key={rulesetId}
+                        type="button"
+                        onClick={() => setSelectedRuleset(rulesetId)}
+                        className={`notch-4 border px-3 py-1.5 font-pixel text-[10px] ${
+                          active
+                            ? 'border-marquinhos-accent text-marquinhos-accent'
+                            : 'border-marquinhos-border text-marquinhos-text-dim'
+                        }`}
+                      >
+                        {t(labelKey)}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
               {isQueueEligible(selectedGame) && (
                 <label className="flex items-center gap-2 text-sm text-marquinhos-text">
                   <input
@@ -246,6 +302,7 @@ export function RoomLobbyScreen({
                   onSelect={() => {
                     setSelectedGame(g.id);
                     setPickerOpen(false);
+                    setSelectedRuleset(g.id === 'cards' ? 'truco' : undefined);
                     if (!isQueueEligible(g.id)) setQueueEnabled(false);
                   }}
                 />

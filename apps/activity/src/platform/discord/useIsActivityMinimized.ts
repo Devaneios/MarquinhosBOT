@@ -21,17 +21,25 @@ export function useIsActivityMinimized(): boolean {
     };
 
     let subscribed = true;
-    discordSdk
-      .subscribe(Events.ACTIVITY_LAYOUT_MODE_UPDATE, listener)
-      .catch(() => {
-        subscribed = false;
-      });
+    try {
+      discordSdk
+        .subscribe(Events.ACTIVITY_LAYOUT_MODE_UPDATE, listener)
+        .catch(() => {
+          subscribed = false;
+        });
+    } catch {
+      subscribed = false;
+    }
 
     return () => {
       if (subscribed) {
-        discordSdk
-          .unsubscribe(Events.ACTIVITY_LAYOUT_MODE_UPDATE, listener)
-          .catch(() => {});
+        try {
+          discordSdk
+            .unsubscribe(Events.ACTIVITY_LAYOUT_MODE_UPDATE, listener)
+            .catch(() => {});
+        } catch {
+          // Ignore synchronous getDiscordSdk() errors when outside Discord iframe.
+        }
       }
     };
   }, []);

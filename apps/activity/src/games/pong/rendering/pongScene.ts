@@ -452,7 +452,7 @@ export function createPongScene({
   function applyConfigChange(config: PongConfig) {
     lastConfig = config;
     app.renderer.resize(config.width, config.height);
-    canvas.style.width = `min(100%, ${config.width}px)`;
+    canvas.style.width = 'auto';
     canvas.style.height = 'auto';
     canvas.style.aspectRatio = `${config.width} / ${config.height}`;
     drawDashedVerticalLine(centerLine, config.width / 2, config.height);
@@ -491,7 +491,7 @@ export function createPongScene({
     }
     initialized = true;
     buildScene(initialConfig);
-    canvas.style.width = `min(100%, ${initialConfig.width}px)`;
+    canvas.style.width = 'auto';
     canvas.style.height = 'auto';
     canvas.style.aspectRatio = `${initialConfig.width} / ${initialConfig.height}`;
 

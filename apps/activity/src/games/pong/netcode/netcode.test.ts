@@ -115,4 +115,18 @@ describe('PongSnapshotBuffer', () => {
 
     expect(buffer.sample(100)!.state.balls[0]!.x).toBe(0);
   });
+
+  it('resyncs clock offset and flushes stale snapshots after a large pause gap', () => {
+    const buffer = new PongSnapshotBuffer(100, 100);
+    buffer.push(snapshot(1, 0, 0), 100);
+    buffer.push(snapshot(2, 40, 10), 140);
+
+    // Client clock jumps +15s while server time was paused
+    buffer.push(snapshot(3, 80, 20), 15_180);
+    buffer.push(snapshot(4, 120, 30), 15_220);
+
+    const sample = buffer.sample(15_300)!;
+    expect(sample.extrapolated).toBe(false);
+    expect(sample.state.balls[0]!.x).toBeCloseTo(25);
+  });
 });

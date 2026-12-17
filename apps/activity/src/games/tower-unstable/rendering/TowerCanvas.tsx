@@ -33,6 +33,7 @@ export function TowerCanvas({
 }: TowerCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const appRef = useRef<Application | null>(null);
+  const rebuildFnRef = useRef<(() => void) | null>(null);
   const getState = useEffectEvent(() => state);
   const shakeStartRef = useRef(-Infinity);
   const getUserId = useEffectEvent(() => userId);
@@ -96,22 +97,12 @@ export function TowerCanvas({
         false,
       );
 
-      function render() {
-        const current = getState();
-        app.stage.removeChildren();
-        if (!current) return;
-
-        const now = performance.now();
-        const shakeElapsed = now - shakeStartRef.current;
-        let shakeX = 0;
-        let shakeY = 0;
-        if (shakeElapsed < SHAKE_DURATION_MS) {
-          const progress = shakeElapsed / SHAKE_DURATION_MS;
-          const magnitude = 6 * (1 - progress) * (1 - progress);
-          shakeX = (Math.random() - 0.5) * 2 * magnitude;
-          shakeY = (Math.random() - 0.5) * 2 * magnitude;
+      function rebuildScene() {
+        for (const child of app.stage.removeChildren() ?? []) {
+          child.destroy();
         }
-        app.stage.position.set(shakeX, shakeY);
+        const current = getState();
+        if (!current) return;
 
         const levels = current.levels;
         const totalLevels = levels.length;
@@ -161,12 +152,35 @@ export function TowerCanvas({
         }
       }
 
-      tick = () => render();
+      function updateShake() {
+        const current = getState();
+        if (!current) {
+          app.stage.position.set(0, 0);
+          return;
+        }
+
+        const now = performance.now();
+        const shakeElapsed = now - shakeStartRef.current;
+        let shakeX = 0;
+        let shakeY = 0;
+        if (shakeElapsed < SHAKE_DURATION_MS) {
+          const progress = shakeElapsed / SHAKE_DURATION_MS;
+          const magnitude = 6 * (1 - progress) * (1 - progress);
+          shakeX = (Math.random() - 0.5) * 2 * magnitude;
+          shakeY = (Math.random() - 0.5) * 2 * magnitude;
+        }
+        app.stage.position.set(shakeX, shakeY);
+      }
+
+      rebuildFnRef.current = rebuildScene;
+      rebuildScene();
+      tick = updateShake;
       app.ticker.add(tick);
     })();
 
     return () => {
       cancelled = true;
+      rebuildFnRef.current = null;
       document.removeEventListener('visibilitychange', onVisibilityChange);
       if (contextCanvas && onContextLost) {
         contextCanvas.removeEventListener('webglcontextlost', onContextLost);
@@ -184,6 +198,10 @@ export function TowerCanvas({
       appRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    rebuildFnRef.current?.();
+  }, [state, userId, role]);
 
   return <canvas ref={canvasRef} className="block" />;
 }

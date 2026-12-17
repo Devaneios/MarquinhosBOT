@@ -90,9 +90,18 @@ export function SnakeBoard({
     let entitiesGfx: Graphics;
     let lastConfig = initialSnakeView.config;
 
+    function syncCanvasAspect(config: SnakePublicConfig) {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      canvas.style.width = 'auto';
+      canvas.style.height = 'auto';
+      canvas.style.aspectRatio = `${config.width} / ${config.height}`;
+    }
+
     function applyConfigChange(config: SnakePublicConfig) {
       lastConfig = config;
       app.renderer.resize(config.width * CELL_SIZE, config.height * CELL_SIZE);
+      syncCanvasAspect(config);
       drawGrid(gridGfx, config);
     }
 
@@ -117,8 +126,12 @@ export function SnakeBoard({
     function onKeyUp(event: KeyboardEvent) {
       heldKeys.delete(event.key.toLowerCase());
     }
+    function onBlur() {
+      heldKeys.clear();
+    }
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
 
     function onVisibilityChange() {
       if (!initialized) return;
@@ -167,6 +180,7 @@ export function SnakeBoard({
       gridGfx = new Graphics();
       entitiesGfx = new Graphics();
       lastConfig = viewRef.current.config;
+      syncCanvasAspect(lastConfig);
       drawGrid(gridGfx, viewRef.current.config);
       app.stage.addChild(gridGfx, entitiesGfx);
 
@@ -205,6 +219,7 @@ export function SnakeBoard({
       cancelled = true;
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       if (contextCanvas && onContextLost) {
         contextCanvas.removeEventListener('webglcontextlost', onContextLost);
@@ -241,7 +256,10 @@ export function SnakeBoard({
   useGameStatus(boardStatus(view), connectionState);
   return (
     <div className="relative flex flex-1 items-center justify-center overflow-hidden">
-      <canvas ref={canvasRef} className="block max-h-full max-w-full" />
+      <canvas
+        ref={canvasRef}
+        className="block h-auto w-auto max-h-full max-w-full"
+      />
       <div className="absolute top-3 left-3 font-mono text-sm text-marquinhos-green">
         <div>
           {p1Label}: {p1Score}

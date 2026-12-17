@@ -17,6 +17,8 @@ const HAND_GAP = 10;
 const CHAIN_GAP = 4;
 const CANVAS_WIDTH = 900;
 const CANVAS_HEIGHT = 360;
+const MAX_CHAIN_TILES_PER_ROW = 14;
+const CHAIN_ROW_GAP = 10;
 const BG_COLOR = 0x17181a;
 const TILE_COLOR = 0xf2ede3;
 const TILE_SELECTED_COLOR = 0xffb000;
@@ -173,6 +175,10 @@ export function DominoesBlockCanvas({
       }
       initialized = true;
 
+      contextCanvas = canvasRef.current!;
+      contextCanvas.style.width = 'auto';
+      contextCanvas.style.height = 'auto';
+      contextCanvas.style.aspectRatio = `${CANVAS_WIDTH} / ${CANVAS_HEIGHT}`;
       onContextLost = (event: Event) => {
         event.preventDefault();
         app.ticker.stop();
@@ -180,7 +186,6 @@ export function DominoesBlockCanvas({
       onContextRestored = () => {
         app.ticker.start();
       };
-      contextCanvas = canvasRef.current!;
       contextCanvas.addEventListener('webglcontextlost', onContextLost, false);
       contextCanvas.addEventListener(
         'webglcontextrestored',
@@ -243,11 +248,22 @@ export function DominoesBlockCanvas({
           return;
         }
 
-        const chainWidth =
-          current.chain.length * (CHAIN_TILE_W + CHAIN_GAP) - CHAIN_GAP;
-        let cx = (CANVAS_WIDTH - chainWidth) / 2;
-        const cy = 60;
+        const rowCount = Math.max(
+          1,
+          Math.ceil(current.chain.length / MAX_CHAIN_TILES_PER_ROW),
+        );
+        const startY = rowCount === 1 ? 60 : 44;
         current.chain.forEach((tile, index) => {
+          const row = Math.floor(index / MAX_CHAIN_TILES_PER_ROW);
+          const col = index % MAX_CHAIN_TILES_PER_ROW;
+          const rowTiles = Math.min(
+            MAX_CHAIN_TILES_PER_ROW,
+            current.chain.length - row * MAX_CHAIN_TILES_PER_ROW,
+          );
+          const rowWidth = rowTiles * (CHAIN_TILE_W + CHAIN_GAP) - CHAIN_GAP;
+          const cx =
+            (CANVAS_WIDTH - rowWidth) / 2 + col * (CHAIN_TILE_W + CHAIN_GAP);
+          const cy = startY + row * (CHAIN_TILE_H + CHAIN_ROW_GAP);
           const entry = getChainEntry(index);
           entry.container.visible = true;
           entry.container.position.set(cx, cy);
@@ -261,7 +277,6 @@ export function DominoesBlockCanvas({
             CHAIN_TILE_W / 2,
             CHAIN_TILE_H,
           );
-          cx += CHAIN_TILE_W + CHAIN_GAP;
         });
         for (let i = current.chain.length; i < chainPool.length; i++) {
           chainPool[i].container.visible = false;
@@ -332,5 +347,10 @@ export function DominoesBlockCanvas({
     renderRef.current?.();
   }, [state, selectedTile, role]);
 
-  return <canvas ref={canvasRef} className="block" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="block h-auto w-auto max-h-full max-w-full"
+    />
+  );
 }

@@ -20,6 +20,7 @@ import { BattleshipCanvas } from '../rendering/BattleshipCanvas';
 import {
   applyBattleshipMessage,
   initialBattleshipView,
+  type BattleshipView,
 } from '../session/battleshipMessages';
 import { boardStatus } from '../session/presence';
 import { PlacementPanel } from './PlacementPanel';
@@ -35,14 +36,30 @@ import { PlacementPanel } from './PlacementPanel';
 // 'battle' mode with canFire=false for each board.
 export function BattleshipRoomBoard() {
   const ctx = useRoomConnectionContext();
-  if (ctx?.role === 'player') return <BattleshipPlayerView />;
-  return <BattleshipSpectatorView />;
+  const [playerView, setPlayerView] = useState(initialBattleshipView);
+  const [spectatorState, setSpectatorState] =
+    useState<BattleshipSpectatorStateView | null>(null);
+
+  useEffect(() => {
+    if (!ctx) return;
+    return ctx.subscribe((raw) => {
+      const message = parseMessage(serverMessageSchema, raw);
+      if (!message) return;
+      if (message.type === 'state' && 'p1' in message.payload) {
+        setSpectatorState(message.payload);
+        return;
+      }
+      setPlayerView((current) => applyBattleshipMessage(current, message));
+    });
+  }, [ctx]);
+
+  if (ctx?.role === 'player') return <BattleshipPlayerView view={playerView} />;
+  return <BattleshipSpectatorView state={spectatorState} />;
 }
 
-function BattleshipPlayerView() {
+function BattleshipPlayerView({ view }: { view: BattleshipView }) {
   const ctx = useRoomConnectionContext();
   const { t } = useTranslation(['battleship', 'common']);
-  const [view, setView] = useState(initialBattleshipView);
   const { side, state, placementError, fireError } = view;
   const [pendingShips, setPendingShips] = useState<ShipPlacement[]>([]);
   const [selectedType, setSelectedType] = useState<ShipType | null>(
@@ -52,15 +69,6 @@ function BattleshipPlayerView() {
   const [hoverCell, setHoverCell] = useState<{ x: number; y: number } | null>(
     null,
   );
-
-  useEffect(() => {
-    if (!ctx) return;
-    return ctx.subscribe((raw) => {
-      const message = parseMessage(serverMessageSchema, raw);
-      if (message)
-        setView((current) => applyBattleshipMessage(current, message));
-    });
-  }, [ctx]);
 
   const previewCells = useMemo(() => {
     if (!hoverCell || !selectedType) return [];
@@ -191,19 +199,12 @@ function BattleshipPlayerView() {
   );
 }
 
-function BattleshipSpectatorView() {
-  const ctx = useRoomConnectionContext();
+function BattleshipSpectatorView({
+  state,
+}: {
+  state: BattleshipSpectatorStateView | null;
+}) {
   const { t } = useTranslation(['battleship', 'common']);
-  const [state, setState] = useState<BattleshipSpectatorStateView | null>(null);
-
-  useEffect(() => {
-    if (!ctx) return;
-    return ctx.subscribe((raw) => {
-      const message = parseMessage(serverMessageSchema, raw);
-      if (message?.type === 'state' && 'p1' in message.payload)
-        setState(message.payload);
-    });
-  }, [ctx]);
 
   if (!state) {
     return (

@@ -8,7 +8,10 @@ import {
   menuButtonSecondary,
 } from '@/games/shared/shell/menu/menuButtons';
 import { colyseusUrl } from '@/platform/api/apiBase';
-import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
+import type {
+  ActivityMessage,
+  ColyseusConnectionState,
+} from '@/platform/realtime/colyseus/connection';
 import { useColyseusRoom } from '@/platform/realtime/colyseus/useColyseusRoom';
 import { devinfo, devlog, devwarn } from '@/shared/logging/devlog';
 import { cn } from '@/shared/utils/cn';
@@ -30,6 +33,7 @@ import {
   PONG_RULESETS,
   pongRulesetIdSchema,
   type GameMode,
+  type PongRulesetId,
 } from '@marquinhos/contracts/activity/pong/types';
 import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { getPongRuleset } from '@marquinhos/domain/games/pong/PongRulesetRegistry';
@@ -65,6 +69,65 @@ export function PongBoard({
   sound: boolean;
   onMainMenu: () => void;
 }) {
+  const listenersRef = useRef(new Set<(message: ActivityMessage) => void>());
+  const subscribe = useCallback(
+    (listener: (message: ActivityMessage) => void) => {
+      listenersRef.current.add(listener);
+      return () => {
+        listenersRef.current.delete(listener);
+      };
+    },
+    [],
+  );
+  const handleMessage = useCallback((message: ActivityMessage) => {
+    listenersRef.current.forEach((listener) => listener(message));
+  }, []);
+
+  // Sending 'leave' before the room disconnects (rather than a bare close)
+  // is what tells the server to forfeit the match immediately instead of
+  // treating this like a network drop and holding the slot open.
+  const sendLeaveOnDisconnect = useCallback((room: Room) => {
+    room.send('leave');
+  }, []);
+
+  const { send: roomSend, connectionState } = useColyseusRoom(
+    'pong',
+    session,
+    colyseusUrl(),
+    handleMessage,
+    sendLeaveOnDisconnect,
+  );
+
+  return (
+    <PongArenaView
+      resetKey={session}
+      mode={mode}
+      sound={sound}
+      connectionState={connectionState}
+      send={roomSend}
+      subscribe={subscribe}
+      onMainMenu={onMainMenu}
+    />
+  );
+}
+
+export function PongArenaView({
+  resetKey,
+  mode,
+  sound,
+  connectionState,
+  send: roomSend,
+  subscribe,
+  onMainMenu,
+}: {
+  resetKey: unknown;
+  mode: GameMode;
+  sound: boolean;
+  connectionState: ColyseusConnectionState;
+  send: (message: ActivityMessage) => void;
+  subscribe: (onMessage: (message: ActivityMessage) => void) => () => void;
+  onMainMenu: () => void;
+}) {
   const { t } = useTranslation(['pong', 'common']);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const timerRef = useRef<HTMLDivElement>(null);
@@ -73,6 +136,9 @@ export function PongBoard({
   const sideRef = useRef<Side | null>(null);
   const assignmentRef = useRef<PongAssignment | null>(null);
   const configRef = useRef<PongConfig>(DEFAULT_CONFIG);
+  const currentRulesetRef = useRef<PongRulesetId | null>(null);
+  const syncedRulesetRef = useRef<PongRulesetId | null>(null);
+  const selfUserIdRef = useRef<string | null>(null);
   const matchStartRef = useRef<number | null>(null);
   const touchingLeftRef = useRef(false);
   const touchingRightRef = useRef(false);
@@ -104,26 +170,8 @@ export function PongBoard({
   const [selfUserId, setSelfUserId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const spectatingRef = useRef(false);
-  const messageHandlerRef = useRef<(message: ActivityMessage) => void>(
-    () => {},
-  );
 
-  // Sending 'leave' before the room disconnects (rather than a bare close)
-  // is what tells the server to forfeit the match immediately instead of
-  // treating this like a network drop and holding the slot open.
-  const sendLeaveOnDisconnect = useCallback((room: Room) => {
-    room.send('leave');
-  }, []);
-
-  const { send: roomSend, connectionState } = useColyseusRoom(
-    'pong',
-    session,
-    colyseusUrl(),
-    (message) => messageHandlerRef.current(message),
-    sendLeaveOnDisconnect,
-  );
-
-  // eslint-disable react-hooks/exhaustive-deps -- intentional [session]-only
+  // eslint-disable react-hooks/exhaustive-deps -- intentional [resetKey]-only
   // deps per §6.2; mode/sound/onMainMenu/roomSend are fixed for the
   // session's lifetime and MUST NOT retrigger this effect.
   useEffect(() => {
@@ -134,6 +182,9 @@ export function PongBoard({
     sideRef.current = null;
     assignmentRef.current = null;
     configRef.current = DEFAULT_CONFIG;
+    currentRulesetRef.current = null;
+    syncedRulesetRef.current = null;
+    selfUserIdRef.current = null;
     matchStartRef.current = null;
     touchingLeftRef.current = false;
     touchingRightRef.current = false;
@@ -159,6 +210,12 @@ export function PongBoard({
       return predictors[side]!;
     }
 
+    function clearPredictors() {
+      for (const side of Object.keys(predictors) as Side[]) {
+        delete predictors[side];
+      }
+    }
+
     function handleJsonMessage(raw: ActivityMessage) {
       const message = parseMessage(serverMessageSchema, raw);
       if (!message) return;
@@ -169,27 +226,63 @@ export function PongBoard({
           // rather than drive a paddle in it.
           devinfo('[pong-canvas] assigned side', payload.side);
           assignmentRef.current = payload.assignment;
+          selfUserIdRef.current = payload.selfUserId;
           setSelfUserId(payload.selfUserId);
           sideRef.current =
             payload.side === 'left' || payload.side === 'right'
               ? payload.side
               : null;
           configRef.current = payload.config;
+          currentRulesetRef.current = payload.lobby.config.ruleset;
+          syncedRulesetRef.current = payload.lobby.config.ruleset;
+          clearPredictors();
           spectatingRef.current = payload.assignment === null;
           setSpectating(payload.assignment === null);
           setLobby(payload.lobby);
           const own = payload.lobby.players.find(
-            (player) => player.slot === payload.assignment?.slot,
+            (player) => player.userId === payload.selfUserId,
           );
           setReady(own?.ready ?? false);
           return;
         }
         case 'lobby_state': {
-          setLobby(message.payload);
-          const own = message.payload.players.find(
-            (player) => player.slot === assignmentRef.current?.slot,
-          );
-          setReady(own?.ready ?? false);
+          const lobbyState = message.payload;
+          setLobby(lobbyState);
+          const own = selfUserIdRef.current
+            ? lobbyState.players.find(
+                (player) => player.userId === selfUserIdRef.current,
+              )
+            : lobbyState.players.find(
+                (player) => player.slot === assignmentRef.current?.slot,
+              );
+          if (own) {
+            assignmentRef.current = {
+              slot: own.slot,
+              side: own.side,
+              team: own.team,
+            };
+            sideRef.current =
+              own.side === 'left' || own.side === 'right' ? own.side : null;
+            spectatingRef.current = false;
+            setSpectating(false);
+            setReady(own.ready);
+          } else if (selfUserIdRef.current) {
+            assignmentRef.current = null;
+            sideRef.current = null;
+            spectatingRef.current = true;
+            setSpectating(true);
+            setReady(false);
+          } else {
+            setReady(false);
+          }
+          if (
+            currentRulesetRef.current !== null &&
+            lobbyState.config.ruleset !== currentRulesetRef.current &&
+            syncedRulesetRef.current !== lobbyState.config.ruleset
+          ) {
+            syncedRulesetRef.current = lobbyState.config.ruleset;
+            roomSend({ type: 'sync' });
+          }
           return;
         }
         case 'restart_status':
@@ -345,18 +438,6 @@ export function PongBoard({
       roomSend({ type: 'input', payload } satisfies PongClientMessage);
     }
 
-    // 'state' snapshots arrive as raw bytes on their own message type;
-    // everything else is the small JSON control-message set handled above.
-    messageHandlerRef.current = (message) => {
-      if (message.type === 'state') {
-        if (message.payload instanceof Uint8Array) {
-          handleBinary(message.payload);
-        }
-      } else {
-        handleJsonMessage(message);
-      }
-    };
-
     // Leaving is not sent from here: the unmount cleanup below sends it for
     // every exit path (menu, hub, auth error, remount), so a match can never
     // be walked out of without detaching from its session.
@@ -434,15 +515,27 @@ export function PongBoard({
     });
     sceneRef.current = scene;
 
+    // 'state' snapshots arrive as raw bytes on their own message type;
+    // everything else is the small JSON control-message set handled above.
+    const unsubscribe = subscribe((message) => {
+      if (message.type === 'state') {
+        if (message.payload instanceof Uint8Array) {
+          handleBinary(message.payload);
+        }
+      } else {
+        handleJsonMessage(message);
+      }
+    });
+
     return () => {
       devlog('[pong-canvas] unmounting, leaving session');
+      unsubscribe();
       inputCleanup();
       scene.dispose();
       if (sceneRef.current === scene) sceneRef.current = null;
-      messageHandlerRef.current = () => {};
       sfx.dispose();
     };
-  }, [session]);
+  }, [resetKey]);
   // eslint-enable react-hooks/exhaustive-deps
 
   const soloChallenge =
@@ -578,7 +671,7 @@ export function PongBoard({
       <div className="relative mt-5 flex aspect-[5/3] w-full flex-none items-center justify-center overflow-hidden border border-marquinhos-border bg-marquinhos-bg sm:aspect-auto sm:flex-1">
         <canvas
           ref={canvasRef}
-          className="block !h-auto max-h-full max-w-full touch-none border border-marquinhos-border"
+          className="block h-auto w-auto max-h-full max-w-full touch-none border border-marquinhos-border"
         />
         {mode === 'multi' && lobby && !lobby.started && (
           <div className="absolute inset-0 flex items-center justify-center bg-marquinhos-bg/95 p-4">

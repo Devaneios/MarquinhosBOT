@@ -61,64 +61,28 @@ export interface PongMenuSettings {
 }
 
 export function usePongMenuSettings(): PongMenuSettings {
-  const [stored] = useState(loadStoredSettings);
-  const [difficulty, setDifficultyState] = useState<BotDifficulty>(
-    stored.difficulty,
-  );
-  const [winScore, setWinScoreState] = useState<WinScore>(stored.winScore);
-  const [sound, setSoundState] = useState(stored.sound);
-  const [ruleset, setRulesetState] = useState(stored.ruleset);
-  const [bestOf, setBestOfState] = useState(stored.bestOf);
-  const [ranked, setRankedState] = useState(stored.ranked);
+  const [settings, setSettings] = useState<StoredSettings>(loadStoredSettings);
 
-  const persist = (next: Partial<StoredSettings>) =>
-    saveStoredSettings({
-      difficulty,
-      winScore,
-      sound,
-      ruleset,
-      bestOf,
-      ranked,
-      ...next,
+  const update = (patch: Partial<StoredSettings>) => {
+    setSettings((prev) => {
+      const next = { ...prev, ...patch };
+      saveStoredSettings(next);
+      return next;
     });
-
-  const setDifficulty = (value: BotDifficulty) => {
-    setDifficultyState(value);
-    persist({ difficulty: value });
-  };
-  const setWinScore = (value: WinScore) => {
-    setWinScoreState(value);
-    persist({ winScore: value });
-  };
-  const setSound = (value: boolean) => {
-    setSoundState(value);
-    persist({ sound: value });
-  };
-  const setRuleset = (value: PongRulesetId) => {
-    setRulesetState(value);
-    persist({ ruleset: value });
-  };
-  const setBestOf = (value: BestOf) => {
-    setBestOfState(value);
-    persist({ bestOf: value });
-  };
-  const setRanked = (value: boolean) => {
-    setRankedState(value);
-    persist({ ranked: value });
   };
 
   return {
-    difficulty,
-    setDifficulty,
-    winScore,
-    setWinScore,
-    sound,
-    setSound,
-    ruleset,
-    setRuleset,
-    bestOf,
-    setBestOf,
-    ranked,
-    setRanked,
+    difficulty: settings.difficulty,
+    setDifficulty: (difficulty) => update({ difficulty }),
+    winScore: settings.winScore,
+    setWinScore: (winScore) => update({ winScore }),
+    sound: settings.sound,
+    setSound: (sound) => update({ sound }),
+    ruleset: settings.ruleset,
+    setRuleset: (ruleset) => update({ ruleset }),
+    bestOf: settings.bestOf,
+    setBestOf: (bestOf) => update({ bestOf }),
+    ranked: settings.ranked,
+    setRanked: (ranked) => update({ ranked }),
   };
 }

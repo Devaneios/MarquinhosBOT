@@ -124,6 +124,10 @@ export function ConnectFourCanvas({
         app.destroy({ removeView: false });
         return;
       }
+      const canvas = canvasRef.current!;
+      canvas.style.width = 'auto';
+      canvas.style.height = 'auto';
+      canvas.style.aspectRatio = `${BOARD_WIDTH} / ${BOARD_HEIGHT}`;
 
       const board = new Graphics();
       for (let row = 0; row < ROWS; row++) {
@@ -219,7 +223,7 @@ export function ConnectFourCanvas({
   return (
     <canvas
       ref={canvasRef}
-      className="block max-h-full max-w-full cursor-pointer border border-marquinhos-border"
+      className="block h-auto w-auto max-h-full max-w-full cursor-pointer border border-marquinhos-border"
     />
   );
 }

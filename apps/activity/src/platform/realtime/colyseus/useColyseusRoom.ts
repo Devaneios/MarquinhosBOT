@@ -11,6 +11,7 @@ import {
 } from 'react';
 import {
   connectToRoom,
+  sendGameSync,
   wireRoomLifecycle,
   type ActivityMessage,
   type ColyseusConnectionState,
@@ -160,9 +161,7 @@ export function useColyseusRoom(
         if (cancelled) return;
         roomRef.current = room;
         setConnection({ game, session, endpoint, state: 'connected' });
-        if (reused && game === 'blackjack') room.send('blackjack_sync');
-        if (reused && game === 'slots') room.send('slots_sync');
-        if (reused && game === 'wordle') room.send('wordle_sync');
+        if (reused) sendGameSync(room, game);
       })
       .catch((err) => {
         if (cancelled) return;

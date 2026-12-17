@@ -110,4 +110,18 @@ describe('SnakeRoomBoard input gating', () => {
       payload: { direction: 'up' },
     });
   });
+
+  it('clears held keys on window blur so the same direction can be pressed again', async () => {
+    const send = mock(() => {});
+    await renderRoomBoard(baseValue({ send, role: 'player' }));
+
+    pressArrowUp();
+    expect(send).toHaveBeenCalledTimes(1);
+
+    window.dispatchEvent(new Event('blur'));
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    pressArrowUp();
+
+    expect(send).toHaveBeenCalledTimes(3);
+  });
 });

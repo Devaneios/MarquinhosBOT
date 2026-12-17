@@ -1,4 +1,5 @@
 import { useGameStatus } from '@/games/shared/presence/useGameStatus';
+import { menuButtonPrimary } from '@/games/shared/shell/menu/menuButtons';
 import { useRoomConnectionContext } from '@/platform/realtime/colyseus/RoomConnectionContext';
 import {
   serverMessageSchema,
@@ -6,6 +7,7 @@ import {
 } from '@marquinhos/contracts/activity/games/connectFour';
 import { parseMessage } from '@marquinhos/contracts/activity/protocol';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ConnectFourCanvas } from '../rendering/ConnectFourCanvas';
 import {
   applyConnectFourMessage,
@@ -26,8 +28,9 @@ import { boardStatus } from '../session/presence';
 // message-derived local state for the interactive gate.
 export function ConnectFourRoomBoard() {
   const ctx = useRoomConnectionContext();
+  const { t } = useTranslation(['connect-four', 'common']);
   const [view, setView] = useState(initialConnectFourView);
-  const { mySide, state } = view;
+  const { mySide, state, restartStatus } = view;
 
   useEffect(() => {
     if (!ctx) return;
@@ -42,10 +45,26 @@ export function ConnectFourRoomBoard() {
     !!state && !state.winner && !state.isDraw && mySide === state.currentTurn;
   const role = ctx?.role ?? null;
   const interactive = isMyTurn && role !== 'spectator' && role !== 'queued';
+  const isMatchOver = Boolean(state?.winner || state?.isDraw);
+  const winnerLabel =
+    state?.winner === 'p1'
+      ? t('connect-four:player1')
+      : t('connect-four:player2');
 
   useGameStatus(boardStatus(view));
   return (
-    <div className="flex flex-1 items-center justify-center p-4">
+    <div className="flex flex-1 flex-col items-center justify-center gap-4 p-4">
+      {state && (
+        <div className="font-pixel text-sm text-marquinhos-accent">
+          {state.winner
+            ? t('connect-four:playerWins', { player: winnerLabel })
+            : state.isDraw
+              ? t('connect-four:draw')
+              : isMyTurn
+                ? t('connect-four:yourTurn')
+                : t('connect-four:opponentTurn')}
+        </div>
+      )}
       <ConnectFourCanvas
         state={state}
         interactive={interactive}
@@ -56,6 +75,22 @@ export function ConnectFourRoomBoard() {
           } satisfies ConnectFourClientMessage)
         }
       />
+      {isMatchOver && role === 'player' && (
+        <button
+          type="button"
+          className={menuButtonPrimary}
+          onClick={() =>
+            ctx?.send({ type: 'restart' } satisfies ConnectFourClientMessage)
+          }
+        >
+          {restartStatus
+            ? t('connect-four:rematchWithVotes', {
+                votes: restartStatus.votes,
+                required: restartStatus.required,
+              })
+            : t('connect-four:rematch')}
+        </button>
+      )}
     </div>
   );
 }

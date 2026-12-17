@@ -414,4 +414,48 @@ describe('RoomConnectionProvider message backlog', () => {
 
     expect(room.leave).toHaveBeenCalled();
   });
+
+  it('sends sync for the live switched game on reconnect rather than the initial game', async () => {
+    const room = fakeRoom();
+    mock.module('@colyseus/sdk', () => ({
+      Client: class {
+        joinOrCreate = async () => room;
+      },
+    }));
+    mock.module('@/platform/api/apiBase', () => ({
+      apiBase: () => 'http://fake.test/api',
+      apiUrl: (path: string) => `http://fake.test/api${path}`,
+      colyseusUrl: () => 'ws://fake.test',
+    }));
+
+    render(
+      <RoomConnectionProvider
+        roomId="ROOM14"
+        session={session}
+        game="tic-tac-toe"
+        queueEnabled={false}
+        identity={identity}
+      >
+        {null}
+      </RoomConnectionProvider>,
+    );
+
+    await waitFor(() => expect(room.onReconnect).toHaveBeenCalled());
+
+    act(() => {
+      room.emit('room_state', {
+        game: 'wordle',
+        hostUserId: identity.userId,
+        queueEnabled: false,
+        matchInProgress: false,
+        members: [{ userId: identity.userId, role: 'player' }],
+      });
+    });
+
+    act(() => {
+      room.emitReconnect();
+    });
+
+    expect(room.send).toHaveBeenCalledWith('wordle_sync');
+  });
 });

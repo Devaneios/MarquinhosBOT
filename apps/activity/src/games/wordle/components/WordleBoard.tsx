@@ -129,13 +129,16 @@ export function WordleBoard({
   const [subScreen, setSubScreen] = useState<
     'playing' | 'settings' | 'achievements' | 'album' | 'stats'
   >('playing');
-  const [detailId, setDetailId] = useState<string | null>(null);
   const [pendingDetailId, setPendingDetailId] = useState<string | null>(null);
   const [collectionDetailOpen, setCollectionDetailOpen] = useState(false);
   const achievementButton = useRef<HTMLButtonElement>(null);
   const restoreBoardFocus = useRef(false);
-  useAchievementBannersPaused(detailId !== null || collectionDetailOpen);
-  const requestDetail = useCallback((id: string) => setPendingDetailId(id), []);
+  const suspendInputRef = useRef<() => void>(() => {});
+  const requestDetail = useCallback((id: string) => {
+    suspendInputRef.current();
+    setPendingDetailId(id);
+    setSubScreen('playing');
+  }, []);
   const {
     achievementsEnabled,
     achievements,
@@ -165,10 +168,15 @@ export function WordleBoard({
     unlockedAchievements,
     wordLength,
   } = useWordleBoard(session, {
-    enabled: subScreen === 'playing' && detailId === null,
+    enabled: subScreen === 'playing' && pendingDetailId === null,
     enableSpaceKey: config.enableSpaceKey,
     enableArrowKeys: config.enableArrowKeys,
   });
+  const detailId = revealingRow === null ? pendingDetailId : null;
+  useEffect(() => {
+    suspendInputRef.current = suspendInput;
+  }, [suspendInput]);
+  useAchievementBannersPaused(detailId !== null || collectionDetailOpen);
   const screen = wordLength === null ? 'loading' : subScreen;
   useWordlePresence({
     screen: detailId || collectionDetailOpen ? 'detail' : screen,
@@ -184,14 +192,6 @@ export function WordleBoard({
   const publishedAchievements = useRef(new WeakSet<object>());
 
   useEffect(() => {
-    if (pendingDetailId === null || revealingRow !== null) return;
-    suspendInput();
-    setDetailId(pendingDetailId);
-    setPendingDetailId(null);
-    setSubScreen('playing');
-  }, [pendingDetailId, revealingRow, suspendInput]);
-
-  useEffect(() => {
     if (detailId === null && restoreBoardFocus.current) {
       restoreBoardFocus.current = false;
       achievementButton.current?.focus();
@@ -200,7 +200,7 @@ export function WordleBoard({
 
   function closeDetail() {
     restoreBoardFocus.current = true;
-    setDetailId(null);
+    setPendingDetailId(null);
   }
 
   useEffect(() => {
@@ -571,6 +571,7 @@ export function WordleBoard({
       {!showPostWinStats && <div className="pb-16 sm:hidden">{keyboard}</div>}
       {detailId !== null && (
         <WordleAchievementDetail
+          key={detailId}
           achievementId={detailId}
           achievements={achievements}
           onClose={closeDetail}

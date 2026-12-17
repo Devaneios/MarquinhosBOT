@@ -9,13 +9,20 @@ import { useSearchParams } from 'react-router-dom';
 import { RoomLobbyScreen, type RoomReadyInfo } from './screens/RoomLobbyScreen';
 import { RoomView } from './screens/RoomView';
 
-export function RoomRoute({ identity }: { identity: DiscordIdentity }) {
+export function RoomRoute({
+  identity,
+  onAuthInvalid,
+}: {
+  identity: DiscordIdentity;
+  onAuthInvalid?: () => void;
+}) {
   const navigateHome = useNavigateHome();
   const [searchParams] = useSearchParams();
   const [joined, setJoined] = useState<RoomReadyInfo | null>(null);
 
   if (!joined) {
     const createGame = searchParams.get('create');
+    const createRuleset = searchParams.get('ruleset') ?? undefined;
     return (
       <RoomLobbyScreen
         identity={identity}
@@ -24,7 +31,9 @@ export function RoomRoute({ identity }: { identity: DiscordIdentity }) {
             ? createGame
             : undefined
         }
+        preselectedRuleset={createRuleset}
         onRoomReady={setJoined}
+        onAuthInvalid={onAuthInvalid}
         onBack={() => navigateHome()}
       />
     );

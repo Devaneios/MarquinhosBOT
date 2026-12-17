@@ -143,6 +143,10 @@ export function BingoSpeedCanvas({
       }
       initialized = true;
 
+      contextCanvas = canvasRef.current!;
+      contextCanvas.style.width = 'auto';
+      contextCanvas.style.height = 'auto';
+      contextCanvas.style.aspectRatio = '1 / 1';
       onContextLost = (event: Event) => {
         event.preventDefault();
         app.ticker.stop();
@@ -150,7 +154,6 @@ export function BingoSpeedCanvas({
       onContextRestored = () => {
         app.ticker.start();
       };
-      contextCanvas = canvasRef.current!;
       contextCanvas.addEventListener('webglcontextlost', onContextLost, false);
       contextCanvas.addEventListener(
         'webglcontextrestored',
@@ -187,5 +190,10 @@ export function BingoSpeedCanvas({
     redrawRef.current?.();
   }, [card, drawnNumbers]);
 
-  return <canvas ref={canvasRef} className="block max-h-full max-w-full" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="block h-auto w-auto max-h-full max-w-full"
+    />
+  );
 }

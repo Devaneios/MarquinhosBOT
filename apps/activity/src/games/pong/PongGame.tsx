@@ -1,6 +1,13 @@
 import { ConnectingScreen, ErrorScreen } from '@/games/shared/shell';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { useNavigateHome } from '@/shared/motion/transitions';
+import type {
+  BestOf,
+  BotDifficulty,
+  GameMode,
+  PongRulesetId,
+  WinScore,
+} from '@marquinhos/contracts/activity/pong/types';
 import { useNavigate } from 'react-router-dom';
 import { PongBoard } from './components/PongBoard';
 import { PongMenus } from './components/PongMenus';
@@ -25,11 +32,27 @@ export function PongGame({
     navigate('/games/pong', { replace: true });
   }
 
+  function handleSelectMode(
+    mode: GameMode,
+    difficulty: BotDifficulty,
+    winScore: WinScore,
+    sound: boolean,
+    ruleset: PongRulesetId,
+    bestOf: BestOf,
+    ranked: boolean,
+  ) {
+    if (mode === 'multi') {
+      navigate(`/rooms?create=pong&ruleset=${encodeURIComponent(ruleset)}`);
+      return;
+    }
+    selectMode(mode, difficulty, winScore, sound, ruleset, bestOf, ranked);
+  }
+
   if (session.status === 'selecting-mode') {
     return (
       <PongMenus
         identity={identity}
-        onSelectMode={selectMode}
+        onSelectMode={handleSelectMode}
         onExitToHub={() => navigateHome()}
       />
     );

@@ -186,4 +186,121 @@ describe('RoomLobbyScreen', () => {
     );
     expect(screen.queryByText(/nenhuma sala/i)).toBeNull();
   });
+
+  it('calls onAuthInvalid when the room list returns 401', async () => {
+    mockDeps([]);
+    globalThis.fetch = Object.assign(
+      async () => new Response('', { status: 401 }),
+      { preconnect: originalFetch.preconnect },
+    );
+    const { RoomLobbyScreen } = await import(
+      `./RoomLobbyScreen.tsx?${Math.random()}`
+    );
+    const onAuthInvalid = mock(() => {});
+
+    render(
+      <RoomLobbyScreen
+        identity={identity}
+        onRoomReady={() => {}}
+        onAuthInvalid={onAuthInvalid}
+        onBack={() => {}}
+      />,
+    );
+
+    await waitFor(() => expect(onAuthInvalid).toHaveBeenCalledTimes(1));
+  });
+
+  it('sends the chosen cards ruleset on createRoom and forwards room ruleset on join', async () => {
+    const requests: { path: string; body: Record<string, unknown> }[] = [];
+    globalThis.fetch = Object.assign(
+      async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+        const url = input.toString();
+        const body =
+          typeof init?.body === 'string'
+            ? (JSON.parse(init.body) as Record<string, unknown>)
+            : {};
+        if (url.endsWith('/activities/rooms/list')) {
+          requests.push({ path: 'list', body });
+          return new Response(
+            JSON.stringify({
+              data: [
+                {
+                  instanceId: 'i1',
+                  roomId: 'CARDS1',
+                  game: 'cards',
+                  ruleset: 'truco-1v1',
+                  hostUserId: 'u2',
+                  playerCount: 1,
+                  spectatorCount: 0,
+                  queueDepth: 0,
+                  queueEnabled: false,
+                  mode: 'multi',
+                },
+              ],
+            }),
+            { status: 200 },
+          );
+        }
+        if (url.endsWith('/activities/rooms')) {
+          requests.push({ path: 'create', body });
+          return new Response(
+            JSON.stringify({
+              data: { roomId: 'CARDS2', token: 'tok-c', roomKey: 'key-c' },
+            }),
+            { status: 200 },
+          );
+        }
+        if (url.endsWith('/activities/ws-session')) {
+          requests.push({ path: 'ws-session', body });
+          return new Response(
+            JSON.stringify({ data: { token: 'tok-j', roomKey: 'key-j' } }),
+            { status: 200 },
+          );
+        }
+        return new Response('', { status: 404 });
+      },
+      { preconnect: originalFetch.preconnect },
+    );
+    mock.module('@/platform/discord/participants', () => ({
+      getParticipantDisplayNames: async () => ({}),
+    }));
+
+    const { RoomLobbyScreen } = await import(
+      `./RoomLobbyScreen.tsx?${Math.random()}`
+    );
+    const onRoomReady = mock(() => {});
+
+    render(
+      <RoomLobbyScreen
+        identity={identity}
+        preselectedGame="cards"
+        preselectedRuleset="truco-1v1"
+        onRoomReady={onRoomReady}
+        onBack={() => {}}
+      />,
+    );
+
+    await waitFor(() => expect(screen.getByText(/CARDS1/i)).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: /criar sala/i }));
+
+    await waitFor(() =>
+      expect(requests.find((r) => r.path === 'create')?.body).toMatchObject({
+        game: 'cards',
+        ruleset: 'truco-1v1',
+      }),
+    );
+
+    fireEvent.click(screen.getByText(/CARDS1/i));
+
+    await waitFor(() =>
+      expect(requests.find((r) => r.path === 'ws-session')?.body).toMatchObject(
+        {
+          game: 'cards',
+          mode: 'multi',
+          roomId: 'CARDS1',
+          ruleset: 'truco-1v1',
+        },
+      ),
+    );
+  });
 });

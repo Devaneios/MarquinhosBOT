@@ -5,6 +5,7 @@ import {
   GameHeader,
   GameMenu,
 } from '@/games/shared/shell';
+import { menuButtonPrimary } from '@/games/shared/shell/menu/menuButtons';
 import { colyseusUrl } from '@/platform/api/apiBase';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import type { ActivityMessage } from '@/platform/realtime/colyseus/connection';
@@ -175,6 +176,19 @@ export function TicTacToeGame({
             gameOver={isGameOver}
           />
         </div>
+        {isGameOver && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              className={menuButtonPrimary}
+              onClick={() =>
+                roomSend({ type: 'restart' } satisfies TicTacToeClientMessage)
+              }
+            >
+              {t('common:playAgain')}
+            </button>
+          </div>
+        )}
       </main>
     </div>
   );

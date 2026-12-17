@@ -71,6 +71,11 @@ async function renderBoard(
         });
       });
     },
+    deliver: async (message: { type: string; payload?: unknown }) => {
+      await act(async () => {
+        deliver?.(message);
+      });
+    },
   };
 }
 
@@ -115,5 +120,37 @@ describe('RpsRoomBoard pick gating', () => {
       type: 'pick',
       payload: { pick: 'rock' },
     });
+  });
+
+  it('renders round_result and match_end outcome using finalScore', async () => {
+    const { deliverInit, deliverRoundState, deliver } = await renderBoard(
+      baseValue({ role: 'player' }),
+    );
+    await deliverInit('player1');
+    await deliverRoundState();
+
+    await deliver({
+      type: 'round_result',
+      payload: {
+        round: 1,
+        p1Pick: 'rock',
+        p2Pick: 'scissors',
+        winner: 'player1',
+      },
+    });
+    expect(screen.getByText(/ganhou!/i)).toBeTruthy();
+
+    await deliver({
+      type: 'match_end',
+      payload: {
+        winner: 'player1',
+        history: [
+          { round: 1, p1Pick: 'rock', p2Pick: 'scissors', winner: 'player1' },
+          { round: 2, p1Pick: 'paper', p2Pick: 'rock', winner: 'player1' },
+        ],
+      },
+    });
+    expect(screen.getByText(/você venceu/i)).toBeTruthy();
+    expect(screen.getAllByText('2 - 0').length).toBeGreaterThan(0);
   });
 });

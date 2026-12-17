@@ -12,6 +12,10 @@ import {
 } from '@/games/shared/shell';
 import { colyseusUrl } from '@/platform/api/apiBase';
 import type { DiscordIdentity } from '@/platform/discord/auth';
+import type {
+  ActivityMessage,
+  ColyseusConnectionState,
+} from '@/platform/realtime/colyseus/connection';
 import { useColyseusRoom } from '@/platform/realtime/colyseus/useColyseusRoom';
 import { useNavigateHome } from '@/shared/motion/transitions';
 import {
@@ -22,6 +26,7 @@ import {
   type TableView,
 } from '@marquinhos/contracts/activity/games/cards';
 import type { RestartStatus } from '@marquinhos/contracts/activity/protocol';
+import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   moveLabel,
@@ -40,19 +45,26 @@ import { SeatShell } from './SeatShell';
 // The generic table: it renders whatever masked state the server pushes and
 // whichever moves the server says are legal. It knows no rules — everything
 // game-specific comes from `presentation`, keyed by ruleset id.
-function CardTableBoard({
-  session,
+export function CardTableView({
   ruleset,
+  connectionState,
+  send,
+  subscribe,
+  resetKey,
+  onBack,
 }: {
-  session: WsSession;
   ruleset: string;
+  connectionState: ColyseusConnectionState;
+  send: (message: ActivityMessage) => void;
+  subscribe: (onMessage: (message: ActivityMessage) => void) => () => void;
+  resetKey: unknown;
+  onBack: () => void;
 }) {
-  const navigateHome = useNavigateHome();
   const { t } = useTranslation(['cards', 'common']);
-  const presentation = presentationFor(ruleset, t);
   const {
     view,
     mySeatIndex,
+    ruleset: viewRuleset,
     rejection,
     selectedCardId,
     scoreboard,
@@ -64,13 +76,11 @@ function CardTableBoard({
     selectCard,
     requestRestart: markRestartRequested,
   } = useCardTableView();
+  const presentation = presentationFor(viewRuleset ?? ruleset, t);
 
-  const { send, connectionState } = useColyseusRoom(
-    'cards',
-    session,
-    colyseusUrl(),
-    onMessage,
-  );
+  useEffect(() => {
+    return subscribe(onMessage);
+  }, [subscribe, onMessage, resetKey]);
 
   function sendMove(move: string, args?: unknown) {
     send({
@@ -150,11 +160,7 @@ function CardTableBoard({
           <div className="flex flex-wrap items-center justify-end gap-2">
             {presentation.hud?.(view)}
           </div>
-          <button
-            type="button"
-            className={backChipClass}
-            onClick={() => navigateHome()}
-          >
+          <button type="button" className={backChipClass} onClick={onBack}>
             {t('common:back')}
           </button>
         </div>
@@ -318,10 +324,50 @@ function CardTableBoard({
           restartStatus={restartStatus}
           restartRequested={restartRequested}
           onRestart={requestRestart}
-          onBack={() => navigateHome()}
+          onBack={onBack}
         />
       )}
     </div>
+  );
+}
+
+function CardTableBoard({
+  session,
+  ruleset,
+}: {
+  session: WsSession;
+  ruleset: string;
+}) {
+  const navigateHome = useNavigateHome();
+  const listenersRef = useRef(new Set<(message: ActivityMessage) => void>());
+  const subscribe = useCallback(
+    (listener: (message: ActivityMessage) => void) => {
+      listenersRef.current.add(listener);
+      return () => {
+        listenersRef.current.delete(listener);
+      };
+    },
+    [],
+  );
+  const handleMessage = useCallback((message: ActivityMessage) => {
+    listenersRef.current.forEach((listener) => listener(message));
+  }, []);
+  const { send, connectionState } = useColyseusRoom(
+    'cards',
+    session,
+    colyseusUrl(),
+    handleMessage,
+  );
+
+  return (
+    <CardTableView
+      ruleset={ruleset}
+      connectionState={connectionState}
+      send={send}
+      subscribe={subscribe}
+      resetKey={session}
+      onBack={() => navigateHome()}
+    />
   );
 }
 

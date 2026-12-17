@@ -9,9 +9,11 @@ interface FakeGraphics {
 }
 
 let createdGraphics: FakeGraphics[];
+let tickerCallbacks: Array<() => void>;
 
 function installPixiMock() {
   createdGraphics = [];
+  tickerCallbacks = [];
   mock.module('pixi.js', () => {
     class Graphics implements FakeGraphics {
       handlers: Record<string, () => void> = {};
@@ -27,27 +29,34 @@ function installPixiMock() {
       on(event: string, cb: () => void) {
         this.handlers[event] = cb;
       }
+      destroy() {}
       constructor() {
         createdGraphics.push(this);
       }
     }
     class Application {
+      private children: FakeGraphics[] = [];
       stage = {
-        removeChildren: () => {},
-        addChild: () => {},
+        removeChildren: () => {
+          const removed = this.children;
+          this.children = [];
+          return removed;
+        },
+        addChild: (child: FakeGraphics) => {
+          this.children.push(child);
+        },
         position: { set: () => {} },
       };
-      // The real pixi ticker calls its registered fn every frame;
-      // TowerCanvas only ever renders through that callback (no
-      // synchronous initial render like some other games' canvases), so
-      // this fake invokes it once immediately to simulate a single frame.
       ticker = {
         start() {},
         stop() {},
         add(fn: () => void) {
+          tickerCallbacks.push(fn);
           fn();
         },
-        remove() {},
+        remove(fn: () => void) {
+          tickerCallbacks = tickerCallbacks.filter((cb) => cb !== fn);
+        },
       };
       async init() {}
       destroy() {}
@@ -125,5 +134,18 @@ describe('TowerCanvas pull gating', () => {
     eligible?.handlers.pointerdown?.();
 
     expect(onPull).toHaveBeenCalled();
+  });
+
+  it('does not reallocate Graphics objects across ticker frames when state is unchanged', async () => {
+    const onPull = mock((_l: number, _p: number) => {});
+    await renderCanvas({ role: 'player', onPull });
+    const initialCount = createdGraphics.length;
+    expect(initialCount).toBe(9);
+
+    for (let i = 0; i < 100; i++) {
+      for (const cb of tickerCallbacks) cb();
+    }
+
+    expect(createdGraphics.length).toBe(initialCount);
   });
 });

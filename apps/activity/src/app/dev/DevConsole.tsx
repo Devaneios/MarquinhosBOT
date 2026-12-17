@@ -139,14 +139,38 @@ export function DevConsole() {
       clear: console.clear,
     };
 
+    let disposed = false;
+    let pendingReset = false;
+    let pendingEntries: LogEntry[] = [];
+    let flushScheduled = false;
+
+    function flushLogs() {
+      flushScheduled = false;
+      if (disposed) return;
+      const shouldReset = pendingReset;
+      const batch = pendingEntries;
+      pendingReset = false;
+      pendingEntries = [];
+      setLogs((prev) =>
+        (shouldReset ? batch : [...prev, ...batch]).slice(-MAX_LOGS),
+      );
+    }
+
+    function scheduleFlush() {
+      if (flushScheduled) return;
+      flushScheduled = true;
+      queueMicrotask(flushLogs);
+    }
+
     function pushLog(kind: LogKind, args: unknown[]) {
-      const entry: LogEntry = { id: nextLogId++, kind, text: formatArgs(args) };
-      setLogs((prev) => [...prev, entry].slice(-MAX_LOGS));
+      pendingEntries.push({ id: nextLogId++, kind, text: formatArgs(args) });
+      scheduleFlush();
     }
 
     // Wrap each console method: call through to the native implementation
     // first (so the browser DevTools console keeps working untouched), then
-    // mirror the same call into this component's own log buffer.
+    // mirror the same call into this component's own log buffer via microtask
+    // so logging during render cannot trigger synchronous state updates.
     console.log = (...args: unknown[]) => {
       original.log(...args);
       pushLog('log', args);
@@ -165,11 +189,14 @@ export function DevConsole() {
     };
     console.clear = (...args: Parameters<typeof console.clear>) => {
       original.clear(...args);
-      setLogs([]);
+      pendingReset = true;
+      pendingEntries = [];
+      scheduleFlush();
     };
 
     // Restore the native console on unmount so no wrapper outlives this component.
     return () => {
+      disposed = true;
       console.log = original.log;
       console.info = original.info;
       console.warn = original.warn;

@@ -108,4 +108,48 @@ describe('ConnectFourRoomBoard interactivity', () => {
 
     expect(send).toHaveBeenCalledWith({ type: 'drop', payload: { col: 3 } });
   });
+
+  it('shows a Rematch button for seated players on match over and sends restart', async () => {
+    const send = mock(() => {});
+    let deliver:
+      ((message: { type: string; payload?: unknown }) => void) | null = null;
+    capturedProps.length = 0;
+    const { ConnectFourRoomBoard } = await import(
+      `./ConnectFourRoomBoard.tsx?${Math.random()}`
+    );
+    const { getByRole } = render(
+      <RoomConnectionContext.Provider
+        value={baseValue({
+          send,
+          role: 'player',
+          subscribe: (onMessage) => {
+            deliver = onMessage;
+            return () => {};
+          },
+        })}
+      >
+        <ConnectFourRoomBoard />
+      </RoomConnectionContext.Provider>,
+    );
+
+    await act(async () => {
+      deliver?.({
+        type: 'init',
+        payload: {
+          disc: 'p1',
+          state: {
+            grid: Array.from({ length: 6 }, () => Array(7).fill(null)),
+            currentTurn: 'p1',
+            winner: 'p1',
+            winningLine: null,
+            isDraw: false,
+          },
+        },
+      });
+    });
+
+    const rematchButton = getByRole('button');
+    rematchButton.click();
+    expect(send).toHaveBeenCalledWith({ type: 'restart' });
+  });
 });

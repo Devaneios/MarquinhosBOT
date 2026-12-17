@@ -82,6 +82,7 @@ export function WordChainGame({
     send({ type: 'word', payload: { word } } satisfies WordChainClientMessage);
     setInputValue('');
 
+    if (submitTimeoutRef.current) clearTimeout(submitTimeoutRef.current);
     submitTimeoutRef.current = setTimeout(() => {
       setView((current) => ({
         ...current,

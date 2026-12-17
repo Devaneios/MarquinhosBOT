@@ -189,7 +189,9 @@ export function CheckersCanvas({
     function redraw() {
       const layer = boardLayerRef.current;
       if (!layer) return;
-      layer.removeChildren();
+      for (const child of layer.removeChildren() ?? []) {
+        child.destroy();
+      }
 
       const currentState = stateRef.current;
       const current = selectedRef.current;
@@ -280,7 +282,7 @@ export function CheckersCanvas({
     <div className="notch-8 border border-marquinhos-border bg-marquinhos-panel p-3 shadow-[0_20px_40px_rgba(0,0,0,0.28)]">
       <canvas
         ref={canvasRef}
-        style={{ width: BOARD_SIZE, height: BOARD_SIZE, display: 'block' }}
+        className="block aspect-square h-auto w-full max-w-[480px]"
       />
     </div>
   );

@@ -16,14 +16,14 @@ export function CardModeSelect() {
           labelKey: 'modeTrucoLabel',
           labelNs: 'cards',
           descriptionKey: 'modeTrucoDescription',
-          onSelect: () => navigate('/games/cards/truco'),
+          onSelect: () => navigate('/rooms?create=cards&ruleset=truco'),
         },
         {
           key: 'truco-1v1',
           labelKey: 'modeTruco1v1Label',
           labelNs: 'cards',
           descriptionKey: 'modeTruco1v1Description',
-          onSelect: () => navigate('/games/cards/truco-1v1'),
+          onSelect: () => navigate('/rooms?create=cards&ruleset=truco-1v1'),
         },
       ]}
     />

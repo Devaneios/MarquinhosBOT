@@ -7,6 +7,7 @@ import {
 const initialState: CardTableViewState = {
   view: null,
   mySeatIndex: null,
+  ruleset: null,
   rejection: null,
   selectedCardId: null,
   scoreboard: null,
@@ -72,5 +73,36 @@ describe('reduceCardTableView', () => {
 
     expect(next.rejection).toBeNull();
     expect(next.timedOut).toBeNull();
+  });
+
+  it('clears match-over overlay state when a fresh state arrives on rematch', () => {
+    const ended = reduceCardTableView(initialState, {
+      type: 'server-message',
+      message: {
+        type: 'match_over',
+        payload: {
+          scoreboard: [{ userId: 'p1', position: 1, points: 12 }],
+        },
+      },
+    });
+    const voted = reduceCardTableView(
+      reduceCardTableView(ended, { type: 'request-restart' }),
+      {
+        type: 'server-message',
+        message: {
+          type: 'restart_status',
+          payload: { votes: 1, required: 2 },
+        },
+      },
+    );
+
+    const restarted = reduceCardTableView(voted, {
+      type: 'server-message',
+      message: { type: 'state', payload: tableView },
+    });
+
+    expect(restarted.scoreboard).toBeNull();
+    expect(restarted.restartStatus).toBeNull();
+    expect(restarted.restartRequested).toBe(false);
   });
 });

@@ -1,10 +1,25 @@
 import { GAME_REGISTRY } from '@/games/registry';
 import type { DiscordIdentity } from '@/platform/discord/auth';
 import { devlog } from '@/shared/logging/devlog';
+import type { GameId } from '@marquinhos/contracts/activity/gameId';
 import { useEffect, useState } from 'react';
 import { fetchDeepLinkIntent } from './deepLinkIntent';
 
 const DEEP_LINK_TIMEOUT_MS = 3_000;
+const claimedIntents = new WeakMap<
+  DiscordIdentity,
+  Promise<{ game: GameId | null }>
+>();
+
+function getOrFetchDeepLinkIntent(
+  identity: DiscordIdentity,
+): Promise<{ game: GameId | null }> {
+  const existing = claimedIntents.get(identity);
+  if (existing) return existing;
+  const promise = fetchDeepLinkIntent(identity);
+  claimedIntents.set(identity, promise);
+  return promise;
+}
 
 // Runs once per auth attempt, right after Discord auth resolves: asks the
 // API whether the bot recorded a deep-link intent (e.g. the "Jogar na
@@ -36,7 +51,7 @@ export function useDeepLinkIntent(
       settle('/');
     }, DEEP_LINK_TIMEOUT_MS);
 
-    fetchDeepLinkIntent(identity)
+    getOrFetchDeepLinkIntent(identity)
       .then(({ game }) => {
         if (
           !game ||
