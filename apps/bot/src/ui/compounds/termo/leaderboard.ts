@@ -4,7 +4,7 @@ import { Box, Column, Image, Row, Style, Text } from '@meonode/canvas';
 import { readFileSync } from 'fs';
 import { defaultTheme, type Theme } from '../../theme';
 import type { CanvasNode } from '../../types';
-import { christmasTheme } from './christmas';
+import { christmasTheme, christmasTrim } from './christmas';
 
 export type LeaderboardPeriod = 'daily' | 'weekly' | 'monthly' | 'all-time';
 
@@ -42,9 +42,9 @@ function termoSprite(name: string) {
   ).toString('base64')}`;
 }
 const crown = termoSprite('crown');
-const christmasCrown = `data:image/svg+xml;base64,${Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48">
-    <image x="4" y="10" width="40" height="27" transform="rotate(40 24 24)" xlink:href="${termoSprite('christmas-crown')}"/>
+const christmasHat = `data:image/svg+xml;base64,${Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="72" height="72">
+    <image x="0" y="12" width="72" height="48" transform="rotate(29 36 36)" xlink:href="${termoSprite('christmas-hat')}"/>
   </svg>`,
 ).toString('base64')}`;
 const STREAK_COLOR = '#FFA94D';
@@ -52,9 +52,33 @@ const RETRO_PURPLE = '#C77DFF';
 const RETRO_FONT = 'Press Start 2P';
 
 const PODIUM_STYLES = [
-  { name: 'gold', metal: '#F6D365', frameSize: 72, height: 72, rankSize: 23 },
-  { name: 'silver', metal: '#DADFE8', frameSize: 60, height: 52, rankSize: 18 },
-  { name: 'bronze', metal: '#E69A63', frameSize: 60, height: 40, rankSize: 16 },
+  {
+    name: 'gold',
+    metal: '#F6D365',
+    frameSize: 72,
+    giftLid: 29,
+    giftHeight: 77,
+    height: 72,
+    rankSize: 23,
+  },
+  {
+    name: 'silver',
+    metal: '#DADFE8',
+    frameSize: 60,
+    giftLid: 29,
+    giftHeight: 67,
+    height: 52,
+    rankSize: 18,
+  },
+  {
+    name: 'bronze',
+    metal: '#E69A63',
+    frameSize: 60,
+    giftLid: 25,
+    giftHeight: 50,
+    height: 40,
+    rankSize: 16,
+  },
 ].map((style) => ({
   ...style,
   frame: termoSprite(`${style.name}-frame`),
@@ -186,13 +210,13 @@ function podiumAvatar(
     children.push(
       Box({
         positionType: Style.PositionType.Absolute,
-        position: festive ? { Top: -25, Right: -23 } : { Top: -22, Left: -21 },
+        position: festive ? { Top: -39, Right: -39 } : { Top: -22, Left: -21 },
         zIndex: 1,
         children: [
           Image({
-            src: festive ? christmasCrown : crown,
-            width: festive ? 48 : 40,
-            height: festive ? 48 : 40,
+            src: festive ? christmasHat : crown,
+            width: festive ? 72 : 40,
+            height: festive ? 72 : 40,
           }),
         ],
       }),
@@ -216,17 +240,26 @@ function retroDivider(): CanvasNode {
   });
 }
 
-function retroHeader(period: LeaderboardPeriod, theme: Theme): CanvasNode {
+function retroHeader(
+  period: LeaderboardPeriod,
+  theme: Theme,
+  appearance: WordleTheme,
+): CanvasNode {
   return Column({
     width: '100%',
     gap: theme.spacing.sm,
     children: [
       Row({
+        padding: { Horizontal: appearance === 'christmas' ? 28 : 0 },
         width: '100%',
         justifyContent: Style.Justify.SpaceBetween,
         alignItems: Style.Align.Center,
         children: [
-          pixelText('> TERMINHOS', 16, theme.colors.accent),
+          pixelText(
+            appearance === 'christmas' ? 'TERMINHOS' : '> TERMINHOS',
+            16,
+            theme.colors.accent,
+          ),
           Box({
             border: 1,
             borderColor: hexToRgba(RETRO_PURPLE, 0.6),
@@ -339,8 +372,37 @@ function listRow(entry: Entry, theme: Theme): CanvasNode {
   });
 }
 
-function streakBanner(streak: number, theme: Theme): CanvasNode {
+function streakBanner(
+  streak: number,
+  theme: Theme,
+  appearance: WordleTheme,
+): CanvasNode {
   const daysText = streak === 1 ? 'DIA' : 'DIAS';
+
+  if (appearance === 'christmas') {
+    return Row({
+      width: '100%',
+      backgroundColor: '#193837',
+      border: 1,
+      borderColor: '#427365',
+      borderRadius: 4,
+      padding: { Horizontal: theme.spacing.md, Vertical: theme.spacing.sm },
+      justifyContent: Style.Justify.SpaceBetween,
+      alignItems: Style.Align.Center,
+      children: [
+        pixelText('STREAK DO SERVIDOR', 10, '#ABE4BC'),
+        Row({
+          alignItems: Style.Align.Center,
+          gap: theme.spacing.sm,
+          children: [
+            streakFlame(20),
+            pixelText(String(streak), 16, theme.colors.accent),
+            pixelText(daysText, 9, theme.colors.textPrimary),
+          ],
+        }),
+      ],
+    });
+  }
 
   return Row({
     width: '100%',
@@ -455,14 +517,18 @@ function podiumColumn(
 ): CanvasNode {
   const streak = isDailyEntry(entry) ? entry.streak : undefined;
   const streakWidth = streak ? 22 + String(streak).length * 9 : 0;
-  const { metal, height, platform, rankSize, name } = PODIUM_STYLES[position];
-  const platformImage =
-    appearance === 'christmas' ? termoSprite(`christmas-${name}`) : platform;
+  const style = PODIUM_STYLES[position];
+  const { metal, platform, rankSize, name } = style;
+  const festive = appearance === 'christmas';
+  const height = festive ? style.giftHeight : style.height;
+  const lid = festive ? style.giftLid : 12;
+  const base = festive ? 2 : 6;
+  const platformImage = festive ? termoSprite(`christmas-${name}`) : platform;
   return Column({
     width: PODIUM_WIDTH,
-    margin: { Horizontal: -4 },
+    margin: { Horizontal: festive ? 0 : -4 },
     alignItems: Style.Align.Center,
-    gap: theme.spacing.xs,
+    gap: festive ? 6 : theme.spacing.xs,
     children: [
       podiumAvatar(entry, position, theme, appearance),
       Row({
@@ -489,9 +555,9 @@ function podiumColumn(
           Image({ src: platformImage, width: PODIUM_WIDTH, height }),
           Box({
             positionType: Style.PositionType.Absolute,
-            position: { Top: 12, Left: 0 },
+            position: { Top: lid, Left: 0 },
             width: PODIUM_WIDTH,
-            height: height - 18,
+            height: height - lid - base,
             alignItems: Style.Align.Center,
             justifyContent: Style.Justify.Center,
             children: [
@@ -523,7 +589,7 @@ function podium(
   return Row({
     width: '100%',
     justifyContent: Style.Justify.Center,
-    padding: { Top: 24 },
+    padding: { Top: appearance === 'christmas' ? 33 : 24 },
     alignItems: Style.Align.FlexEnd,
     children: [1, 0, 2].flatMap((i) =>
       entries[i] ? [podiumColumn(entries[i], i, theme, appearance)] : [],
@@ -568,10 +634,10 @@ export function termoLeaderboardCard(
 
   const headerChildren: CanvasNode[] = [];
 
-  headerChildren.push(retroHeader(period, theme));
+  headerChildren.push(retroHeader(period, theme, appearance));
 
   if (groupStreak > 0) {
-    headerChildren.push(streakBanner(groupStreak, theme));
+    headerChildren.push(streakBanner(groupStreak, theme, appearance));
   }
 
   if (showPodium) {
@@ -644,30 +710,7 @@ export function termoLeaderboardCard(
   }
   cardContent.push(footer(theme));
   if (appearance === 'christmas') {
-    cardContent.push(
-      Box({
-        positionType: Style.PositionType.Absolute,
-        position: { Top: 0, Left: 0, Right: 0 },
-        children: [
-          Row({
-            width: '100%',
-            justifyContent: Style.Justify.SpaceBetween,
-            children: [
-              Image({
-                src: termoSprite('christmas-bough-left'),
-                width: 40,
-                height: 40,
-              }),
-              Image({
-                src: termoSprite('christmas-bough-right'),
-                width: 40,
-                height: 40,
-              }),
-            ],
-          }),
-        ],
-      }),
-    );
+    cardContent.push(christmasTrim(480));
   }
 
   return Column({
@@ -678,7 +721,10 @@ export function termoLeaderboardCard(
     borderColor:
       appearance === 'christmas' ? '#675373' : hexToRgba(RETRO_PURPLE, 0.35),
     boxShadow: { offsetX: 5, offsetY: 5, blur: 0, color: 'rgba(0,0,0,0.55)' },
-    padding: theme.spacing.lg,
+    padding:
+      appearance === 'christmas'
+        ? { Top: 40, Horizontal: theme.spacing.lg, Bottom: theme.spacing.lg }
+        : theme.spacing.lg,
     gap: theme.spacing.lg,
     children: cardContent,
   });

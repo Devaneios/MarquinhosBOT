@@ -2,6 +2,7 @@ import type { GuessRow, WordleTheme } from '@marquinhos/contracts/wordle';
 import sharp from 'sharp';
 import {
   buildCrosswordLayout,
+  resultSummaryPanel,
   termoAchievementDetailCard,
   termoAchievementsCard,
   termoCrosswordCard,
@@ -20,6 +21,8 @@ import {
   christmasGameCard,
   christmasTheme,
 } from '../compounds/termo/christmas';
+import { crosswordGrid } from '../compounds/termo/crossword-grid';
+import { wordPreview } from '../compounds/termo/stats';
 import { render } from '../render';
 import { defaultTheme, type Theme } from '../theme';
 
@@ -57,7 +60,9 @@ export async function buildResultImage(
     ? christmasTheme(options?.theme ?? defaultTheme)
     : (options?.theme ?? defaultTheme);
   const width = (32 + 4) * guesses[0].feedback.length + 24;
-  const card = termoResultCard(guesses, theme);
+  const card = christmas
+    ? resultSummaryPanel(guesses, theme)
+    : termoResultCard(guesses, theme);
   return render([christmas ? christmasGameCard(card, width) : card], {
     width,
     workerMode: false,
@@ -88,7 +93,9 @@ export async function buildCrosswordImage(
   const layout = buildCrosswordLayout(answerWord, guesses);
   const cols = layout.maxCol - layout.minCol + 1;
   const width = cols * 32 + (cols - 1) * 4 + 24;
-  const card = termoCrosswordCard(layout, theme);
+  const card = christmas
+    ? crosswordGrid(layout, theme)
+    : termoCrosswordCard(layout, theme);
   return render([christmas ? christmasGameCard(card, width) : card], { width });
 }
 
@@ -102,7 +109,9 @@ export async function buildWordHiddenPreviewImage(
     ? christmasTheme(options?.theme ?? defaultTheme)
     : (options?.theme ?? defaultTheme);
   const width = (32 + 4) * wordLength + 24;
-  const card = wordPreviewCard(' '.repeat(wordLength), theme);
+  const card = christmas
+    ? wordPreview(' '.repeat(wordLength), wordLength, true, theme)
+    : wordPreviewCard(' '.repeat(wordLength), theme);
   return render([christmas ? christmasGameCard(card, width) : card], { width });
 }
 

@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 
-// Usage: bun apps/bot/scripts/prepare-termo-christmas.ts <directory with image-1.png ... image-9.png>
+// Usage: bun apps/bot/scripts/prepare-termo-christmas.ts <directory with image-1.png ... image-9.png and optional gifts.png>
 const source = process.argv[2];
 if (!source) throw new Error('Informe o diretório das nove imagens.');
 const root = resolve(import.meta.dir, '../../..');
@@ -47,44 +47,24 @@ for (const [name, n, rect, width, height] of pieces) {
     await writeFile(resolve(bot, `termo-christmas-${name}.png`), data);
   }
 }
-for (const [i, metal] of ['silver', 'gold', 'bronze'].entries()) {
-  const left = 112 + i * 640;
-  // Keep the snow and foot fixed. Only the plain center changes height.
-  const height = [52, 72, 40][i];
-  const scale = 3;
-  const cap = await sprite(
-    7,
-    { left, top: 512, width: 544, height: 128 },
-    144 * scale,
-    12 * scale,
-  );
-  const panel = await sprite(
-    7,
-    { left: left + 16, top: 974, width: 512, height: 130 },
-    136 * scale,
-    (height - 18) * scale,
-  );
-  const base = await sprite(
-    7,
-    { left, top: 1472, width: 544, height: 64 },
-    144 * scale,
-    6 * scale,
-  );
-  await sharp({
-    create: {
-      width: 144 * scale,
-      height: height * scale,
-      channels: 4,
-      background: '#00000000',
-    },
-  })
-    .composite([
-      { input: cap, top: 0, left: 0 },
-      { input: panel, top: 12 * scale, left: 4 * scale },
-      { input: base, top: (height - 6) * scale, left: 0 },
-    ])
+// Optional gifts.png contains the three presents on a 100 × 150 pixel grid.
+// Sample the center of each source pixel before scaling to the podium width.
+const gifts = resolve(source, 'gifts.png');
+if (await Bun.file(gifts).exists()) {
+  const sheet = await sharp(gifts)
+    .resize(100, 150, { kernel: 'nearest' })
     .png()
-    .toFile(resolve(bot, `termo-christmas-${metal}.png`));
+    .toBuffer();
+  for (const [metal, top, height] of [
+    ['gold', 8, 45],
+    ['silver', 61, 39],
+    ['bronze', 111, 29],
+  ] as const) {
+    await sharp(sheet)
+      .extract({ left: 8, top, width: 84, height })
+      .resize(144, undefined, { kernel: 'nearest' })
+      .toFile(resolve(bot, `termo-christmas-${metal}.png`));
+  }
 }
 
 // Optional original crown and avatar frames from the earlier set.

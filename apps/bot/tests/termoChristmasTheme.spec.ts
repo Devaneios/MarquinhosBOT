@@ -32,6 +32,34 @@ describe('Terminhos leaderboard appearance', () => {
     expect((await sharp(image).metadata()).width).toBe(480);
   });
 
+  it('keeps the first and last result rows clear of the Christmas frame', async () => {
+    const rows = Array.from({ length: 6 }, () => ({
+      guess: 'noite',
+      feedback: ['correct', 'present', 'absent', 'absent', 'correct'] as (
+        'correct' | 'present' | 'absent'
+      )[],
+    }));
+    const standard = await buildResultImage(rows);
+    const festive = await buildResultImage(rows, { appearance: 'christmas' });
+    async function edgeTiles(image: Buffer, bottom: number) {
+      const { height } = await sharp(image).metadata();
+      const top = height - bottom - (6 * 36 - 4);
+      // Compare opaque tile interiors, excluding rounded corners and gaps.
+      return Promise.all(
+        [top, top + 5 * 36].flatMap((y) =>
+          [14, 14 + 4 * 36].map((x) =>
+            sharp(image)
+              .extract({ left: x + 1, top: y + 5, width: 30, height: 22 })
+              .removeAlpha()
+              .raw()
+              .toBuffer(),
+          ),
+        ),
+      );
+    }
+    expect(await edgeTiles(festive, 16)).toEqual(await edgeTiles(standard, 17));
+  });
+
   it('applies the appearance to game images while retaining their widths', async () => {
     const guesses = [
       {
