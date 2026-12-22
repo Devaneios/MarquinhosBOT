@@ -13,6 +13,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
     "preview": "vite preview",
+    "build:preview": "bun achievement-art/render.ts build && VITE_DISCORD_CLIENT_ID=123456789012345678 VITE_API_ORIGIN=https://preview.invalid vite build --mode pr-preview && mv dist-preview/preview.html dist-preview/index.html",
     "bundle": "vite build"
   },
   "dependencies": {

@@ -1,0 +1,58 @@
+name: Maintenance
+on:
+  schedule:
+    - cron: '32 7 * * *'
+    - cron: '12 8 1 * *'
+  workflow_dispatch:
+    inputs:
+      restore:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    if: github.repository == 'Devaneios/MarquinhosBOT' && github.ref_name == 'main' && vars.MAINTENANCE_ENABLED == 'true'
+    runs-on: hostinger-runner
+    timeout-minutes: 40
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - env:
+          BACKUP_DIR: ${{ vars.BACKUP_DIR }}
+          MODE: ${{ (github.event.schedule == '12 8 1 * *' || inputs.restore) && 'restore' || 'check' }}
+        run: |
+          test "$(cat /etc/marquinhos-target)" = main
+          bash deploy/verify-backup.sh "$MODE"
+  images:
+    if: github.repository == 'Devaneios/MarquinhosBOT' && github.ref_name == 'main' && vars.MAINTENANCE_ENABLED == 'true' && github.event.schedule != '12 8 1 * *'
+    runs-on: hostinger-runner
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [api, bot, gateway, sandbox]
+    steps:
+      - id: image
+        env:
+          SERVICE: ${{ matrix.service }}
+        run: |
+          set -euo pipefail
+          test "$(cat /etc/marquinhos-target)" = main
+          if [[ $SERVICE == sandbox ]]; then
+            image=$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' marquinhos-api | sed -n 's/^SANDBOX_IMAGE=//p')
+          else
+            image=$(docker inspect -f '{{.Config.Image}}' "marquinhos-$SERVICE")
+          fi
+          [[ $image == marquinhos-* ]]
+          echo "ref=$image" >> "$GITHUB_OUTPUT"
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ steps.image.outputs.ref }}
+          exit-code: '1'
+          severity: CRITICAL

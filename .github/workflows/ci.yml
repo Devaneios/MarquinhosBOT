@@ -4,24 +4,41 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.event_name == 'push' && 'production' || github.run_id }}
+  queue: max
 
 jobs:
   verify:
+    if: github.repository == 'Devaneios/MarquinhosBOT' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/checks.yml
     with:
-      publish_pages: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      publish_pages: ${{ github.event_name == 'push' }}
+
+  gate:
+    name: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'External PR ignored' || 'Ready to merge' }}
+    needs: verify
+    if: always() && github.repository == 'Devaneios/MarquinhosBOT' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.verify.result }}" = success
+
+  production:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PRODUCTION_ENABLED == 'true'
+    needs: gate
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
 
   pages:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: verify
+    if: github.event_name == 'push'
+    needs: gate
     concurrency: github-pages
     runs-on: ubuntu-latest
     permissions:

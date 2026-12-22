@@ -1,0 +1,8 @@
+server {
+    listen 127.0.0.1:5180;
+    server_name ~^pr-(?<number>[1-9][0-9]*)\.preview\.example\.org$;
+    root /srv/marquinhos-previews/pr-$number;
+    add_header Content-Security-Policy "default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" always;
+    add_header Cache-Control "no-store" always;
+    location / { try_files $uri $uri/ =404; }
+}

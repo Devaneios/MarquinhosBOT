@@ -1,0 +1,84 @@
+name: Manage Activity previews
+on:
+  workflow_run:
+    workflows: [Activity preview]
+    types: [completed]
+  pull_request_target:
+    types: [closed]
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+jobs:
+  site:
+    if: >-
+      github.repository == 'Devaneios/MarquinhosBOT' && vars.PREVIEW_ENABLED == 'true' &&
+      ((github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.pull_requests[0].number != null && github.event.workflow_run.conclusion != 'cancelled') ||
+       (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.ref_name == 'main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')))
+    runs-on: devaneios-runner
+    concurrency:
+      group: preview-sites
+      queue: max
+    timeout-minutes: 10
+    outputs:
+      report: ${{ steps.publish.outputs.report }}
+    steps:
+      # Only the trusted main script runs here. The artifact is served as static files.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          name: static-preview
+          path: static-preview
+      - id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number || github.event.workflow_run.pull_requests[0].number }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          DOMAIN: ${{ vars.PREVIEW_DOMAIN }}
+        run: bash .github/scripts/sites.sh
+
+  comment:
+    needs: site
+    if: always() && github.repository == 'Devaneios/MarquinhosBOT' && github.event_name == 'workflow_run' && (needs.site.result == 'failure' || needs.site.outputs.report == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN: ${{ github.event.workflow_run.html_url }}
+          DOMAIN: ${{ vars.PREVIEW_DOMAIN }}
+          STATUS: ${{ needs.site.result }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          current=$(gh api "$api/pulls/$PR" --jq 'select(.state=="open") | .head.sha')
+          [[ $current == "$SHA" ]] || exit 0
+          body="<!-- activity-preview --> Preview da Activity ($SHA) "
+          if [[ $STATUS == success ]]; then
+            body+="https://pr-$PR.$DOMAIN"
+          else
+            body+="falhou. [Reexecutar a build]($RUN)."
+          fi
+          id=$(gh api --paginate "$api/issues/$PR/comments" --jq '.[] | select(.user.login=="github-actions[bot]" and (.body|startswith("<!-- activity-preview -->"))) | .id' | head -1)
+          if [[ -n $id ]]; then
+            gh api -X PATCH "$api/issues/comments/$id" -f body="$body" --silent
+          else
+            gh api "$api/issues/$PR/comments" -f body="$body" --silent
+          fi

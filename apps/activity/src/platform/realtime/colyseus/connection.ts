@@ -46,6 +46,11 @@ export function connectToRoom(
   endpoint: string,
   onMessage: (message: ActivityMessage) => void,
 ): Promise<Room> {
+  if (import.meta.env.MODE === 'pr-preview') {
+    return import('./previewRoom').then(({ previewRoom }) =>
+      previewRoom(game, onMessage),
+    );
+  }
   const client = new Client(endpoint);
   return client
     .joinOrCreate('match', {

@@ -182,3 +182,4 @@ apps/docs/public/openapi.json
 apps/docs/public/asyncapi.json
 apps/docs/public/favicon.svg
 apps/docs/src/content/docs/reference/typescript/
+/apps/activity/dist-preview/

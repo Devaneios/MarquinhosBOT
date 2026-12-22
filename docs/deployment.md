@@ -11,7 +11,31 @@ midnight-summary behavior and the bot's fixed `America/Recife` schedule.
 
 ## GitHub Environments
 
-Create `development` and `production` environments. The deploy workflow maps pushes to `develop` to development and `v*` tags to production, including tags on maintenance branches. Pushes to `main` only run CI; release with `git tag v1.2.3 && git push origin v1.2.3`.
+Use **development** for `develop` only and **production** for `main` only. Configure custom deployment branch policies without tag patterns. Keep secrets and Discord applications separate. Use a dedicated **operations** environment restricted to `main` for the private `DISCORD_OPS_WEBHOOK` secret.
+
+## Activation order
+
+All repository variables below default to disabled when absent. Set them to the literal string `true` individually after checking each prerequisite. Never copy production keys into development.
+
+1. Install the runners below. Verify their actual hosts before assigning labels. On each machine install a root-owned `/etc/marquinhos-target` containing one line, `develop` or `main`. Runner accounts need persistent home directories and exclusive use of their environment. Only trusted maintainers should be allowed to change workflows or push to development.
+2. Check an internal PR against `main`. Require the GitHub Actions check **Ready to merge** with the branch up to date. Require a PR with zero mandatory approvals, no bypass, no deletion and no force push. Keep GitHub approval for all external contributors and never approve fork runs. The project skips fork PRs and gives the skipped job a different name. Repository owners cannot prevent someone from changing workflows on their own copy.
+3. Activate `DEVELOPMENT_ENABLED` after setting the development environment values. Bring the new workflows into `develop` before testing. A push starts deployment independently of lint, tests and Trivy. Only one pending deployment survives while a rollout runs. The **Deploy** manual action on `develop` supports a full redeploy or **reset-development** with confirmation `RESET-DEVELOPMENT`. Reset stops the writers, takes a verified dump, recreates only the dev PostgreSQL database, clears the dedicated Redis instance and seeds the Wordle receipt and a sample balance. It does not wipe the API volume. Do not mount legacy SQLite data on this host.
+4. Configure previews and maintenance below. Rehearse build failure, migration and rollback on dev. Before switching production restrict production credentials to `main` so older tag workflows cannot publish. Activate `PRODUCTION_ENABLED` for the first reviewed release. A push from a merged PR runs CI and production deployment in one workflow on the same commit. Tags, schedules and manual CI runs cannot release. To retry a failed production deployment rerun the original main push workflow after resolving the failure. Do not merge the workflow cutover until the host is ready.
+5. Set `ALERTS_ENABLED` after configuring the operations webhook. Failures and recoveries for main CI, dev deployment, nightly jobs and maintenance go to Discord. Actions retains the diagnostic links. Test by failing an isolated run, fixing it and checking both notifications.
+
+## Preview hosting
+
+Set `PREVIEW_DOMAIN` to a dedicated hostname without scheme or path. Point wildcard DNS and HTTPS at the dev host. Adapt `deploy/nginx/previews.conf.example` to the hostname and connect the tunnel to loopback port 5180. Use an isolated domain without shared application cookies. Give the dev runner write access to `/srv/marquinhos-previews` and nginx read access. Install gh, curl and GNU coreutils. Set `PREVIEW_ENABLED` once routing works.
+
+Internal PRs build static assets on hosted runners. The publisher on the default branch serves them at `https://pr-N.PREVIEW_DOMAIN`, validates the response and updates a single PR comment. Rerun **Activity preview** after a hosting failure. Publishing is advisory. Closing a PR removes its site and the daily job reconciles orphans. The preview uses simulated Discord identity, local HTTP fixtures and in-memory room messages. Test keyboard input and game navigation, not real matchmaking, scores or account persistence. Run `pnpm --dir apps/activity build:preview` and `bash .github/scripts/smoke-preview.sh` with Chrome installed to check the build.
+
+## Scheduled checks
+
+The full suite runs at 06:17 UTC and on shared changes. API changes exercise a disposable PostgreSQL upgrade, idempotence and the previous version's migration bootstrap. The schema guard rejects removed or retyped columns. Review semantic compatibility and data transformations separately. Activity changes exercise Chrome. Infrastructure changes validate Actions and Compose. Existing tests, formatting, lint, types, bundles and documentation stay mandatory.
+
+Set `MAINTENANCE_ENABLED` only after checking the backup timer on the production host. Keep one daily invocation of `deploy/backup.sh` before 07:32 UTC. The workflow checks the newest dump (maximum age 26 hours) and scans the running application images and sandbox for critical vulnerabilities. At 08:12 UTC on the first of each month it restores the dump into a disposable PostgreSQL 17 container without networking, checks a read and removes the container. Reserve disk space for a full copy. Dispatch **Maintenance** with restore selected to rehearse. Dumps never leave the host through Actions.
+
+## Environment configuration
 
 Add these secrets to each environment:
 
@@ -37,7 +61,7 @@ Add the required variables `BACKUP_DIR`, `CORS_ORIGINS`, `DISCORD_CLIENT_ID`, `D
 
 ## Runner bootstrap
 
-Deploy requires the shared CI checks before starting work on the target host. CI and Deploy share `checks.yml`, which installs the frozen workspace once and runs `pnpm run check:pipeline`. Pull requests cancel obsolete runs when new commits arrive. Main pushes keep their verification results available to release tags. A tag waits for the main push run of `ci.yml` at the exact commit and requires both the workflow and its `verify / checks` job to succeed. Failed or cancelled runs block deployment. Rerun CI successfully before retrying Deploy. If no matching run appears within 15 seconds, Deploy runs the full suite with disposable PostgreSQL and Redis, as it always does for development. Every deployment still builds and scans the selected images.
+Use GitHub-hosted runners for PR builds and checks. The production queue serializes main CI and delivery. A newer PR update cancels obsolete verification. Protect the deployment runners from untrusted jobs, especially on this public repository.
 
 Keep Docker BuildKit enabled on the runner. The API, bot and Activity Dockerfiles install from workspace manifests, patches and the frozen lockfile before copying source. Source-only builds can reuse the installation layer. Each image has a local pnpm store cache mount for dependency updates. Clearing the builder cache forces a cold build.
 
@@ -47,7 +71,7 @@ Install a self-hosted GitHub Actions runner with the `devaneios-runner` label on
 
 Before the first release that uses global Wordle, complete the [Wordle cutover runbook](wordle-global-migration.md). Rehearse it on a restored backup, then schedule the live cutover with Wordle writers stopped. The API applies schema migrations at startup and requires a verified `global-only-v003` receipt before it can become healthy. A new database also needs an explicit `fresh` receipt from the runbook.
 
-Run the first release with the Deploy workflow’s `all` input. Later `develop` pushes select the changed component automatically, and a release tag selects the components changed since the previous `v*` tag. The first tag deploys everything. Later builds, Trivy scans and rollouts use the same component list, in API, bot and Activity order. Achievement artwork changes select both the bot and Activity. Shared dependencies and changes without a reachable base select all components. All selected scans must pass before any service restarts. To redeploy production manually, dispatch the workflow from the release tag. The tagged commit must contain the updated workflow, and GitHub environment protection rules must allow `v*` tags. API deploys write a compressed snapshot of the SQLite volume and a `pg_dump` custom-format dump to `BACKUP_DIR`, retain fourteen days of backups, start PostgreSQL if it is not running, recreate only the API container, and roll back its image if the HTTP health check fails. The dump must pass `pg_restore --list` before it counts as a backup; if it does not, the deploy stops before the API is touched. The API applies pending migrations from `packages/database/drizzle` at startup.
+Each runner stores the last healthy commit under `~/.local/state/marquinhos/<branch>/healthy`. Missing or divergent dev history and incomplete rollouts force a full build. Other deployments select changed components since that commit. Production scans every selected image, including sandbox, before rollout. API deploys write a compressed snapshot of the SQLite volume and a `pg_dump` custom-format dump to `BACKUP_DIR`, retain fourteen days of backups, start PostgreSQL if it is not running, recreate only the API container, and roll back its image if the HTTP health check fails. The dump must pass `pg_restore --list` before it counts as a backup; if it does not, the deploy stops before the API is touched. The API applies pending migrations from `packages/database/drizzle` at startup.
 
 ## Cloudflare and Discord
 
@@ -64,15 +88,9 @@ The deploy script retains the previously running image under a `rollback` tag (`
 Schema changes ship as expand, then contract (see the Rollout section of [data-model.md](data-model.md)). That keeps the previous image compatible with the migrated database:
 
 - **Expand release (normal case).** Migrations are additive, and triggers keep the legacy columns and tables the previous image uses in sync. Roll back by redeploying the previous image. No database restore is needed, and writes made since the migration are kept. To redo it by hand: `DEPLOY_IMAGE_TAG=rollback docker compose --env-file deploy/.env -f deploy/docker-compose.yml up --detach --no-deps --force-recreate --wait api`.
-- **Contract release.** It drops objects the previous image reads, so the previous image cannot run against the migrated database. Treat it as a planned maintenance window, as below.
+- **Contract changes.** Block incompatible migrations before merge. Remove dependencies in an earlier release, verify that the previous application works on the new schema and review any schema guard changes before contracting.
 
-### Contract release (breaking migration)
-
-Export `MIGRATION_BREAKING=1` in the environment of the deploy script (on the runner host; the workflow does not set it). The script rejects any value other than `1`/`0`. With it set, a failed migration does not roll the API image back; it leaves the API stopped and prints the verified dump path. The script never restores the database automatically.
-
-Before the window, build all images and rehearse the migration against a recent copy of the production database. Run `pnpm --filter @marquinhos/database db:audit` with `DATABASE_URL` pointing at that copy and resolve every reported conflict. For the contract release it must report no `game_result_guild_mismatch` or `wordle_day_conflicting_lengths` issues. Record the rehearsal and migration durations. During the window, block API traffic, pause the bot, stop the API, create and verify a Postgres dump, then run the API deployment with `MIGRATION_BREAKING=1`. Run `pnpm --filter @marquinhos/database db:audit -- --post`, API and database tests, and smoke checks. Record migration duration, constraint failures, data reconciliation and smoke-test results before releasing traffic.
-
-If migration or smoke checks fail, keep the API stopped and traffic blocked. Restore the matching backup manually with `docker exec -i marquinhos-postgres pg_restore -U marquinhos -d marquinhos --clean --if-exists < BACKUP_DIR/marquinhos-postgres-<timestamp>.dump`, then start the previous image with `DEPLOY_IMAGE_TAG=rollback` as above. Writes made after the dump are lost.
+On failure the workflow attempts to roll back updated components in reverse order. It marks production `paused` in the runner state directory. Check containers, Discord command registration and the database on the host. If compatibility is uncertain, keep traffic stopped and follow the database recovery runbook. Never restore automatically. Once a known healthy state is confirmed, remove only the `paused` marker and rerun the corrected main workflow. The `dirty` marker forces a full rebuild.
 
 ## SQLite to PostgreSQL cutover
 

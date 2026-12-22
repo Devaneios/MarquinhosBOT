@@ -1,0 +1,35 @@
+name: Activity preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'Devaneios/MarquinhosBOT' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: preview-build-${{ github.event.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm install -g pnpm@11.10.0
+      - run: HUSKY=0 pnpm install --frozen-lockfile
+      - run: pnpm --dir apps/activity build:preview
+      - uses: actions/upload-artifact@v7
+        with:
+          name: static-preview
+          path: apps/activity/dist-preview
+          if-no-files-found: error
+          retention-days: 2

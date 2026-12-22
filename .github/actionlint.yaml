@@ -1,0 +1,2 @@
+self-hosted-runner:
+  labels: [hostinger-runner, devaneios-runner]

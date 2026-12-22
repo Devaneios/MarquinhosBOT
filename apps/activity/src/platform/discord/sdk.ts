@@ -4,7 +4,9 @@ import {
   Platform,
 } from '@discord/embedded-app-sdk';
 
-export const isMock = window.self === window.top && import.meta.env.DEV;
+export const isMock =
+  import.meta.env.MODE === 'pr-preview' ||
+  (window.self === window.top && import.meta.env.DEV);
 const MOCK_GUILD_ID = '123456789012345678';
 const MOCK_CHANNEL_ID = '987654321098765432';
 let instance: DiscordSDK | DiscordSDKMock | null = null;

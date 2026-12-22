@@ -11,6 +11,10 @@ export default defineConfig(({ mode }) => {
     : undefined;
 
   return {
+    build:
+      mode === 'pr-preview'
+        ? { outDir: 'dist-preview', rolldownOptions: { input: 'preview.html' } }
+        : {},
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
