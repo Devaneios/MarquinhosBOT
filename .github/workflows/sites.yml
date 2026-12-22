@@ -70,11 +70,11 @@ jobs:
           api="repos/$GITHUB_REPOSITORY"
           current=$(gh api "$api/pulls/$PR" --jq 'select(.state=="open") | .head.sha')
           [[ $current == "$SHA" ]] || exit 0
-          body="<!-- activity-preview --> Preview da Activity ($SHA) "
+          body="<!-- activity-preview --> Activity preview ($SHA) "
           if [[ $STATUS == success ]]; then
             body+="https://pr-$PR.$DOMAIN"
           else
-            body+="falhou. [Reexecutar a build]($RUN)."
+            body+="failed. [Rerun the build]($RUN)."
           fi
           id=$(gh api --paginate "$api/issues/$PR/comments" --jq '.[] | select(.user.login=="github-actions[bot]" and (.body|startswith("<!-- activity-preview -->"))) | .id' | head -1)
           if [[ -n $id ]]; then
