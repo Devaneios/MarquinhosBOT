@@ -61,4 +61,5 @@ await waitFor(`!!document.querySelector('a[href="/games/wordle"]')`);
 await evaluate(`document.querySelector('a[href="/games/wordle"]').click()`);
 await waitFor("document.querySelectorAll('.hg-button').length > 20");
 assert.deepEqual(errors, []);
+await call('Browser.close');
 socket.close();
