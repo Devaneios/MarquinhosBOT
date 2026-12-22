@@ -30,6 +30,7 @@ COPY packages ./packages
 COPY package.json ./
 COPY apps/api/package.json ./apps/api/package.json
 COPY apps/api/tsconfig.json ./apps/api/tsconfig.json
+COPY apps/api/scripts/prepareDevelopmentWordle.ts ./apps/api/scripts/
 COPY apps/api/src/ ./apps/api/src/
 COPY apps/api/wordlist.txt apps/api/devaneios-wordlist.txt ./apps/api/
 COPY --from=builder /app/apps/api/valid-guesses.txt ./apps/api/

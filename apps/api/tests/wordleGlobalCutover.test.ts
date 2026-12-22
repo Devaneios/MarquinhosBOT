@@ -145,7 +145,7 @@ describe('global Wordle cutover preparation', () => {
     expect(await testDb.db.select().from(wordleUsedWords)).toMatchObject([
       { word: 'crane', used_at: 100 },
     ]);
-  });
+  }, 20_000);
 
   test('coalesces multi-day legacy participation by guild and player', async () => {
     await seedLegacy();

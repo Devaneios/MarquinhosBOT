@@ -34,17 +34,16 @@ git commit --allow-empty -qm initial
 expect 'api bot activity'
 change README.md
 expect ''
-git tag v1
+old=$(git rev-parse HEAD)
 change apps/api/src/main.ts
 expect api
 change apps/bot/package.json
 expect bot
-GITHUB_REF=refs/tags/v2 expect 'api bot'
+EVENT_BEFORE=$old expect 'api bot'
 change apps/activity/achievement-art/review-status.json
 expect 'bot activity'
 change apps/activity/src/App.tsx
 expect activity
 change patches/example.patch
 expect 'api bot activity'
-GITHUB_EVENT_NAME=workflow_dispatch DISPATCH_COMPONENT=activity expect activity
-GITHUB_EVENT_NAME=workflow_dispatch DISPATCH_COMPONENT=all expect 'api bot activity'
+EVENT_BEFORE=missing expect 'api bot activity'

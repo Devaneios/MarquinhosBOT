@@ -1,88 +1,34 @@
 name: Deploy
-
 on:
+  workflow_call:
   push:
     branches: [develop]
-    tags: ['v*']
   workflow_dispatch:
     inputs:
-      component:
-        description: Component to deploy
-        required: true
-        default: all
+      operation:
         type: choice
-        options: [all, api, bot, activity]
+        options: [redeploy, reset-development]
+        required: true
+      confirmation:
+        description: Type RESET-DEVELOPMENT to recreate the dev database
+        type: string
 
 permissions:
   contents: read
 
 jobs:
-  changes:
-    permissions:
-      contents: read
-      actions: read
-    runs-on: ubuntu-latest
-    outputs:
-      components: ${{ steps.targets.outputs.components }}
-      reused: ${{ steps.ci.outputs.reused }}
-      environment: ${{ steps.environment.outputs.environment }}
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - id: environment
-        env:
-          EVENT_REF: ${{ github.ref }}
-        run: |
-          case "$EVENT_REF" in
-            refs/tags/v*)
-              echo "environment=production" >> "$GITHUB_OUTPUT"
-              ;;
-            refs/heads/develop)
-              echo "environment=development" >> "$GITHUB_OUTPUT"
-              ;;
-            *)
-              echo "::error::$EVENT_REF does not deploy; use develop or a v* tag"
-              exit 1
-              ;;
-          esac
-
-      - id: targets
-        env:
-          DISPATCH_COMPONENT: ${{ inputs.component }}
-          EVENT_BEFORE: ${{ github.event.before }}
-        run: |
-          components=$(bash .github/scripts/deploy-components.sh)
-          echo "components=$components" >> "$GITHUB_OUTPUT"
-
-      - name: Check main CI for this release commit
-        id: ci
-        if: startsWith(github.ref, 'refs/tags/v') && steps.targets.outputs.components != ''
-        timeout-minutes: 45
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/reuse-ci.sh
-
-  verify:
-    needs: changes
-    if: needs.changes.outputs.components != '' && needs.changes.outputs.reused != 'true'
-    uses: ./.github/workflows/checks.yml
-
   deploy:
-    needs: [changes, verify]
     if: >-
-      !cancelled() && needs.changes.result == 'success' &&
-      needs.changes.outputs.components != '' &&
-      (needs.verify.result == 'success' ||
-       (needs.verify.result == 'skipped' && needs.changes.outputs.reused == 'true'))
-    runs-on: ${{ needs.changes.outputs.environment == 'production' && 'hostinger-runner' || 'devaneios-runner' }}
-    environment: ${{ needs.changes.outputs.environment }}
+      github.repository == 'Devaneios/MarquinhosBOT' && !github.event.deleted &&
+      ((github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.PRODUCTION_ENABLED == 'true') ||
+       (github.ref == 'refs/heads/develop' && vars.DEVELOPMENT_ENABLED == 'true'))
+    runs-on: ${{ github.ref == 'refs/heads/main' && 'hostinger-runner' || 'devaneios-runner' }}
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
     concurrency:
-      group: deploy-${{ needs.changes.outputs.environment }}
+      group: rollout-${{ github.ref_name }}
       cancel-in-progress: false
     env:
+      TARGET: ${{ github.ref_name }}
       AI_RESEARCH_DEADLINE_MS: ${{ vars.AI_RESEARCH_DEADLINE_MS }}
       AI_RESEARCH_MAX_FETCHES: ${{ vars.AI_RESEARCH_MAX_FETCHES }}
       AI_RESEARCH_MAX_ROUNDS: ${{ vars.AI_RESEARCH_MAX_ROUNDS }}
@@ -121,7 +67,7 @@ jobs:
       MARQUINHOS_SPREADSHEET_ID: ${{ secrets.MARQUINHOS_SPREADSHEET_ID || vars.MARQUINHOS_SPREADSHEET_ID }}
       MARQUINHOS_TOKEN: ${{ secrets.MARQUINHOS_TOKEN }}
       MARQUINHOS_WEB_URL: ${{ vars.MARQUINHOS_WEB_URL }}
-      MIGRATION_BREAKING: ${{ vars.MIGRATION_BREAKING }}
+      MIGRATION_BREAKING: "0"
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
       OPENAI_REASONING_EFFORT: ${{ vars.OPENAI_REASONING_EFFORT }}
@@ -140,12 +86,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: targets
+        env:
+          OPERATION: ${{ inputs.operation }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: bash .github/scripts/rollout-targets.sh
+
       - name: Write deployment environment
+        if: steps.targets.outputs.components != ''
         run: bash .github/scripts/write-deploy-env.sh deploy/.env
 
       - name: Build candidate images
+        if: steps.targets.outputs.components != ''
         env:
-          COMPONENTS: ${{ needs.changes.outputs.components }}
+          COMPONENTS: ${{ steps.targets.outputs.components }}
         run: |
           docker_gid=$(getent group docker | cut -d: -f3)
           read -ra targets <<< "$COMPONENTS"
@@ -161,7 +119,7 @@ jobs:
           DOCKER_GID="$docker_gid" docker compose --env-file deploy/.env -f deploy/docker-compose.yml build "${services[@]}"
 
       - name: Scan API image
-        if: contains(needs.changes.outputs.components, 'api')
+        if: github.ref_name == 'main' && contains(steps.targets.outputs.components, 'api')
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -170,8 +128,18 @@ jobs:
           exit-code: '1'
           severity: CRITICAL
 
+      - name: Scan sandbox image
+        if: github.ref_name == 'main' && contains(steps.targets.outputs.components, 'api')
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: marquinhos-sandbox:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          severity: CRITICAL
+
       - name: Scan bot image
-        if: contains(needs.changes.outputs.components, 'bot')
+        if: github.ref_name == 'main' && contains(steps.targets.outputs.components, 'bot')
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -181,7 +149,7 @@ jobs:
           severity: CRITICAL
 
       - name: Scan Activity image
-        if: contains(needs.changes.outputs.components, 'activity')
+        if: github.ref_name == 'main' && contains(steps.targets.outputs.components, 'activity')
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -191,14 +159,13 @@ jobs:
           severity: CRITICAL
 
       - name: Deploy
+        if: steps.targets.outputs.components != ''
         env:
-          COMPONENTS: ${{ needs.changes.outputs.components }}
+          COMPONENTS: ${{ steps.targets.outputs.components }}
+          OPERATION: ${{ inputs.operation }}
+          CONFIRMATION: ${{ inputs.confirmation }}
           SKIP_BUILD: '1'
-        run: |
-          read -ra targets <<< "$COMPONENTS"
-          for target in "${targets[@]}"; do
-            bash deploy/deploy.sh "$target"
-          done
+        run: bash .github/scripts/rollout.sh
 
       - name: Remove generated environment files
         if: always()

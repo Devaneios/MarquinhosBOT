@@ -4,9 +4,9 @@ set -euo pipefail
 # Each API process owns its preload database. Keep the gateway on its own
 # Vite server and bound concurrency so compiler jobs don't starve socket tests.
 pnpm run test:deploy-env
-pnpm --filter marquinhos-web-api run test --shard=1/2 &
+MARQUINHOS_CRYPTO_SALT=ci-test-salt-123456 pnpm --filter marquinhos-web-api run test --shard=1/2 &
 first=$!
-pnpm --filter marquinhos-web-api run test --shard=2/2 &
+MARQUINHOS_CRYPTO_SALT=ci-test-salt-123456 pnpm --filter marquinhos-web-api run test --shard=2/2 &
 second=$!
 pnpm exec turbo run test --filter='!marquinhos-web-api' --concurrency=2 &
 workspace=$!

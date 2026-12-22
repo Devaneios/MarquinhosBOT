@@ -141,8 +141,9 @@ commit the updated lockfile with the package manifest.
 
 ## Deployment
 
-Pushes to `develop` deploy to the development environment. Production releases
-use `v*` tags, such as `v1.2.3`, including tags on maintenance branches. A push to `main` runs CI.
+Open feature PRs directly against `main`. Internal PRs get a simulated Activity
+preview. After activation, each validated merge deploys to production. Pushes
+to the disposable `develop` branch deploy independently to the development host.
 
 The [deployment guide](docs/deployment.md) covers the rest: environment setup,
 release steps, backups, database migrations, and rollback.

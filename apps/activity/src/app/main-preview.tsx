@@ -5,11 +5,12 @@ import '@/styles/global.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
+import './previewHttp';
 import { AppRoutes } from './router';
 
 const previewIdentity: DiscordIdentity = {
-  userId: 'preview-user',
-  guildId: 'preview-guild',
+  userId: '123456789012345679',
+  guildId: '123456789012345678',
   instanceId: 'preview-instance',
   accessToken: 'preview-token',
 };
