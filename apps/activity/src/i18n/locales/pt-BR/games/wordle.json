@@ -1,4 +1,27 @@
 {
+  "review": {
+    "title": "Analisar partida",
+    "loading": "Conferindo as pistas…",
+    "retry": "Falha ao carregar. Tentar de novo",
+    "scope": "A contagem ignora acentos e inclui palavras já sorteadas ou banidas.",
+    "guess": "Palpite",
+    "options_one": "{{count}} possibilidade após {{word}}",
+    "options_other": "{{count}} possibilidades após {{word}}",
+    "search": "Buscar palavra",
+    "empty": "Nenhuma palavra encontrada.",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "page": "{{page}} de {{total}}",
+    "left": "Restam",
+    "eliminated": "Eliminadas",
+    "win_one": "Na hora do acerto, só restava uma possibilidade.",
+    "win_other": "Você acertou entre {{count, number}} possibilidades.",
+    "extra_one": "As pistas já apontavam para uma única resposta. Dava para acertar uma rodada antes.",
+    "extra_other": "As pistas já apontavam para uma única resposta. Dava para acertar {{count}} rodadas antes.",
+    "correct": "na posição certa",
+    "present": "em outra posição",
+    "absent": "sem correspondência"
+  },
   "presence": {
     "title": "Jogando Terminhos",
     "loading": "Carregando a palavra do dia",

@@ -112,6 +112,7 @@ export function WordleStatsPanel({
                   </span>
                   <div className="h-4 flex-1 overflow-hidden rounded bg-black/35">
                     <div
+                      data-bar=""
                       className="h-full rounded bg-marquinhos-accent/70 transition-all"
                       style={{ width: `${widthPercent}%` }}
                     />

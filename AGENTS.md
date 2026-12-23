@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Branch naming
+
+Use `feat/<short-description>` for new features. Never use the `codex/` prefix for branches in this repository.
+
 ## Code organization
 
 For new modules and structural refactors, follow the [code organization specification](docs/superpowers/specs/2026-12-07-code-organization.md). It prioritizes feature cohesion and justified extraction, distinguishes required constraints from project conventions, and defines incremental adoption and verification.

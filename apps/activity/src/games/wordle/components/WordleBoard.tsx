@@ -57,6 +57,7 @@ import {
   WordleChristmasTrim,
 } from './WordleChristmasDecor';
 import { WordleConnectingAnimation } from './WordleConnectingAnimation';
+import { WordleReview } from './WordleReview';
 import { WordleSettingsScreen } from './WordleSettingsScreen';
 import { WordleStatsPanel } from './WordleStatsPanel';
 import { WordleStatsScreen } from './WordleStatsScreen';
@@ -285,6 +286,7 @@ export function WordleBoard({
   if (screen === 'stats') {
     return (
       <WordleStatsScreen
+        appearance={appearance}
         stats={stats}
         onBack={() => transitionTo('nav-back', () => setSubScreen('playing'))}
       />
@@ -580,7 +582,15 @@ export function WordleBoard({
               <WordleChristmasPocket />
             )}
             {showPostWinStats ? (
-              <WordleStatsPanel stats={stats} />
+              <div
+                className={`flex min-w-0 flex-col gap-3 sm:w-122 sm:gap-4 ${appearance === 'christmas' ? 'wordle-christmas-results' : ''}`}
+              >
+                <WordleReview
+                  key={guesses.map((row) => row.guess).join('-')}
+                  guesses={guesses}
+                />
+                <WordleStatsPanel stats={stats} />
+              </div>
             ) : (
               <div className="hidden sm:contents">{keyboard}</div>
             )}

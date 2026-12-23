@@ -48,12 +48,14 @@ afterEach(() => {
 function renderBoard(
   WordleBoard: typeof import('./WordleBoard').WordleBoard,
   identity?: { accessToken: string; guildId: string; userId: string },
+  appearance: 'default' | 'christmas' = 'default',
 ) {
   return render(
     <AchievementBanners>
       <MemoryRouter>
         <WordleBoard
           session={{ token: 'token-1', roomKey: 'wordle-user-1' }}
+          appearance={appearance}
           config={keyboardConfig}
           onSaveConfig={async () => {}}
           {...identity}
@@ -818,6 +820,28 @@ describe('WordleBoard achievement detail and stats integration', () => {
     fireEvent.keyDown(screen.getAllByRole('textbox')[0]!, { key: 'a' });
     expect(screen.getAllByRole('textbox')[0]?.getAttribute('value')).toBe('A');
     tree.unmount();
+  });
+
+  it('keeps the Christmas palette on the results and dedicated stats screen', async () => {
+    jest.useFakeTimers();
+    const { WordleBoard } = await import(`./WordleBoard.tsx?${Math.random()}`);
+    const tree = renderBoard(WordleBoard, undefined, 'christmas');
+    initializeBoard();
+    awardDuringGuess(true);
+    act(() => jest.advanceTimersByTime(2000));
+    const themedStats = () =>
+      tree.container.querySelector(
+        '.wordle-christmas-results [data-stat="played"]',
+      );
+    expect(themedStats()).toBeTruthy();
+    expect(
+      tree.container.querySelector('.wordle-christmas-results summary'),
+    ).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole('button', { name: /abrir estatísticas/i }),
+    );
+    expect(screen.getByRole('heading', { name: 'Estatísticas' })).toBeTruthy();
+    expect(themedStats()).toBeTruthy();
   });
 
   it('opens separate stats and returns without losing the draft', async () => {
