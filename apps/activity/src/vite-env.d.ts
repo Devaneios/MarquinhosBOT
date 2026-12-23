@@ -12,3 +12,8 @@ interface ImportMeta {
 interface Window {
   webkitAudioContext?: typeof AudioContext;
 }
+
+declare module 'virtual:wordle-review-*' {
+  const lists: { answers: string[]; extra: string[] };
+  export default lists;
+}
