@@ -12,6 +12,7 @@ WORKDIR /app
 COPY --from=deps /app /app
 COPY packages ./packages
 COPY apps/activity ./apps/activity
+COPY apps/api/wordlist.txt apps/api/devaneios-wordlist.txt ./apps/api/
 ARG VITE_API_ORIGIN
 ARG VITE_DISCORD_CLIENT_ID
 ENV VITE_API_ORIGIN=$VITE_API_ORIGIN
