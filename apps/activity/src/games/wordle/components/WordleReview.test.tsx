@@ -4,7 +4,7 @@ import { expect, it, mock } from 'bun:test';
 import { WordleReview } from './WordleReview';
 
 mock.module('virtual:wordle-review-5', () => ({
-  default: { answers: ['termo', 'carta'], extra: ['pista'] },
+  default: { answers: ['termo', 'carta', 'parta'], extra: ['pista'] },
 }));
 
 it('branches from a solved board, validates guesses and restores the recorded rows', async () => {
@@ -24,6 +24,13 @@ it('branches from a solved board, validates guesses and restores the recorded ro
   fireEvent.click(
     await screen.findByRole('button', { name: /no lugar de carta/ }),
   );
+  expect(screen.getByText('Eliminadas')).toBeTruthy();
+  expect(
+    screen
+      .getAllByRole('cell')
+      .slice(1, 3)
+      .map((cell) => cell.textContent),
+  ).toEqual(['2', '1']);
   const submit = (value: string) => {
     fireEvent.change(screen.getByRole('textbox'), { target: { value } });
     fireEvent.click(screen.getByText('Simular palpite'));

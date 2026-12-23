@@ -20,7 +20,7 @@ export async function loadReviewBank(answer: string) {
   };
 }
 
-/** Replay normalized guesses with equal weight per distinct spelling, ignoring draw history. */
+/** Replay normalized guesses against distinct spellings, ignoring draw history. */
 export function reviewGame(
   answers: readonly string[],
   answer: string,
@@ -30,33 +30,14 @@ export function reviewGame(
   const rows = guesses.map((guess) => {
     const before = remaining.length;
     const feedback = computeFeedback(guess, answer);
-    const pattern = feedback.join('');
-    const groups = new Map<string, number>();
-    remaining = remaining.filter((word) => {
-      const key = computeFeedback(guess, word).join('');
-      groups.set(key, (groups.get(key) ?? 0) + 1);
-      return key === pattern;
-    });
-    // A group of size n leaves n possibilities for each of its n answers.
-    let total = 0;
-    for (const size of groups.values()) total += size * size;
-    return {
-      guess,
-      feedback,
-      before,
-      after: remaining.length,
-      expectedReduction: 1 - total / (before * before),
-    };
+    remaining = remaining.filter((word) =>
+      computeFeedback(guess, word).every((state, i) => state === feedback[i]),
+    );
+    return { guess, feedback, before, after: remaining.length };
   });
-  const best = rows.reduce<(typeof rows)[number] | undefined>(
-    (best, row) =>
-      row.expectedReduction > (best?.expectedReduction ?? 0) ? row : best,
-    undefined,
-  );
   const uniqueAt = rows.findIndex((row) => row.after === 1);
   return {
     rows,
-    best,
     extra: uniqueAt < 0 ? 0 : Math.max(0, rows.length - uniqueAt - 2),
   };
 }

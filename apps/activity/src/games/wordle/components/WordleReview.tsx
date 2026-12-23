@@ -7,11 +7,6 @@ import { loadReviewBank, normalizeWord, reviewGame } from '../review';
 type Bank = Awaited<ReturnType<typeof loadReviewBank>>;
 const button =
   'notch-4 border border-marquinhos-accent/50 bg-marquinhos-accent/10 px-3 py-2 font-semibold text-marquinhos-accent hover:bg-marquinhos-accent/20';
-const percent = new Intl.NumberFormat('pt-BR', {
-  style: 'percent',
-  maximumFractionDigits: 2,
-});
-
 /** Mount only after the winning reveal. Simulated guesses never enter the session. */
 export function WordleReview({ guesses }: { guesses: GuessRow[] }) {
   const { t } = useTranslation('wordle');
@@ -77,7 +72,7 @@ function Replay({
     () => branch ?? guesses.map((row) => normalizeWord(row.guess)),
     [branch, guesses],
   );
-  const { rows, best, extra } = useMemo(
+  const { rows, extra } = useMemo(
     () => reviewGame(bank.answers, answer, words),
     [bank, answer, words],
   );
@@ -103,7 +98,7 @@ function Replay({
           <tr>
             <th className="text-left">{t('review.guess')}</th>
             <th>{t('review.left')}</th>
-            <th>{t('review.average')}</th>
+            <th>{t('review.eliminated')}</th>
             <th>{t('review.try')}</th>
           </tr>
         </thead>
@@ -128,13 +123,7 @@ function Replay({
                 </span>
               </td>
               <td>{row.after.toLocaleString('pt-BR')}</td>
-              <td
-                className={
-                  row === best ? 'font-bold text-marquinhos-accent' : ''
-                }
-              >
-                {percent.format(row.expectedReduction)}
-              </td>
+              <td>{(row.before - row.after).toLocaleString('pt-BR')}</td>
               <td>
                 <button
                   type="button"
@@ -152,15 +141,6 @@ function Replay({
       <div aria-live="polite" className="space-y-1">
         {solved && <p>{t('review.win', { count: rows.at(-1)!.before })}</p>}
         {extra > 0 && <p>{t('review.extra', { count: extra })}</p>}
-        {best && (
-          <p>
-            {t('review.best', {
-              word: best.guess.toUpperCase(),
-              average: percent.format(best.expectedReduction),
-              actual: percent.format(1 - best.after / best.before),
-            })}
-          </p>
-        )}
       </div>
       {branch && !solved && (
         <form
