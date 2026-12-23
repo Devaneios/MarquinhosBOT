@@ -340,3 +340,19 @@
     letter-spacing: 0.12em;
   }
 }
+
+.wordle-christmas-results {
+  --color-marquinhos-bg: #202238;
+  --color-marquinhos-panel: #29263f;
+  --color-marquinhos-border: #554966;
+  --color-marquinhos-text: #fff4df;
+  --color-marquinhos-text-dim: #c8bedc;
+  --color-marquinhos-accent: #ffd284;
+  --color-marquinhos-green: #8de1b3;
+  --color-marquinhos-blue: #ff9d98;
+}
+
+.wordle-christmas-results [data-distribution-bucket] [data-bar] {
+  background: #83cfa7;
+  box-shadow: inset 0 -3px #579683;
+}

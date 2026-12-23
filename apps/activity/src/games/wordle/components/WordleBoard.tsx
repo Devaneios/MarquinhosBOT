@@ -286,6 +286,7 @@ export function WordleBoard({
   if (screen === 'stats') {
     return (
       <WordleStatsScreen
+        appearance={appearance}
         stats={stats}
         onBack={() => transitionTo('nav-back', () => setSubScreen('playing'))}
       />
@@ -581,13 +582,15 @@ export function WordleBoard({
               <WordleChristmasPocket />
             )}
             {showPostWinStats ? (
-              <>
+              <div
+                className={`flex min-w-0 flex-col gap-3 sm:w-122 sm:gap-4 ${appearance === 'christmas' ? 'wordle-christmas-results' : ''}`}
+              >
                 <WordleReview
                   key={guesses.map((row) => row.guess).join('-')}
                   guesses={guesses}
                 />
                 <WordleStatsPanel stats={stats} />
-              </>
+              </div>
             ) : (
               <div className="hidden sm:contents">{keyboard}</div>
             )}

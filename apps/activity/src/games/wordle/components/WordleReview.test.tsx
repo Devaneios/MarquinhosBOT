@@ -41,6 +41,13 @@ it('opens, pages and collapses the matching words for each guess', async () => {
   expect(screen.getByText('zzrtz')).toBeTruthy();
   fireEvent.click(screen.getByText('Anterior'));
   expect(screen.getByText('párta')).toBeTruthy();
+  const search = screen.getByRole('searchbox');
+  fireEvent.change(search, { target: { value: 'PARTA' } });
+  expect(
+    screen.getAllByRole('listitem').map((item) => item.textContent),
+  ).toEqual(['párta']);
+  fireEvent.change(search, { target: { value: 'zzz' } });
+  expect(screen.getByText('Nenhuma palavra encontrada.')).toBeTruthy();
   const last = screen.getByRole('button', {
     name: '1 possibilidade após carta',
   });
