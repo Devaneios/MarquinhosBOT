@@ -7,17 +7,17 @@ export function normalizeWord(word: string) {
 
 /** Load the static reference lists only on demand. Never fetch the daily answer. */
 export async function loadReviewBank(answer: string) {
-  const { default: list } =
+  const { default: words } =
     answer.length === 5
       ? await import('virtual:wordle-review-5')
       : await import('virtual:wordle-review-6');
-  const answers = [
-    ...new Set([...list.answers.map(normalizeWord), normalizeWord(answer)]),
-  ];
-  return {
-    answers,
-    valid: new Set([...answers, ...list.extra.map(normalizeWord)]),
-  };
+  const spellings = new Map<string, string>();
+  for (const word of words) {
+    const key = normalizeWord(word);
+    if (!spellings.has(key)) spellings.set(key, word);
+  }
+  spellings.set(normalizeWord(answer), answer);
+  return spellings;
 }
 
 /** Replay normalized guesses against distinct spellings, ignoring draw history. */
@@ -33,9 +33,9 @@ export function reviewGame(
     remaining = remaining.filter((word) =>
       computeFeedback(guess, word).every((state, i) => state === feedback[i]),
     );
-    return { guess, feedback, before, after: remaining.length };
+    return { guess, feedback, before, remaining };
   });
-  const uniqueAt = rows.findIndex((row) => row.after === 1);
+  const uniqueAt = rows.findIndex((row) => row.remaining.length === 1);
   return {
     rows,
     extra: uniqueAt < 0 ? 0 : Math.max(0, rows.length - uniqueAt - 2),

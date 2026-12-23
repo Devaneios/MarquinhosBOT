@@ -6,9 +6,9 @@ test('each guess narrows the previous set using the observed clues', () => {
     'carta',
     'vinho',
   ]);
-  expect(rows.map(({ before, after }) => [before, after])).toEqual([
-    [3, 2],
-    [2, 1],
+  expect(rows.map(({ before, remaining }) => [before, remaining])).toEqual([
+    [3, ['pinho', 'vinho']],
+    [2, ['vinho']],
   ]);
 });
 
@@ -18,7 +18,7 @@ test('counts only wasted turns after a unique clue', () => {
     'canto',
     'lista',
   ]);
-  expect(rows.map((r) => r.after)).toEqual([1, 1, 1]);
+  expect(rows.map((r) => r.remaining.length)).toEqual([1, 1, 1]);
   expect(extra).toBe(1);
 });
 
@@ -27,9 +27,10 @@ test('consumes duplicate letters and ignores accents on six-letter words', () =>
   const { rows, extra } = reviewGame(answers, 'banana', [
     normalizeWord(' BANÂNA '),
   ]);
-  expect(rows[0]?.after).toBe(1);
+  expect(rows[0]?.remaining.length).toBe(1);
   expect(extra).toBe(0);
   expect(
-    reviewGame(['carta', 'barra'], 'carta', ['arara']).rows[0]?.after,
+    reviewGame(['carta', 'barra'], 'carta', ['arara']).rows[0]?.remaining
+      .length,
   ).toBe(1);
 });

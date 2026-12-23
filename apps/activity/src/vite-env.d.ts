@@ -14,6 +14,6 @@ interface Window {
 }
 
 declare module 'virtual:wordle-review-*' {
-  const lists: { answers: string[]; extra: string[] };
+  const lists: string[];
   export default lists;
 }

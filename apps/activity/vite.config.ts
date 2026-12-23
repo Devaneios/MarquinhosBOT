@@ -26,12 +26,7 @@ function wordleReviewLists(): Plugin {
         ...read('wordlist.txt'),
         ...read('devaneios-wordlist.txt'),
       ]);
-      const extra = read('valid-guesses.txt').filter(
-        (word) => !answers.has(word),
-      );
-      return (
-        'export default ' + JSON.stringify({ answers: [...answers], extra })
-      );
+      return 'export default ' + JSON.stringify([...answers]);
     },
   };
 }

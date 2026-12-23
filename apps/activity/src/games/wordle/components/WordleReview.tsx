@@ -1,13 +1,13 @@
 import { FEEDBACK_COLORS } from '@/games/shared/letterFeedback';
 import type { GuessRow } from '@marquinhos/contracts/wordle';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { loadReviewBank, normalizeWord, reviewGame } from '../review';
 
 type Bank = Awaited<ReturnType<typeof loadReviewBank>>;
 const button =
   'notch-4 border border-marquinhos-accent/50 bg-marquinhos-accent/10 px-3 py-2 font-semibold text-marquinhos-accent hover:bg-marquinhos-accent/20';
-/** Mount only after the winning reveal. Simulated guesses never enter the session. */
+/** Mount only after the winning reveal. */
 export function WordleReview({ guesses }: { guesses: GuessRow[] }) {
   const { t } = useTranslation('wordle');
   const [bank, setBank] = useState<Bank>();
@@ -35,7 +35,11 @@ export function WordleReview({ guesses }: { guesses: GuessRow[] }) {
         {t('review.title')}
       </summary>
       {bank ? (
-        <Replay bank={bank} guesses={guesses} answer={normalizeWord(answer)} />
+        <ReviewTable
+          bank={bank}
+          guesses={guesses}
+          answer={normalizeWord(answer)}
+        />
       ) : status === 'error' ? (
         <button
           type="button"
@@ -55,7 +59,7 @@ export function WordleReview({ guesses }: { guesses: GuessRow[] }) {
   );
 }
 
-function Replay({
+function ReviewTable({
   bank,
   guesses,
   answer,
@@ -65,117 +69,129 @@ function Replay({
   answer: string;
 }) {
   const { t } = useTranslation('wordle');
-  const [branch, setBranch] = useState<string[] | null>(null);
-  const [input, setInput] = useState('');
-  const [error, setError] = useState('');
-  const words = useMemo(
-    () => branch ?? guesses.map((row) => normalizeWord(row.guess)),
-    [branch, guesses],
-  );
+  const [expanded, setExpanded] = useState<number | null>(null);
   const { rows, extra } = useMemo(
-    () => reviewGame(bank.answers, answer, words),
-    [bank, answer, words],
+    () =>
+      reviewGame(
+        [...bank.keys()].sort(),
+        answer,
+        guesses.map((row) => normalizeWord(row.guess)),
+      ),
+    [bank, answer, guesses],
   );
-  const solved = words.at(-1) === answer;
-  function change(next: string[] | null) {
-    setBranch(next);
-    setInput('');
-    setError('');
-  }
   return (
     <div className="space-y-3 px-3 pb-4">
       <p className="text-xs text-marquinhos-text-dim">{t('review.scope')}</p>
-      {branch && (
-        <div className="flex items-center justify-between">
-          <strong>{t('review.simulation')}</strong>
-          <button type="button" className={button} onClick={() => change(null)}>
-            {t('review.restore')}
-          </button>
-        </div>
-      )}
       <table className="w-full text-right text-xs tabular-nums">
         <thead className="text-marquinhos-text-dim">
           <tr>
             <th className="text-left">{t('review.guess')}</th>
             <th>{t('review.left')}</th>
             <th>{t('review.eliminated')}</th>
-            <th>{t('review.try')}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={row.guess} className="border-t border-marquinhos-border">
-              <td className="py-2 text-left">
-                <span className="inline-flex gap-0.5">
-                  {row.feedback.map((state, j) => (
-                    <span
-                      key={j}
-                      className="grid h-6 w-4 place-items-center rounded-sm font-bold uppercase sm:w-6"
-                      style={{
-                        backgroundColor: FEEDBACK_COLORS[state].bg,
-                        color: FEEDBACK_COLORS[state].text,
-                      }}
-                      aria-label={row.guess[j] + ' ' + t('review.' + state)}
-                    >
-                      {row.guess[j]}
-                    </span>
-                  ))}
-                </span>
-              </td>
-              <td>{row.after.toLocaleString('pt-BR')}</td>
-              <td>{(row.before - row.after).toLocaleString('pt-BR')}</td>
-              <td>
-                <button
-                  type="button"
-                  className="px-1 py-2 text-marquinhos-accent underline"
-                  aria-label={t('review.replace', { word: row.guess })}
-                  onClick={() => change(words.slice(0, i))}
-                >
-                  {t('review.swap')}
-                </button>
-              </td>
-            </tr>
+            <Fragment key={row.guess}>
+              <tr className="border-t border-marquinhos-border">
+                <td className="py-2 text-left">
+                  <span className="inline-flex gap-0.5">
+                    {row.feedback.map((state, j) => (
+                      <span
+                        key={j}
+                        className="grid h-6 w-4 place-items-center rounded-sm font-bold uppercase sm:w-6"
+                        style={{
+                          backgroundColor: FEEDBACK_COLORS[state].bg,
+                          color: FEEDBACK_COLORS[state].text,
+                        }}
+                        aria-label={row.guess[j] + ' ' + t('review.' + state)}
+                      >
+                        {row.guess[j]}
+                      </span>
+                    ))}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    className="min-w-10 py-3 text-right font-bold text-marquinhos-accent underline underline-offset-4"
+                    aria-expanded={expanded === i}
+                    aria-label={t('review.options', {
+                      count: row.remaining.length,
+                      word: row.guess,
+                    })}
+                    onClick={() => setExpanded(expanded === i ? null : i)}
+                  >
+                    {row.remaining.length.toLocaleString('pt-BR')}
+                  </button>
+                </td>
+                <td>
+                  {(row.before - row.remaining.length).toLocaleString('pt-BR')}
+                </td>
+              </tr>
+              {expanded === i && (
+                <tr>
+                  <td colSpan={3} className="bg-black/20 p-2 text-left">
+                    <Possibilities words={row.remaining} bank={bank} />
+                  </td>
+                </tr>
+              )}
+            </Fragment>
           ))}
         </tbody>
       </table>
-      <div aria-live="polite" className="space-y-1">
-        {solved && <p>{t('review.win', { count: rows.at(-1)!.before })}</p>}
+      <div className="space-y-1">
+        <p>{t('review.win', { count: rows.at(-1)!.before })}</p>
         {extra > 0 && <p>{t('review.extra', { count: extra })}</p>}
       </div>
-      {branch && !solved && (
-        <form
-          className="space-y-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const guess = normalizeWord(input);
-            if (!bank.valid.has(guess))
-              return setError(t('review.invalid', { count: answer.length }));
-            if (words.includes(guess)) return setError(t('review.duplicate'));
-            change([...words, guess]);
-          }}
-        >
-          <label className="block">
-            {t('review.next', {
-              attempt: words.length + 1,
-              count: answer.length,
-            })}
-            <input
-              autoComplete="off"
-              className="mt-1 block w-full rounded border border-marquinhos-border bg-black/30 p-2 uppercase tracking-widest"
-              value={input}
-              onChange={(e) => {
-                setInput(e.target.value);
-                setError('');
-              }}
-            />
-          </label>
-          {error && <p role="alert">{error}</p>}
-          <button className={button} type="submit">
-            {t('review.submit')}
-          </button>
-        </form>
-      )}
-      <p className="text-xs text-marquinhos-text-dim">{t('review.help')}</p>
     </div>
+  );
+}
+
+const pageSize = 24;
+
+function Possibilities({
+  words,
+  bank,
+}: {
+  words: readonly string[];
+  bank: Bank;
+}) {
+  const { t } = useTranslation('wordle');
+  const [page, setPage] = useState(0);
+  const total = Math.ceil(words.length / pageSize);
+  return (
+    <>
+      <ul className="grid grid-cols-3 gap-1 text-center uppercase sm:grid-cols-4">
+        {words.slice(page * pageSize, (page + 1) * pageSize).map((word) => (
+          <li key={word} className="rounded bg-white/5 py-1">
+            {bank.get(word)}
+          </li>
+        ))}
+      </ul>
+      {total > 1 && (
+        <div className="mt-2 flex items-center justify-between">
+          <button
+            type="button"
+            className={button + ' disabled:opacity-40'}
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+          >
+            {t('review.previous')}
+          </button>
+          <span aria-live="polite">
+            {t('review.page', { page: page + 1, total })}
+          </span>
+          <button
+            type="button"
+            className={button + ' disabled:opacity-40'}
+            disabled={page + 1 === total}
+            onClick={() => setPage(page + 1)}
+          >
+            {t('review.next')}
+          </button>
+        </div>
+      )}
+    </>
   );
 }

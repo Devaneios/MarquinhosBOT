@@ -4,10 +4,19 @@ import { expect, it, mock } from 'bun:test';
 import { WordleReview } from './WordleReview';
 
 mock.module('virtual:wordle-review-5', () => ({
-  default: { answers: ['termo', 'carta', 'parta'], extra: ['pista'] },
+  default: [
+    'termo',
+    'carta',
+    'párta',
+    'parta',
+    ...Array.from(
+      { length: 26 },
+      (_, i) => 'zzrt' + String.fromCharCode(97 + i),
+    ),
+  ],
 }));
 
-it('branches from a solved board, validates guesses and restores the recorded rows', async () => {
+it('opens, pages and collapses the matching words for each guess', async () => {
   render(
     <WordleReview
       guesses={[
@@ -21,28 +30,25 @@ it('branches from a solved board, validates guesses and restores the recorded ro
     details.open = true;
     fireEvent(details, new Event('toggle'));
   });
-  fireEvent.click(
-    await screen.findByRole('button', { name: /no lugar de carta/ }),
-  );
-  expect(screen.getByText('Eliminadas')).toBeTruthy();
-  expect(
-    screen
-      .getAllByRole('cell')
-      .slice(1, 3)
-      .map((cell) => cell.textContent),
-  ).toEqual(['2', '1']);
-  const submit = (value: string) => {
-    fireEvent.change(screen.getByRole('textbox'), { target: { value } });
-    fireEvent.click(screen.getByText('Simular palpite'));
-  };
-  submit('TERMO');
-  expect(screen.getByRole('alert').textContent).toContain('já tentou');
-  submit('zzzzz');
-  expect(screen.getByRole('alert').textContent).toContain('válida');
-  submit('pista');
-  submit('carta');
-  expect(screen.queryByRole('textbox')).toBeNull();
-  expect(screen.getAllByText('Trocar')).toHaveLength(3);
-  fireEvent.click(screen.getByText('Voltar à partida'));
-  expect(screen.getAllByText('Trocar')).toHaveLength(2);
+  const first = await screen.findByRole('button', {
+    name: /possibilidades após termo/,
+  });
+  fireEvent.click(first);
+  expect(screen.getAllByRole('listitem')).toHaveLength(24);
+  expect(screen.getByText('párta')).toBeTruthy();
+  expect(screen.getByText('carta')).toBeTruthy();
+  fireEvent.click(screen.getByText('Próxima'));
+  expect(screen.getByText('zzrtz')).toBeTruthy();
+  fireEvent.click(screen.getByText('Anterior'));
+  expect(screen.getByText('párta')).toBeTruthy();
+  const last = screen.getByRole('button', {
+    name: '1 possibilidade após carta',
+  });
+  fireEvent.click(last);
+  expect(screen.getAllByRole('listitem').map((el) => el.textContent)).toEqual([
+    'carta',
+  ]);
+  expect(first.getAttribute('aria-expanded')).toBe('false');
+  fireEvent.click(last);
+  expect(screen.queryByRole('list')).toBeNull();
 });
