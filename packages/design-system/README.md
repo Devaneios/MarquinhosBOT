@@ -24,6 +24,8 @@ export function Exemplo() {
 
 ## Storybook
 
+O catálogo publicado pelo GitHub Pages fica em [MarquinhosBOT / Storybook](https://devaneios.github.io/MarquinhosBOT/storybook/).
+
 ```sh
 pnpm --filter @marquinhos/design-system storybook
 ```
