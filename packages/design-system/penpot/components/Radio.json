@@ -1,0 +1,5232 @@
+{
+  "properties": [
+    "Value",
+    "State"
+  ],
+  "variants": {
+    "{\"Value\":\"Off\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "opacity": 0.4,
+      "type": "board"
+    },
+    "{\"Value\":\"Off\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            -4,
+            -4,
+            36,
+            36
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Focus",
+          "strokes": [
+            {
+              "strokeAlignment": "inner",
+              "strokeColor": "#ffb000",
+              "strokeOpacity": 1,
+              "strokeStyle": "solid",
+              "strokeWidth": 2,
+              "strokeWidthBottom": 2,
+              "strokeWidthLeft": 2,
+              "strokeWidthRight": 2,
+              "strokeWidthTop": 2,
+              "strokeWidthType": "simple"
+            }
+          ],
+          "tokens": {
+            "strokeColor": "color.border.focus",
+            "strokeWidth": "border.width.focus",
+            "strokeWidthBottom": "border.width.focus",
+            "strokeWidthLeft": "border.width.focus",
+            "strokeWidthRight": "border.width.focus",
+            "strokeWidthTop": "border.width.focus"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "type": "board"
+    },
+    "{\"Value\":\"Off\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            4,
+            20,
+            20
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Hover surface",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "type": "board"
+    },
+    "{\"Value\":\"Off\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Dot",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            8,
+            8,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "opacity": 0.4,
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Dot",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            -4,
+            -4,
+            36,
+            36
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Focus",
+          "strokes": [
+            {
+              "strokeAlignment": "inner",
+              "strokeColor": "#ffb000",
+              "strokeOpacity": 1,
+              "strokeStyle": "solid",
+              "strokeWidth": 2,
+              "strokeWidthBottom": 2,
+              "strokeWidthLeft": 2,
+              "strokeWidthRight": 2,
+              "strokeWidthTop": 2,
+              "strokeWidthType": "simple"
+            }
+          ],
+          "tokens": {
+            "strokeColor": "color.border.focus",
+            "strokeWidth": "border.width.focus",
+            "strokeWidthBottom": "border.width.focus",
+            "strokeWidthLeft": "border.width.focus",
+            "strokeWidthRight": "border.width.focus",
+            "strokeWidthTop": "border.width.focus"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            8,
+            8,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            4,
+            20,
+            20
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Hover surface",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Dot",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffc84d",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.hover"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            8,
+            8,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Dot",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            0,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            2,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            4,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            6,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            8,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            10,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            12,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            14,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            16,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            24,
+            18,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            22,
+            20,
+            4,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            20,
+            22,
+            6,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            24,
+            20,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            26,
+            12,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Pixels",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            8,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            18,
+            18,
+            2,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cut",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            8,
+            8,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Radio",
+      "type": "board"
+    }
+  }
+}

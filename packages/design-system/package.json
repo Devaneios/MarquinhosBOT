@@ -1,0 +1,51 @@
+{
+  "name": "@marquinhos/design-system",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./tokens": "./penpot/tokens.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/generate.mjs --check && bun test tests",
+    "lint": "oxlint src scripts",
+    "penpot:check": "node scripts/penpot.mjs check",
+    "penpot:pull": "node scripts/penpot.mjs pull",
+    "generate": "node scripts/generate.mjs",
+    "preview": "vite ./preview --host 127.0.0.1",
+    "build:preview": "vite build preview --base=./",
+    "test:visual": "node scripts/visual.mjs",
+    "storybook": "node scripts/storybook-variants.mjs && storybook dev -p 6006",
+    "build:storybook": "node scripts/storybook-variants.mjs && storybook build -o dist/storybook"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@storybook/react-vite": "11.1.0",
+    "@types/bun": "^1.3.14",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.75.0",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "storybook": "11.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "zod": "^4.4.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/roboto-mono": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1"
+  }
+}

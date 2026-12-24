@@ -1,0 +1,1023 @@
+{
+  "properties": [
+    "Trend"
+  ],
+  "variants": {
+    "{\"Trend\":\"Down\"}": {
+      "box": [
+        0,
+        0,
+        220,
+        104
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            90,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#a4a8b1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "Indicador",
+          "tokens": {
+            "fill": "color.content.muted",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            26,
+            78,
+            29,
+            17
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ff666c",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Roboto Mono",
+            "500",
+            "12",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Delta",
+          "text": "−12%",
+          "tokens": {
+            "fill": "color.status.danger",
+            "typography": "type.data"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            0,
+            26,
+            220,
+            42
+          ],
+          "children": [
+            {
+              "box": [
+                96,
+                12.5,
+                22,
+                17
+              ],
+              "constraints": [
+                null,
+                null
+              ],
+              "fills": [
+                {
+                  "fillColor": "#a4a8b1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Roboto Mono",
+                "500",
+                "12",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Unit",
+              "text": "un.",
+              "tokens": {
+                "fill": "color.content.muted",
+                "typography": "type.data"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                0,
+                1,
+                84,
+                40
+              ],
+              "constraints": [
+                null,
+                null
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "28",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Value",
+              "text": "128",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.display"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "layout": {
+            "align": "center",
+            "direction": "row-reverse",
+            "gap": [
+              0,
+              12
+            ],
+            "justify": "start",
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "name": "Reading",
+          "type": "board"
+        },
+        {
+          "box": [
+            0,
+            76,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                2,
+                5,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                14,
+                5,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                2,
+                7,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                12,
+                7,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                4,
+                9,
+                12,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                6,
+                11,
+                8,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                13,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Down"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Stat",
+      "type": "board"
+    },
+    "{\"Trend\":\"Neutral\"}": {
+      "box": [
+        0,
+        0,
+        220,
+        104
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            90,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#a4a8b1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "Indicador",
+          "tokens": {
+            "fill": "color.content.muted",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            26,
+            78,
+            51,
+            17
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#a4a8b1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Roboto Mono",
+            "500",
+            "12",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Delta",
+          "text": "Estável",
+          "tokens": {
+            "fill": "color.content.muted",
+            "typography": "type.data"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            0,
+            26,
+            220,
+            42
+          ],
+          "children": [
+            {
+              "box": [
+                96,
+                12.5,
+                22,
+                17
+              ],
+              "constraints": [
+                null,
+                null
+              ],
+              "fills": [
+                {
+                  "fillColor": "#a4a8b1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Roboto Mono",
+                "500",
+                "12",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Unit",
+              "text": "un.",
+              "tokens": {
+                "fill": "color.content.muted",
+                "typography": "type.data"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                0,
+                1,
+                84,
+                40
+              ],
+              "constraints": [
+                null,
+                null
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "28",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Value",
+              "text": "128",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.display"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "layout": {
+            "align": "center",
+            "direction": "row-reverse",
+            "gap": [
+              0,
+              12
+            ],
+            "justify": "start",
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "name": "Reading",
+          "type": "board"
+        },
+        {
+          "box": [
+            0,
+            76,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                2,
+                8,
+                16,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#a4a8b1",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.content.muted"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                2,
+                10,
+                16,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#a4a8b1",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.content.muted"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Minus"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Stat",
+      "type": "board"
+    },
+    "{\"Trend\":\"Up\"}": {
+      "box": [
+        0,
+        0,
+        220,
+        104
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            90,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#a4a8b1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "Indicador",
+          "tokens": {
+            "fill": "color.content.muted",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            26,
+            78,
+            29,
+            17
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Roboto Mono",
+            "500",
+            "12",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Delta",
+          "text": "+12%",
+          "tokens": {
+            "fill": "color.status.success",
+            "typography": "type.data"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            0,
+            26,
+            220,
+            42
+          ],
+          "children": [
+            {
+              "box": [
+                96,
+                12.5,
+                22,
+                17
+              ],
+              "constraints": [
+                null,
+                null
+              ],
+              "fills": [
+                {
+                  "fillColor": "#a4a8b1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Roboto Mono",
+                "500",
+                "12",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Unit",
+              "text": "un.",
+              "tokens": {
+                "fill": "color.content.muted",
+                "typography": "type.data"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                0,
+                1,
+                84,
+                40
+              ],
+              "constraints": [
+                null,
+                null
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "28",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Value",
+              "text": "128",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.display"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "layout": {
+            "align": "center",
+            "direction": "row-reverse",
+            "gap": [
+              0,
+              12
+            ],
+            "justify": "start",
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "name": "Reading",
+          "type": "board"
+        },
+        {
+          "box": [
+            0,
+            76,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                8,
+                5,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                6,
+                7,
+                8,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                4,
+                9,
+                12,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                2,
+                11,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                12,
+                11,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                2,
+                13,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                14,
+                13,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Up"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Stat",
+      "type": "board"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.mq-penpot-story {
+  color: #e8e6e1;
+}
+
+.mq-penpot-canvas {
+  display: flex;
+  align-items: start;
+}
+
+.mq-penpot-canvas > :not(svg, .mq-key, .mq-choice-row, dialog) {
+  flex: 1;
+}
+
+.mq-penpot-canvas > :is(.mq-button, .mq-badge) {
+  width: 100%;
+}

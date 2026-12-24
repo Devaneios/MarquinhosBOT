@@ -1,0 +1,426 @@
+{
+  "properties": [
+    "Depth"
+  ],
+  "variants": {
+    "{\"Depth\":\"Flat\"}": {
+      "box": [
+        0,
+        0,
+        232,
+        128
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            0,
+            216,
+            128
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "panel.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            232,
+            112
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "panel.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            2,
+            212,
+            124
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "panel.fill"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            10,
+            228,
+            108
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "panel.fill"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            12,
+            2,
+            208,
+            2
+          ],
+          "constraints": [
+            "leftright",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Lip",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Panel",
+      "type": "board"
+    },
+    "{\"Depth\":\"Inset\"}": {
+      "box": [
+        0,
+        0,
+        232,
+        128
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            0,
+            216,
+            128
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "panel.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            232,
+            112
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "panel.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            2,
+            212,
+            124
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            10,
+            228,
+            108
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            12,
+            4,
+            208,
+            2
+          ],
+          "constraints": [
+            "leftright",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Panel",
+      "type": "board"
+    },
+    "{\"Depth\":\"Raised\"}": {
+      "box": [
+        0,
+        0,
+        232,
+        128
+      ],
+      "children": [
+        {
+          "box": [
+            8,
+            0,
+            216,
+            128
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            8,
+            232,
+            112
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            2,
+            212,
+            120
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "panel.fill"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            10,
+            228,
+            108
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "panel.fill"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            12,
+            2,
+            208,
+            2
+          ],
+          "constraints": [
+            "leftright",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#41454f",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Lip",
+          "tokens": {
+            "fill": "button.secondary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            10,
+            122,
+            212,
+            4
+          ],
+          "constraints": [
+            "leftright",
+            "bottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#41454f",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "tokens": {
+            "fill": "button.secondary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Panel",
+      "type": "board"
+    }
+  }
+}

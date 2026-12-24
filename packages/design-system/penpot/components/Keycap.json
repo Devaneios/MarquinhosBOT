@@ -1,0 +1,5998 @@
+{
+  "properties": [
+    "Kind",
+    "State"
+  ],
+  "variants": {
+    "{\"Kind\":\"Absent\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#2d2d2d",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#424242",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "opacity": 0.5,
+      "type": "board"
+    },
+    "{\"Kind\":\"Absent\",\"State\":\"Pressed\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#2d2d2d",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#424242",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Absent\",\"State\":\"Preview\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#2d2d2d",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#424242",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#f5f5f5",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#dcdcdc",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Preview",
+          "radius": [
+            11.904,
+            11.904,
+            2.976,
+            11.904
+          ],
+          "shadows": [
+            {
+              "blur": 9.3,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.35
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.72,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.1
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "28.644000000000002",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Preview label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Absent\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#424242",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#343434",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#2d2d2d",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#424242",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Correct\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#356335",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "opacity": 0.5,
+      "type": "board"
+    },
+    "{\"Kind\":\"Correct\",\"State\":\"Pressed\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#356335",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Correct\",\"State\":\"Preview\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#356335",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#f5f5f5",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#dcdcdc",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Preview",
+          "radius": [
+            11.904,
+            11.904,
+            2.976,
+            11.904
+          ],
+          "shadows": [
+            {
+              "blur": 9.3,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.35
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.72,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.1
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "28.644000000000002",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Preview label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Correct\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#3d6b3d",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#356335",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#4a7a4a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e8e8",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Medium\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        48,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            48,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            48,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            35.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            48,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "⌫",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "opacity": 0.5,
+      "type": "board"
+    },
+    "{\"Kind\":\"Medium\",\"State\":\"Pressed\"}": {
+      "box": [
+        0,
+        0,
+        48,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.68,
+            1.47,
+            44.64,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.68,
+            1.47,
+            44.64,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.372,
+            7.162,
+            33.257,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.68,
+            1.47,
+            44.64,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "⌫",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Medium\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        48,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            48,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            48,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            35.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            48,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "⌫",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Present\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#8a6e30",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#b8944a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "opacity": 0.5,
+      "type": "board"
+    },
+    "{\"Kind\":\"Present\",\"State\":\"Pressed\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#8a6e30",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#b8944a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Present\",\"State\":\"Preview\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#8a6e30",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#b8944a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#f5f5f5",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#dcdcdc",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Preview",
+          "radius": [
+            11.904,
+            11.904,
+            2.976,
+            11.904
+          ],
+          "shadows": [
+            {
+              "blur": 9.3,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.35
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.72,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.1
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "28.644000000000002",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Preview label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Present\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#b8944a",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#a07e3a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#8a6e30",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#b8944a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Space\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        240,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            240,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            240,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            227.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            240,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "ESPAÇO",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "opacity": 0.5,
+      "type": "board"
+    },
+    "{\"Kind\":\"Space\",\"State\":\"Pressed\"}": {
+      "box": [
+        0,
+        0,
+        240,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            8.4,
+            1.47,
+            223.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8.4,
+            1.47,
+            223.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            14.092,
+            7.162,
+            211.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            8.4,
+            1.47,
+            223.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "ESPAÇO",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Space\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        240,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            240,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            240,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            227.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            240,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "ESPAÇO",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Unused\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "opacity": 0.5,
+      "type": "board"
+    },
+    "{\"Kind\":\"Unused\",\"State\":\"Pressed\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Unused\",\"State\":\"Preview\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.092,
+            7.162,
+            25.817,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.4,
+            1.47,
+            37.2,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "13.020000000000001",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#f5f5f5",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#dcdcdc",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Preview",
+          "radius": [
+            11.904,
+            11.904,
+            2.976,
+            11.904
+          ],
+          "shadows": [
+            {
+              "blur": 9.3,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.35
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.72,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.1
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            -13.48,
+            -71.07,
+            66.96,
+            66.96
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "28.644000000000002",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Preview label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Unused\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        40,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            27.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "14",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "A",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Wide\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        52,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            52,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            52,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            39.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            52,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "21",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "⏎",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "opacity": 0.5,
+      "type": "board"
+    },
+    "{\"Kind\":\"Wide\",\"State\":\"Pressed\"}": {
+      "box": [
+        0,
+        0,
+        52,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            1.82,
+            1.47,
+            48.36,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            13.02,
+            13.02,
+            13.02,
+            13.02
+          ],
+          "shadows": [
+            {
+              "blur": 1.674,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.82,
+            1.47,
+            48.36,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            9.672,
+            9.672,
+            9.672,
+            9.672
+          ],
+          "shadows": [
+            {
+              "blur": 5.022,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.348,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -0.93,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            7.512,
+            7.162,
+            36.977,
+            27.677
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            13.838,
+            13.838,
+            13.838,
+            13.838
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            1.82,
+            1.47,
+            48.36,
+            39.06
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "19.53",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "⏎",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    },
+    "{\"Kind\":\"Wide\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        52,
+        42
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            0,
+            52,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Base",
+          "radius": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "shadows": [
+            {
+              "blur": 1.8,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.4
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            52,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#5a5a5a",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Cap",
+          "radius": [
+            10.4,
+            10.4,
+            10.4,
+            10.4
+          ],
+          "shadows": [
+            {
+              "blur": 5.4,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.3
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": 3.6,
+              "spread": 0,
+              "style": "drop-shadow"
+            },
+            {
+              "blur": 0,
+              "color": {
+                "color": "#000000",
+                "opacity": 0.2
+              },
+              "hidden": false,
+              "offsetX": 0,
+              "offsetY": -1,
+              "spread": 0,
+              "style": "drop-shadow"
+            }
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6.12,
+            6.12,
+            39.76,
+            29.76
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColorGradient": {
+                "endX": 0.5,
+                "endY": 1,
+                "startX": 0.5,
+                "startY": 0,
+                "stops": [
+                  {
+                    "color": "#555555",
+                    "offset": 0,
+                    "opacity": 1
+                  },
+                  {
+                    "color": "#6e6e6e",
+                    "offset": 1,
+                    "opacity": 1
+                  }
+                ],
+                "type": "linear",
+                "width": 1
+              },
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Surface",
+          "radius": [
+            14.88,
+            14.88,
+            14.88,
+            14.88
+          ],
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            52,
+            42
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1c1c1e",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "JetBrains Mono",
+            "700",
+            "21",
+            "1",
+            "0",
+            "center",
+            "center",
+            "fixed"
+          ],
+          "name": "Label",
+          "text": "⏎",
+          "type": "text"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Keycap",
+      "type": "board"
+    }
+  }
+}
