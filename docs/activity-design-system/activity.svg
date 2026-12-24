@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060">
+<rect x="0" y="0" width="1200" height="1060" rx="0" fill="#17181A" stroke="none"/>
+<text x="48" y="53" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#FFB000">MARQUINHOS   /   ACTIVITY                                      01     FUNDAMENTOS     +     CONTROLES</text>
+<text x="48" y="115" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#E8E6E1">Biblioteca da Activity</text>
+<rect x="48" y="160" width="48" height="48" rx="4" fill="#17181A" stroke="#34363A"/>
+<text x="112" y="178" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">bg</text>
+<text x="112" y="201" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#17181A</text>
+<rect x="328" y="160" width="48" height="48" rx="4" fill="#1F2123" stroke="#34363A"/>
+<text x="392" y="178" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">panel</text>
+<text x="392" y="201" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#1F2123</text>
+<rect x="608" y="160" width="48" height="48" rx="4" fill="#34363A" stroke="#34363A"/>
+<text x="672" y="178" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">border</text>
+<text x="672" y="201" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#34363A</text>
+<rect x="888" y="160" width="48" height="48" rx="4" fill="#565A60" stroke="#34363A"/>
+<text x="952" y="178" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">border-hover</text>
+<text x="952" y="201" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#565A60</text>
+<rect x="48" y="236" width="48" height="48" rx="4" fill="#E8E6E1" stroke="#34363A"/>
+<text x="112" y="254" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">text</text>
+<text x="112" y="277" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#E8E6E1</text>
+<rect x="328" y="236" width="48" height="48" rx="4" fill="#8B8D90" stroke="#34363A"/>
+<text x="392" y="254" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">text-dim</text>
+<text x="392" y="277" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#8B8D90</text>
+<rect x="608" y="236" width="48" height="48" rx="4" fill="#565A60" stroke="#34363A"/>
+<text x="672" y="254" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">text-disabled</text>
+<text x="672" y="277" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#565A60</text>
+<rect x="888" y="236" width="48" height="48" rx="4" fill="#FFB000" stroke="#34363A"/>
+<text x="952" y="254" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">accent</text>
+<text x="952" y="277" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#FFB000</text>
+<rect x="48" y="312" width="48" height="48" rx="4" fill="#E6A000" stroke="#34363A"/>
+<text x="112" y="330" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">accent-hover</text>
+<text x="112" y="353" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#E6A000</text>
+<rect x="328" y="312" width="48" height="48" rx="4" fill="#5FBF77" stroke="#34363A"/>
+<text x="392" y="330" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">green</text>
+<text x="392" y="353" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#5FBF77</text>
+<rect x="608" y="312" width="48" height="48" rx="4" fill="#5FACFB" stroke="#34363A"/>
+<text x="672" y="330" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">blue</text>
+<text x="672" y="353" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#5FACFB</text>
+<rect x="888" y="312" width="48" height="48" rx="4" fill="#E5484D" stroke="#34363A"/>
+<text x="952" y="330" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#E8E6E1">danger</text>
+<text x="952" y="353" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">#E5484D</text>
+<text x="48" y="432" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#E8E6E1">ActionRow</text>
+<text x="608" y="432" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#E8E6E1">Button   /   BackChip</text>
+<rect x="48" y="460" width="360" height="48" rx="4" fill="#FFB000" stroke="#FFB000"/>
+<text x="68" y="489" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#17181A">Jogar</text>
+<path d="M371 484h13m-5-5 5 5-5 5" fill="none" stroke="#17181A" stroke-width="2"/>
+<text x="428" y="489" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">Primary</text>
+<path d="M614 460h160v6h6v32h-6v6H614v-6h-6v-32h6Z" fill="#FFB000" stroke="#FFB000"/>
+<text x="632" y="487" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#17181A">Confirmar</text>
+<text x="802" y="487" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">Primary</text>
+<rect x="48" y="528" width="360" height="48" rx="4" fill="#17181A" stroke="#34363A"/>
+<text x="68" y="557" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#E8E6E1">Como jogar</text>
+<path d="M371 552h13m-5-5 5 5-5 5" fill="none" stroke="#E8E6E1" stroke-width="2"/>
+<text x="428" y="557" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">Secondary</text>
+<path d="M614 528h160v6h6v32h-6v6H614v-6h-6v-32h6Z" fill="#1F2123" stroke="#34363A"/>
+<text x="632" y="555" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#E8E6E1">Cancelar</text>
+<text x="802" y="555" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">Secondary</text>
+<rect x="48" y="596" width="360" height="48" rx="4" fill="#17181A" stroke="#FFB000"/>
+<text x="68" y="625" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#FFB000">Configurações</text>
+<path d="M371 620h13m-5-5 5 5-5 5" fill="none" stroke="#FFB000" stroke-width="2"/>
+<text x="428" y="625" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">Hover</text>
+<path d="M614 596h160v6h6v32h-6v6H614v-6h-6v-32h6Z" fill="#1F2123" stroke="#34363A"/>
+<text x="632" y="623" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#8B8D90">V O L T A R</text>
+<text x="802" y="623" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">BackChip</text>
+<text x="48" y="702" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#E8E6E1">Switch</text>
+<rect x="48" y="726" width="90" height="36" rx="4" fill="#17181A" stroke="#34363A"/>
+<rect x="51" y="729" width="26" height="26" rx="0" fill="#565A60" stroke="none"/>
+<text x="150" y="750" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#E8E6E1">Off</text>
+<rect x="228" y="726" width="90" height="36" rx="4" fill="#25392D" stroke="#5FBF77"/>
+<rect x="283" y="729" width="26" height="26" rx="0" fill="#5FBF77" stroke="none"/>
+<text x="330" y="750" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#E8E6E1">On</text>
+<text x="608" y="702" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#E8E6E1">Panel</text>
+<path d="M616 720h528v8h8v40h-8v8H616v-8h-8v-40h8Z" fill="#1F2123" stroke="#34363A"/>
+<text x="628" y="754" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#E8E6E1">MenuPanel   /   GameCard   /   FeaturedGame</text>
+<text x="48" y="824" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#FFB000">Padrões da Activity</text>
+<text x="350" y="824" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#E8E6E1">GameHeader, GameMenu, RoomHeader, EndScreen, ErrorScreen</text>
+<text x="48" y="880" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#FFB000">Recursos locais</text>
+<text x="350" y="880" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#E8E6E1">GamePreview, AchievementBannerCard, Tile, Reels, CardFace, Canvas</text>
+<text x="48" y="936" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#FFB000">Tipografia no app</text>
+<text x="350" y="936" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#E8E6E1">Press Start 2P para títulos pixelados, sans para controles e mono para dados</text>
+<text x="48" y="1016" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#8B8D90">REFERÊNCIA VISUAL    /    125161fb     •     Amostras esquemáticas em Arial. Ver medidas e estados no mapa.</text>
+</svg>
