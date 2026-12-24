@@ -1,0 +1,6919 @@
+{
+  "properties": [
+    "Selection",
+    "State"
+  ],
+  "variants": {
+    "{\"Selection\":\"First\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 1",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                8,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#565a60",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.disabled",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                78,
+                12,
+                20,
+                20
+              ],
+              "children": [
+                {
+                  "box": [
+                    6,
+                    0,
+                    8,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    8,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    10,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    16,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                }
+              ],
+              "clip": false,
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "instance": {
+                "family": "Icon",
+                "props": {
+                  "Name": "Lock"
+                }
+              },
+              "name": "Icon",
+              "tokens": {
+                "height": "icon.default",
+                "width": "icon.default"
+              },
+              "type": "board"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "opacity": 0.8,
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"First\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 1",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                2,
+                2,
+                96,
+                40
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "name": "Focus",
+              "strokes": [
+                {
+                  "strokeAlignment": "inner",
+                  "strokeColor": "#ffb000",
+                  "strokeOpacity": 1,
+                  "strokeStyle": "solid",
+                  "strokeWidth": 1,
+                  "strokeWidthBottom": 1,
+                  "strokeWidthLeft": 1,
+                  "strokeWidthRight": 1,
+                  "strokeWidthTop": 1,
+                  "strokeWidthType": "simple"
+                }
+              ],
+              "tokens": {
+                "strokeColor": "color.action.primary"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"First\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 1",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 2",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"First\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 1",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"None\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                8,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#565a60",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.disabled",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                78,
+                12,
+                20,
+                20
+              ],
+              "children": [
+                {
+                  "box": [
+                    6,
+                    0,
+                    8,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    8,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    10,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    16,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                }
+              ],
+              "clip": false,
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "instance": {
+                "family": "Icon",
+                "props": {
+                  "Name": "Lock"
+                }
+              },
+              "name": "Icon",
+              "tokens": {
+                "height": "icon.default",
+                "width": "icon.default"
+              },
+              "type": "board"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "opacity": 0.8,
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"None\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                2,
+                2,
+                96,
+                40
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "name": "Focus",
+              "strokes": [
+                {
+                  "strokeAlignment": "inner",
+                  "strokeColor": "#ffb000",
+                  "strokeOpacity": 1,
+                  "strokeStyle": "solid",
+                  "strokeWidth": 1,
+                  "strokeWidthBottom": 1,
+                  "strokeWidthLeft": 1,
+                  "strokeWidthRight": 1,
+                  "strokeWidthTop": 1,
+                  "strokeWidthType": "simple"
+                }
+              ],
+              "tokens": {
+                "strokeColor": "color.action.primary"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"None\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 2",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"None\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Second\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#1f2123",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.surface.raised",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                78,
+                12,
+                20,
+                20
+              ],
+              "children": [
+                {
+                  "box": [
+                    6,
+                    0,
+                    8,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    8,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    10,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    16,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#17181a",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.surface.canvas"
+                  },
+                  "type": "rectangle"
+                }
+              ],
+              "clip": false,
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "instance": {
+                "family": "Icon",
+                "props": {
+                  "Name": "Lock"
+                }
+              },
+              "name": "Icon",
+              "tokens": {
+                "height": "icon.default",
+                "width": "icon.default"
+              },
+              "type": "board"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 2",
+          "opacity": 0.8,
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Second\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                2,
+                2,
+                96,
+                40
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "name": "Focus",
+              "strokes": [
+                {
+                  "strokeAlignment": "inner",
+                  "strokeColor": "#17181a",
+                  "strokeOpacity": 1,
+                  "strokeStyle": "solid",
+                  "strokeWidth": 1,
+                  "strokeWidthBottom": 1,
+                  "strokeWidthLeft": 1,
+                  "strokeWidthRight": 1,
+                  "strokeWidthTop": 1,
+                  "strokeWidthType": "simple"
+                }
+              ],
+              "tokens": {
+                "strokeColor": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 2",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Second\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 2",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Second\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 2",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 3",
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Third\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                8,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#565a60",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.disabled",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                78,
+                12,
+                20,
+                20
+              ],
+              "children": [
+                {
+                  "box": [
+                    6,
+                    0,
+                    8,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    2,
+                    4,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    4,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    4,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    14,
+                    6,
+                    2,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    8,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    10,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    12,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    12,
+                    14,
+                    6,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                },
+                {
+                  "box": [
+                    2,
+                    16,
+                    16,
+                    2
+                  ],
+                  "constraints": [
+                    "left",
+                    "top"
+                  ],
+                  "fills": [
+                    {
+                      "fillColor": "#a4a8b1",
+                      "fillOpacity": 1
+                    }
+                  ],
+                  "name": "Pixels",
+                  "tokens": {
+                    "fill": "color.content.muted"
+                  },
+                  "type": "rectangle"
+                }
+              ],
+              "clip": false,
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "instance": {
+                "family": "Icon",
+                "props": {
+                  "Name": "Lock"
+                }
+              },
+              "name": "Icon",
+              "tokens": {
+                "height": "icon.default",
+                "width": "icon.default"
+              },
+              "type": "board"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "opacity": 0.8,
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 3",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Third\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            },
+            {
+              "box": [
+                2,
+                2,
+                96,
+                40
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "name": "Focus",
+              "strokes": [
+                {
+                  "strokeAlignment": "inner",
+                  "strokeColor": "#ffb000",
+                  "strokeOpacity": 1,
+                  "strokeStyle": "solid",
+                  "strokeWidth": 1,
+                  "strokeWidthBottom": 1,
+                  "strokeWidthLeft": 1,
+                  "strokeWidthRight": 1,
+                  "strokeWidthTop": 1,
+                  "strokeWidthType": "simple"
+                }
+              ],
+              "tokens": {
+                "strokeColor": "color.action.primary"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 3",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Third\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 2",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 3",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    },
+    "{\"Selection\":\"Third\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        320,
+        52
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            312,
+            52
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            320,
+            44
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            308,
+            48
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            316,
+            40
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#1f2123",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.raised"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Agora",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 1",
+          "type": "board"
+        },
+        {
+          "box": [
+            107,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            110,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                20,
+                16,
+                60,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#e8e6e1",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Semana",
+              "tokens": {
+                "fill": "color.content.primary",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Option 2",
+          "type": "board"
+        },
+        {
+          "box": [
+            211,
+            14,
+            2,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Separator",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            214,
+            4,
+            100,
+            44
+          ],
+          "children": [
+            {
+              "box": [
+                38,
+                36,
+                24,
+                4
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Marker",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                25,
+                16,
+                50,
+                14
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "font": [
+                "Press Start 2P",
+                "400",
+                "10",
+                1.4,
+                "0",
+                "left",
+                null,
+                "auto-width"
+              ],
+              "name": "Label",
+              "text": "Total",
+              "tokens": {
+                "fill": "color.surface.canvas",
+                "typography": "type.control"
+              },
+              "type": "text"
+            }
+          ],
+          "clip": true,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Option 3",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "SegmentedControl",
+      "type": "board"
+    }
+  }
+}

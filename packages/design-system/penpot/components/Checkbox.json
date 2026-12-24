@@ -1,0 +1,2639 @@
+{
+  "properties": [
+    "Value",
+    "State"
+  ],
+  "variants": {
+    "{\"Value\":\"Mixed\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            12,
+            16,
+            4
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Mixed",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "opacity": 0.4,
+      "type": "board"
+    },
+    "{\"Value\":\"Mixed\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            12,
+            16,
+            4
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Mixed",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            -4,
+            -4,
+            36,
+            36
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Focus",
+          "strokes": [
+            {
+              "strokeAlignment": "inner",
+              "strokeColor": "#ffb000",
+              "strokeOpacity": 1,
+              "strokeStyle": "solid",
+              "strokeWidth": 2,
+              "strokeWidthBottom": 2,
+              "strokeWidthLeft": 2,
+              "strokeWidthRight": 2,
+              "strokeWidthTop": 2,
+              "strokeWidthType": "simple"
+            }
+          ],
+          "tokens": {
+            "strokeColor": "color.border.focus",
+            "strokeWidth": "border.width.focus",
+            "strokeWidthBottom": "border.width.focus",
+            "strokeWidthLeft": "border.width.focus",
+            "strokeWidthRight": "border.width.focus",
+            "strokeWidthTop": "border.width.focus"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"Mixed\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            12,
+            16,
+            4
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Mixed",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"Mixed\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            12,
+            16,
+            4
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Mixed",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"Off\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "opacity": 0.4,
+      "type": "board"
+    },
+    "{\"Value\":\"Off\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            -4,
+            -4,
+            36,
+            36
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Focus",
+          "strokes": [
+            {
+              "strokeAlignment": "inner",
+              "strokeColor": "#ffb000",
+              "strokeOpacity": 1,
+              "strokeStyle": "solid",
+              "strokeWidth": 2,
+              "strokeWidthBottom": 2,
+              "strokeWidthLeft": 2,
+              "strokeWidthRight": 2,
+              "strokeWidthTop": 2,
+              "strokeWidthType": "simple"
+            }
+          ],
+          "tokens": {
+            "strokeColor": "color.border.focus",
+            "strokeWidth": "border.width.focus",
+            "strokeWidthBottom": "border.width.focus",
+            "strokeWidthLeft": "border.width.focus",
+            "strokeWidthRight": "border.width.focus",
+            "strokeWidthTop": "border.width.focus"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"Off\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"Off\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.border.default"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Disabled\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            4,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                15,
+                3,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                13,
+                5,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                11,
+                7,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                9,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                9,
+                9,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                11,
+                12,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                3,
+                13,
+                8,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                5,
+                15,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Check"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "opacity": 0.4,
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Focus\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            4,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                15,
+                3,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                13,
+                5,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                11,
+                7,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                9,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                9,
+                9,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                11,
+                12,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                3,
+                13,
+                8,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                5,
+                15,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Check"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            -4,
+            -4,
+            36,
+            36
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "name": "Focus",
+          "strokes": [
+            {
+              "strokeAlignment": "inner",
+              "strokeColor": "#ffb000",
+              "strokeOpacity": 1,
+              "strokeStyle": "solid",
+              "strokeWidth": 2,
+              "strokeWidthBottom": 2,
+              "strokeWidthLeft": 2,
+              "strokeWidthRight": 2,
+              "strokeWidthTop": 2,
+              "strokeWidthType": "simple"
+            }
+          ],
+          "tokens": {
+            "strokeColor": "color.border.focus",
+            "strokeWidth": "border.width.focus",
+            "strokeWidthBottom": "border.width.focus",
+            "strokeWidthLeft": "border.width.focus",
+            "strokeWidthRight": "border.width.focus",
+            "strokeWidthTop": "border.width.focus"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Hover\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            4,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                15,
+                3,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                13,
+                5,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                11,
+                7,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                9,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                9,
+                9,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                11,
+                12,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                3,
+                13,
+                8,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                5,
+                15,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Check"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    },
+    "{\"Value\":\"On\",\"State\":\"Rest\"}": {
+      "box": [
+        0,
+        0,
+        28,
+        28
+      ],
+      "children": [
+        {
+          "box": [
+            4,
+            0,
+            20,
+            28
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            4,
+            28,
+            20
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#985300",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Rim",
+          "tokens": {
+            "fill": "button.primary.edge"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            24
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            6,
+            24,
+            16
+          ],
+          "constraints": [
+            "leftright",
+            "topbottom"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Face",
+          "tokens": {
+            "fill": "color.action.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            4,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                15,
+                3,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                13,
+                5,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                11,
+                7,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                9,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                9,
+                9,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                11,
+                12,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                3,
+                13,
+                8,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                5,
+                15,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#17181a",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.surface.canvas"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Check"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            6,
+            2,
+            16,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Checkbox",
+      "type": "board"
+    }
+  }
+}

@@ -1,0 +1,3332 @@
+{
+  "properties": [
+    "Stage"
+  ],
+  "variants": {
+    "{\"Stage\":\"Complete\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            24,
+            224,
+            28
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            26,
+            220,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            40,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "100%",
+          "tokens": {
+            "fill": "color.content.primary",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            4,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 1",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 2",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 3",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 4",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 5",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 6",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            136,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 7",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            158,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 8",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            180,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 9",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            202,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 10",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            136,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            136,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            158,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            158,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            180,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            180,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            202,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            202,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            204,
+            0,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                15,
+                3,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                13,
+                5,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                11,
+                7,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                9,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                9,
+                9,
+                6,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                1,
+                11,
+                12,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                3,
+                13,
+                8,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                5,
+                15,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#5fbf77",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.success"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Check"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    },
+    "{\"Stage\":\"Continuous\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            4,
+            30,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "65%",
+          "tokens": {
+            "fill": "progress.complete",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            0,
+            28,
+            224,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            30,
+            220,
+            20
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            32,
+            140,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#5fbf77",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Fill",
+          "tokens": {
+            "fill": "progress.complete"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            32,
+            140,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    },
+    "{\"Stage\":\"Countdown\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            4,
+            50,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "00:30",
+          "tokens": {
+            "fill": "progress.active",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            0,
+            28,
+            224,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            30,
+            220,
+            20
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            32,
+            108,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Fill",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            32,
+            108,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    },
+    "{\"Stage\":\"Expired\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            4,
+            50,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ff666c",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "00:00",
+          "tokens": {
+            "fill": "color.status.danger",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            204,
+            0,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                8,
+                2,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                4,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                6,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                8,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                10,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                14,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                16,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Warning"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            0,
+            28,
+            224,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ff666c",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.status.danger"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            30,
+            220,
+            20
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    },
+    "{\"Stage\":\"Indeterminate\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            24,
+            224,
+            28
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            26,
+            220,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            120,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "Em andamento",
+          "tokens": {
+            "fill": "color.content.primary",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            4,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 1",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 2",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 3",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 4",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 5",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 6",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            136,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 7",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            158,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 8",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            180,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 9",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            202,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 10",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    },
+    "{\"Stage\":\"Partial\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            24,
+            224,
+            28
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            26,
+            220,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            30,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "60%",
+          "tokens": {
+            "fill": "color.content.primary",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            4,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 1",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 2",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 3",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 4",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 5",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffb000",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 6",
+          "tokens": {
+            "fill": "progress.active"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            136,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 7",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            158,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 8",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            180,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 9",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            202,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 10",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            30,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ffda70",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "tokens": {
+            "fill": "button.primary.light"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            44,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Depth",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    },
+    "{\"Stage\":\"Start\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            24,
+            224,
+            28
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#797e87",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.border.strong"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            26,
+            220,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            0,
+            0,
+            20,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "0%",
+          "tokens": {
+            "fill": "color.content.primary",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            4,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 1",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            26,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 2",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            48,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 3",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            70,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 4",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            92,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 5",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            114,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 6",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            136,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 7",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            158,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 8",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            180,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 9",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            202,
+            30,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#34363a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Step 10",
+          "tokens": {
+            "fill": "progress.track"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    },
+    "{\"Stage\":\"Urgent\"}": {
+      "box": [
+        0,
+        0,
+        224,
+        56
+      ],
+      "children": [
+        {
+          "box": [
+            0,
+            4,
+            50,
+            14
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ff666c",
+              "fillOpacity": 1
+            }
+          ],
+          "font": [
+            "Press Start 2P",
+            "400",
+            "10",
+            1.4,
+            "0",
+            "left",
+            null,
+            "auto-width"
+          ],
+          "name": "Label",
+          "text": "00:05",
+          "tokens": {
+            "fill": "color.status.danger",
+            "typography": "type.control"
+          },
+          "type": "text"
+        },
+        {
+          "box": [
+            204,
+            0,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "box": [
+                8,
+                2,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                4,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                6,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                8,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                10,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                14,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            },
+            {
+              "box": [
+                8,
+                16,
+                4,
+                2
+              ],
+              "constraints": [
+                "left",
+                "top"
+              ],
+              "fills": [
+                {
+                  "fillColor": "#ff666c",
+                  "fillOpacity": 1
+                }
+              ],
+              "name": "Pixels",
+              "tokens": {
+                "fill": "color.status.danger"
+              },
+              "type": "rectangle"
+            }
+          ],
+          "clip": false,
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "instance": {
+            "family": "Icon",
+            "props": {
+              "Name": "Warning"
+            }
+          },
+          "name": "Icon",
+          "tokens": {
+            "height": "icon.default",
+            "width": "icon.default"
+          },
+          "type": "board"
+        },
+        {
+          "box": [
+            0,
+            28,
+            224,
+            24
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ff666c",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Track",
+          "tokens": {
+            "fill": "color.status.danger"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            2,
+            30,
+            220,
+            20
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#17181a",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Inset",
+          "tokens": {
+            "fill": "color.surface.canvas"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            32,
+            18,
+            16
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#ff666c",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Fill",
+          "tokens": {
+            "fill": "color.status.danger"
+          },
+          "type": "rectangle"
+        },
+        {
+          "box": [
+            4,
+            32,
+            18,
+            2
+          ],
+          "constraints": [
+            "left",
+            "top"
+          ],
+          "fills": [
+            {
+              "fillColor": "#e8e6e1",
+              "fillOpacity": 1
+            }
+          ],
+          "name": "Glint",
+          "opacity": 0.35,
+          "tokens": {
+            "fill": "color.content.primary"
+          },
+          "type": "rectangle"
+        }
+      ],
+      "clip": false,
+      "constraints": [
+        "left",
+        "top"
+      ],
+      "name": "Progress",
+      "type": "board"
+    }
+  }
+}

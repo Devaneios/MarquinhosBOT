@@ -1,0 +1,8 @@
+body {
+  background: #171819;
+  color: #eae9e4;
+  font-family: Inter, sans-serif;
+}
+#storybook-root {
+  width: min(400px, calc(100vw - 40px));
+}

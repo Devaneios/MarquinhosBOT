@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  background: var(--mq-color-surface-canvas);
+  color: var(--mq-color-content-primary);
+  font: var(--mq-type-body);
+}
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px 20px;
+  overflow-x: clip;
+}
+main > header b,
+.gallery section > h2 {
+  color: var(--mq-color-action-primary);
+  font: var(--mq-type-control);
+}
+h1 {
+  font: var(--mq-type-title);
+}
+.gallery {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  margin-top: 24px;
+}
+.gallery section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.keys,
+.mq-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+ul {
+  padding: 0;
+  margin: 0;
+}
+.mq-stat {
+  margin-bottom: 16px;
+}

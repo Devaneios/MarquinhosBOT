@@ -27,3 +27,6 @@ pnpm run bundle
 
 # Reuse the validated references for the second base URL. Leave Pages in dist.
 DOCS_GITHUB_PAGES=1 pnpm --filter @marquinhos/docs render
+pnpm --filter @marquinhos/design-system build:storybook
+mkdir -p apps/docs/dist/storybook
+cp -R packages/design-system/dist/storybook/. apps/docs/dist/storybook/

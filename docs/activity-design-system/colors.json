@@ -1,0 +1,54 @@
+{
+  "activity": {
+    "marquinhos": {
+      "bg": {
+        "$type": "color",
+        "$value": "#17181A"
+      },
+      "panel": {
+        "$type": "color",
+        "$value": "#1F2123"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#34363A"
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": "#565A60"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#E8E6E1"
+      },
+      "text-dim": {
+        "$type": "color",
+        "$value": "#8B8D90"
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "#565A60"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#FFB000"
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "#E6A000"
+      },
+      "green": {
+        "$type": "color",
+        "$value": "#5FBF77"
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#5FACFB"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#E5484D"
+      }
+    }
+  }
+}

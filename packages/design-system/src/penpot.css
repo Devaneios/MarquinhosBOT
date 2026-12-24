@@ -1,0 +1,696 @@
+/* Gerado do Penpot. Edite a origem e rode pnpm generate. */
+:root {
+  --mq-alpha-disabled: 42%;
+  --mq-alpha-muted: 45%;
+  --mq-alpha-subtle: 40%;
+  --mq-banner-danger-base: #e5484d;
+  --mq-banner-danger-deep: #8b2b27;
+  --mq-banner-danger-highlight: #ff8f70;
+  --mq-banner-danger-shadow: #d6432e;
+  --mq-banner-info-base: #5facfb;
+  --mq-banner-info-deep: #173554;
+  --mq-banner-info-highlight: #b9ddff;
+  --mq-banner-info-shadow: #32689b;
+  --mq-banner-meta-tracking: 0px;
+  --mq-banner-meta: var(--mq-font-weight-regular) var(--mq-font-size-9)/1.5 var(--mq-font-family-pixel);
+  --mq-banner-neutral-base: #818384;
+  --mq-banner-neutral-deep: #121213;
+  --mq-banner-neutral-highlight: #a6a6a8;
+  --mq-banner-neutral-shadow: #3a3a3c;
+  --mq-banner-success-base: var(--mq-color-status-success);
+  --mq-banner-success-deep: #16472E;
+  --mq-banner-success-highlight: #B0F3C2;
+  --mq-banner-success-shadow: #328550;
+  --mq-banner-title-tracking: 0.54px;
+  --mq-banner-title: var(--mq-font-weight-regular) var(--mq-font-size-9)/1.5 var(--mq-font-family-pixel);
+  --mq-banner-warning-base: #ffb000;
+  --mq-banner-warning-deep: #79502e;
+  --mq-banner-warning-highlight: #ffe6a3;
+  --mq-banner-warning-shadow: #c0a054;
+  --mq-border-width-focus: var(--mq-stroke-2);
+  --mq-border-width-hairline: var(--mq-stroke-1);
+  --mq-button-danger-depth: var(--mq-palette-red-600);
+  --mq-button-danger-edge: var(--mq-palette-red-700);
+  --mq-button-danger-fill: var(--mq-color-status-danger);
+  --mq-button-danger-hover: var(--mq-palette-red-300);
+  --mq-button-danger-label: var(--mq-color-content-inverse);
+  --mq-button-danger-light: var(--mq-palette-red-200);
+  --mq-button-danger-pressed: var(--mq-palette-red-500);
+  --mq-button-disabled: var(--mq-alpha-disabled);
+  --mq-button-focus: var(--mq-color-border-focus);
+  --mq-button-gap-md: var(--mq-gap-control);
+  --mq-button-gap-sm: var(--mq-gap-inline);
+  --mq-button-height-md: var(--mq-control-height-md);
+  --mq-button-height-sm: var(--mq-control-height-sm);
+  --mq-button-primary-depth: var(--mq-palette-amber-600);
+  --mq-button-primary-edge: var(--mq-palette-amber-700);
+  --mq-button-primary-fill: var(--mq-color-action-primary);
+  --mq-button-primary-hover: var(--mq-color-action-hover);
+  --mq-button-primary-label: var(--mq-color-content-inverse);
+  --mq-button-primary-light: var(--mq-palette-amber-200);
+  --mq-button-primary-pressed: var(--mq-palette-amber-500);
+  --mq-button-secondary-depth: var(--mq-palette-neutral-800);
+  --mq-button-secondary-edge: var(--mq-color-border-strong);
+  --mq-button-secondary-fill: var(--mq-palette-neutral-850);
+  --mq-button-secondary-hover: var(--mq-color-action-primary);
+  --mq-button-secondary-label: var(--mq-color-content-primary);
+  --mq-button-secondary-light: var(--mq-palette-neutral-750);
+  --mq-button-secondary-pressed: var(--mq-palette-neutral-800);
+  --mq-color-action-hover: var(--mq-palette-amber-300);
+  --mq-color-action-primary: var(--mq-palette-amber-400);
+  --mq-color-border-default: var(--mq-palette-neutral-800);
+  --mq-color-border-focus: var(--mq-color-action-primary);
+  --mq-color-border-strong: var(--mq-palette-neutral-500);
+  --mq-color-content-disabled: var(--mq-palette-neutral-600);
+  --mq-color-content-inverse: var(--mq-color-surface-canvas);
+  --mq-color-content-muted: var(--mq-palette-neutral-300);
+  --mq-color-content-primary: var(--mq-palette-neutral-100);
+  --mq-color-status-danger: var(--mq-palette-red-400);
+  --mq-color-status-info: var(--mq-palette-blue-400);
+  --mq-color-status-success: var(--mq-palette-green-400);
+  --mq-color-status-warning: var(--mq-color-action-primary);
+  --mq-color-surface-canvas: var(--mq-palette-neutral-950);
+  --mq-color-surface-raised: var(--mq-palette-neutral-900);
+  --mq-color-surface-sunken: var(--mq-color-surface-canvas);
+  --mq-control-height-md: var(--mq-size-48);
+  --mq-control-height-sm: var(--mq-size-36);
+  --mq-corner-step-lg: var(--mq-cut-8);
+  --mq-corner-step-md: var(--mq-cut-6);
+  --mq-corner-step-sm: var(--mq-cut-4);
+  --mq-cut-4: 4px;
+  --mq-cut-6: 6px;
+  --mq-cut-8: 8px;
+  --mq-font-family-mono: "Roboto Mono";
+  --mq-font-family-pixel: "Press Start 2P";
+  --mq-font-family-sans: "Inter";
+  --mq-font-size-10: 10px;
+  --mq-font-size-12: 12px;
+  --mq-font-size-14: 14px;
+  --mq-font-size-22: 22px;
+  --mq-font-size-28: 28px;
+  --mq-font-size-9: 9px;
+  --mq-font-weight-bold: 700;
+  --mq-font-weight-medium: 500;
+  --mq-font-weight-regular: 400;
+  --mq-font-weight-semibold: 600;
+  --mq-gap-control: var(--mq-space-12);
+  --mq-gap-group: var(--mq-space-16);
+  --mq-gap-inline: var(--mq-space-8);
+  --mq-gap-section: var(--mq-space-24);
+  --mq-gap-tight: var(--mq-space-4);
+  --mq-icon-default: var(--mq-size-20);
+  --mq-input-edge: var(--mq-color-border-strong);
+  --mq-input-fill: var(--mq-color-surface-sunken);
+  --mq-input-focus: var(--mq-color-border-focus);
+  --mq-input-height-md: var(--mq-size-44);
+  --mq-input-height-sm: var(--mq-size-36);
+  --mq-input-invalid: var(--mq-color-status-danger);
+  --mq-input-placeholder: var(--mq-color-content-muted);
+  --mq-input-value: var(--mq-color-content-primary);
+  --mq-palette-amber-200: #FFDA70;
+  --mq-palette-amber-300: #FFC84D;
+  --mq-palette-amber-400: #FFB000;
+  --mq-palette-amber-500: #E6A000;
+  --mq-palette-amber-600: #C27300;
+  --mq-palette-amber-700: #985300;
+  --mq-palette-blue-400: #5FACFB;
+  --mq-palette-green-400: #5FBF77;
+  --mq-palette-neutral-100: #E8E6E1;
+  --mq-palette-neutral-300: #A4A8B1;
+  --mq-palette-neutral-400: #8B8D90;
+  --mq-palette-neutral-500: #797E87;
+  --mq-palette-neutral-600: #565A60;
+  --mq-palette-neutral-750: #41454F;
+  --mq-palette-neutral-800: #34363A;
+  --mq-palette-neutral-850: #282B32;
+  --mq-palette-neutral-900: #1F2123;
+  --mq-palette-neutral-950: #17181A;
+  --mq-palette-red-200: #FFA19B;
+  --mq-palette-red-300: #FF898C;
+  --mq-palette-red-400: #FF666C;
+  --mq-palette-red-500: #E5484D;
+  --mq-palette-red-600: #D3414D;
+  --mq-palette-red-700: #A92E43;
+  --mq-panel-edge: var(--mq-color-border-default);
+  --mq-panel-fill: var(--mq-color-surface-raised);
+  --mq-progress-active: var(--mq-color-action-primary);
+  --mq-progress-complete: var(--mq-color-status-success);
+  --mq-progress-track: var(--mq-color-border-default);
+  --mq-size-12: 12px;
+  --mq-size-16: 16px;
+  --mq-size-20: 20px;
+  --mq-size-24: 24px;
+  --mq-size-28: 28px;
+  --mq-size-32: 32px;
+  --mq-size-36: 36px;
+  --mq-size-40: 40px;
+  --mq-size-44: 44px;
+  --mq-size-48: 48px;
+  --mq-size-64: 64px;
+  --mq-space-0: 0px;
+  --mq-space-12: 12px;
+  --mq-space-16: 16px;
+  --mq-space-2: 2px;
+  --mq-space-20: 20px;
+  --mq-space-24: 24px;
+  --mq-space-32: 32px;
+  --mq-space-4: 4px;
+  --mq-space-40: 40px;
+  --mq-space-48: 48px;
+  --mq-space-8: 8px;
+  --mq-stroke-1: 1px;
+  --mq-stroke-2: 2px;
+  --mq-stroke-4: 4px;
+  --mq-switch-off: var(--mq-color-content-muted);
+  --mq-switch-on: var(--mq-color-status-success);
+  --mq-type-body-tracking: 0px;
+  --mq-type-body: var(--mq-font-weight-regular) var(--mq-font-size-14)/1.4 var(--mq-font-family-sans);
+  --mq-type-button-tracking: 0px;
+  --mq-type-button: var(--mq-font-weight-regular) var(--mq-font-size-12)/1.333333 var(--mq-font-family-pixel);
+  --mq-type-caption-tracking: 0px;
+  --mq-type-caption: var(--mq-font-weight-regular) var(--mq-font-size-12)/1.4 var(--mq-font-family-sans);
+  --mq-type-control-tracking: 0px;
+  --mq-type-control: var(--mq-font-weight-regular) var(--mq-font-size-10)/1.4 var(--mq-font-family-pixel);
+  --mq-type-data-tracking: 0px;
+  --mq-type-data: var(--mq-font-weight-medium) var(--mq-font-size-12)/1.4 var(--mq-font-family-mono);
+  --mq-type-display-tracking: 0px;
+  --mq-type-display: var(--mq-font-weight-regular) var(--mq-font-size-28)/1.4 var(--mq-font-family-pixel);
+  --mq-type-heading-tracking: 0px;
+  --mq-type-heading: var(--mq-font-weight-regular) var(--mq-font-size-14)/1.4 var(--mq-font-family-pixel);
+  --mq-type-label-tracking: 0px;
+  --mq-type-label: var(--mq-font-weight-semibold) var(--mq-font-size-14)/1.4 var(--mq-font-family-sans);
+  --mq-type-title-tracking: 0px;
+  --mq-type-title: var(--mq-font-weight-bold) var(--mq-font-size-22)/1.4 var(--mq-font-family-sans);
+}
+.mq-avatar[data-presence="Away"]::after{background:linear-gradient(var(--mq-color-action-primary) 0 0) 38px 44px / calc(100% - 46px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 36px 42px / calc(100% - 42px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 34px 40px / calc(100% - 38px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 32px 38px / calc(100% - 34px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 34px 36px / calc(100% - 38px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 36px 34px / calc(100% - 42px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 38px 32px / calc(100% - 46px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 30px 30px / calc(100% - 30px) calc(100% - 30px) no-repeat;}
+.mq-avatar[data-presence="Offline"]::after{background:linear-gradient(var(--mq-color-content-muted) 0 0) 34px 40px / calc(100% - 38px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-content-muted) 0 0) 34px 38px / calc(100% - 38px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-content-muted) 0 0) 34px 36px / calc(100% - 38px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 30px 30px / calc(100% - 30px) calc(100% - 30px) no-repeat;}
+.mq-avatar[data-presence="Online"]::after{background:linear-gradient(var(--mq-color-status-success) 0 0) 36px 44px / calc(100% - 42px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 34px 42px / calc(100% - 38px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 32px 40px / calc(100% - 34px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 32px 38px / calc(100% - 34px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 32px 36px / calc(100% - 34px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 34px 34px / calc(100% - 38px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 36px 32px / calc(100% - 42px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 30px 30px / calc(100% - 30px) calc(100% - 30px) no-repeat;}
+:root{--mq-avatar-frame:linear-gradient(var(--mq-color-surface-raised) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-avatar-sprite {background:linear-gradient(var(--mq-button-primary-depth) 0 0) 12px 28px / calc(100% - 24px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-button-primary-light) 0 0) 16px 8px / calc(100% - 32px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 32px 36px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 36px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 28px 32px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 12px 32px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 12px 28px / calc(100% - 24px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 24px / calc(100% - 16px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 32px 20px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 20px 20px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 20px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 32px 16px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 20px 16px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 16px / calc(100% - 40px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 12px 12px / calc(100% - 24px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 16px 8px / calc(100% - 32px) calc(100% - 44px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-banner[data-tone="Danger"]{--socket:#913239;--inset:#1c141e;--lower:#512635;--glow:radial-gradient(#683747 0%,#2e1926 72%);}
+.mq-banner[data-tone="Info"]{--socket:#436c9e;--inset:#1c141e;--lower:#383855;--glow:radial-gradient(#4d4b6a 0%,#212338 72%);}
+.mq-banner[data-tone="Neutral"]{--socket:#575459;--inset:#1c141e;--lower:#3f303f;--glow:radial-gradient(#544352 0%,#241f2c 72%);}
+.mq-banner[data-tone="Success"]{--socket:#437752;--inset:#1c141e;--lower:#383b3d;--glow:radial-gradient(#4d4f50 0%,#21252b 72%);}
+.mq-banner[data-tone="Warning"]{--socket:#a06e0d;--inset:#1c141e;--lower:#553827;--glow:radial-gradient(#6d4c38 0%,#31241f 72%);}
+.mq-button[data-tone="Danger"][data-size="M"]:disabled { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Danger"][data-size="M"]:hover:not(:disabled) { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-danger-hover) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-hover) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-hover) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Danger"][data-size="M"]:active:not(:disabled) { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Danger"][data-size="M"] { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Danger"][data-size="S"]:disabled { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Danger"][data-size="S"]:hover:not(:disabled) { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-danger-hover) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-hover) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-hover) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Danger"][data-size="S"]:active:not(:disabled) { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Danger"][data-size="S"] { color:var(--mq-button-danger-label); background:linear-gradient(var(--mq-button-danger-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-danger-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-danger-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-danger-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="M"]:disabled { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="M"]:hover:not(:disabled) { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-primary-hover) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-hover) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-hover) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="M"]:active:not(:disabled) { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="M"] { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="S"]:disabled { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="S"]:hover:not(:disabled) { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-primary-hover) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-hover) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-hover) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="S"]:active:not(:disabled) { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Primary"][data-size="S"] { color:var(--mq-button-primary-label); background:linear-gradient(var(--mq-button-primary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-primary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Quiet"][data-size="M"]:hover:not(:disabled) { color:var(--mq-button-secondary-hover); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Quiet"][data-size="M"]:active:not(:disabled) { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Quiet"][data-size="S"]:hover:not(:disabled) { color:var(--mq-button-secondary-hover); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Quiet"][data-size="S"]:active:not(:disabled) { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="M"]:disabled { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="M"]:hover:not(:disabled) { color:var(--mq-button-secondary-hover); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="M"]:active:not(:disabled) { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="M"] { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 46px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="S"]:disabled { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="S"]:hover:not(:disabled) { color:var(--mq-button-secondary-hover); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-hover) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="S"]:active:not(:disabled) { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-pressed) 0 0) 8px 6px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 4px 8px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-pressed) 0 0) 2px 12px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 4px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 10px / calc(100% - 0px) calc(100% - 16px) no-repeat; }
+.mq-button[data-tone="Secondary"][data-size="S"] { color:var(--mq-button-secondary-label); background:linear-gradient(var(--mq-button-secondary-light) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 34px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-fill) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 8px 2px / calc(100% - 16px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-depth) 0 0) 2px 8px / calc(100% - 4px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 6px 0px / calc(100% - 12px) calc(100% - 0px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-secondary-edge) 0 0) 0px 6px / calc(100% - 0px) calc(100% - 12px) no-repeat; }
+.mq-choice-row:hover .mq-choice[data-kind="Checkbox"][data-value="Mixed"] {width:28px;height:28px;background:linear-gradient(var(--mq-button-primary-light) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 12px / calc(100% - 12px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-light) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-light) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice[data-kind="Checkbox"][data-value="Mixed"] {width:28px;height:28px;background:linear-gradient(var(--mq-button-primary-light) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 12px / calc(100% - 12px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice-row:hover .mq-choice[data-kind="Checkbox"][data-value="Off"] {width:28px;height:28px;background:linear-gradient(var(--mq-color-border-default) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice[data-kind="Checkbox"][data-value="Off"] {width:28px;height:28px;background:linear-gradient(var(--mq-color-border-default) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice-row:hover .mq-choice[data-kind="Checkbox"][data-value="On"] {width:28px;height:28px;background:linear-gradient(var(--mq-button-primary-light) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-light) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-light) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice[data-kind="Checkbox"][data-value="On"] {width:28px;height:28px;background:linear-gradient(var(--mq-button-primary-light) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-button-primary-edge) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-key[data-kind="Absent"] {--base:linear-gradient(#424242,#343434);--cap:linear-gradient(#424242,#343434);--surface:linear-gradient(#2d2d2d,#424242);color:#e8e8e8;width:calc(var(--unit) * 1);}
+.mq-key[data-kind="Correct"] {--base:linear-gradient(#4a7a4a,#3d6b3d);--cap:linear-gradient(#4a7a4a,#3d6b3d);--surface:linear-gradient(#356335,#4a7a4a);color:#e8e8e8;width:calc(var(--unit) * 1);}
+.mq-key[data-kind="Medium"] {--base:linear-gradient(#6e6e6e,#5a5a5a);--cap:linear-gradient(#6e6e6e,#5a5a5a);--surface:linear-gradient(#555555,#6e6e6e);color:#1c1c1e;width:calc(var(--unit) * 1.2);}
+.mq-key[data-kind="Present"] {--base:linear-gradient(#b8944a,#a07e3a);--cap:linear-gradient(#b8944a,#a07e3a);--surface:linear-gradient(#8a6e30,#b8944a);color:#1c1c1e;width:calc(var(--unit) * 1);}
+.mq-key[data-kind="Space"] {--base:linear-gradient(#6e6e6e,#5a5a5a);--cap:linear-gradient(#6e6e6e,#5a5a5a);--surface:linear-gradient(#555555,#6e6e6e);color:#1c1c1e;width:calc(var(--unit) * 6);}
+.mq-key[data-kind="Unused"] {--base:linear-gradient(#6e6e6e,#5a5a5a);--cap:linear-gradient(#6e6e6e,#5a5a5a);--surface:linear-gradient(#555555,#6e6e6e);color:#1c1c1e;width:calc(var(--unit) * 1);}
+.mq-key[data-kind="Wide"] {--base:linear-gradient(#6e6e6e,#5a5a5a);--cap:linear-gradient(#6e6e6e,#5a5a5a);--surface:linear-gradient(#555555,#6e6e6e);color:#1c1c1e;width:calc(var(--unit) * 1.3);}
+:root{--mq-panel-selected:linear-gradient(var(--mq-color-border-default) 0 0) 12px 2px / calc(100% - 24px) 2px no-repeat,linear-gradient(var(--mq-panel-fill) 0 0) 2px 10px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-panel-fill) 0 0) 10px 2px / calc(100% - 20px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 8px / calc(100% - 0px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 0px) no-repeat;}
+:root{--mq-panel-Flat:linear-gradient(var(--mq-color-border-default) 0 0) 12px 2px / calc(100% - 24px) 2px no-repeat,linear-gradient(var(--mq-panel-fill) 0 0) 2px 10px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-panel-fill) 0 0) 10px 2px / calc(100% - 20px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-panel-edge) 0 0) 0px 8px / calc(100% - 0px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-panel-edge) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 0px) no-repeat;}
+:root{--mq-panel-Inset:linear-gradient(var(--mq-color-border-default) 0 0) 12px 4px / calc(100% - 24px) 2px no-repeat,linear-gradient(var(--mq-color-surface-canvas) 0 0) 2px 10px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 10px 2px / calc(100% - 20px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-panel-edge) 0 0) 0px 8px / calc(100% - 0px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-panel-edge) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 0px) no-repeat;}
+:root{--mq-panel-Raised:linear-gradient(var(--mq-button-secondary-light) 0 0) 12px 2px / calc(100% - 24px) 2px no-repeat,linear-gradient(var(--mq-button-secondary-light) 0 0) left 10px bottom 2px / calc(100% - 20px) 4px no-repeat,linear-gradient(var(--mq-panel-fill) 0 0) 2px 10px / calc(100% - 4px) calc(100% - 20px) no-repeat,
+  linear-gradient(var(--mq-panel-fill) 0 0) 10px 2px / calc(100% - 20px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 8px / calc(100% - 0px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 0px) no-repeat;}
+.mq-choice-row:hover .mq-choice[data-kind="Radio"][data-value="Off"] {width:28px;height:28px;background:linear-gradient(var(--mq-color-action-hover) 0 0) 8px 26px / calc(100% - 16px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 4px 24px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 20px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 22px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 22px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 20px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 4px 2px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;}
+.mq-choice[data-kind="Radio"][data-value="Off"] {width:28px;height:28px;background:linear-gradient(var(--mq-color-border-strong) 0 0) 8px 26px / calc(100% - 16px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 4px 24px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 20px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 2px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 22px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 2px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 24px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 24px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 24px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 24px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 24px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 24px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 22px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 2px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 20px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 2px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 4px 2px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 26px) no-repeat;}
+.mq-choice-row:hover .mq-choice[data-kind="Radio"][data-value="On"] {width:28px;height:28px;background:linear-gradient(var(--mq-button-primary-light) 0 0) 10px 8px / calc(100% - 20px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 18px 18px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 8px 18px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 18px 8px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 8px 8px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 8px 26px / calc(100% - 16px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 4px 24px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 20px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 22px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 24px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 0px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 22px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 20px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 2px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 4px 2px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-hover) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 8px / calc(100% - 16px) calc(100% - 16px) no-repeat,
+  linear-gradient(var(--mq-color-border-default) 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;}
+.mq-choice[data-kind="Radio"][data-value="On"] {width:28px;height:28px;background:linear-gradient(var(--mq-button-primary-light) 0 0) 10px 8px / calc(100% - 20px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 18px 18px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 8px 18px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 18px 8px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 8px 8px / calc(100% - 26px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 26px / calc(100% - 16px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 4px 24px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 20px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 22px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 22px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 20px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 24px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 18px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 24px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 16px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 24px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 14px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 24px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 12px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 24px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 10px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 24px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 8px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 22px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 6px / calc(100% - 24px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 20px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 2px 4px / calc(100% - 22px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 4px 2px / calc(100% - 8px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 0px / calc(100% - 16px) calc(100% - 26px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 8px 8px / calc(100% - 16px) calc(100% - 16px) no-repeat;}
+.mq-choice-row:hover .mq-choice[data-kind="Switch"][data-value="Off"] {width:64px;height:32px;background:linear-gradient(var(--mq-color-border-strong) 0 0) 42px 19px / calc(100% - 58px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 46px 17px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 40px 17px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 48px 15px / calc(100% - 62px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 40px 15px / calc(100% - 62px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 46px 13px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 40px 13px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 42px 11px / calc(100% - 58px) calc(100% - 30px) no-repeat,
+  linear-gradient(color-mix(in srgb,var(--mq-color-content-primary) 55.00000000000001%,transparent) 0 0) 8px 6px / calc(100% - 44px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 20px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 14px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-content-muted) 0 0) 8px 6px / calc(100% - 44px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice[data-kind="Switch"][data-value="Off"] {width:64px;height:32px;background:linear-gradient(var(--mq-color-border-strong) 0 0) 42px 19px / calc(100% - 58px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 46px 17px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 40px 17px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 48px 15px / calc(100% - 62px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 40px 15px / calc(100% - 62px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 46px 13px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 40px 13px / calc(100% - 60px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 42px 11px / calc(100% - 58px) calc(100% - 30px) no-repeat,
+  linear-gradient(color-mix(in srgb,var(--mq-color-content-primary) 55.00000000000001%,transparent) 0 0) 8px 6px / calc(100% - 44px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 20px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 14px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-content-muted) 0 0) 8px 6px / calc(100% - 44px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-border-strong) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice-row:hover .mq-choice[data-kind="Switch"][data-value="On"] {width:64px;height:32px;background:linear-gradient(var(--mq-color-status-success) 0 0) 18px 10px / calc(100% - 62px) calc(100% - 20px) no-repeat,
+  linear-gradient(color-mix(in srgb,var(--mq-color-content-primary) 55.00000000000001%,transparent) 0 0) 36px 6px / calc(100% - 44px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 48px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 42px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 36px 6px / calc(100% - 44px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-color-action-primary) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
+.mq-choice[data-kind="Switch"][data-value="On"] {width:64px;height:32px;background:linear-gradient(var(--mq-color-status-success) 0 0) 18px 10px / calc(100% - 62px) calc(100% - 20px) no-repeat,
+  linear-gradient(color-mix(in srgb,var(--mq-color-content-primary) 55.00000000000001%,transparent) 0 0) 36px 6px / calc(100% - 44px) calc(100% - 30px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 48px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-surface-raised) 0 0) 42px 12px / calc(100% - 62px) calc(100% - 24px) no-repeat,
+  linear-gradient(var(--mq-color-status-success) 0 0) 36px 6px / calc(100% - 44px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 2px 6px / calc(100% - 4px) calc(100% - 12px) no-repeat,
+  linear-gradient(var(--mq-color-surface-canvas) 0 0) 6px 2px / calc(100% - 12px) calc(100% - 4px) no-repeat,
+  linear-gradient(var(--mq-switch-on) 0 0) 0px 4px / calc(100% - 0px) calc(100% - 8px) no-repeat,
+  linear-gradient(var(--mq-switch-on) 0 0) 4px 0px / calc(100% - 8px) calc(100% - 0px) no-repeat;}
