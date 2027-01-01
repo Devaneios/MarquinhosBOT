@@ -53,7 +53,9 @@ it('retries the source once, shares the PNG and skips inaccessible channels', as
         days_since_launch: 926,
       }),
     );
-  const send = mock(async (_message: unknown) => undefined);
+  const send = mock(
+    async (_message: { files: unknown; nonce: string }) => undefined,
+  );
   const guild = (allowed: boolean) => ({
     id: 'guild',
     client: { user: {} },
@@ -82,7 +84,14 @@ it('retries the source once, shares the PNG and skips inaccessible channels', as
   expect(fetch).toHaveBeenCalledTimes(2);
   expect(claim).toHaveBeenCalledTimes(2);
   expect(send).toHaveBeenCalledTimes(2);
-  expect(send.mock.calls[0]?.[0]).toBe(send.mock.calls[1]?.[0]);
+  const [first, second] = send.mock.calls.map(([message]) => message);
+  expect(first?.files).toBe(second?.files);
+  for (const message of [first, second])
+    expect(message).toMatchObject({
+      enforceNonce: true,
+      nonce: expect.stringMatching(/^[a-f0-9]{24}$/),
+    });
+  expect(first?.nonce).not.toBe(second?.nonce);
 }, 15000);
 
 function delivery() {
@@ -161,4 +170,35 @@ it('bounds retries for an inaccessible channel', async () => {
   const run = start();
   for (let i = 0; i < 10; i++) await run();
   expect(permissions).toHaveBeenCalledTimes(7);
+});
+
+it('retries the new destination when the channel changes before claiming', async () => {
+  const { send, start } = delivery();
+  const run = start();
+  const moved = { data: { nytChannelId: 'new' } };
+  config
+    .mockResolvedValueOnce({ data: { nytChannelId: 'old' } })
+    .mockResolvedValueOnce(moved)
+    .mockResolvedValueOnce(moved);
+  claim.mockResolvedValueOnce({ claimed: false, claimId: '' });
+  await run();
+  expect(send).not.toHaveBeenCalled();
+  await run();
+  await run();
+  expect(claim).toHaveBeenCalledTimes(2);
+  expect(claim).toHaveBeenNthCalledWith(
+    1,
+    'g',
+    'old',
+    previousRecifeDate(),
+    false,
+  );
+  expect(claim).toHaveBeenNthCalledWith(
+    2,
+    'g',
+    'new',
+    previousRecifeDate(),
+    false,
+  );
+  expect(send).toHaveBeenCalledTimes(1);
 });

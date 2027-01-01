@@ -193,15 +193,25 @@ export async function setWordleConfig(
   });
 }
 
+/**
+ * Refresh before manual sends or modal display. Modal reads fail fast so the
+ * interaction can still be answered. A concurrent save supersedes a pending read.
+ */
 export async function getWordleConfig(
   guildId: string,
-  refresh = false,
+  refresh: boolean | 'modal' = false,
 ): Promise<{ data: Channels }> {
   const cached = wordleConfigCache.get(guildId);
   if (!refresh && cached) return { data: cached };
-  const parsed = await callContract(apiClient(), admin.getConfig, {
-    params: { guildId },
-  });
+  const parsed = await callContract(
+    apiClient(),
+    admin.getConfig,
+    { params: { guildId } },
+    // The HTTP client budgets headers and body separately.
+    refresh === 'modal' ? { timeout: 1000, retries: 0 } : undefined,
+  );
+  const current = wordleConfigCache.get(guildId);
+  if (current && current !== cached) return { data: current };
   const data = parsed.data ?? { channelId: null };
   wordleConfigCache.set(guildId, data);
   return { data };

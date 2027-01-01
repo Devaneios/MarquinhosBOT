@@ -40,7 +40,10 @@ At midnight and on startup the bot requests only yesterday’s puzzle from
 edition and solution before rendering one PNG for all guilds. Preparation
 errors from the NYT source retry every five minutes until the day changes.
 Unavailable channels and confirmed Discord rejections get up to six retries
-at five-minute intervals. Successful guilds are skipped on later attempts.
+at five-minute intervals. If the channel changes before the reservation, the
+scheduler checks the new destination on the next retry. Successful guilds
+are skipped on later attempts. Each publication uses a Discord nonce to
+deduplicate transport retries. Explicit resends use a fresh nonce.
 
 The bot-authenticated GET and POST under `/api/wordle/config` read and save
 the destinations. The modal includes its original destinations in `expected`.

@@ -11,6 +11,7 @@ import {
   type Client,
   type Guild,
 } from 'discord.js';
+import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { claimNytWordle, getWordleConfig, releaseNytWordle } from './wordleApi';
 
@@ -78,10 +79,19 @@ export async function sendNytWordleAnnouncement(
     date,
     options.resend ?? false,
   );
-  if (!claimed) return 'reserved';
+  if (!claimed) {
+    const { data } = await getWordleConfig(guild.id, true);
+    if (!data.nytChannelId) return 'disabled';
+    return data.nytChannelId === id ? 'reserved' : 'changed';
+  }
   if (date !== previousRecifeDate()) return 'expired';
   try {
-    await channel.send(message);
+    // Discord REST retries reuse this nonce. An explicit resend gets its own.
+    await channel.send({
+      ...message,
+      nonce: randomBytes(12).toString('hex'),
+      enforceNonce: true,
+    });
     return 'sent';
   } catch (error) {
     if (isDefiniteRejection(error)) {
@@ -135,7 +145,11 @@ export function nytAnnouncer(client: Client<true>) {
             prepare,
             refresh: !startup || retries > 0,
           });
-          if (status !== 'unavailable' && status !== 'rejected') {
+          if (
+            status !== 'unavailable' &&
+            status !== 'rejected' &&
+            status !== 'changed'
+          ) {
             pending.delete(id);
             continue;
           }

@@ -22,7 +22,7 @@ export class GameChannelsHandler extends InteractionHandler {
     super(ctx, { interactionHandlerType: InteractionHandlerTypes.ModalSubmit });
   }
   override parse(i: ModalSubmitInteraction) {
-    return i.customId.startsWith(`${gameChannelsId  }:`) &&
+    return i.customId.startsWith(`${gameChannelsId}:`) &&
       isDevelopmentChannelAllowed(i)
       ? this.some()
       : this.none();

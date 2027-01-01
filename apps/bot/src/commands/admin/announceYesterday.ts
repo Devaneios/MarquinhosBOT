@@ -16,8 +16,9 @@ const nytResult = {
   unavailable: 'Canal indisponível ou sem permissão para publicar.',
   blocked: 'Canal fora do ambiente de teste.',
   expired: 'O dia mudou. Execute novamente.',
+  changed: 'O canal mudou durante o envio. Execute novamente.',
   reserved:
-    'Envio já reservado ou destino alterado. Confira o canal antes de usar reenviar-wordle.',
+    'Envio já reservado. Confira o canal antes de usar reenviar-wordle.',
   rejected: 'O Discord recusou o envio. Confira as permissões do canal.',
   uncertain:
     'Não consegui confirmar o envio. Confira o canal antes de repetir.',

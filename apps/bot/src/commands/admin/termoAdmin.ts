@@ -313,7 +313,7 @@ export async function handleTermoAdmin(
   }
   if (sub === 'canal') {
     try {
-      const { data } = await getWordleConfig(interaction.guildId, true);
+      const { data } = await getWordleConfig(interaction.guildId, 'modal');
       await interaction.showModal(gameChannelsModal(data));
     } catch (error) {
       logger.warn('admin termo canal: modal failed', error);

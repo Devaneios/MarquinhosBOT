@@ -1,5 +1,6 @@
 import { describe, expect, it, mock } from 'bun:test';
 
+let pendingConfig: Promise<{ data: { channelId: string } }> | undefined;
 const calls: { request: unknown; options: unknown }[] = [];
 mock.module('@marquinhos/api-client/bot', () => ({
   callContract: async (
@@ -9,6 +10,8 @@ mock.module('@marquinhos/api-client/bot', () => ({
     options: unknown,
   ) => {
     calls.push({ request, options });
+    if (pendingConfig && contract.path.includes('/config/'))
+      return pendingConfig;
     return {
       data: contract.path.includes('/stats/') ? { wordDate: '2026-11-01' } : {},
     };
@@ -22,7 +25,8 @@ mock.module('@marquinhos/api-client/bot', () => ({
   HttpError: class extends Error {},
 }));
 
-const { submitWordleGuess } = await import('./wordleApi');
+const { submitWordleGuess, getWordleConfig, setWordleConfig } =
+  await import('./wordleApi');
 
 describe('Wordle bot guess retries', () => {
   it('uses a unique request id and opts into safe HTTP retries', async () => {
@@ -51,4 +55,24 @@ describe('Wordle bot guess retries', () => {
     expect(request.body.requestId).toMatch(/^[0-9a-f-]{36}$/);
     expect(call?.options).toEqual({ retries: 3 });
   });
+});
+
+it('keeps a channel disabled when an older modal read finishes after a save', async () => {
+  const guild = 'concurrent-edit';
+  const original = { channelId: 'old', nytChannelId: null };
+  await setWordleConfig(guild, 'old', null, {
+    channelId: null,
+    nytChannelId: null,
+  });
+  let finish!: (value: { data: { channelId: string } }) => void;
+  pendingConfig = new Promise((resolve) => {
+    finish = resolve;
+  });
+  const read = getWordleConfig(guild, 'modal');
+  pendingConfig = undefined;
+  expect(calls.at(-1)?.options).toEqual({ timeout: 1000, retries: 0 });
+  await setWordleConfig(guild, null, null, original);
+  finish({ data: original });
+  expect((await read).data.channelId).toBeNull();
+  expect((await getWordleConfig(guild)).data.channelId).toBeNull();
 });
