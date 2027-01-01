@@ -3,9 +3,12 @@ import { ChannelType, type Client } from 'discord.js';
 import { previousRecifeDate } from '../../commands/games/termoDate';
 import { gameChannelsModal } from '../../ui/gameChannels';
 
-const claim = mock(async () => true);
+const claim = mock(async () => ({ claimed: true, claimId: 'token' }));
+const release = mock(async () => true);
+const config = mock(async () => ({ data: { nytChannelId: 'nyt' } }));
 mock.module('./wordleApi', () => ({
-  getWordleConfig: async () => ({ data: { nytChannelId: 'nyt' } }),
+  getWordleConfig: config,
+  releaseNytWordle: release,
   claimNytWordle: claim,
 }));
 const { nytAnnouncer, nytReveal } = await import('./nytWordle');
@@ -52,6 +55,8 @@ it('retries the source once, shares the PNG and skips inaccessible channels', as
     );
   const send = mock(async (_message: unknown) => undefined);
   const guild = (allowed: boolean) => ({
+    id: 'guild',
+    client: { user: {} },
     channels: {
       fetch: async () => ({
         type: ChannelType.GuildText,
@@ -71,6 +76,7 @@ it('retries the source once, shares the PNG and skips inaccessible channels', as
   } as unknown as Client<true>);
   await run();
   expect(claim).not.toHaveBeenCalled();
+  expect(config).toHaveBeenNthCalledWith(1, 'guild', false);
   await run();
   await run();
   expect(fetch).toHaveBeenCalledTimes(2);
@@ -78,3 +84,81 @@ it('retries the source once, shares the PNG and skips inaccessible channels', as
   expect(send).toHaveBeenCalledTimes(2);
   expect(send.mock.calls[0]?.[0]).toBe(send.mock.calls[1]?.[0]);
 }, 15000);
+
+function delivery() {
+  let allowed = true;
+  const send = mock(async () => undefined);
+  const permissions = mock(() => allowed);
+  const guild = {
+    id: 'g',
+    client: { user: {} },
+    channels: {
+      fetch: async () => ({
+        type: ChannelType.GuildText,
+        permissionsFor: () => ({ has: permissions }),
+        send,
+      }),
+    },
+  };
+  const client = {
+    guilds: { cache: new Map([['g', guild]]) },
+  } as unknown as Client<true>;
+  const fetch = spyOn(globalThis, 'fetch');
+  for (let i = 0; i < 2; i++)
+    fetch.mockResolvedValueOnce(
+      Response.json({
+        print_date: previousRecifeDate(),
+        solution: 'mural',
+        days_since_launch: 926,
+      }),
+    );
+  claim.mockClear();
+  release.mockClear();
+  return {
+    send,
+    permissions,
+    setAllowed: (value: boolean) => {
+      allowed = value;
+    },
+    start: () => nytAnnouncer(client),
+  };
+}
+
+it('releases a confirmed rejection and retries after restart', async () => {
+  const { send, start } = delivery();
+  send.mockRejectedValueOnce({ status: 403 });
+  await start()();
+  expect(release).toHaveBeenCalledWith('g', 'token');
+  await start()();
+  expect(send).toHaveBeenCalledTimes(2);
+});
+
+it('keeps uncertain deliveries reserved across a restart', async () => {
+  const { send, start } = delivery();
+  send.mockRejectedValueOnce({ status: 408 });
+  await start()();
+  expect(release).not.toHaveBeenCalled();
+  claim.mockResolvedValueOnce({ claimed: false, claimId: '' });
+  await start()();
+  expect(send).toHaveBeenCalledTimes(1);
+});
+
+it('retries restored permissions and stops after success', async () => {
+  const { setAllowed, send, start } = delivery();
+  const run = start();
+  setAllowed(false);
+  await run();
+  expect(claim).not.toHaveBeenCalled();
+  setAllowed(true);
+  await run();
+  await run();
+  expect(send).toHaveBeenCalledTimes(1);
+});
+
+it('bounds retries for an inaccessible channel', async () => {
+  const { setAllowed, permissions, start } = delivery();
+  setAllowed(false);
+  const run = start();
+  for (let i = 0; i < 10; i++) await run();
+  expect(permissions).toHaveBeenCalledTimes(7);
+});

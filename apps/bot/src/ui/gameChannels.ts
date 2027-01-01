@@ -34,7 +34,9 @@ export function gameChannelsModal(config: {
 }) {
   return new ModalBuilder()
     .setTitle('Canais dos jogos')
-    .setCustomId(gameChannelsId)
+    .setCustomId(
+      `${gameChannelsId}:${config.channelId ?? ''}:${config.nytChannelId ?? ''}`,
+    )
     .addLabelComponents(
       selector('termo', 'Terminhos', config.channelId),
       selector('nyt', 'Wordle · The New York Times', config.nytChannelId),

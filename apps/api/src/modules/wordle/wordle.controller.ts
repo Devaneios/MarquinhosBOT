@@ -246,9 +246,28 @@ export class WordleController {
   ): Promise<ContractResponseInput<typeof contract.claimNytWordle>> {
     const { guildId, channelId, date } = input.body;
     return {
-      data: {
-        claimed: await this.service.claimNytWordle(guildId, channelId, date),
-      },
+      data: await this.service.claimNytWordle(
+        guildId,
+        channelId,
+        date,
+        input.body.resend,
+      ),
+    };
+  }
+
+  @Post('nyt/release')
+  @HttpCode(200)
+  @OnRouteError({
+    event: 'wordle.controller.nyt_release_failed',
+    message: 'Erro interno.',
+  })
+  async releaseNytWordle(
+    @ContractInput(contract.releaseNytWordle, 'Reserva inválida.')
+    input: ContractInputValue<typeof contract.releaseNytWordle>,
+  ): Promise<ContractResponseInput<typeof contract.releaseNytWordle>> {
+    const { guildId, claimId } = input.body;
+    return {
+      data: { released: await this.service.releaseNytWordle(guildId, claimId) },
     };
   }
 
@@ -263,7 +282,15 @@ export class WordleController {
     input: ContractInputValue<typeof contract.setConfig>,
   ): Promise<ContractResponseInput<typeof contract.setConfig>> {
     const { guildId, channelId } = input.body;
-    await this.service.setConfig(guildId, channelId, input.body.nytChannelId);
+    if (
+      !(await this.service.setConfig(
+        guildId,
+        channelId,
+        input.body.nytChannelId,
+        input.body.expected,
+      ))
+    )
+      throw new ConflictException({ message: 'Configuração alterada.' });
     return { message: 'Configuração salva.' };
   }
 

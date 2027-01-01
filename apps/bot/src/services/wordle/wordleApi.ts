@@ -182,9 +182,10 @@ export async function setWordleConfig(
   guildId: string,
   channelId: string | null,
   nytChannelId: string | null,
+  expected: { channelId: string | null; nytChannelId: string | null },
 ) {
   await callContract(apiClient(), admin.setConfig, {
-    body: { guildId, channelId, nytChannelId },
+    body: { guildId, channelId, nytChannelId, expected },
   });
   wordleConfigCache.set(guildId, {
     channelId,
@@ -206,16 +207,25 @@ export async function getWordleConfig(
   return { data };
 }
 
-/** A successful reservation is permanent, including when Discord times out. */
+/** Keep the reservation on timeout. Only a confirmed rejection permits release. */
 export async function claimNytWordle(
   guildId: string,
   channelId: string,
   date: string,
+  resend: boolean,
 ) {
   const result = await callContract(apiClient(), admin.claimNytWordle, {
-    body: { guildId, channelId, date },
+    body: { guildId, channelId, date, resend },
   });
-  return result.data.claimed;
+  return result.data;
+}
+
+export async function releaseNytWordle(guildId: string, claimId: string) {
+  return (
+    await callContract(apiClient(), admin.releaseNytWordle, {
+      body: { guildId, claimId },
+    })
+  ).data.released;
 }
 
 export async function preloadWordleConfigs(guildIds: string[]): Promise<void> {

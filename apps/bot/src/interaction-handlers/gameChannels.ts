@@ -1,3 +1,4 @@
+import { HttpError } from '@marquinhos/api-client/bot';
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
 import { setWordleConfig } from '@marquinhos/services/wordle/wordleApi';
 import {
@@ -21,7 +22,8 @@ export class GameChannelsHandler extends InteractionHandler {
     super(ctx, { interactionHandlerType: InteractionHandlerTypes.ModalSubmit });
   }
   override parse(i: ModalSubmitInteraction) {
-    return i.customId === gameChannelsId && isDevelopmentChannelAllowed(i)
+    return i.customId.startsWith(`${gameChannelsId  }:`) &&
+      isDevelopmentChannelAllowed(i)
       ? this.some()
       : this.none();
   }
@@ -48,12 +50,20 @@ export class GameChannelsHandler extends InteractionHandler {
             'Preciso ver o canal, enviar mensagens, inserir links e anexar arquivos em cada canal selecionado.',
           );
       }
-      await setWordleConfig(i.guildId, termo, nyt);
+      const [, , previousTermo, previousNyt] = i.customId.split(':');
+      await setWordleConfig(i.guildId, termo, nyt, {
+        channelId: previousTermo || null,
+        nytChannelId: previousNyt || null,
+      });
       const show = (id: string | null) => (id ? `<#${id}>` : 'desativado');
       return i.editReply(
         `Terminhos · ${show(termo)}\nWordle do NYTimes · ${show(nyt)}`,
       );
     } catch (error) {
+      if (error instanceof HttpError && error.response?.status === 409)
+        return i.editReply(
+          'Os canais foram alterados enquanto o formulário estava aberto. Abra /admin termo canal novamente.',
+        );
       logger.warn('admin termo canal: save failed', error);
       return i.editReply(
         'Não consegui confirmar a configuração. Confira os canais em /admin termo canal.',

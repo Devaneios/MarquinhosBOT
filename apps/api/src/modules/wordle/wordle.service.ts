@@ -3,7 +3,7 @@ import type {
   WordleDraftWrite,
   WordleDraftWriteResult,
 } from '@marquinhos/contracts/wordle';
-import type { Db } from '@marquinhos/database/client';
+import type { Db, DbExecutor } from '@marquinhos/database/client';
 import {
   nytWordleConfig,
   wordleCommunityDailyPresence,
@@ -35,6 +35,7 @@ import { WordleGlobalAchievementService } from 'modules/wordle/progression/wordl
 import { WordleHistoryService } from 'modules/wordle/progression/wordle-history.service';
 import { WORDLE_NOW, WORDLE_TODAY } from 'modules/wordle/wordle.tokens';
 import { WordBankService } from 'modules/wordle/words/word-bank.service';
+import { randomUUID } from 'node:crypto';
 
 export class GlobalWordleCannotForce extends Error {}
 
@@ -464,9 +465,22 @@ export class WordleService {
     guildId: string,
     channelId: string | null,
     nytChannelId?: string | null,
-  ): Promise<void> {
+    expected?: { channelId: string | null; nytChannelId: string | null },
+  ): Promise<boolean> {
     const updated_at = Math.floor(this.now() / 1000);
-    await this.database.transaction(async (tx) => {
+    return this.database.transaction(async (tx) => {
+      // Serialize comparisons even for a guild without either configuration row.
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${guildId}, 731))`,
+      );
+      if (expected) {
+        const current = await this.getConfig(guildId, tx);
+        if (
+          (current?.channelId ?? null) !== expected.channelId ||
+          (current?.nytChannelId ?? null) !== expected.nytChannelId
+        )
+          return false;
+      }
       if (channelId === null)
         await tx.delete(wordleConfig).where(eq(wordleConfig.guild_id, guildId));
       else
@@ -485,11 +499,12 @@ export class WordleService {
             target: nytWordleConfig.guild_id,
             set: { channel_id: nytChannelId },
           });
+      return true;
     });
   }
 
-  async getConfig(guildId: string) {
-    const [row] = await this.database
+  async getConfig(guildId: string, db: DbExecutor = this.database) {
+    const [row] = await db
       .select({
         channelId: wordleConfig.channel_id,
         nytChannelId: nytWordleConfig.channel_id,
@@ -508,21 +523,41 @@ export class WordleService {
   }
 
   /** Persist before sending so a restart cannot duplicate an uncertain Discord delivery. */
-  async claimNytWordle(guildId: string, channelId: string, date: string) {
+  async claimNytWordle(
+    guildId: string,
+    channelId: string,
+    date: string,
+    resend = false,
+  ) {
     const yesterday = new Date(`${this.today()}T12:00:00Z`);
     yesterday.setUTCDate(yesterday.getUTCDate() - 1);
-    if (date !== yesterday.toISOString().slice(0, 10)) return false;
+    if (date !== yesterday.toISOString().slice(0, 10))
+      return { claimed: false, claimId: null };
     const t = nytWordleConfig;
     const rows = await this.database
       .update(t)
-      .set({ last_claimed_date: date })
+      .set({
+        last_claimed_date: date,
+        // A repeat must never undo a previous successful or uncertain delivery.
+        claim_id: sql`case when ${t.last_claimed_date} = ${date} then null else ${randomUUID()} end`,
+      })
       .where(
         and(
           eq(t.guild_id, guildId),
           eq(t.channel_id, channelId),
-          sql`coalesce(${t.last_claimed_date}, '') < ${date}`,
+          sql`(coalesce(${t.last_claimed_date}, '') < ${date} or (${resend} and ${t.last_claimed_date} = ${date}))`,
         ),
       )
+      .returning({ claimId: t.claim_id });
+    return { claimed: rows.length === 1, claimId: rows[0]?.claimId ?? null };
+  }
+
+  async releaseNytWordle(guildId: string, claimId: string) {
+    const t = nytWordleConfig;
+    const rows = await this.database
+      .update(t)
+      .set({ last_claimed_date: null, claim_id: null })
+      .where(and(eq(t.guild_id, guildId), eq(t.claim_id, claimId)))
       .returning({ id: t.guild_id });
     return rows.length === 1;
   }

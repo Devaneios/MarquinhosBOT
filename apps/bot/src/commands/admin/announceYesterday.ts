@@ -4,15 +4,24 @@ import {
 } from '@marquinhos/commands/games/termoClosing';
 import { previousRecifeDate } from '@marquinhos/commands/games/termoDate';
 import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
-import { nytReveal } from '@marquinhos/services/wordle/nytWordle';
-import {
-  claimNytWordle,
-  getWordleConfig,
-} from '@marquinhos/services/wordle/wordleApi';
+import { sendNytWordleAnnouncement } from '@marquinhos/services/wordle/nytWordle';
+import { getWordleConfig } from '@marquinhos/services/wordle/wordleApi';
 import { gameChannelPermissions } from '@marquinhos/ui/gameChannels';
 import { logger } from '@marquinhos/utils/logger';
 import { ChannelType, type Guild } from 'discord.js';
 
+const nytResult = {
+  sent: 'Publicado no canal configurado.',
+  disabled: 'Configure o canal em /admin termo canal.',
+  unavailable: 'Canal indisponível ou sem permissão para publicar.',
+  blocked: 'Canal fora do ambiente de teste.',
+  expired: 'O dia mudou. Execute novamente.',
+  reserved:
+    'Envio já reservado ou destino alterado. Confira o canal antes de usar reenviar-wordle.',
+  rejected: 'O Discord recusou o envio. Confira as permissões do canal.',
+  uncertain:
+    'Não consegui confirmar o envio. Confira o canal antes de repetir.',
+};
 const result = {
   sent: 'publicado',
   empty: 'sem dados',
@@ -29,8 +38,12 @@ export async function announceYesterday(
   const guildId = guild.id;
   async function publish(nyt: boolean) {
     try {
+      if (nyt)
+        return nytResult[
+          await sendNytWordleAnnouncement(guild, date, { resend })
+        ];
       const { data } = await getWordleConfig(guildId, true);
-      const id = nyt ? data.nytChannelId : data.channelId;
+      const id = data.channelId;
       if (!id) return 'Configure o canal em /admin termo canal.';
       if (!isDevelopmentChannelAllowed({ guildId, channelId: id }))
         return 'Canal fora do ambiente de teste.';
@@ -42,32 +55,20 @@ export async function announceYesterday(
         return 'Canal indisponível ou sem permissão para publicar.';
       if (date !== previousRecifeDate())
         return 'O dia mudou. Execute novamente.';
-      if (!nyt) {
-        const crossword = await sendTermoCrossword(
-          guild.client,
-          guildId,
-          channel,
-          date,
-        );
-        const ranking = await sendTermoLeaderboard(
-          guild.client,
-          guildId,
-          channel,
-          date,
-        );
-        return `<#${id}> · Terminhos cruzados: ${result[crossword]} · Ranking: ${result[ranking]}`;
-      }
-      const message = await nytReveal(date);
-      if (!(await claimNytWordle(guildId, id, date))) {
-        if (!resend)
-          return `Envio já reservado ou destino alterado. Confira <#${id}> antes de usar reenviar-wordle.`;
-        if ((await getWordleConfig(guildId, true)).data.nytChannelId !== id)
-          return 'O canal mudou. Execute novamente.';
-      }
-      if (date !== previousRecifeDate())
-        return 'O dia mudou. Execute novamente.';
-      await channel.send(message);
-      return `Publicado em <#${id}>.`;
+
+      const crossword = await sendTermoCrossword(
+        guild.client,
+        guildId,
+        channel,
+        date,
+      );
+      const ranking = await sendTermoLeaderboard(
+        guild.client,
+        guildId,
+        channel,
+        date,
+      );
+      return `<#${id}> · Terminhos cruzados: ${result[crossword]} · Ranking: ${result[ranking]}`;
     } catch (error) {
       logger.warn(
         `Manual announcement failed for ${guildId} (${nyt ? 'nyt' : 'termo'})`,

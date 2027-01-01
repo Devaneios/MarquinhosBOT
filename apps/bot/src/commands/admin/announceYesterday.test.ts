@@ -1,26 +1,35 @@
-import { afterEach, expect, it, mock, setSystemTime } from 'bun:test';
+import { afterEach, expect, it, mock, setSystemTime, spyOn } from 'bun:test';
 import { ChannelType, type Guild } from 'discord.js';
+import { previousRecifeDate } from '../games/termoDate';
 
 const crossword = mock(async () => 'sent');
 const ranking = mock(async () => 'empty');
-const reveal = mock(async (date: string) => ({ date }));
-const claim = mock(async () => true);
+
+const claim = mock(async () => ({ claimed: true, claimId: 'claim' }));
 mock.module('@marquinhos/commands/games/termoClosing', () => ({
   sendTermoCrossword: crossword,
   sendTermoLeaderboard: ranking,
 }));
-mock.module('@marquinhos/services/wordle/nytWordle', () => ({
-  nytReveal: reveal,
+mock.module('@marquinhos/ui/screens/nytWordle', () => ({
+  nytWordleImage: async () => Buffer.from('png'),
 }));
 mock.module('@marquinhos/services/wordle/wordleApi', () => ({
   getWordleConfig: async () => ({
     data: { channelId: 'a', nytChannelId: 'b' },
   }),
   claimNytWordle: claim,
+  releaseNytWordle: async () => true,
 }));
 const { announceYesterday } = await import('./announceYesterday');
 
 function server(allowed = true) {
+  spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+    Response.json({
+      print_date: previousRecifeDate(),
+      solution: 'mural',
+      days_since_launch: 926,
+    }),
+  );
   const send = mock(async () => undefined);
   const fetch = mock(async (id: string) => ({
     id,
@@ -50,17 +59,30 @@ it('uses the same closed day for both channels across New Year', async () => {
       expect.objectContaining({ id: 'a' }),
       '2026-12-31',
     );
-  expect(claim).toHaveBeenCalledWith('guild', 'b', '2026-12-31');
-  expect(send).toHaveBeenCalledWith({ date: '2026-12-31' });
+  expect(claim).toHaveBeenCalledWith('guild', 'b', '2026-12-31', false);
+  expect(send).toHaveBeenCalledTimes(1);
 });
 it('only repeats a reserved NYT reveal when explicitly requested', async () => {
   const { guild, send, fetch } = server();
-  claim.mockResolvedValueOnce(false).mockResolvedValueOnce(false);
+  claim.mockResolvedValueOnce({ claimed: false, claimId: '' });
+  spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+    Response.json({
+      print_date: previousRecifeDate(),
+      solution: 'mural',
+      days_since_launch: 926,
+    }),
+  );
   await announceYesterday(guild, 'nyt', false);
   expect(send).not.toHaveBeenCalled();
   await announceYesterday(guild, 'nyt', true);
   expect(send).toHaveBeenCalledTimes(1);
   expect(fetch.mock.calls).toEqual([['b'], ['b']]);
+  expect(claim).toHaveBeenLastCalledWith(
+    'guild',
+    'b',
+    previousRecifeDate(),
+    true,
+  );
 });
 it('checks channel permissions even for a resend', async () => {
   const { guild, send } = server(false);

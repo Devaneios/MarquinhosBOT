@@ -1,15 +1,18 @@
 import { previousRecifeDate } from '@marquinhos/commands/games/termoDate';
+import { isDevelopmentChannelAllowed } from '@marquinhos/config/developmentScope';
 import { gameChannelPermissions } from '@marquinhos/ui/gameChannels';
 import { nytWordleImage } from '@marquinhos/ui/screens/nytWordle';
+import { isDefiniteRejection } from '@marquinhos/utils/discord';
 import { logger } from '@marquinhos/utils/logger';
 import {
   AttachmentBuilder,
   ChannelType,
-  type Client,
   EmbedBuilder,
+  type Client,
+  type Guild,
 } from 'discord.js';
 import { z } from 'zod';
-import { claimNytWordle, getWordleConfig } from './wordleApi';
+import { claimNytWordle, getWordleConfig, releaseNytWordle } from './wordleApi';
 
 export async function nytReveal(date: string) {
   if (date !== previousRecifeDate())
@@ -45,56 +48,105 @@ export async function nytReveal(date: string) {
   };
 }
 
-/** Retry preparation failures only. A Discord send may have succeeded even after a timeout. */
+/** Only release a fresh claim when Discord confirms it rejected the message. */
+export async function sendNytWordleAnnouncement(
+  guild: Guild,
+  date: string,
+  options: {
+    resend?: boolean;
+    refresh?: boolean;
+    prepare?: () => ReturnType<typeof nytReveal>;
+  } = {},
+) {
+  const {
+    data: { nytChannelId: id },
+  } = await getWordleConfig(guild.id, options.refresh ?? true);
+  if (!id) return 'disabled';
+  if (!isDevelopmentChannelAllowed({ guildId: guild.id, channelId: id }))
+    return 'blocked';
+  const channel = await guild.channels.fetch(id);
+  if (
+    channel?.type !== ChannelType.GuildText ||
+    !channel.permissionsFor(guild.client.user)?.has(gameChannelPermissions)
+  )
+    return 'unavailable';
+  const message = await (options.prepare?.() ?? nytReveal(date));
+  if (date !== previousRecifeDate()) return 'expired';
+  const { claimed, claimId } = await claimNytWordle(
+    guild.id,
+    id,
+    date,
+    options.resend ?? false,
+  );
+  if (!claimed) return 'reserved';
+  if (date !== previousRecifeDate()) return 'expired';
+  try {
+    await channel.send(message);
+    return 'sent';
+  } catch (error) {
+    if (isDefiniteRejection(error)) {
+      if (claimId) await releaseNytWordle(guild.id, claimId);
+      return 'rejected';
+    }
+    logger.warn(
+      `NYT Wordle: delivery uncertain for ${guild.id} on ${date}`,
+      error,
+    );
+    return 'uncertain';
+  }
+}
+
+const MAX_RETRIES = 6;
+
+/** Called at startup, midnight and every five minutes. Retry only unfinished guilds. */
 export function nytAnnouncer(client: Client<true>) {
-  let finished = '',
-    running = false;
-  let cached: Awaited<ReturnType<typeof nytReveal>> | undefined;
-  let cachedDate = '';
+  let day = '',
+    running = false,
+    startup = true;
+  let pending = new Map<string, number>();
+  let cached: ReturnType<typeof nytReveal> | undefined;
   return async () => {
     const date = previousRecifeDate();
-    if (running || date === finished) return;
+    if (running) return;
+    if (day !== date) {
+      startup = !day;
+      day = date;
+      pending = new Map([...client.guilds.cache.keys()].map((id) => [id, 0]));
+      cached = undefined;
+    }
+    if (!pending.size) return;
     running = true;
-    let retry = false;
+    let sourceFailed = false;
+    const prepare = () =>
+      (cached ??= nytReveal(date).catch((error) => {
+        sourceFailed = true;
+        cached = undefined;
+        throw error;
+      }));
     try {
-      for (const [guildId, guild] of client.guilds.cache) {
-        try {
-          const {
-            data: { nytChannelId: id },
-          } = await getWordleConfig(guildId, true);
-          if (!id) continue;
-          const channel = await guild.channels.fetch(id);
-          if (
-            channel?.type !== ChannelType.GuildText ||
-            !channel.permissionsFor(client.user)?.has(gameChannelPermissions)
-          )
-            continue;
-          if (!cached || cachedDate !== date) {
-            try {
-              cached = await nytReveal(date);
-              cachedDate = date;
-            } catch (error) {
-              logger.warn('NYT Wordle: reveal unavailable', error);
-              return;
-            }
-          }
-          if (date !== previousRecifeDate()) return;
-          if (await claimNytWordle(guildId, id, date)) {
-            await channel
-              .send(cached)
-              .catch((error) =>
-                logger.warn(
-                  `NYT Wordle: delivery uncertain for ${guildId} on ${date}`,
-                  error,
-                ),
-              );
-          }
-        } catch (error) {
-          retry = true;
-          logger.warn(`NYT Wordle: preparation failed for ${guildId}`, error);
+      for (const [id, retries] of pending) {
+        const guild = client.guilds.cache.get(id);
+        if (!guild) {
+          pending.delete(id);
+          continue;
         }
+        try {
+          const status = await sendNytWordleAnnouncement(guild, date, {
+            prepare,
+            refresh: !startup || retries > 0,
+          });
+          if (status !== 'unavailable' && status !== 'rejected') {
+            pending.delete(id);
+            continue;
+          }
+          logger.warn(`NYT Wordle: ${status} for ${id} on ${date}`);
+        } catch (error) {
+          logger.warn(`NYT Wordle: preparation failed for ${id}`, error);
+          if (sourceFailed) return;
+        }
+        if (retries >= MAX_RETRIES) pending.delete(id);
+        else pending.set(id, retries + 1);
       }
-      if (!retry) finished = date;
     } finally {
       running = false;
     }

@@ -38,13 +38,20 @@ NYT announcements start disabled and do not run in development.
 At midnight and on startup the bot requests only yesterday’s puzzle from
 `www.nytimes.com/svc/wordle/v2/YYYY-MM-DD.json`. It checks the returned date,
 edition and solution before rendering one PNG for all guilds. Preparation
-errors retry every five minutes until the day changes.
+errors from the NYT source retry every five minutes until the day changes.
+Unavailable channels and confirmed Discord rejections get up to six retries
+at five-minute intervals. Successful guilds are skipped on later attempts.
 
 The bot-authenticated GET and POST under `/api/wordle/config` read and save
-the destinations. POST accepts null to disable either channel. Omitting
+the destinations. The modal includes its original destinations in `expected`.
+A concurrent change returns HTTP 409. Reopen the modal to review the latest
+settings before saving. POST accepts null to disable either channel. Omitting
 `nytChannelId` preserves it. Before sending, POST `/api/wordle/nyt/claim`
 checks the configured channel and reserves yesterday once per guild. The
-reservation survives channel changes. If Discord times out or the process
+reservation survives channel changes. A confirmed rejection releases the
+matching claim ID via bot-authenticated POST `/api/wordle/nyt/release`.
+An old ID cannot release a newer reservation. A repeat of an existing
+reservation with `resend` set returns no releasable ID. If Discord times out or the process
 stops after claiming, inspect the channel and logs before manually posting a
 missing result. The bot will not automatically repeat an uncertain delivery.
 

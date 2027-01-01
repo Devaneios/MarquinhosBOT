@@ -246,6 +246,24 @@ describe('wordle contracts', () => {
     expect(config.data).toEqual({ channelId: 'channel-1' });
   });
 
+  it('rejects one of two concurrent edits from the same empty modal', async () => {
+    const guildId = randomUUID();
+    const edit = (channelId: string) =>
+      callContract(server.http, wordle.setConfig, {
+        body: {
+          guildId,
+          channelId,
+          nytChannelId: null,
+          expected: { channelId: null, nytChannelId: null },
+        },
+      });
+    const results = await Promise.allSettled([edit('one'), edit('two')]);
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    expect(results.find((r) => r.status === 'rejected')).toMatchObject({
+      reason: { response: { status: 409 } },
+    });
+  });
+
   it('reserves yesterday once even across reconfiguration', async () => {
     const guildId = randomUUID();
     const save = (nytChannelId: string | null) =>
@@ -273,10 +291,29 @@ describe('wordle contracts', () => {
       ).data.claimed;
     expect(await claim('nyt', today)).toBe(false);
     expect(await claim('old')).toBe(false);
-    expect((await Promise.all([claim('nyt'), claim('nyt')])).sort()).toEqual([
-      false,
-      true,
-    ]);
+
+    const reserve = async (resend = false) =>
+      (
+        await callContract(server.http, wordle.claimNytWordle, {
+          body: { guildId, channelId: 'nyt', date: yesterday, resend },
+        })
+      ).data;
+    const release = async (claimId: string) =>
+      (
+        await callContract(server.http, wordle.releaseNytWordle, {
+          body: { guildId, claimId },
+        })
+      ).data.released;
+    const attempts = await Promise.all([reserve(), reserve()]);
+    expect(attempts.map((a) => a.claimed).sort()).toEqual([false, true]);
+    const token = attempts.find((a) => a.claimed)!.claimId!;
+    expect(await release(token)).toBe(true);
+    const next = await reserve();
+    expect(next.claimed).toBe(true);
+    expect(await release(token)).toBe(false);
+    expect(await reserve(true)).toEqual({ claimed: true, claimId: null });
+    expect(await release(next.claimId!)).toBe(false);
+    expect(await claim('nyt')).toBe(false);
     await save(null);
     expect((await read()).data).toBeNull();
     await save('new');
