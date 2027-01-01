@@ -65,14 +65,7 @@ export const commandDefinitions = {
               sub
                 .setName('canal')
                 .setDescription(
-                  'Define o canal onde o Termo envia mensagens públicas',
-                )
-                .addChannelOption((opt) =>
-                  opt
-                    .setName('canal')
-                    .setDescription('Canal de texto para o Termo')
-                    .addChannelTypes(ChannelType.GuildText)
-                    .setRequired(true),
+                  'Configura os canais do Terminhos e do Wordle do NYTimes',
                 ),
             )
             .addSubcommand((sub) =>
@@ -87,6 +80,33 @@ export const commandDefinitions = {
                     .addChoices(
                       { name: 'Padrão', value: 'default' },
                       { name: 'Natal', value: 'christmas' },
+                    ),
+                ),
+            )
+            .addSubcommand((sub) =>
+              sub
+                .setName('anunciar')
+                .setDescription(
+                  'Publica os resultados de ontem nos canais configurados',
+                )
+                .addStringOption((opt) =>
+                  opt
+                    .setName('jogo')
+                    .setDescription(
+                      'O Terminhos republica as cruzadas e o ranking mesmo se já enviados',
+                    )
+                    .setRequired(true)
+                    .addChoices(
+                      { name: 'Terminhos', value: 'termo' },
+                      { name: 'Wordle do NYTimes', value: 'nyt' },
+                      { name: 'Ambos', value: 'ambos' },
+                    ),
+                )
+                .addBooleanOption((opt) =>
+                  opt
+                    .setName('reenviar-wordle')
+                    .setDescription(
+                      'Repetir o Wordle de ontem mesmo se já reservado. Confira o canal antes.',
                     ),
                 ),
             )

@@ -234,6 +234,24 @@ export class WordleController {
     return { data: entries, groupStreak };
   }
 
+  @Post('nyt/claim')
+  @HttpCode(200)
+  @OnRouteError({
+    event: 'wordle.controller.nyt_claim_failed',
+    message: 'Erro interno.',
+  })
+  async claimNytWordle(
+    @ContractInput(contract.claimNytWordle, 'Destino ou data inválidos.')
+    input: ContractInputValue<typeof contract.claimNytWordle>,
+  ): Promise<ContractResponseInput<typeof contract.claimNytWordle>> {
+    const { guildId, channelId, date } = input.body;
+    return {
+      data: {
+        claimed: await this.service.claimNytWordle(guildId, channelId, date),
+      },
+    };
+  }
+
   @Post('config')
   @HttpCode(200)
   @OnRouteError({
@@ -245,7 +263,7 @@ export class WordleController {
     input: ContractInputValue<typeof contract.setConfig>,
   ): Promise<ContractResponseInput<typeof contract.setConfig>> {
     const { guildId, channelId } = input.body;
-    await this.service.setConfig(guildId, channelId);
+    await this.service.setConfig(guildId, channelId, input.body.nytChannelId);
     return { message: 'Configuração salva.' };
   }
 

@@ -5,6 +5,7 @@ import type {
 } from '@marquinhos/contracts/wordle';
 import type { Db } from '@marquinhos/database/client';
 import {
+  nytWordleConfig,
   wordleCommunityDailyPresence,
   wordleConfig,
   wordleGlobalDays,
@@ -458,23 +459,72 @@ export class WordleService {
     return this.getOrCreateDay(this.today());
   }
 
-  async setConfig(guildId: string, channelId: string): Promise<void> {
-    const now = Math.floor(this.now() / 1000);
-    await this.database
-      .insert(wordleConfig)
-      .values({ guild_id: guildId, channel_id: channelId, updated_at: now })
-      .onConflictDoUpdate({
-        target: wordleConfig.guild_id,
-        set: { channel_id: channelId, updated_at: now },
-      });
+  /** Replace both destinations together. Legacy writes preserve NYT settings. */
+  async setConfig(
+    guildId: string,
+    channelId: string | null,
+    nytChannelId?: string | null,
+  ): Promise<void> {
+    const updated_at = Math.floor(this.now() / 1000);
+    await this.database.transaction(async (tx) => {
+      if (channelId === null)
+        await tx.delete(wordleConfig).where(eq(wordleConfig.guild_id, guildId));
+      else
+        await tx
+          .insert(wordleConfig)
+          .values({ guild_id: guildId, channel_id: channelId, updated_at })
+          .onConflictDoUpdate({
+            target: wordleConfig.guild_id,
+            set: { channel_id: channelId, updated_at },
+          });
+      if (nytChannelId !== undefined)
+        await tx
+          .insert(nytWordleConfig)
+          .values({ guild_id: guildId, channel_id: nytChannelId })
+          .onConflictDoUpdate({
+            target: nytWordleConfig.guild_id,
+            set: { channel_id: nytChannelId },
+          });
+    });
   }
 
-  async getConfig(guildId: string): Promise<{ channelId: string } | null> {
+  async getConfig(guildId: string) {
     const [row] = await this.database
-      .select({ channel_id: wordleConfig.channel_id })
+      .select({
+        channelId: wordleConfig.channel_id,
+        nytChannelId: nytWordleConfig.channel_id,
+      })
       .from(wordleConfig)
-      .where(eq(wordleConfig.guild_id, guildId));
-    return row ? { channelId: row.channel_id } : null;
+      .fullJoin(
+        nytWordleConfig,
+        eq(wordleConfig.guild_id, nytWordleConfig.guild_id),
+      )
+      .where(
+        sql`coalesce(${wordleConfig.guild_id},${nytWordleConfig.guild_id}) = ${guildId}`,
+      );
+    if (row?.nytChannelId)
+      return { channelId: row.channelId, nytChannelId: row.nytChannelId };
+    return row?.channelId ? { channelId: row.channelId } : null;
+  }
+
+  /** Persist before sending so a restart cannot duplicate an uncertain Discord delivery. */
+  async claimNytWordle(guildId: string, channelId: string, date: string) {
+    const yesterday = new Date(`${this.today()}T12:00:00Z`);
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+    if (date !== yesterday.toISOString().slice(0, 10)) return false;
+    const t = nytWordleConfig;
+    const rows = await this.database
+      .update(t)
+      .set({ last_claimed_date: date })
+      .where(
+        and(
+          eq(t.guild_id, guildId),
+          eq(t.channel_id, channelId),
+          sql`coalesce(${t.last_claimed_date}, '') < ${date}`,
+        ),
+      )
+      .returning({ id: t.guild_id });
+    return rows.length === 1;
   }
 
   async getAllConfiguredGuilds(): Promise<

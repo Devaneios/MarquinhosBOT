@@ -17,10 +17,10 @@ import {
   getWordleTheme,
   listUncertainWordleNotifications,
   resolveWordleNotification,
-  setWordleConfig,
   setWordleNotificationConfig,
   setWordleTheme,
 } from '@marquinhos/services/wordle/wordleApi';
+import { gameChannelsModal } from '@marquinhos/ui/gameChannels';
 import {
   buildTermoLeaderboardImage,
   buildWordHiddenPreviewImage,
@@ -42,6 +42,7 @@ import {
   ThreadAutoArchiveDuration,
 } from 'discord.js';
 import { z } from 'zod';
+import { announceYesterday } from './announceYesterday';
 
 const LeaderboardPeriodSchema = z.enum([
   'daily',
@@ -311,21 +312,14 @@ export async function handleTermoAdmin(
     return;
   }
   if (sub === 'canal') {
-    const channel = interaction.options.getChannel('canal', true);
-    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-
     try {
-      await setWordleConfig(interaction.guildId!, channel.id);
-      const channelName = channel.name ? `#${channel.name}` : channel.id;
-      const embed = new EmbedBuilder()
-        .setTitle('Termo configurado')
-        .setDescription(`Canal configurado para ${channelName}.`)
-        .setColor(0x588157);
-      await interaction.editReply({ embeds: [embed] });
-    } catch (err) {
-      logger.warn('admin termo canal: Error saving config:', err);
-      await interaction.editReply({
-        content: '❌ Erro ao salvar configuração.',
+      const { data } = await getWordleConfig(interaction.guildId, true);
+      await interaction.showModal(gameChannelsModal(data));
+    } catch (error) {
+      logger.warn('admin termo canal: modal failed', error);
+      await interaction.reply({
+        content: 'Não consegui abrir a configuração dos canais.',
+        flags: MessageFlags.Ephemeral,
       });
     }
     return;
@@ -426,6 +420,22 @@ export async function handleTermoAdmin(
         content: '❌ Erro ao gerar nova palavra.',
       });
     }
+    return;
+  }
+
+  if (sub === 'anunciar') {
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+    if (!interaction.inCachedGuild()) {
+      await interaction.editReply('Servidor indisponível.');
+      return;
+    }
+    const game = z
+      .enum(['termo', 'nyt', 'ambos'])
+      .parse(interaction.options.getString('jogo', true));
+    const resend = interaction.options.getBoolean('reenviar-wordle') === true;
+    await interaction.editReply(
+      await announceYesterday(interaction.guild, game, resend),
+    );
     return;
   }
 

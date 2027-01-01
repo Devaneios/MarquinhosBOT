@@ -1,12 +1,13 @@
 import { deliverTermoWinToDiscord } from '@marquinhos/commands/games/deliverTermoWin';
 import {
+  sendTermoCrossword,
+  sendTermoLeaderboard,
+} from '@marquinhos/commands/games/termoClosing';
+import {
   previousRecifeDate,
   wordleTimeZone,
 } from '@marquinhos/commands/games/termoDate';
-import {
-  buildDailyLeaderboardAttachment,
-  sendTermoStatusBroadcast,
-} from '@marquinhos/commands/games/termoLeaderboardImage';
+import { sendTermoStatusBroadcast } from '@marquinhos/commands/games/termoLeaderboardImage';
 import { deliverWordleNotification } from '@marquinhos/commands/games/termoNotifications';
 import { buildTermoWinActionRow } from '@marquinhos/commands/games/termoResponse';
 import { env } from '@marquinhos/config/environment';
@@ -14,13 +15,13 @@ import { GuildConfig } from '@marquinhos/config/guild';
 import { getBicho } from '@marquinhos/lib/bichoStatus';
 import { TermoBroadcastTracker } from '@marquinhos/lib/termoBroadcastTracker';
 import { getVoicePresence } from '@marquinhos/services/activityApi';
+import { nytAnnouncer } from '@marquinhos/services/wordle/nytWordle';
 import {
   claimWordleAnnouncementDelivery,
   claimWordleNotification,
   completeWordleAnnouncementDelivery,
   getWordleAnnouncementDeliveries,
   getWordleConfig,
-  getWordleDayGuesses,
   getWordleGallery,
   getWordleStats,
   getWordleTheme,
@@ -29,10 +30,7 @@ import {
   rotateDailyWord,
   settleWordleNotification,
 } from '@marquinhos/services/wordle/wordleApi';
-import {
-  buildCrosswordImage,
-  buildWordHiddenPreviewImage,
-} from '@marquinhos/ui/screens/termo';
+import { buildWordHiddenPreviewImage } from '@marquinhos/ui/screens/termo';
 import { asTextChannel, baseEmbed } from '@marquinhos/utils/discord';
 import { reportError } from '@marquinhos/utils/errorHandling';
 import { logger } from '@marquinhos/utils/logger';
@@ -149,7 +147,7 @@ function msUntilMidnightRecife(): number {
     hour: 'numeric',
     minute: 'numeric',
     second: 'numeric',
-    hour12: false,
+    hourCycle: 'h23',
   })
     .formatToParts(now)
     .reduce(
@@ -186,7 +184,12 @@ async function rotateTermoWord(client: Client<true>): Promise<void> {
         const endedWordDate = previousRecifeDate();
         await sendTermoCrossword(client, guildId, channel, endedWordDate);
         if (
-          !(await sendTermoLeaderboard(client, guildId, channel, endedWordDate))
+          (await sendTermoLeaderboard(
+            client,
+            guildId,
+            channel,
+            endedWordDate,
+          )) === 'failed'
         )
           pendingLeaderboards.set(guildId, {
             channel,
@@ -282,44 +285,6 @@ async function rotateTermoWord(client: Client<true>): Promise<void> {
   }
 }
 
-// Returns the word date it summarized: the day that just ended.
-async function sendTermoCrossword(
-  client: Client<true>,
-  guildId: string,
-  channel: TextChannel,
-  date: string,
-): Promise<string | undefined> {
-  try {
-    const response = await getWordleDayGuesses(guildId, date);
-    const data = response.data;
-    if (!data) return undefined;
-
-    const crosswordBuffer = await buildCrosswordImage(data.guesses, data.word, {
-      appearance: await getWordleTheme(guildId),
-    });
-    const crosswordAttachment = new AttachmentBuilder(crosswordBuffer, {
-      name: 'terminhos-cruzados.png',
-    });
-
-    const embed = baseEmbed(client)
-      .setTitle(`Terminhos cruzados - ${data.word}`)
-      .setColor(0x588157)
-      .setImage('attachment://terminhos-cruzados.png');
-
-    await channel.send({
-      embeds: [embed],
-      files: [crosswordAttachment],
-    });
-    return data.wordDate;
-  } catch (err) {
-    logger.warn(
-      `Terminhos: failed to send crossword for guild ${guildId}:`,
-      err,
-    );
-    return undefined;
-  }
-}
-
 // Final rankings that could not be verified against Discord at midnight.
 // The win announcer's tick retries them for about ten minutes.
 const pendingLeaderboards = new Map<
@@ -335,12 +300,12 @@ async function retryPendingLeaderboards(client: Client<true>): Promise<void> {
   try {
     for (const [guildId, pending] of pendingLeaderboards) {
       if (
-        await sendTermoLeaderboard(
+        (await sendTermoLeaderboard(
           client,
           guildId,
           pending.channel,
           pending.wordDate,
-        )
+        )) !== 'failed'
       ) {
         pendingLeaderboards.delete(guildId);
       } else if (++pending.retries >= MAX_LEADERBOARD_RETRIES) {
@@ -359,50 +324,24 @@ async function retryPendingLeaderboards(client: Client<true>): Promise<void> {
   }
 }
 
-// Resolves false when the ranking should be retried.
-async function sendTermoLeaderboard(
-  client: Client<true>,
-  guildId: string,
-  channel: TextChannel,
-  wordDate: string | undefined,
-): Promise<boolean> {
-  try {
-    const leaderboard = await buildDailyLeaderboardAttachment(
-      client,
-      guildId,
-      wordDate,
-    );
-    if (!leaderboard) return true;
-
-    const attachment = new AttachmentBuilder(leaderboard.buffer, {
-      name: 'terminhos-ranking.png',
-    });
-
-    const embed = baseEmbed(client)
-      .setTitle('Terminhos — Ranking do Dia')
-      .setColor(0x588157)
-      .setImage('attachment://terminhos-ranking.png');
-
-    await channel.send({ embeds: [embed], files: [attachment] });
-    return true;
-  } catch (err) {
-    logger.warn(
-      `Terminhos: failed to send leaderboard for guild ${guildId}:`,
-      err,
-    );
-    return false;
-  }
-}
-
 function startTermoScheduler(client: Client<true>): void {
+  const announce = nytAnnouncer(client);
+  void announce();
+  trackReadyInterval(() => {
+    void announce();
+  }, 5 * 60_000);
   const msToMidnight = msUntilMidnightRecife();
   logger.info(
     `Terminhos: próxima palavra em ${Math.round(msToMidnight / 60000)} minutos`,
   );
 
   trackReadyTimeout(() => {
-    rotateTermoWord(client);
-    trackReadyInterval(() => rotateTermoWord(client), 24 * 60 * 60 * 1000);
+    const rotate = () => {
+      void announce();
+      void rotateTermoWord(client);
+    };
+    rotate();
+    trackReadyInterval(rotate, 24 * 60 * 60 * 1000);
   }, msToMidnight);
 }
 

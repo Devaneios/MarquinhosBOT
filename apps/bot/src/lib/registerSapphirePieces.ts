@@ -32,6 +32,7 @@ import { TopicosCommand } from '@marquinhos/commands/social/topicos';
 import { isAiEnabled } from '@marquinhos/config/developmentScope';
 import { GameButtonsHandler } from '@marquinhos/interaction-handlers/gameButtons';
 import { GameCategorySelectHandler } from '@marquinhos/interaction-handlers/gameCategorySelect';
+import { GameChannelsHandler } from '@marquinhos/interaction-handlers/gameChannels';
 import { GameModalsHandler } from '@marquinhos/interaction-handlers/gameModals';
 import { TermoButtonsHandler } from '@marquinhos/interaction-handlers/termoButtons';
 import { TermoShareButtonHandler } from '@marquinhos/interaction-handlers/termoShareButton';
@@ -92,6 +93,7 @@ const commands = [
 ] as const;
 
 const interactionHandlers = [
+  ['gameChannels', GameChannelsHandler],
   ['topicPanel', TopicPanelHandler],
   ['topicModal', TopicModalHandler],
   ['gameButtons', GameButtonsHandler],

@@ -189,11 +189,15 @@ export const validateGuess = defineContract({
 export const setConfig = defineContract({
   method: 'POST',
   path: '/api/wordle/config',
-  body: z.object({ guildId: requiredString, channelId: requiredString }),
+  body: z.object({
+    guildId: requiredString,
+    channelId: requiredString.nullable(),
+    nytChannelId: requiredString.nullable().optional(),
+  }),
   response: messageOnly,
   docs: {
     description:
-      'Set the Discord channel for a guild’s Terminhos announcements. Saving another channel replaces the previous guild configuration.',
+      'Save Terminhos and NYT Wordle channels atomically. Null disables a destination. Omit nytChannelId to preserve it.',
     tags: wordleAdminTags,
     security: botSecurity,
     examples: { body: { ...exampleGuild, ...exampleChannel } },
@@ -206,7 +210,7 @@ export const setConfig = defineContract({
     errors: {
       ...wordleBotErrors,
       400: {
-        description: 'A guild ID and channel ID are required.',
+        description: 'The guild ID or channel selection is invalid.',
         example: { message: 'guildId e channelId são obrigatórios.' },
       },
       413: wordleBodyTooLarge,
@@ -218,10 +222,17 @@ export const getConfig = defineContract({
   method: 'GET',
   path: '/api/wordle/config/:guildId',
   params: guildParams,
-  response: envelope(z.object({ channelId: z.string() }).nullable()),
+  response: envelope(
+    z
+      .object({
+        channelId: z.string().nullable(),
+        nytChannelId: z.string().optional(),
+      })
+      .nullable(),
+  ),
   docs: {
     description:
-      'Read the configured Terminhos announcement channel for a guild.',
+      'Read Terminhos and NYT Wordle destinations. Disabled NYT channels are omitted.',
     tags: wordleAdminTags,
     security: botSecurity,
     examples: { params: exampleGuild },
@@ -233,6 +244,40 @@ export const getConfig = defineContract({
       },
     },
     errors: { ...wordleBotErrors, 400: wordleGuildInput },
+  },
+});
+
+export const claimNytWordle = defineContract({
+  method: 'POST',
+  path: '/api/wordle/nyt/claim',
+  body: z.object({
+    guildId: requiredString,
+    channelId: requiredString,
+    date: z.iso.date(),
+  }),
+  response: envelope(z.object({ claimed: z.boolean() })),
+  docs: {
+    description:
+      'Reserve the previous day’s NYT reveal once per guild, only for the configured channel.',
+    tags: wordleAdminTags,
+    security: botSecurity,
+    examples: {
+      body: { ...exampleGuild, ...exampleChannel, date: exampleDate },
+    },
+    success: {
+      200: {
+        description: 'Whether the bot may send this reveal.',
+        example: { data: { claimed: true } },
+      },
+    },
+    errors: {
+      ...wordleBotErrors,
+      400: {
+        description: 'Invalid destination or date.',
+        example: { message: 'Destino ou data inválidos.' },
+      },
+      413: wordleBodyTooLarge,
+    },
   },
 });
 

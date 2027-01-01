@@ -23,7 +23,8 @@ const AUTOCOMPLETE_TIMEOUT_MS = 2000;
 
 // Write-through cache of each guild's configured announcement channel.
 // Private to these accessors: callers never see cache state.
-const wordleConfigCache = new Map<string, string | null>();
+type Channels = { channelId: string | null; nytChannelId?: string };
+const wordleConfigCache = new Map<string, Channels>();
 
 /** Records that the user opened or played the daily round in this guild. */
 export async function recordWordlePresence(userId: string, guildId: string) {
@@ -177,28 +178,44 @@ export async function resolveWordleNotification(
   });
 }
 
-export async function setWordleConfig(guildId: string, channelId: string) {
-  const data = await callContract(apiClient(), admin.setConfig, {
-    body: { guildId, channelId },
+export async function setWordleConfig(
+  guildId: string,
+  channelId: string | null,
+  nytChannelId: string | null,
+) {
+  await callContract(apiClient(), admin.setConfig, {
+    body: { guildId, channelId, nytChannelId },
   });
-  wordleConfigCache.set(guildId, channelId);
-  return data;
+  wordleConfigCache.set(guildId, {
+    channelId,
+    ...(nytChannelId ? { nytChannelId } : {}),
+  });
 }
 
 export async function getWordleConfig(
   guildId: string,
-): Promise<{ data: { channelId: string | null } }> {
-  if (wordleConfigCache.has(guildId)) {
-    return {
-      data: { channelId: wordleConfigCache.get(guildId) ?? null },
-    };
-  }
+  refresh = false,
+): Promise<{ data: Channels }> {
+  const cached = wordleConfigCache.get(guildId);
+  if (!refresh && cached) return { data: cached };
   const parsed = await callContract(apiClient(), admin.getConfig, {
     params: { guildId },
   });
-  const channelId = parsed.data?.channelId ?? null;
-  wordleConfigCache.set(guildId, channelId);
-  return { data: { channelId } };
+  const data = parsed.data ?? { channelId: null };
+  wordleConfigCache.set(guildId, data);
+  return { data };
+}
+
+/** A successful reservation is permanent, including when Discord times out. */
+export async function claimNytWordle(
+  guildId: string,
+  channelId: string,
+  date: string,
+) {
+  const result = await callContract(apiClient(), admin.claimNytWordle, {
+    body: { guildId, channelId, date },
+  });
+  return result.data.claimed;
 }
 
 export async function preloadWordleConfigs(guildIds: string[]): Promise<void> {
