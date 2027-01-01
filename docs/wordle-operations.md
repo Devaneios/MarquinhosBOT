@@ -8,7 +8,7 @@ see the [global migration runbook](wordle-global-migration.md).
 ## Configure a play channel
 
 1. Start the API and bot with the same `MARQUINHOS_API_KEY`.
-2. In the target guild, run `/admin termo canal canal:<channel>`.
+2. In the target guild, run `/admin termo canal` as an administrator and select the Terminhos channel.
 3. In that channel, submit `/termo palpite:<word>` with a word of the required length.
 4. Run `/termo` without a guess to inspect your saved board.
 5. Launch Terminhos in the Activity with the same Discord account and guild.
@@ -26,6 +26,49 @@ in that environment.
 To change the channel through the bot, run the channel command again. If you
 change configuration directly through the API or database, restart the bot to
 reload its cached channel configuration.
+
+## NYT Wordle reveal
+
+Apply migration 0043 before deploying the API and refreshing the bot commands.
+In the same modal select a text channel for Wordle. Both games can share it.
+Clear either selector to disable that destination. Grant View Channel, Send
+Messages, Embed Links and Attach Files. Existing Terminhos channels are retained.
+NYT announcements start disabled and do not run in development.
+
+At midnight and on startup the bot requests only yesterday’s puzzle from
+`www.nytimes.com/svc/wordle/v2/YYYY-MM-DD.json`. It checks the returned date,
+edition and solution before rendering one PNG for all guilds. Preparation
+errors from the NYT source retry every five minutes until the day changes.
+Unavailable channels and confirmed Discord rejections get up to six retries
+at five-minute intervals. If the channel changes before the reservation, the
+scheduler checks the new destination on the next retry. Successful guilds
+are skipped on later attempts. Each publication uses a Discord nonce to
+deduplicate transport retries. Explicit resends use a fresh nonce.
+
+The bot-authenticated GET and POST under `/api/wordle/config` read and save
+the destinations. The modal includes its original destinations in `expected`.
+A concurrent change returns HTTP 409. Reopen the modal to review the latest
+settings before saving. POST accepts null to disable either channel. Omitting
+`nytChannelId` preserves it. Before sending, POST `/api/wordle/nyt/claim`
+checks the configured channel and reserves yesterday once per guild. The
+reservation survives channel changes. A confirmed rejection releases the
+matching claim ID via bot-authenticated POST `/api/wordle/nyt/release`.
+An old ID cannot release a newer reservation. A repeat of an existing
+reservation with `resend` set returns no releasable ID. If Discord times out or the process
+stops after claiming, inspect the channel and logs before manually posting a
+missing result. The bot will not automatically repeat an uncertain delivery.
+
+## Publish yesterday’s results manually
+
+Administrators can run `/admin termo anunciar` and choose Terminhos, Wordle
+or both under `jogo`. Each game uses its configured channel. The command
+always uses the previous day in the configured time zone and reports each
+result privately. It never rotates the word or announces the new round.
+
+Terminhos republishes the crossword and available final ranking on every
+request. Wordle shares the scheduled reservation. Check the channel before
+setting `reenviar-wordle:True` to repeat a reserved Wordle announcement.
+In development the destination must also be the configured test channel.
 
 ## Set the day boundary
 

@@ -852,3 +852,10 @@ export const wordleGuildThemes = pgTable(
     ),
   ],
 );
+
+export const nytWordleConfig = pgTable('nyt_wordle_config', {
+  guild_id: text('guild_id').primaryKey(),
+  channel_id: text('channel_id'),
+  last_claimed_date: text('last_claimed_date'),
+  claim_id: text('claim_id'),
+});

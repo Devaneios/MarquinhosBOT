@@ -162,3 +162,16 @@ export async function fetchAvatarBuffer(
     return undefined;
   }
 }
+
+/** A timeout does not prove that Discord rejected a message. */
+export function isDefiniteRejection(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'status' in error &&
+    typeof error.status === 'number' &&
+    error.status !== 408 &&
+    error.status >= 400 &&
+    error.status < 500
+  );
+}

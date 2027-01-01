@@ -234,6 +234,43 @@ export class WordleController {
     return { data: entries, groupStreak };
   }
 
+  @Post('nyt/claim')
+  @HttpCode(200)
+  @OnRouteError({
+    event: 'wordle.controller.nyt_claim_failed',
+    message: 'Erro interno.',
+  })
+  async claimNytWordle(
+    @ContractInput(contract.claimNytWordle, 'Destino ou data inválidos.')
+    input: ContractInputValue<typeof contract.claimNytWordle>,
+  ): Promise<ContractResponseInput<typeof contract.claimNytWordle>> {
+    const { guildId, channelId, date } = input.body;
+    return {
+      data: await this.service.claimNytWordle(
+        guildId,
+        channelId,
+        date,
+        input.body.resend,
+      ),
+    };
+  }
+
+  @Post('nyt/release')
+  @HttpCode(200)
+  @OnRouteError({
+    event: 'wordle.controller.nyt_release_failed',
+    message: 'Erro interno.',
+  })
+  async releaseNytWordle(
+    @ContractInput(contract.releaseNytWordle, 'Reserva inválida.')
+    input: ContractInputValue<typeof contract.releaseNytWordle>,
+  ): Promise<ContractResponseInput<typeof contract.releaseNytWordle>> {
+    const { guildId, claimId } = input.body;
+    return {
+      data: { released: await this.service.releaseNytWordle(guildId, claimId) },
+    };
+  }
+
   @Post('config')
   @HttpCode(200)
   @OnRouteError({
@@ -245,7 +282,15 @@ export class WordleController {
     input: ContractInputValue<typeof contract.setConfig>,
   ): Promise<ContractResponseInput<typeof contract.setConfig>> {
     const { guildId, channelId } = input.body;
-    await this.service.setConfig(guildId, channelId);
+    if (
+      !(await this.service.setConfig(
+        guildId,
+        channelId,
+        input.body.nytChannelId,
+        input.body.expected,
+      ))
+    )
+      throw new ConflictException({ message: 'Configuração alterada.' });
     return { message: 'Configuração salva.' };
   }
 

@@ -23,7 +23,8 @@ const AUTOCOMPLETE_TIMEOUT_MS = 2000;
 
 // Write-through cache of each guild's configured announcement channel.
 // Private to these accessors: callers never see cache state.
-const wordleConfigCache = new Map<string, string | null>();
+type Channels = { channelId: string | null; nytChannelId?: string };
+const wordleConfigCache = new Map<string, Channels>();
 
 /** Records that the user opened or played the daily round in this guild. */
 export async function recordWordlePresence(userId: string, guildId: string) {
@@ -177,28 +178,64 @@ export async function resolveWordleNotification(
   });
 }
 
-export async function setWordleConfig(guildId: string, channelId: string) {
-  const data = await callContract(apiClient(), admin.setConfig, {
-    body: { guildId, channelId },
+export async function setWordleConfig(
+  guildId: string,
+  channelId: string | null,
+  nytChannelId: string | null,
+  expected: { channelId: string | null; nytChannelId: string | null },
+) {
+  await callContract(apiClient(), admin.setConfig, {
+    body: { guildId, channelId, nytChannelId, expected },
   });
-  wordleConfigCache.set(guildId, channelId);
-  return data;
+  wordleConfigCache.set(guildId, {
+    channelId,
+    ...(nytChannelId ? { nytChannelId } : {}),
+  });
 }
 
+/**
+ * Refresh before manual sends or modal display. Modal reads fail fast so the
+ * interaction can still be answered. A concurrent save supersedes a pending read.
+ */
 export async function getWordleConfig(
   guildId: string,
-): Promise<{ data: { channelId: string | null } }> {
-  if (wordleConfigCache.has(guildId)) {
-    return {
-      data: { channelId: wordleConfigCache.get(guildId) ?? null },
-    };
-  }
-  const parsed = await callContract(apiClient(), admin.getConfig, {
-    params: { guildId },
+  refresh: boolean | 'modal' = false,
+): Promise<{ data: Channels }> {
+  const cached = wordleConfigCache.get(guildId);
+  if (!refresh && cached) return { data: cached };
+  const parsed = await callContract(
+    apiClient(),
+    admin.getConfig,
+    { params: { guildId } },
+    // The HTTP client budgets headers and body separately.
+    refresh === 'modal' ? { timeout: 1000, retries: 0 } : undefined,
+  );
+  const current = wordleConfigCache.get(guildId);
+  if (current && current !== cached) return { data: current };
+  const data = parsed.data ?? { channelId: null };
+  wordleConfigCache.set(guildId, data);
+  return { data };
+}
+
+/** Keep the reservation on timeout. Only a confirmed rejection permits release. */
+export async function claimNytWordle(
+  guildId: string,
+  channelId: string,
+  date: string,
+  resend: boolean,
+) {
+  const result = await callContract(apiClient(), admin.claimNytWordle, {
+    body: { guildId, channelId, date, resend },
   });
-  const channelId = parsed.data?.channelId ?? null;
-  wordleConfigCache.set(guildId, channelId);
-  return { data: { channelId } };
+  return result.data;
+}
+
+export async function releaseNytWordle(guildId: string, claimId: string) {
+  return (
+    await callContract(apiClient(), admin.releaseNytWordle, {
+      body: { guildId, claimId },
+    })
+  ).data.released;
 }
 
 export async function preloadWordleConfigs(guildIds: string[]): Promise<void> {

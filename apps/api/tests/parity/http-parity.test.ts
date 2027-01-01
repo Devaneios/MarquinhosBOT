@@ -247,6 +247,8 @@ describe('HTTP parity safety net', () => {
       'POST /api/thread-subscriptions',
       'GET /api/thread-subscriptions/:guildId/:channelId',
       'GET /api/wordle/announcement-deliveries/:guildId',
+      'POST /api/wordle/nyt/claim',
+      'POST /api/wordle/nyt/release',
       'POST /api/wordle/announcement-deliveries/claim',
       'POST /api/wordle/announcement-deliveries/complete',
       'POST /api/wordle/announcement-deliveries/release',

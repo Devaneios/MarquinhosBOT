@@ -189,11 +189,21 @@ export const validateGuess = defineContract({
 export const setConfig = defineContract({
   method: 'POST',
   path: '/api/wordle/config',
-  body: z.object({ guildId: requiredString, channelId: requiredString }),
+  body: z.object({
+    guildId: requiredString,
+    channelId: requiredString.nullable(),
+    nytChannelId: requiredString.nullable().optional(),
+    expected: z
+      .object({
+        channelId: requiredString.nullable(),
+        nytChannelId: requiredString.nullable(),
+      })
+      .optional(),
+  }),
   response: messageOnly,
   docs: {
     description:
-      'Set the Discord channel for a guild’s Terminhos announcements. Saving another channel replaces the previous guild configuration.',
+      'Save Terminhos and NYT Wordle channels atomically. Null disables a destination. Omit nytChannelId to preserve it. Supply expected destinations to reject stale edits.',
     tags: wordleAdminTags,
     security: botSecurity,
     examples: { body: { ...exampleGuild, ...exampleChannel } },
@@ -206,8 +216,12 @@ export const setConfig = defineContract({
     errors: {
       ...wordleBotErrors,
       400: {
-        description: 'A guild ID and channel ID are required.',
+        description: 'The guild ID or channel selection is invalid.',
         example: { message: 'guildId e channelId são obrigatórios.' },
+      },
+      409: {
+        description: 'Another administrator changed the destinations.',
+        example: { message: 'Configuração alterada.' },
       },
       413: wordleBodyTooLarge,
     },
@@ -218,10 +232,17 @@ export const getConfig = defineContract({
   method: 'GET',
   path: '/api/wordle/config/:guildId',
   params: guildParams,
-  response: envelope(z.object({ channelId: z.string() }).nullable()),
+  response: envelope(
+    z
+      .object({
+        channelId: z.string().nullable(),
+        nytChannelId: z.string().optional(),
+      })
+      .nullable(),
+  ),
   docs: {
     description:
-      'Read the configured Terminhos announcement channel for a guild.',
+      'Read Terminhos and NYT Wordle destinations. Disabled NYT channels are omitted.',
     tags: wordleAdminTags,
     security: botSecurity,
     examples: { params: exampleGuild },
@@ -233,6 +254,81 @@ export const getConfig = defineContract({
       },
     },
     errors: { ...wordleBotErrors, 400: wordleGuildInput },
+  },
+});
+
+export const claimNytWordle = defineContract({
+  method: 'POST',
+  path: '/api/wordle/nyt/claim',
+  body: z.object({
+    guildId: requiredString,
+    channelId: requiredString,
+    date: z.iso.date(),
+    resend: z.boolean().optional(),
+  }),
+  response: envelope(
+    z.object({ claimed: z.boolean(), claimId: z.uuid().nullable() }),
+  ),
+  docs: {
+    description:
+      'Reserve the previous day’s NYT reveal once per guild, only for the configured channel. Explicit resends of existing reservations have no releasable claim ID.',
+    tags: wordleAdminTags,
+    security: botSecurity,
+    examples: {
+      body: { ...exampleGuild, ...exampleChannel, date: exampleDate },
+    },
+    success: {
+      200: {
+        description: 'Whether the bot may send this reveal.',
+        example: {
+          data: {
+            claimed: true,
+            claimId: '11111111-1111-4111-8111-111111111111',
+          },
+        },
+      },
+    },
+    errors: {
+      ...wordleBotErrors,
+      400: {
+        description: 'Invalid destination or date.',
+        example: { message: 'Destino ou data inválidos.' },
+      },
+      413: wordleBodyTooLarge,
+    },
+  },
+});
+
+export const releaseNytWordle = defineContract({
+  method: 'POST',
+  path: '/api/wordle/nyt/release',
+  body: z.object({ guildId: requiredString, claimId: z.uuid() }),
+  response: envelope(z.object({ released: z.boolean() })),
+  docs: {
+    description:
+      'Release only the matching NYT reservation after a confirmed rejection. Never release on timeout.',
+    tags: wordleAdminTags,
+    security: botSecurity,
+    examples: {
+      body: {
+        ...exampleGuild,
+        claimId: '11111111-1111-4111-8111-111111111111',
+      },
+    },
+    success: {
+      200: {
+        description: 'Whether this reservation was released.',
+        example: { data: { released: true } },
+      },
+    },
+    errors: {
+      ...wordleBotErrors,
+      400: {
+        description: 'Invalid guild or claim ID.',
+        example: { message: 'Reserva inválida.' },
+      },
+      413: wordleBodyTooLarge,
+    },
   },
 });
 

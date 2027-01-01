@@ -246,6 +246,80 @@ describe('wordle contracts', () => {
     expect(config.data).toEqual({ channelId: 'channel-1' });
   });
 
+  it('rejects one of two concurrent edits from the same empty modal', async () => {
+    const guildId = randomUUID();
+    const edit = (channelId: string) =>
+      callContract(server.http, wordle.setConfig, {
+        body: {
+          guildId,
+          channelId,
+          nytChannelId: null,
+          expected: { channelId: null, nytChannelId: null },
+        },
+      });
+    const results = await Promise.allSettled([edit('one'), edit('two')]);
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    expect(results.find((r) => r.status === 'rejected')).toMatchObject({
+      reason: { response: { status: 409 } },
+    });
+  });
+
+  it('reserves yesterday once even across reconfiguration', async () => {
+    const guildId = randomUUID();
+    const save = (nytChannelId: string | null) =>
+      callContract(server.http, wordle.setConfig, {
+        body: { guildId, channelId: null, nytChannelId },
+      });
+    await save('nyt');
+    const read = () =>
+      callContract(server.http, wordle.getConfig, { params: { guildId } });
+    expect((await read()).data).toEqual({
+      channelId: null,
+      nytChannelId: 'nyt',
+    });
+    const today = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'America/Recife',
+    }).format(new Date());
+    const yesterday = new Date(Date.parse(today) - 86400000)
+      .toISOString()
+      .slice(0, 10);
+    const claim = async (channelId: string, date = yesterday) =>
+      (
+        await callContract(server.http, wordle.claimNytWordle, {
+          body: { guildId, channelId, date },
+        })
+      ).data.claimed;
+    expect(await claim('nyt', today)).toBe(false);
+    expect(await claim('old')).toBe(false);
+
+    const reserve = async (resend = false) =>
+      (
+        await callContract(server.http, wordle.claimNytWordle, {
+          body: { guildId, channelId: 'nyt', date: yesterday, resend },
+        })
+      ).data;
+    const release = async (claimId: string) =>
+      (
+        await callContract(server.http, wordle.releaseNytWordle, {
+          body: { guildId, claimId },
+        })
+      ).data.released;
+    const attempts = await Promise.all([reserve(), reserve()]);
+    expect(attempts.map((a) => a.claimed).sort()).toEqual([false, true]);
+    const token = attempts.find((a) => a.claimed)!.claimId!;
+    expect(await release(token)).toBe(true);
+    const next = await reserve();
+    expect(next.claimed).toBe(true);
+    expect(await release(token)).toBe(false);
+    expect(await reserve(true)).toEqual({ claimed: true, claimId: null });
+    expect(await release(next.claimId!)).toBe(false);
+    expect(await claim('nyt')).toBe(false);
+    await save(null);
+    expect((await read()).data).toBeNull();
+    await save('new');
+    expect(await claim('new')).toBe(false);
+  });
+
   it('creates a goal for a future range through the bot contract', async () => {
     const result = await callContract(server.http, wordle.createGoal, {
       body: {

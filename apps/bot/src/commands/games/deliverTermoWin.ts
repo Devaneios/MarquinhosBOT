@@ -1,5 +1,6 @@
 import type { WordleAnnouncementDelivery } from '@marquinhos/contracts/wordle';
 import * as wordleApi from '@marquinhos/services/wordle/wordleApi';
+import { isDefiniteRejection } from '@marquinhos/utils/discord';
 import { logger } from '@marquinhos/utils/logger';
 import type {
   APIEmbed,
@@ -99,16 +100,6 @@ function isDiscordMissing(error: unknown): boolean {
     error !== null &&
     'code' in error &&
     error.code === 10008
-  );
-}
-function isDefiniteRejection(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    'status' in error &&
-    typeof error.status === 'number' &&
-    error.status >= 400 &&
-    error.status < 500
   );
 }
 class DestinationUnavailable extends Error {}
